@@ -1,5 +1,7 @@
 # Complete classification of \(h(n,5)\)
 
+**Additional literature audit:** [WRS-P010255-v1](https://worldresearchstate.com/research/papers/WRS-P010255/v/1/) establishes an eventual translation law and a finite but unevaluated formula for order five. Separately Shin Young Jae's [20 December 2026 Lean repository](https://github.com/young3325/Degree-Monotone-Path-Saturation/tree/cdb9af1145a15e4769371fcbdb6fd40ee3658c51), also [indexed by AI Proof Watch](https://aiproofwatch.com/problems/degree-monotone-path-saturation-six-plus-two), establishes exactly the residue-2 case. We credit that prior case; our remaining residue formulas and complete small-order exceptions are the distinct full-range contribution. External human review remains pending.
+
 For a simple graph, a path is degree-monotone if successive vertex degrees in the ambient graph are nondecreasing in one direction. The saturation number \(h(n,5)\) is the minimum number of edges of an \(n\)-vertex graph having no degree-monotone path on five vertices, but acquiring such a path whenever any missing edge is inserted.
 
 Randjelović [*On the saturation number for degree-monotone paths*, §5](https://arxiv.org/pdf/2612.26514#page=12) and Davoodi [arXiv:2612.23384](https://arxiv.org/abs/2612.23384) established the asymptotics and the exact residues 0 and 1; exactness for general \(n\) remained open in those papers. The four remaining residue-class proofs in this folder give the complete answer.
