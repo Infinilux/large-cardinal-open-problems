@@ -1,5 +1,7 @@
 # Exact v-number of full binary and d-ary trees
 
+**Earlier solution of the binary conjecture:** Zixuan He, [WRS-P006629-v1, 10 December 2026](https://worldresearchstate.com/research/papers/WRS-P006629/v/1/), already proves the full binary-tree formula for all fields and cut primes by a support lower bound and finite-state DP. Our independent extension to all full d-ary trees is retained as a generalization, not counted as a new answer to the original binary conjecture.
+
 Source: Deblina Dey, A. V. Jayanthan, Kamalesh Saha, [On the v-number of binomial edge ideals of some classes of graphs](https://arxiv.org/pdf/2405.15354#page=13), Conjecture 4.11(2), 2024. We prove the conjectured recurrence, and more generally the following formula over any field for the full \(d\)-ary tree \(T_n^{(d)}\) of height \(n\), \(d\ge2\) (root at level 0, leaves at level \(n\)):
 \[
  \boxed{v(J_{T_n^{(d)}})=\sum_{\substack{j\ge0\\n-1-3j\ge0}}d^{\,n-1-3j}.}
