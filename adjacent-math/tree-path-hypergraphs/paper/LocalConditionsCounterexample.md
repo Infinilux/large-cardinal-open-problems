@@ -4,7 +4,19 @@
 
 The authors ask whether a finite family of nonempty subsets of W admits a tree on W in which each subset is the vertex set of a path, given the finite Helly property, chordality of the intersection graph, and the property that for each S_0, the intersections of other members with S_0 admit a common interval ordering (equivalently, satisfy Theorem 3.1 in the source).
 
-## Counterexample
+## A smaller counterexample: five points, three members
+
+Let Q={1,2}, W=Q∪{a,b,c}, and take just the three sets Q∪{a,b}, Q∪{b,c}, Q∪{c,a}. They all contain Q, so Helly holds and the intersection graph K_3 is chordal. Within Q∪{a,b} the two proper intersections are Q∪{a} and Q∪{b}, simultaneously intervals under a,1,2,b. The other two local tests follow by cyclic permutation.
+
+If they were paths in a common tree, the intersection of the three paths would induce the edge on Q. The pairwise intersections induce the three paths Q∪{a}, Q∪{b}, Q∪{c}; hence each of a,b,c is adjacent to exactly one endpoint of Q. Because the paths Q∪{a,b}, Q∪{b,c}, Q∪{c,a} cannot have a degree-three vertex, each of the pairs (a,b),(b,c),(c,a) must attach to opposite endpoints of Q. Two endpoints cannot accommodate three pairwise-opposite attachments. Contradiction.
+
+This gives the direct negative answer with only five points and three hyperedges.
+
+## Literature boundary: finite recognition was previously characterized
+
+The more general finite recognition question should not be described as open: Brandes, Cornelsen, Pampel and Sallaberry, *Path-based supports for hypergraphs*, Journal of Discrete Algorithms 14 (2012), 248–261, https://doi.org/10.1016/j.jda.2011.12.009, already provide a necessary-and-sufficient condition and polynomial-time recognition algorithm. Their criterion uses conflict graphs, and in the small example above the attachment conflict is exactly a triangle. The contribution here is specifically an explicit counterexample to the three conditions proposed in the 2026 paper, not a first finite recognition theorem. Their illustrative Figure 1 is not a counterexample satisfying those three conditions (it includes the whole ground set as a hyperedge, so the local condition there would demand an overall interval representation).
+
+## A second counterexample: seven points
 
 Let W={1,2,3,a,b,c,d}. Take the six subsets
 
