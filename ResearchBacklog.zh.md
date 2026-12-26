@@ -9,8 +9,8 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
-|交换代数／图论|[Das–Kumar–Kushwaha，连通图 v-number=regularity](https://arxiv.org/pdf/2612.41228#page=12)|4|4|**新优先项**：任意整数 ν≥2 是否存在连通图 G，使 v(J_G)=reg(S/J_G)=ν？C4、C5 和不连通并已有，需连通构造。|
-|ZF／弱选择公理|[Hu，实树最小子覆盖，结尾讨论](https://arxiv.org/pdf/2612.11815#page=43)|4|3|**新候选**：D>2r、阶≤5 的点有限球覆盖（无需局部有限）最小子覆盖的精确弱选择公理；原文只给 m=2,3,4。先查 all-open 情形 AC≤4 是否充分。|
+|交换代数／图论|[Das–Kumar–Kushwaha，连通图 v-number=regularity](https://arxiv.org/pdf/2612.41228#page=12)|4|4|**新优先项**：任意整数 ν≥2 是否存在连通图 G，使 v(J_G)=reg(S/J_G)=ν？C4、C5 和不连通并已有。根团拼接有[严格正则性障碍](adjacent-math/binomial-edge-v-number/paper/RootCliqueObstruction.md)：reg=ν+1；改换构造，暂不计完成。|
+|ZF／弱选择公理|[Hu，实树最小子覆盖，结尾讨论](https://arxiv.org/pdf/2612.11815#page=43)|4|3|**新候选**：D>2r、阶≤5 的点有限球覆盖（无需局部有限）最小子覆盖的精确弱选择公理；原文只给 m=2,3,4。**全开球 m=5 已证等价 AC≤4**，不需局部有限；[证明](adjacent-math/real-tree-weak-choice/paper/OpenOrderFive.md)。全闭、混合及更高阶待攻；这是论文已陈述范围的直接推广，非独立编号原问题。|
 |图论／平面图|[Connor 等的 scramble number 猜想；Rivera Laboy §5](https://arxiv.org/pdf/2609.03755v2#page=12)|4|2|任意简单平面图的 scramble number 是否 O(√n)，先处理高阶顶点与分隔切口。|
 |强迫/正则性|[MA(I) and a Failure of Separation on the third Level, Q3](https://arxiv.org/pdf/2507.01187#page=17)|4|2|从不可达基数出发同时保持所有投射集 Lebesgue 可测和分离失败。|
 |证明论|[Le Houérou–Patey–Yokoyama, Q1.1](https://arxiv.org/pdf/2404.18974#page=2)|5|1|Ramsey pairs 的保守性剩余 ∀Π^0_5 层，2026 年修订版已达 ∀Π^0_4；不重复已知证明。|
@@ -57,3 +57,4 @@
 
 
 - 2026-12-27 02:04 更新：Leonetti §1.4 任意度量空间联合表示完全解决并独立复核；原作者结果的所有情形都保留。榜单不限定发表年份，须目前仍未有已知答案。
+- 2026-12-27 02:08 更新：根团拼接正则性障碍证毕，不解决对角线题；Hu 全开球阶5得到完整等价，原文陈述范围的自然新推论，不与正式编号开问题混计。
