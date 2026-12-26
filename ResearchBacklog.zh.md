@@ -89,3 +89,5 @@
 - 2026-12-27 02:44 更新：6.1(c) 完备度量空间肯定，并推广到紧集积空间 Baire；有限时刻近端匹配总稠密，一般同时近端仍未解决，不计完整。
 
 - 2026-12-27 02:48 更新：轮图列表彩虹问题由既有染色定理得到 n=10 精确值和 14、23、32 等一组上界改进；完整问题暂缓，不计新解。
+
+- 2026-12-27 02:52 文献排除：Roldán 的 Sophie Taeuber-Arp 三片 Conj.6.3 已有[公开形式化完整解答](https://the-omega-institute.github.io/trureturing-mdbook/Blueprint/D5/S3/Geometry/Polygons/Roldan/Main.html)（12月10日），四片 defect 1/2 亦有[完整证明报告](https://the-omega-institute.github.io/trureturing-mdbook/Blueprint/D5/S3/Geometry/Polygons/Roldan/FourPiece/Main.html)、[Pell 必要性](https://the-omega-institute.github.io/trureturing-mdbook/Blueprint/D5/S3/Geometry/Polygons/Roldan/FourPiece/DefectTwo/Necessity.html)。本轮虽独立推得三片公式，既有公开解答，避免重复计数。未在本仓库复编译。
