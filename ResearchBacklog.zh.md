@@ -36,6 +36,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|程序综合／可计算性|[Krogmeier–Madhusudan §6 (OOPSLA 2025)](https://arxiv.org/pdf/2508.16063v2#page=22)|5|5|**完整否定**：[解析树大小DSL综合不可判定、解集非正则](adjacent-math/dsl-synthesis/paper/ParseTreeSizeUndecidability.md)，正整丢番图归约，甚至无环无宏有限语言、固定基语言/学习实例；非正则另给独立构造。|
 |分析／概率密度|[Leonetti §1.4](https://arxiv.org/abs/2612.39853)|5|5|**完整解决**：[任意度量空间上下密度收敛度共同表示充要条件](adjacent-math/degrees-of-convergence/paper/JointUpperLowerDensityClassification.md)，非紧空间只需h=f−g上半连续/正支撑可分与质量约束；可数紧空间加逐点外部容量不等式。不可数紧原已知。|
 |拓扑／Wilker|[Wang–Tang Q5.4/5.5/5.6](https://arxiv.org/pdf/2611.06060#page=18)|4|5|**两项完整解答**：[上Vietoris W反射及性质S削弱序条件反例](adjacent-math/wilker-properties/paper/PropertySAndHyperspaceReflection.md)。5.6 任意不可数基数放大例，仍依赖原可数核心；5.1–5.3与5.4 Wi部分已有文内结果，不计。|
 |特殊函数／q差分|[Ahmad Ali §5](https://arxiv.org/html/2612.28506v1#S5)|4|4|**三个明确方向完成**：[近零实际连接公式（含整数共振与非恒log周期系数）](adjacent-math/q-extended-beta-gamma/paper/ExactConnectionFormulaAtZero.md)、[Gamma/Beta单、双参数Mellin变换与对角Mellin–Barnes式](adjacent-math/q-extended-beta-gamma/paper/ExtensionParameterMellinTransforms.md)；[扩展参数p最小q差分阶全实参数精确分类](adjacent-math/q-extended-beta-gamma/paper/MinimalExtensionDifferenceOrder.md)，普通阶3/整数差阶2及负整数和共振例外阶1/2；第一参数x最小阶及q-Macdonald归一化另攻。|
@@ -269,3 +270,5 @@
 - 2026-12-27 06:24：Leonetti §1.4 上下渐近密度共同表示对所有度量空间的精确分类完整解决，特别是非紧及可数紧的两个剩余类型。累计87项候选完整新解、6项完整补充、1条旧归档。
 
 - 2026-12-27 06:26：Ahmad Ali §5 扩展参数 p 的最小 q-差分阶对所有实 x,y 完整分类（通常3或2，负整数和非整数分支另有1/2阶例外）。累计88项候选完整新解、6项完整补充、1条旧归档。
+
+- 2026-12-27 06:26：OOPSLA 2025 §6 按parse-tree size的DSL综合问题完整否定，非判定性和实际解集非正则均证明。累计89项候选完整新解、6项完整补充、1条旧归档（同一原问题计1）。
