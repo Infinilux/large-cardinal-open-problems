@@ -1,0 +1,17 @@
+# No bounded-arity jump expansion for countable cographs
+
+Source: Cipriani–Fokina–Harrison-Trainor–Ko–Rossegger, [Dichotomy results for classes of countable graphs](https://arxiv.org/abs/2512.09832), v2 Question 3.10. The paper asks for a canonical jump relation family and motivates it via finite families in other classes. We prove that no bounded-arity family can uniformly work for Free(P4), even allowing infinitely many uniformly infinitary Σ₁- or Π₁-definable predicates. This rules out the expected finite family; a simplified natural unbounded-arity family remains a separate question.
+
+Fix a positive integer r. Let U be the join of an apex a with the disjoint union of one representative of each finite cograph. It is a countable connected cograph, since cographs are closed under disjoint union and joins, including these countable unions (an induced P4 is finite and would already occur in a finite union/join). U contains every finite cograph as an induced subgraph. Form A as the disjoint union of r+1 copies of U, and B by adding one more copy of U to A. Let i:A→B be the natural induced embedding.
+
+For any tuple of <=r elements of A, its entries meet at most r of the r+1 components of A; one copy U₀ remains untouched. Any finite quantifier-free pattern over this tuple realized in B is also realized in A: retain the witnesses in tuple-touched components; the remaining distinct witnesses form a finite cograph with no edges to the retained witnesses or tuple, and can be embedded as an induced graph in U₀. Repetitions and equalities of witnesses are preserved by taking distinct vertices first. The reverse statement follows from the inclusion. Thus every existential finitary graph formula over <=r parameters has the same truth in A and B. The same holds for infinitary Σ₁ formulas (countable disjunctions of existential finite patterns), and by negation for infinitary Π₁ formulas.
+
+Suppose any family of predicates of arity <=r, uniformly defined on cographs by such Σ₁ or Π₁ formulas, is added. The natural embedding i preserves and reflects all these predicates, by the preceding result on tuples. Therefore it is still an induced embedding of the expanded structures and preserves every infinitary Σ₁ formula in their expanded language, with no arity bound on that formula.
+
+Let a_1,...,a_{r+1} be the distinguished apexes of the r+1 components of A. The original graph-language universal formula
+
+    ∀x ∨_{j=1}^{r+1} (x=a_j or E(x,a_j))
+
+is true at these parameters in A because each apex dominates its component, but false at their images in B since the added component has no cross edges. Therefore it is not uniformly equivalent to any infinitary Σ₁ formula in the expanded language. This is an explicit arity hierarchy: r-ary predicates cannot eliminate even this (r+1)-ary finitary universal formula. As r is arbitrary, no finite set of relations of the proposed complexity can provide the jump.
+
+The standard expansion by all rooted finite-pattern nonembedding predicates is countable and unbounded in arity, and trivially yields the jump (each Π₁ formula is a conjunction of their instances, or equivalently one can use the source's uniform finite universal representation for cographs). Our obstruction concerns the possible economy of the expansion, not nonexistence of an arbitrary jump. The genuinely canonical simplification of an unbounded family is not settled here.
