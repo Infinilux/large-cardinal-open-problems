@@ -9,6 +9,8 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|数值线代／逼近论|[Simons Workshop，Problem 6.3、6.5](https://arxiv.org/pdf/2602.05394v3#page=46)|4|3|**新候选**：矩阵乘法预算下符号函数逼近的误差渐近；比较三次多项式复合与一般乘法程序。6.4 已独立解决。|
+|图论／组合博弈|[Bonato 等，liminal burning，§6](https://arxiv.org/pdf/2505.10727#page=26)|4|3|**新候选**：路径 P_n 的 k-liminal burning 精确式与 k≈n/log n 复杂性；k=2 已有 Ambrose 等论文，固定 k 大维超立方体已有公开 Lean 结果，不重复。|
 |交换代数／图论|[Das–Kumar–Kushwaha，连通图 v-number=regularity](https://arxiv.org/pdf/2612.41228#page=12)|4|4|**新优先项**：任意整数 ν≥2 是否存在连通图 G，使 v(J_G)=reg(S/J_G)=ν？C4、C5 和不连通并已有。根团拼接有[严格正则性障碍](adjacent-math/binomial-edge-v-number/paper/RootCliqueObstruction.md)：reg=ν+1；改换构造，暂不计完成。|
 |图论／平面图|[Connor 等的 scramble number 猜想；Rivera Laboy §5](https://arxiv.org/pdf/2609.03755v2#page=12)|4|2|任意简单平面图的 scramble number 是否 O(√n)，先处理高阶顶点与分隔切口。|
 |强迫/正则性|[MA(I) and a Failure of Separation on the third Level, Q3](https://arxiv.org/pdf/2507.01187#page=17)|4|2|从不可达基数出发同时保持所有投射集 Lebesgue 可测和分离失败。|
@@ -20,6 +22,8 @@
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
 |ZF／弱选择公理|[Hu，实树最小子覆盖](https://arxiv.org/pdf/2612.11815#page=43)|4|3|**全部有限阶推广完成，独立核查通过**：D>2r 无局部有限限制时全开 AC≤m−1，全闭或混合 AC≤m；一般任意凸集合亦得到 AC≤m。通过有向入边排序分解有限森林。[完整证明](adjacent-math/real-tree-weak-choice/paper/AllFiniteOrders.md)，属于原论文 m≤4 分类的自然推广，而非单独编号原题。|
+|图论／离散几何|[Ambrose 等，Conj. 2.7](https://arxiv.org/pdf/2509.20572v2#page=8)|4|5|**纸面证明完成，独立核查通过**：任意固定 d 强网格 burning number ~ ((d+1)/2^d)^(1/(d+1)) n^(d/(d+1))，且 Θ 上下界对 n,d 一致成立；d=1,2 已知，d≥3 为推广。[证明](adjacent-math/strong-path-burning/paper/SharpAsymptotic.md)。|
+|数值线代／逼近论|[Simons Workshop，Problem 6.4](https://arxiv.org/pdf/2602.05394v3#page=46)|4|5|**反例完整、独立核查通过**：连续 L² 与离散等权 ℓ² 两种自然解释均不具有等振荡性质，且都真正满足两次矩阵乘法的原预算。[完整证明](adjacent-math/simons-matrix-questions/paper/LeastSquaresEquioscillation.md)。|
 |分析／概率|[Leonetti，§1.4 联合密度收敛表示](https://arxiv.org/pdf/2612.39853#page=10)|4|4|**完整纸面证明，独立数学核查通过**：任意非空度量空间的上下渐近密度联合收敛度精确充要条件；可数紧空间新增排除单点后的容量总和条件，非紧空间通过紧化逃逸余量处理。[证明](adjacent-math/joint-density-representation/paper/ArbitraryMetricJointRepresentation.md)。未外审，Lean 待统一。|
 |I1|[Dimonte–Iannella–Lücke，I1 Q5.2](https://arxiv.org/pdf/2311.00376#page=20)|5|2|**首问已由原作者公开宣布；高层问题暂缓**：2024 Bristol 讲义第21页已宣布 Σ1 参数版本；[文献核对](problems/dimonte-iannella-luecke-perfect-sets/paper/I1LiteratureStatus.md)，不计本仓库新解。|
 |伊卡洛斯|[Dimonte，Q10.8](https://arxiv.org/pdf/1707.02613#page=63)|5|2|**条件结论，暂缓**：cf^V Θ>ω 时 weakly proper 必定 proper；非 proper 必有共尾轨道，不能由一般 L(N) 非 proper 例子解决。[证明](problems/dimonte-icarus/paper/ThetaAndMeasureModelBounds.md)。|
@@ -61,3 +65,4 @@
 
 
 - 2026-12-27 02:10 更新：Hu 全部有限阶、全开/全闭/混合的精确弱选择公理均完成，独立核查通过；不是仅仅 m=5。
+- 2026-12-27 02:15 更新：Ambrose Conj2.7 全维解决，给出精确渐近首项；Simons Problem6.4 连续/离散两种反例均证明并独立核查。补充相关未解问题入榜，继续研究 6.3/6.5 和路径 liminal burning。
