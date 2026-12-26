@@ -1,6 +1,8 @@
 # Strongly equistable graphs are not closed under substitution
 
-Source: Mahadev–Peled–Sun, *Equistable graphs*, J. Graph Theory 18(3) (1994), 281–299, conjecture as explicitly recorded open in Milanič–Trotignon [arXiv:1407.1670, §6](https://arxiv.org/abs/1407.1670) and the 2016 Cliques and Graph Classes workshop slides. We construct a strongly equistable graph whose substitution by K₂ at one vertex is not even equistable. Bounded reverse literature searches found no prior resolution; no priority claim. Paper proof, external review pending.
+**Literature audit (confirmed):** Zixuan He, [WRS-P007122-v1, 10 December 2026](https://worldresearchstate.com/research/papers/WRS-P007122/v/1/), already gave the same isomorphism type of 34-vertex auxiliary graph, weight relation, and 52-vertex substitution counterexample. The below proof, independently developed before locating that work, replaces its finite subset check with a structural cut-and-potential argument. Retained as an alternative nonenumerative proof, not counted as a new solution.
+
+Source: Mahadev–Peled–Sun, *Equistable graphs*, J. Graph Theory 18(3) (1994), 281–299, conjecture as explicitly recorded open in Milanič–Trotignon [arXiv:1407.1670, §6](https://arxiv.org/abs/1407.1670) and the 2016 Cliques and Graph Classes workshop slides. We construct a strongly equistable graph whose substitution by K₂ at one vertex is not even equistable. An earlier identical counterexample was located in the subsequent literature audit, as credited above. Paper proof, external review pending.
 
 A normal weighting of G is a nonnegative real vertex weight vector assigning sum 1 to every maximal independent set. Strong equistability means that for every nonempty vertex set S which is not maximal independent and every real γ<=1 there exists a normal weighting giving S weight different from γ. We shall use strictly positive weights, so the construction works with either convention.
 
