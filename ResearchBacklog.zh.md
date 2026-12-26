@@ -36,6 +36,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|组合／多项式实根性|[Real-Rootedness via Pendant Extensions §7](https://arxiv.org/pdf/2612.40931#page=17)|4|5|**首问完整解答**：[任意非均匀 pendant-edge 多变量恒等式](adjacent-math/pendant-hypergraph-independence/paper/NonuniformPendantTransform.md)，每点独立列表、任意边大小及选择性附加；共同异尺寸列表普适保实根 iff b≤2，非均匀每点一个也有三次反例。一般实根/单峰分类仍开。|
 |模型论／可计算性|[Alvir–Csima–Harrison-Trainor 2025 §4](https://arxiv.org/html/2504.09626v2#S4)|5|5|**完整证明**：[普通 Π₂ Scott sentence 指数集 Π⁰₄-m 完备](problems/optimal-scott-sentences/paper/Pi2ScottIndexCompleteness.md)，COF bouquet 构造；最大度5简单无向图亦成立。不混同 computable Scott句子或有参数rank。|
 |代数几何／群论|[Favacchio Q3.8](https://arxiv.org/pdf/2512.19811#page=11)|4|5|**完整有效参数化**：[固定根阶的有限表＋正特征分类](adjacent-math/pgl2-skew-line-groups/paper/DiagonalRootOfUnityClassification.md)：非对角解两根决定坐标、有限兼容图，特征0为共轭反射及方向角判据，最优基数奇N≤N、偶N≤N+1；Q3.16/3.17 已有解不重复。|
 |图论／等稳图|[Mahadev–Peled–Sun 1994 猜想（2014 §6 重述）](https://arxiv.org/pdf/1407.1670#page=14)|5|5|**已有公开相同反例；独立结构证法**：[51→52点强等稳图替换反例](adjacent-math/strong-equistability/paper/SubstitutionCounterexample.md)，明确 Heawood+dodecahedron 三正则辅助图，纸面割与行空间证明；替换K₂后甚至不等稳，亦否定普通等稳闭包，同证不重复。WRS-P007122 12/10 已有同构构造，不计新解。|
@@ -232,3 +233,5 @@
 - 2026-12-27 05:48：复核 WRS-P003163 的最新 v2（12/10）已含 Problem4 全阶组合展开且支持增长 k，故再扣 P4。当前64项候选完整新解、6项完整补充、1项旧归档。各源号和已有版本皆应查，后续新题动手前先完成多索引查重。
 
 - 2026-12-27 05:52：在加强查新后新完成 Nguyen–Doan Q5、Alvir–Csima–Harrison-Trainor §4 最优指数集复杂度、Favacchio Q3.8 三问。暂计67项候选完整新解、6项完整补充、1条旧归档；均已上传，外审/Lean 待统一。Galvin–Sharpe hypercomb 已发现 aiXiv.260910.000002 公开解，排除、不计，新增查 aiXiv。
+
+- 2026-12-27 05:54：非均匀 pendant-edge transform §7 首问全解，允许每点不同列表并得到普适实根边界。查新后累计68项候选完整新解、6项完整补充、1条旧归档（不含已知先案）；外审及 Lean 待统一。
