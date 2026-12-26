@@ -1,8 +1,8 @@
-# 候选完整解的逐题计数台账（2026-12-27 07:57）
+# 候选完整解的逐题计数台账（2026-12-27 07:59）
 
 本表只统计目前有**原论文明确问题、猜想或独立明确子问**，有完整候选纸面答案，且在截至本次审计的检索中尚未找到直接既有答案的条目。不是证明全球第一次解决；也不宣称每篇预印本已同行评审。原文未编号但明确提出的问题可以计入，单纯自然推广、已有结果的再证、部分情形、条件归约均不纳入本表；原文中的明确子问按其确切范围计，不能把同一问的多篇证明重复计算。含原文笔误或自然范围解释的项目须保留注释。候选证明的数学正确性仍待外部审阅。
 
-表中共 **116 项**，按条目逐项加总，不再沿用每一轮历史增量累加得出的旧数字。下列不同子问共用同一论文时才会使数目大于论文的数量。来源文件均可通过原文链接或 [研究榜单](../ResearchBacklog.zh.md) 对应的证明文件进一步检查。
+表中共 **117 项**，按条目逐项加总，不再沿用每一轮历史增量累加得出的旧数字。下列不同子问共用同一论文时才会使数目大于论文的数量。来源文件均可通过原文链接或 [研究榜单](../ResearchBacklog.zh.md) 对应的证明文件进一步检查。
 
 |原论文/预印本/正式版|计数的确切问题或明确子问|项数|
 |---|---|---:|
@@ -66,12 +66,12 @@
 |[Calderoni–Sinapova Q5.13](https://arxiv.org/html/2503.14811v4#S5)|Q5.13|1|
 |[Caro–Petruševski–Škrekovski Problem 6.1](https://arxiv.org/pdf/2203.01088#page=17)|P6.1，4色与5色合计一个完整编号题|1|
 |[Zabarianska–Proskurnikov §V 正式版](https://doi.org/10.1109/LCSYS.2024.3479275)|无固执者的多项式终止时间猜想|1|
-|[Nguyen–Doan Q2/Q4/Q5/Q6](https://arxiv.org/pdf/2612.41146v1#page=37)|Q2；Q4 的明确多面体有限决定子问；Q5；Q6(a) 两定理合计一子问|4|
+|[Nguyen–Doan Q2/Q4/Q5/Q6/Q9](https://arxiv.org/pdf/2612.41146v1#page=37)|Q2；Q4 的明确多面体有限决定子问；Q5；Q6(a) 两定理合计一子问；Q9|5|
 |[Gravier–Petiteau–Sivignon §6](https://arxiv.org/pdf/2603.09475#page=37)|小环面 C₃□C_q 明确研究问句|1|
 |[Duncan–Karagila–Osinski Q6.4](https://arxiv.org/html/2612.26418v1#S6)|Q6.4（按前文明确的rank-indexed替换方向）；Conj6.5未计|1|
 |[Kosiński–McCarthy Problem 6.3](https://ems.press/content/serial-article-files/52362#page=11)|P6.3 一般Cartan pair|1|
 |[Kiefer–Ryzhikov MFCS2025 §9](https://doi.org/10.4230/LIPIcs.MFCS.2025.62)|k-image-bounded NFA 最短死亡词 O(n^{k+1}) 是否锐|1|
-|**合计**||**116**|
+|**合计**||**117**|
 
 说明：原 Chen Q1.4、Alvir 普通 Π₂ 指数、Kaygorodov Q2/Q3/C9、复ℓ¹₂ DWC、Rand h5 及其他已知先案均未计入；Leonetti 同题两证明只计一次。Chen C3.3 只计低阶两项合为一个剩余猜想贡献，(1)(4) 不重复；原(2)的 Π/Π 笔误需按预期含义理解。Marcilon 最优指数属于开放定量改进方向，而非作者单列的明文编号问题；为更严格回应用户对正式问题的要求，保守放入补充。所有余下未解部分和子族补充不加入本表。
 
