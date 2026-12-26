@@ -36,6 +36,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|概率／随机序|[Zeng–Zou–Su–Hu §5](https://arxiv.org/pdf/2511.00764#page=25)|4|5|**两项完整否定**：[复合负二项反例](adjacent-math/compound-stochastic-dominance/paper/NegativeBinomialCounterexample.md)：每个形状α>0均用 Pareto(1) 二阶稀有事件展开同时反驳 SD 与 SD* 的充分性，严格保留原条件；必要性仍由一阶展开成立。|
 |图论／局部连通度|[Gottwald–Hofmann OP1、OP2](https://arxiv.org/pdf/2508.09336#page=20)|5|5|**OP2 精确全解**：[最佳比值 2/3](adjacent-math/connectivity-dimension/paper/SharpBlockLowerBound.md)，原1/2下界提升至精确常数，森林计数与原论文极值族吻合。**OP1 的 n−2 子问完整分类**：[局部连通矩阵两类正规形](adjacent-math/connectivity-dimension/paper/NextToMaximumClassification.md)；cdim=2 子问继续。|
 |计算复杂性／图论|[Marcilon–Silva §5](https://arxiv.org/pdf/2511.11546v4#page=17)|5|5|**两项解决**：[算法与核下界](adjacent-math/reversible-critical-set/paper/QuadraticExponentAndKernelLowerBound.md)：k 单参数不存在多项式核除非 NP⊆coNP/poly；确定性 2^(O(k²))poly(n)，ETH 下排除 2^(o(k²))poly(n)，达到最佳指数阶。另得对数级近似困难（一般匹配上界未解）。不可逆 treewidth 已有结果不计。|
 |拓扑群／理想收敛|[Zhong–Tang–Zhao Q4.3](https://arxiv.org/pdf/2612.37061#page=11)|5|5|**完整否定且加强**：[紧群反例及分类](adjacent-math/statistically-characterized-subgroups/paper/CompactAnalyticPIdealCounterexample.md)：任何无限紧 Abel 群都有解析 P 理想下的全体非平凡互异特征反例；有限群不可能；圆群甚至严格递增整数特征；非病态次测度肯定。Q3.15 是已有 meager ideal 圆群证明的直接推广，存[文献说明](adjacent-math/statistically-characterized-subgroups/paper/AnalyticPIdealInclusion.md)，不计。|
@@ -198,3 +199,5 @@
 - 2026-12-27 05:20：新增 wild 7.8、Zhong–Tang–Zhao 4.3、Ghosh–Selvaraja 7.8、Zhao–Xu 8.1 以及 Marcilon–Silva §5 核与最优指数两项。累计64条完整纸面成果、5条完整补充、1条旧归档；树局部 v-number 子类全解但原任意图未解不计。Q3.15 与既有 meager ideal 证明同法，不计。外审及 Lean 待统一。
 
 - 2026-12-27 05:24：再完成 Gottwald–Hofmann OP2（sharp 2/3）及 OP1 明确的 n−2 子问，累计66条完整纸面成果、5条完整补充、1条旧归档。追加 wild 7.3 精确子族、critical set 对数近似困难及 Zhao–Xu 双进反例；均不重复计数。
+
+- 2026-12-27 05:26：Zeng–Zou–Su–Hu 复合负二项分布 SD、SD* 两个明确子问完整否定，任意固定形状参数α>0。累计68条完整纸面成果、5条完整补充、1条旧归档。
