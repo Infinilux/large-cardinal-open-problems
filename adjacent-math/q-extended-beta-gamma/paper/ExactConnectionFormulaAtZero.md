@@ -1,6 +1,6 @@
 # Exact near-zero connection formula for the q-extended gamma companion
 
-Source: S. Ahmad Ali, [A symmetric q-extended beta function and its gamma companion](https://arxiv.org/html/2612.28506v1#S5), Section 5. The formal analytic solution in (4.11) does not specify the additional solution necessary for the actual integral. We determine it for all real parameters (including integer resonances), and show that the connection coefficient for a noninteger parameter is genuinely log periodic.
+Source: S. Ahmad Ali, [A symmetric q-extended beta function and its gamma companion](https://arxiv.org/html/2612.28506v2#S5), Section 5. The formal analytic solution in (4.11) does not specify the additional solution necessary for the actual integral. We determine it for all real parameters (including integer resonances), and show that the connection coefficient for a noninteger parameter is genuinely log periodic.
 
 Fix 0<q<1, set a=q^x, z=(1−q)^2p, C_x=c_q/(1−q)^x and K(v)=1/(-v;q)_∞. Write
 \[
