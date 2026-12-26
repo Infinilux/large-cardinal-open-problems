@@ -12,7 +12,7 @@
 |概率／超立方体渗流|[Zakharov–Zhu–Zhukovskii Q6.1](https://arxiv.org/pdf/2612.40963#page=13)|5|4|**完整子族补充**：[任意路径及有叶核心caterpillar的精确临界概率与Poisson极限窗](adjacent-math/hypercube-graph-bootstrap/paper/PathAndCaterpillarThresholds.md)，一份F−e种子即激活全立方；一般最小度1图仍开。|
 |理论计算机科学|[Mráz–Otto 2023正式版 Q4](https://doi.org/10.1051/ita/2023009)|4|4|**完整候选肯定解**：[任意固定字母表nrDFAwtl成员判定O(n log n)对数成本RAM](adjacent-math/translucent-automata/paper/LinearWordRAMMembership.md)，分块掩码、表及并查集O(n)字操作；2022会议版Q3。|
 |欧氏几何|[Mabry–Nikonorov Conj.1](https://arxiv.org/html/2612.31904v1#S3.SS2)|4|5|**完整候选反例**：[Popoviciu面积极值猜想否定](adjacent-math/popoviciu-pentagons/paper/Conjecture1Counterexample.md)，k=10严格凸有理坐标，s/S>4/25>M(10)；正五边形亦反驳所有充分大k。真实最优C₂(k)仍开。|
-|图论／染色|[Benkaci–Bouchou–Ikhlef Eschouf Q5.1](https://doiserbia.nb.rs/img/doi/0354-5180/2025/0354-51802518437B.pdf#page=8)|4|5|**完整候选分类**：[支配染色数n−2精确局部禁形与至多52顶点有限模板](adjacent-math/dominated-coloring/paper/DefectTwoClassification.md)，利用距离2图匹配和真孪生扩张；原Thm3.2已知部分明确归属。|
+|图论／染色|[Benkaci–Bouchou–Ikhlef Eschouf Q5.1](https://doiserbia.nb.rs/img/doi/0354-5180/2025/0354-51802518437B.pdf#page=8)|4|5|**完整候选分类**：[支配染色数n−2精确局部禁形与至多52顶点有限模板](adjacent-math/dominated-coloring/paper/DefectTwoClassification.md)，利用距离2图匹配和真孪生扩张；原Thm3.2已知部分明确归属。[Q5.2/5.3比较的精确复杂度](adjacent-math/dominated-coloring/paper/ComparisonComplexityAndDefectKernel.md) 为Θ₂^P完全、正则χdom=8承诺NP/coNP完全，固定缺陷FPT指数顶点核；作完整复杂度补充，非一般结构全分类。|
 |构造数学／测度论|[Isaev §1.1、Corollary2.33 后](https://arxiv.org/html/2612.34465v1)|5|3|**一般构造性问题完整否定候选**：[完整正则积分空间无法由布尔测度环重建的sheaf反模型](problems/choice-free-integration/paper/SheafCountermodel.md)，任意Cauchy filter完整性、Dedekind real、经验测度原子碰撞、局部非满射逐项证明；并非经典ZFC反例，Haar特例仍开。|
 |可计算性／模型论|[Chen–Gonzalez–Harrison-Trainor Q1.4](https://arxiv.org/html/2505.00893v2#S1)|5|4|**完整候选解**：[每个非零可计算序数的固定back-and-forth截面最优lightface阶](problems/back-and-forth-types/paper/OptimalLightfaceRank.md)，两方向同一个可计算M达到Π⁰_{2α}且非Σ⁰_{2α}；后继统一有效数字归约，极限由已有boldface-hard例的可计算表示。[Conj3.3 全部四个存在问](problems/back-and-forth-types/paper/ExactParityRanks.md)，另一奇偶精确2n−1阶由可判定存在图实现，计该猜想的一项候选新解；3.4仍开。|
 |分形几何|[Banaji–Kolossváry Q2.8](https://arxiv.org/html/2111.05625v2#S2.SS3)|4|4|**完整候选肯定解**：[两种不兼容网格的全实数 L^q 谱相等](adjacent-math/bedford-mcmullen/paper/EqualLqIncompatibleGrids.md)，显式参数 (16,256),(64,2^24)，球packing与近似方块质量双向比较包括负q。原文其他问题仍在研究。|
@@ -343,3 +343,5 @@
 - 2026-12-27 07:19：Zakharov等 Q6.1 全路径与有叶核心一端度2的caterpillar树族精确随机渗流临界值及Poisson窗口（9beb877）。一般F仍开，作完整子族补充。累计111项候选完整新解、14项完整补充、1条旧归档。
 
 - 2026-12-27 07:20：排除 Piontkovski–Zitan 2612.40168 Q9.2 重根plenary train algebra幂等公式，Transoperability [#1380](https://www.transoperability.com/research/1380/) 有相同 P−c₁ 公式；Q9.1及9.3亦已有相关成果。不计新解。
+
+- 2026-12-27 07:22：Benkaci等Q5.2/5.3精确复杂度及固定defect FPT指数核（5e0b47c），一般等式与差1均Θ₂^P完全，连通正则承诺χdom=8时分别coNP/NP完全，作为1项完整补充。Liu–Shi–Zhang Q3.19已被2610.15992解决，独立复证不计，Q3.20仍查新。累计111项候选完整新解、15项完整补充、1条旧归档。
