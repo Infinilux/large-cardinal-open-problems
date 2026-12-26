@@ -1,5 +1,7 @@
 # Screewidth of outerplanar graphs: a star separator proof
 
+**Earlier solution:** Zixuan He, [WRS-P009005-v1, 13 December 2026](https://worldresearchstate.com/research/papers/WRS-P009005/v/1/#answer-ae60924065aaaafe), already proved the stronger outerplanar bound 3√(3n). Our argument is an independent alternative (also gives the stated general planar/treewidth bound); not counted as a new answer to the original outerplanar question.
+
 **Status:** complete elementary paper proof of the affirmative answer to Question 5.1; checked directly against the definitions and independently audited within this project. External review and Lean verification pending. The key star-separator observation has also appeared in related recent work (see below); we do not claim priority for that observation.
 
 Source problem: Doel Rivera Laboy, *The scramble number of outerplanar graphs*, arXiv:2609.03755v2, §5, Question 5.1, https://arxiv.org/pdf/2609.03755v2#page=13. The paper asks whether every simple outerplanar graph on n vertices has screewidth O(√n). We use the definition of screewidth from Cenek et al., *Scramble number and tree-cut decompositions*, https://arxiv.org/pdf/2209.01459, §2.
