@@ -1,0 +1,76 @@
+# Recession-cone criteria excluding the exceptional radial alternative at infinity
+
+Source: Nguyen Nhat Huy and Doan Quang Tien, [Degree theory and its applications: zeros of continuous maps under a boundary sign condition](https://arxiv.org/abs/2612.41146), Proposition 8.50 and Question 7 (December 2026). Suppose $C\subset\mathbb R^n$ is unbounded closed convex, $0\in C$, and $f:C\to\mathbb R^n$ is continuous with $\langle x,f(x)\rangle\le0$ on its boundary. Proposition 8.50 gives for each radius $R>0$ either a zero in $C\cap\overline B(0,R)$, the origin normal-cone alternative $f(0)\in N_C(0)\setminus\{0\}$, or an interior point $|x|=R$ and $\mu>0$ with $f(x)=\mu x$. Question 7 asks for conditions at infinity excluding the last possibility. We give several recession-cone conditions, with nontrivial examples satisfying the original sign hypothesis, and a variational-inequality criterion. They are sufficient conditions as requested, not a claim of necessary conditions for exclusion.
+
+If $C$ has no interior the exceptional alternative is already impossible. Hence assume $\operatorname{int}C\ne\varnothing$. Write $K=\operatorname{rec}(C)$, $D=K\cap\mathbb S^{n-1}$.
+
+## 1. Normalized directions at infinity
+
+For any sequence $x_j\in C$ with $|x_j|\to\infty$, extract a subsequence such that $x_j/|x_j|\to v$ on the unit sphere. For each fixed $s\ge0$, convexity and $0\in C$ imply $s x_j/|x_j|\in C$ eventually; closure gives $sv\in C$. For any $y\in C$, $y+sv$ is also in $C$ by taking the limit of $(1-s/T)y+(s/T)(Tv)$ as $T\to\infty$. Hence $v\in D$. In particular $D$ is nonempty compact and
+$$
+\operatorname{dist}(x/|x|,D)\to0\quad (x\in C,\ |x|\to\infty).
+$$
+Conversely if $v\in D$ and $y\in\operatorname{int}C$, then $y+sv\in\operatorname{int}C$ for all $s\ge0$ (translate an interior ball by $sv$). Every recession direction is therefore approached by directions of interior points going to infinity.
+
+## 2. Uniform asymptotic profiles
+
+Suppose $\rho:(0,\infty)\to(0,\infty)$, $F:\mathbb S^{n-1}\to\mathbb R^n$ is continuous, and
+$$
+\left|\frac{f(x)}{\rho(|x|)}-F(x/|x|)\right|\to0\quad(x\in\operatorname{int}C,\ |x|\to\infty).
+$$
+It is enough to have the profile on a neighborhood of $D$. If
+$$
+F(v)\notin[0,\infty)v\quad\forall v\in D,
+$$
+then the exceptional alternative is excluded for all sufficiently large radii.
+
+Proof: otherwise take $x_j$, $\mu_j>0$ at radii tending to infinity, with $f(x_j)=\mu_j x_j$ and $x_j/|x_j|\to v\in D$. Then the normalized vectors $\frac{f(x_j)}{\rho(|x_j|)}=\lambda_j x_j/|x_j|$, where $\lambda_j=\mu_j|x_j|/\rho(|x_j|)>0$, converge to $F(v)$. Their norms give $\lambda_j\to|F(v)|$, so $F(v)$ is on the closed nonnegative ray, contradiction. In fact compactness gives
+$$
+\delta=\min_{v\in D}\operatorname{dist}(F(v),[0,\infty)v)>0.
+$$
+Since the normalized directions approach $D$, continuity and the profile imply for all sufficiently large interior $x$ that
+$$
+\inf_{\mu\ge0}|f(x)-\mu x|\ge(\delta/2)\rho(|x|).
+$$
+
+A simple case of practical interest is $f(x)=Ax+o(|x|)$ for a real matrix $A$: no unit recession direction may be an eigenvector of $A$ with a **nonnegative** real eigenvalue. The zero eigenvalue must also be excluded absent further asymptotic information: $C=[0,\infty)$, $f\equiv1$ has $A=0$ and satisfies the boundary sign condition, but $f(x)=(1/x)x$ for every positive $x$. This criterion also applies to leading homogeneous polynomial asymptotics or other positive scales.
+
+Example with nonnegative radial component inside the domain: take $C=\{(x_1,x_2):x_1\ge0\}$, $A=\begin{pmatrix}1&-2\\2&-1\end{pmatrix}$, and $f(x)=Ax+(1,0)$. On the boundary, $\langle x,f(x)\rangle=-x_2^2\le0$; on the positive $x_1$ axis, $\langle x,f(x)\rangle=x_1^2+x_1>0$. Yet $A$ has eigenvalues $\pm i\sqrt3$, so the recession criterion excludes positive radial solutions at infinity, and the origin vector $(1,0)$ is not in the outward normal cone. Proposition 8.50 gives an interior zero (explicitly $(1/3,2/3)$). Thus the criterion is genuinely more permissive than requiring the boundary sign condition on large spherical caps.
+
+An equivalent uniform angular-separation criterion uses the compact cluster set $\mathcal L$ of pairs
+$$
+(x/|x|,f(x)/|f(x)|),\qquad x\in\operatorname{int}C,\quad |x|\to\infty,\quad f(x)\ne0.
+$$
+If $\mathcal L$ is disjoint from the sphere diagonal, the alternative is excluded; by compactness this is equivalent to a uniform positive lower bound for the directional difference at sufficiently large nonzero values. It need not be necessary: on $C=\mathbb R^2$ take $f(x)=x+Jx/(1+|x|)$ where $J$ rotates by $\pi/2$. It is never parallel to nonzero $x$, although its normalized directions approach the diagonal.
+
+## 3. A recession separator without a growth profile
+
+Suppose there exists a vector $u$ such that $u\cdot v>0$ for every $v\in D$ and
+$$
+u\cdot f(x)\le0\quad\text{for all sufficiently large }x\in\operatorname{int}C.
+$$
+Compactness of $D$ and Section 1 give $u\cdot x\ge c|x|>0$ for sufficiently large $x\in C$, for some $c>0$. Hence $f(x)=\mu x$ with $\mu>0$ would contradict the displayed inequality. It is not necessary to choose one global $u$: it suffices, for each $v\in D$, to choose $u_v$ with $u_v\cdot v>0$ and a directional neighborhood of $v$ in which the second inequality holds eventually. Shrink the neighborhood for positivity, and use compactness of $D$ to extract finitely many neighborhoods and one common threshold radius. Either version excludes the exceptional alternative.
+
+For instance for $C=\mathbb R_+^2$, let $f(x,y)=(10y,-10y)$. It satisfies the original boundary sign condition on both axes; $u=(1,1)$ is positive on unit recession directions and $u\cdot f=0$. Although $\langle (x,y),f(x,y)\rangle=10y(x-y)$ is positive on a large part of the interior, the radial alternative cannot occur.
+
+## 4. Shifted dissipativity and a pseudomonotone variational-inequality criterion
+
+Suppose that for every sufficiently large interior $x$ there exists $b(x)$ with $|b(x)|\le\theta|x|$ for some fixed $\theta<1$ such that
+$$
+\langle x-b(x),f(x)\rangle\le0.
+$$
+The points $b(x)$ need not be continuous, and any bounded choices are sufficient at large radii. If $f(x)=\mu x$ then the left side is at least $\mu(1-\theta)|x|^2>0$, impossible.
+
+Here is how to deduce this hypothesis from a variational-inequality condition using the recession cone. Set $G=-f$. Suppose $G$ is pseudomonotone in the usual two-point sense on $C$:
+$$
+\langle G(a),b-a\rangle\ge0\quad\Longrightarrow\quad
+\langle G(b),b-a\rangle\ge0
+\quad(a,b\in C).
+$$
+Assume there is a fixed $b_0\in C$ with $\langle G(b_0),v\rangle>0$ for every $v\in D$. By the normalized-direction lemma, $\langle G(b_0),x-b_0\rangle>0$ for all sufficiently large $x\in C$. Pseudomonotonicity then gives $\langle G(x),x-b_0\rangle\ge0$, or the preceding shifted dissipativity with $b(x)=b_0$. Thus the radial alternative is excluded. Monotonicity of $G$ implies the stated pseudomonotonicity and is a special case. This explicitly links the exceptional-ray argument to the coercive criterion for variational inequalities suggested in the original question.
+
+## 5. Consequence for zeros
+
+Under any of Sections 2–4, Proposition 8.50 yields a zero in $C$ unless its origin normal-cone alternative holds. For instance if $0\in\operatorname{int}C$, the normal cone there is $\{0\}$ so that alternative is impossible. More generally it suffices that $f(0)\notin N_C(0)\setminus\{0\}$ (including $f(0)=0$, which is already a zero).
+
+These are concrete sufficient conditions addressing Question 7's requested recession/asymptotic alternatives, including one with no imposed radial sign at infinity and a pseudomonotone variant. They do not assert that such hypotheses are necessary for exclusion. The recession geometry and variational-inequality ingredients are standard; the application is to this specific exceptional alternative. Independently checked, with the usual caveat that searches do not establish priority.
