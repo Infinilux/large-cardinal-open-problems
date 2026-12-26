@@ -1,0 +1,69 @@
+# 候选完整解的逐题计数台账（2026-12-27 07:35）
+
+本表只统计目前有**原论文明确问题、猜想或独立明确子问**，有完整候选纸面答案，且在截至本次审计的检索中尚未找到直接既有答案的条目。不是证明全球第一次解决；也不宣称每篇预印本已同行评审。原文未编号但明确提出的问题可以计入，单纯自然推广、已有结果的再证、部分情形、条件归约均不纳入本表；原文中的明确子问按其确切范围计，不能把同一问的多篇证明重复计算。含原文笔误或自然范围解释的项目须保留注释。候选证明的数学正确性仍待外部审阅。
+
+表中共 **104 项**，按条目逐项加总，不再沿用每一轮历史增量累加得出的旧数字。下列不同子问共用同一论文时才会使数目大于论文的数量。来源文件均可通过原文链接或 [研究榜单](../ResearchBacklog.zh.md) 对应的证明文件进一步检查。
+
+|原论文/预印本/正式版|计数的确切问题或明确子问|项数|
+|---|---|---:|
+|[Feldman–Wilce Q3](https://arxiv.org/html/2608.13320v1#S5)|Q3|1|
+|[Araújo–Bentz–Cameron–Hendrey–Kinyon P15.2](https://arxiv.org/html/2608.25092v1#S15)|P15.2(nonzero Rees)|1|
+|[Liu–Shi–Zhang Q3.20](https://arxiv.org/html/2605.25037v2#S3)|Q3.20 spaceability|1|
+|[Mráz–Otto 2023正式版 Q4](https://doi.org/10.1051/ita/2023009)|Q4|1|
+|[Mabry–Nikonorov Conj.1](https://arxiv.org/html/2612.31904v1#S3.SS2)|C1|1|
+|[Benkaci–Bouchou–Ikhlef Eschouf Q5.1](https://doiserbia.nb.rs/img/doi/0354-5180/2025/0354-51802518437B.pdf#page=8)|Q5.1|1|
+|[Isaev §1.1、Corollary2.33 后](https://arxiv.org/html/2612.34465v1)|general reconstruction|1|
+|[Chen–Gonzalez–Harrison-Trainor Q1.4](https://arxiv.org/html/2505.00893v2#S1)|C3.3(2),(3) together|1|
+|[Banaji–Kolossváry Q2.8](https://arxiv.org/html/2111.05625v2#S2.SS3)|Q2.8|1|
+|[Çevik Problems 7.1、7.3](https://arxiv.org/pdf/2612.38015#page=12)|7.1；7.3 JB|2|
+|[Alvarez–López-Martínez, Problem 6.1(a–c)](https://arxiv.org/pdf/2510.20240#page=33)|6.1a；6.1b|2|
+|[Yaqubi–Mirzavaziri Q8.5](https://arxiv.org/pdf/2612.39302#page=12)|8.5 variance bound|1|
+|[Schürenberg–Freudenberg §6第4问](https://arxiv.org/pdf/2612.34504#page=18)|other target spread|1|
+|[Jauhari Q6.3](https://arxiv.org/pdf/2503.04532v2#page=22)|6.3|1|
+|[Hanlon–Moon–Park Conj6.3](https://arxiv.org/pdf/2612.37901#page=15)|6.3；6.1|2|
+|[Hughes §4、§14](https://arxiv.org/pdf/2608.27755v2#page=4)|§4|1|
+|[Ahmad Ali §5](https://arxiv.org/html/2612.34270v1#S5)|§5 limit|1|
+|[Almira Remark5.2](https://arxiv.org/pdf/2612.39565#page=11)|R5.2 mixed；R5.2 decomposition|2|
+|[Krogmeier–Madhusudan §6 (OOPSLA 2025)](https://arxiv.org/pdf/2508.16063v2#page=22)|§6.3|1|
+|[Wang–Tang Q5.4/5.5/5.6](https://arxiv.org/pdf/2611.06060#page=18)|5.4 W；5.5|2|
+|[Ahmad Ali §5](https://arxiv.org/html/2612.28506v2#S5)|near zero；Mellin；p；x；Macdonald first kind|5|
+|[Fariña-Asategui–Merladet Urigüen–Ng Q23、Theorem4双序性](https://arxiv.org/abs/2612.40770)|Q23；Theorem4 biorder|2|
+|[Cho–Fazekas–Wiedenhöft §6](https://arxiv.org/pdf/2608.24246#page=12)|§6|1|
+|[Yang–Wu Problem9.2](https://arxiv.org/pdf/2608.13086v2#page=30)|9.1；9.2；9.3 CT3；9.3 CT4；9.4；9.6 Urysohn；9.6 Tietze|7|
+|[Kaygorodov–Khudoyberdiyev–Yusupov 2612.38449](https://arxiv.org/abs/2612.38449)|Q7；Conj10|2|
+|[Çevik II Problem7.1](https://arxiv.org/pdf/2612.38010#page=18)|7.2|1|
+|[Real-Rootedness via Pendant Extensions §7](https://arxiv.org/pdf/2612.40931#page=17)|§7 nonuniform|1|
+|[Favacchio Q3.8](https://arxiv.org/pdf/2512.19811#page=11)|3.8|1|
+|[Moscariello–Sammartano Problem1](https://arxiv.org/pdf/2406.00790v3#page=3)|P1|1|
+|[Ferme–Mesarič Štesl §5](https://arxiv.org/pdf/2508.08691#page=21)|infinite connected|1|
+|[Feldvoss–Wagemann §3、Remark4.3](https://arxiv.org/pdf/2411.01044#page=24)|weak kernel；tensor|2|
+|[Cipriani 等 Q3.10](https://arxiv.org/pdf/2512.09832v2#page=7)|Q1.1；Q3.10|2|
+|[Zeng–Zou–Su–Hu §5](https://arxiv.org/pdf/2511.00764#page=25)|SD；SD*；6.2|3|
+|[Zhong–Tang–Zhao Q4.3](https://arxiv.org/pdf/2612.37061#page=11)|4.3|1|
+|[Ghosh–Selvaraja Q7.8](https://arxiv.org/pdf/2603.02824v3#page=26)|7.8|1|
+|[Zhao–Xu Q8.1](https://arxiv.org/pdf/2612.40920#page=34)|8.1|1|
+|[Aliaga 等 Q8.1/8.2/8.4/8.5/8.6](https://arxiv.org/pdf/2510.21234#page=37)|8.1；8.2；8.4；8.5；8.6|5|
+|[Bradley-Williams 等 Q4.7](https://arxiv.org/pdf/2311.07995#page=10)|4.7|1|
+|[Anders等 Q7.1/7.2/7.6/7.7/7.8/7.9](https://arxiv.org/pdf/2508.06711#page=21)|7.1；7.2；7.6 natural；7.7；7.8；7.9|6|
+|[Kumar–Pomeroy–Tran Q5.10 (2025)](https://math.nmsu.edu/research/summer-undergraduate-research-program/finished-papers/2024-REU-Crown_Graphs.pdf#page=18)|5.10|1|
+|[Peralta–Saavedra Problems 10.1、10.2、10.4、10.7、10.8、10.10、10.11](https://arxiv.org/pdf/2612.39683#page=61)|10.1；10.2；10.3 explicit polyhedral；10.4；10.7；10.8；10.10；10.11|8|
+|[Roldán-Pensado, Question 3](https://arxiv.org/pdf/2612.40327#page=9)|Q3|1|
+|[Nguyen–Doan，Questions 2, 3, 4, 6(a), 7, 8, 9](https://arxiv.org/pdf/2612.41146#page=37)|Q2；Q3a；Q3b；Q4 explicit subquestion；Q5；Q6a；Q7；Q8；Q9|9|
+|[Weaver，Questions 5.1–5.2](https://arxiv.org/pdf/2612.39942#page=10)|5.1；5.2|2|
+|[Leoreanu-Fotea–Cumpăratu Problem 9.2](https://arxiv.org/pdf/2612.40528#page=23)|9.2|1|
+|[Mooney-Foley Question 6.7](https://arxiv.org/pdf/2612.27939#page=29)|6.7|1|
+|[Baumeler–Tselentis–Wolf §6，bi-causal 全 facet](https://arxiv.org/pdf/2511.22552#page=28)|§6 bi-causal facets|1|
+|[Tianyuan Workshop，Nies Problem 2.3](https://arxiv.org/pdf/2608.26628v2#page=4)|2.3|1|
+|[Mishra 等，Question 3.36](https://arxiv.org/pdf/2607.10353v2#page=23)|3.36|1|
+|[Chudnovsky–Nguyen–Scott–Seymour，§3 三条件充分性问题](https://arxiv.org/pdf/2506.03603#page=7)|§3 three conditions|1|
+|[Simons Workshop，Problem 6.4](https://arxiv.org/pdf/2602.05394v3#page=46)|6.4|1|
+|[Leonetti，§1.4 联合密度收敛表示](https://arxiv.org/pdf/2612.39853#page=10)|§1.4|1|
+|[Rivera Laboy，外平面图 gonality Q5.2](https://arxiv.org/pdf/2609.03755v2#page=13)|Q5.2|1|
+|[Weak-split extensions of topological Abelian groups, Q5.22（正式版 Q1）](https://arxiv.org/pdf/2606.08069#page=26)|Q5.22|1|
+|[Grigoriev–Faulkner, §3.2 连续顶点覆盖松弛比](https://arxiv.org/pdf/2501.14554#page=7)|§3.1；§3.2|2|
+|[Karagila–Yuan, Critical embeddings, Q4.1](https://link.springer.com/article/10.1007/s00605-026-02215-0)|4.1；4.2|2|
+|**合计**||**104**|
+
+说明：原 Chen Q1.4、Alvir 普通 Π₂ 指数、Kaygorodov Q2/Q3/C9、复ℓ¹₂ DWC、Rand h5 及其他已知先案均未计入；Leonetti 同题两证明只计一次。Chen C3.3 只计低阶两项合为一个剩余猜想贡献，(1)(4) 不重复；原(2)的 Π/Π 笔误需按预期含义理解。Marcilon 最优指数属于开放定量改进方向，而非作者单列的明文编号问题；为更严格回应用户对正式问题的要求，保守放入补充。所有余下未解部分和子族补充不加入本表。
+
+与 [源文献和优先权审计](2026-12-27-source-and-priority.md) 配套；后续如发现先案、范围误读或数学缺口，修改台账并保留历史记录。
