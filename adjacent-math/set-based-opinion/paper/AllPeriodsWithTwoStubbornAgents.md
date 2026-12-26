@@ -1,0 +1,26 @@
+# One fixed confidence set realizes all finite periods with two stubborn agents
+
+Supplement to Zabarianska–Proskurnikov, *Opinion Dynamics With Set-Based Confidence*, IEEE Control Systems Letters (2024), [§V](https://doi.org/10.1109/LCSYS.2024.3479275), [preprint arXiv:2408.01753](https://arxiv.org/pdf/2408.01753#page=6), which discusses periodic behavior with stubborn agents. The source already demonstrates particular low periods. We give a uniform construction with arbitrary prescribed least period, even with the same bounded confidence set and two fixed stubborn agents. We do not count this as an additional numbered problem or a classification of all stubborn dynamics.
+
+**Theorem.** There is a fixed bounded open symmetric confidence set O in R containing a neighborhood of zero such that two stubborn agents at 0 and 1 and a third ordinary agent exhibit a periodic orbit of each least period m≥2, by changing only the initial opinion of the third agent. There is also such a closed O.
+
+## Proof
+
+Let t_i be the parity of the binary digit sum of i, for i≥0. Then t_{2i}=t_i, t_{2i+1}=1−t_i. The resulting Thue–Morse word contains no overlap, meaning no consecutive 2p+1 symbols of period p. Indeed, choose an overlap of minimal p. For even p, take every second symbol, starting with the first one, and use the displayed recurrence (complementing if the starting index is odd) to obtain an overlap of period p/2. For odd p, compare adjacent symbols at position j and at j+p for each j from the start through start+p−1. One of those positions is even, so its adjacent pair is complementary; period p forces both pairs complementary. Thus the first p+1 symbols alternate, contradicting equality of their endpoints. In particular there is no cube (three consecutive copies of a nonempty word).
+
+Every finite prefix w_m=t_0…t_{m−1} of length m≥2 is primitive (not a proper power). To see this, it suffices to exclude a prefix square of length 2k. For even k, the even-indexed symbols form a shorter prefix square. For odd k=2h+1 with h≥2, comparing positions 2i,2i+1 with their translates by k, for 0≤i<h, forces t_{h+i}=t_{h+i+1}. There would be at least three identical consecutive symbols, impossible. And k=1 or 3 are excluded by prefixes 01 and 011010 respectively.
+
+Let X_m be the m numbers with purely periodic binary expansions obtained by cyclically rotating w_m. Primitivity gives exactly m distinct non-dyadic numbers, all in (0,1), each of least digit period m. The sets X_m are disjoint. For x in their union X, let b(x) be the last bit of its period word (independent of a multiple of that period used to write the expansion). Then the map x↦(x+b(x))/2 rotates its period word one position right and has least orbit period m on X_m.
+
+For each x∈X the desired interacting stubborn agent is b(x)∈{0,1}; denote its distance by a(x)=|x−b(x)| and that of the other stubborn agent by c(x)=1−a(x). Put A={a(x):x∈X}, B={c(x):x∈X}. These are disjoint: any equality a(x)=c(y) requires x=y or x=1−y, and in the first case the same x has a unique bit and is not 1/2, while in the second the binary expansion of y is the complement of x, so b(y)=1−b(x) and a(y)=a(x), a contradiction. Each periodic word has at most three identical consecutive bits (the linear word has at most two; its initial run has length one; a run across a cyclic seam is therefore at most three). All numbers of A and B consequently lie in [1/16,15/16].
+
+We next show A∩closure(B)=B∩closure(A)=∅. Otherwise a sequence from one set with period lengths tending to infinity would converge to a number in the other set. (Bounded lengths give only finitely many values, so cannot provide such a sequence.) The target is purely periodic with some least period p and is not dyadic. Its initial 6p binary digits must eventually be identical to those of the approximants, by continuity of the first 6p digits off the dyadic endpoints. Each approximant is a rotation of a word w_m or its complement. For m≥6p its initial 6p digits cross at most one cyclic seam, hence contain a contiguous segment of length at least 3p within w_m or its complement. This segment, being copied from the target, is a cube of a word of length p. That contradicts the cube-free property.
+
+Now set
+    O_open=(-1,1) minus closure(B union -B),
+    O_closed=[-1/32,1/32] union closure(A union -A).
+They are respectively bounded open and bounded closed, symmetric, each contains an open interval around zero, and each contains A but avoids B. In the source's arithmetic-mean update a moving agent x∈X therefore trusts exactly itself and the stubborn agent at b(x). Its next opinion is (x+b(x))/2. The stubborn agents remain fixed by definition, regardless of their trust relationships. Starting with any member of X_m realizes the claimed orbit. This proves the theorem.
+
+## Scope and provenance
+
+The confidence relation need not be an interval or convex. The two fixed positions and the confidence set do not depend on the requested period. We use the elementary Thue–Morse word (proof of the needed combinatorics given above), not a simulation. The paper's finite-time termination theorem in the absence of stubborn agents is unaffected. This is a supplemental construction, not a claim of world priority or a general solution of all periodic-dynamics questions in the paper. 
