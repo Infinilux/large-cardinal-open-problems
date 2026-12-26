@@ -9,9 +9,10 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|模型论／群论|[Fazyl–Markhabatov Q6.1](https://arxiv.org/abs/2612.41135)|5|2|**新候选，核查中**：伪有限生成二步幂零群的模型论刻画，与原文阿贝尔分类比较。|
 |交换代数／图论|[Das–Kumar–Kushwaha Q1.1](https://arxiv.org/abs/2612.41228)|4|4|**新候选，攻关中**：给定 2≤ν≤r 的图二项式边理想 v-number 与正则性实现。|
 |图论／隔离数|[Xiao–Zhang Problem 4.2](https://arxiv.org/abs/2612.41321)|4|3|**新候选，攻关中**：ℓ-连通／边连通图总 k-clique 隔离数尖锐上界。|
-|可计算性理论|[Webb Questions 1.4/1.5](https://arxiv.org/abs/2612.40960)|5|2|**新候选，攻关中**：不同可接受编号的最小指标集的 m 度与 tt 度；先核对经典已有结果。|
+|可计算性理论|[Webb Questions 1.4/1.5](https://arxiv.org/abs/2612.40960)|5|2|**排除：原文是历史问题及已证定理**。Q1.4 1977 Marandžjan、Kinber 已否定；Q1.5 正是该论文 Theorem 3.1 否定并给出 Corollary3.9，不计新解。|
 |泛函分析／有序空间|[Çevik Problems 7.1、7.3](https://arxiv.org/pdf/2612.38015#page=12)|4|5|**7.1 全部解决；7.3 的明确 JB 子问全解**：[非格 Archimedean 有序空间的 universal net completion 充要条件](adjacent-math/vector-metric-completions/paper/UniversalNetCompletion.md) 为 SOC+SDP+CIP，树度量构造证明 CIP 必要；[有单位 JB 代数分类](adjacent-math/vector-metric-completions/paper/OrderContinuousJBClassification.md) 为有限维代数与 spin factor 的有限直和，任意 order-unit space 另给纯态序连续性充要判据。7.2 基数一致性仍开。|
 |图论／生成树|[Wang–Wu Question 4.2](https://arxiv.org/abs/2612.41223)|4|3|**新候选，攻关中**：Ore 度和 n+1 条件下带指定奇次顶点集的次三次生成树。|
 |组合博弈|[Huntemann–Maciosowski–Milley Open Problem 4.1](https://arxiv.org/abs/2612.41240)|4|3|**排除：既有结果**。原文字面 P-free 定义下无整数 universe 只有零形式，[2025 论文 §5](https://arxiv.org/pdf/2506.05257#page=30) 已明确指出此事实；[独立文献核查笔记](adjacent-math/p-free-misere/paper/IntegerFreeComparison.md)，不计新解。|
@@ -165,3 +166,5 @@
 - 2026-12-27 04:34：Nguyen–Doan Q8 得到任意紧集的精确充要判据，包括真正距离临界割点；明确局部可达锥、内部逐分支指数、o 的短射线的 (-1)^n 修正；有限临界集有限分类，无限临界集保留连续截面条件。Çevik 7.1 全解，CIP 对任意 Archimedean 有序空间必要（非格），结合原作者既有定理得 SOC+SDP+CIP 精确等价。7.3 的明确 JB 子问全解，有限维代数及 spin factor 的有限直和为且仅为全部例子，一般 order-unit spaces 另给纯态判据。独立核查通过；累计38条完整纸面成果（按明确子问计）、3条完整补充、1条旧归档。
 
 - 2026-12-27 04:38：Wang–Wu Q4.2 的普通 Ore 条件证实 |S|≤6，对一般极大 admissible tree 证实所有遗漏非孤立顶点为坏度和团；仅部分。新加入图边理想、图总隔离数与最小指标集三类候选，继续攻关。
+
+- 2026-12-27 04:39：Webb 的 Meyer Q1.4、Q1.5 分别为历史已解问题及新论文自身主定理，排除，转向伪有限生成二步幂零群 Q6.1。
