@@ -36,6 +36,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|同调代数／图论|[Hanlon–Moon–Park Conj6.3](https://arxiv.org/pdf/2612.37901#page=15)|5|5|**完整肯定**：[所有环图的2-step Lie同调granularity](adjacent-math/granular-graph-lie-homology/paper/CyclesAreGranular.md)，相邻异约束链复形消元缩环、统一约束独立复形，任意环长度非枚举。其它树/图分类仍开。|
 |形式语言／复杂度|[Hughes §4、§14](https://arxiv.org/pdf/2608.27755v2#page=4)|5|5|**§4完整解答**：[CFL受限交叉自闭包Π⁰₁完全](adjacent-math/constrained-crossover/paper/OneStepComplexity.md)，二元字母表，NFA PSPACE完全/DFA NL完全；[有限阶段稳定：CFL不可判定、正则可判定且最小阶段可算](adjacent-math/constrained-crossover/paper/RegularFiniteConvergence.md) 作完整补充（CFL Σ⁰₂上界/co-r.e.困难，不声称精确层级）。其它No-Gap已有先案不重复。|
 |特殊函数／扩展Heine|[Ahmad Ali §5](https://arxiv.org/html/2612.34270v1#S5)|4|5|**经典极限问完整解答**：[q→1 裂平面C∖[1,∞)局部一致收敛](adjacent-math/q-extended-beta-gamma/paper/ExtendedHeineClassicalLimit.md)，正混合测度矩收敛和核一致估计；[显式齐次6阶与泛型恰6、特殊a=1恰4及Pfaff亚纯前因子障碍](adjacent-math/q-extended-beta-gamma/paper/ExtendedHeineDifferenceOrderAndPfaffObstruction.md) 部分，所有共振及一般变换未结。|
 |泛函分析／范数常数|[Li–Zhao–Li §7](https://arxiv.org/pdf/2612.38658#page=55)|4|5|**第一问完整解决**：[复ℓ¹₂圆式Dunkl–Williams常数原下界精确锐](adjacent-math/circular-dunkl-williams/paper/SharpComplexL1PlaneConstant.md)，复相位对偶及圆盘凸组合。第三问[全部经典复Lₚ各有限q最小值精确分类](adjacent-math/circular-dunkl-williams/paper/FiniteCircularMeansOnLp.md) 为完整子类补充（p=2任意q或p=q=4，非一维且有不交支持），一般Banach仍开。第二问 [维数无关DWC−2≤144(CNJ−1)及此方向最优线性阶](adjacent-math/circular-dunkl-williams/paper/DimensionFreeOneSidedLinearBound.md)，反向待证。|
@@ -292,3 +293,5 @@
 - 2026-12-27 06:38：Ahmad Ali q-Gamma 与标准第一类 q-Macdonald 的精确关系完成，附证Gamma二阶式最小；累计98项候选完整新解、7项完整补充、1条旧归档。
 
 - 2026-12-27 06:44：Hughes §4 constrained crossover 一步等式的CFL精确Π⁰₁完全，新补有限稳定CFL不可判定/regular可判定；Heine/DWC及CT2强定理严格部分均已上传。累计99项候选完整新解、8项完整补充、1条旧归档。
+
+- 2026-12-27 06:45：Hanlon–Moon–Park 猜想6.3任意环granularity完整肯定，通过真实链复形消元与独立复形周期。累计100项候选完整新解、8项完整补充、1条旧归档（严格先案已剔除，仍待外审）。
