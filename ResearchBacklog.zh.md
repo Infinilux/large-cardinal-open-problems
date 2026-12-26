@@ -9,6 +9,9 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|泛函分析／JB 代数|[Çevik Problem 7.3](https://arxiv.org/abs/2612.38015)|4|4|**新候选，核查中**：有单位 JB 代数序单位范数的序连续性分类；首先辨别与已有定理重合范围。|
+|图论／生成树|[Wang–Wu Question 4.2](https://arxiv.org/abs/2612.41223)|4|3|**新候选，攻关中**：Ore 度和 n+1 条件下带指定奇次顶点集的次三次生成树。|
+|组合博弈|[Huntemann–Maciosowski–Milley Open Problem 4.1](https://arxiv.org/abs/2612.41240)|4|3|**新候选，攻关中**：递归判定 P-free dicot misère games 的比较关系；需核对通用比较定理是否适用。|
 |动力系统／模糊集合|[Alvarez–López-Martínez, Problem 6.1(a–c)](https://arxiv.org/pdf/2510.20240#page=33)|4|3|**(a) 完整肯定、独立核查通过**：[任意度量空间强敏感性传递](adjacent-math/fuzzy-dynamics/paper/EndographStrongSensitivity.md)。 (b) **完整反例、独立核查通过**：[符号分层反例](adjacent-math/fuzzy-dynamics/paper/EndographSensitivityCounterexample.md)，紧集系统敏感而 endograph 模糊系统不敏感；原问题允许不完备空间。(c) **部分解决**：[完备度量空间及 Baire 紧集积空间肯定](adjacent-math/fuzzy-dynamics/paper/ProximalBaireReduction.md)；任意非 Baire 度量空间仍需处理。|
 |图论／列表染色|[List rainbow connection number of graphs, Problems 15, 28](https://arxiv.org/pdf/2503.08964#page=11)|4|3|**部分进展**：[n=10 精确等于4，n=14,23,32,…上界降低1](adjacent-math/list-rainbow-connection/paper/WheelBounds.md)，是引用已有深刻列表染色定理的直接推论，不计完整解。一般轮图及普通彩虹连通数与列表版本是否相等仍开。2026 正式版仍列为开放。|
 |描述集合论／代数|[Tianyuan Workshop，He Problem 5.2](https://arxiv.org/pdf/2608.26628v2#page=8)|5|2|**部分解决**：[任意具有 Borel 兼容域序的 Borel 域均有 Borel 代数闭包](problems/tianyuan-borel-fields/paper/OrderedBorelFields.md)，用有限截面判据、实闭包根编码及量词消去；[其他完整子类及归约](problems/tianyuan-borel-fields/paper/AdditionalBorelClosureCases.md) 包括仅可数有限可分扩张、孤立域序和 Borel 基底上的纯超越域；任意 Borel ACF 扩张等价于 Borel 代数闭包。无序一般情形暂缓。|
@@ -149,3 +152,5 @@
 - 2026-12-27 04:26 更新：Peralta–Saavedra 10.4/10.7 两问完整否定，通过随点移动的不可数 c₀ 支撑和二维 stadium 因子，外加 ℓ¹ 标量保证底空间 DSP 非空泛。严格验证 C(K,X) 及全部 1<p≤∞ 的 Bochner 函数空间反例。Nguyen–Doan Q8 得两类严格充分条件和非临界割点情形的锐性，计部分。累计33条完整纸面成果、3条补充、1条旧归档。
 
 - 2026-12-27 04:27 更新：Peralta–Saavedra 10.8 逆命题亦完整否定。显式构造可分截圆盘⊕c₀ 等价范数，严格证明其精确 DSP 失败、近似分离性质在所有极点成立，且无原子 Bochner L∞ 满足 DSP；补自足逐点极端性论证。累计34条完整纸面成果、3条补充、1条旧归档。
+
+- 2026-12-27 04:28：主动增加三道候选：JB 代数的序连续范数分类、Ore 条件下指定奇度次三次生成树及逃避 P 类的 dicot 博弈递归比较。原文及既有成果仍须核查，不计入已完成数。
