@@ -38,3 +38,8 @@ The last function has its maximum on [0,1] at the unique interior critical point
  \boxed{DWC(\ell_1^2)=(1+d)\sqrt{2-d^2}.}
 \]
 This settles the original lower-bound sharpness question over the complex scalars, not merely for real phase choices or numerically optimized pairs. External review and priority pending.
+
+
+## Literature correction (2026-12-27)
+
+The exact value for complex ℓ¹₂ also appears in the earlier public [WRS-P012528, v1 (26 December 2026)](https://worldresearchstate.com/research/papers/WRS-P012528/v/1/#answer-b9ace980bb551de4e286), with a stronger equality classification. The independent proof recorded here is retained and reclassified as known, rather than a new solution to §7's first question.
