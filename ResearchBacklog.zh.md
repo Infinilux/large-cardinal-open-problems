@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|微分拓扑|[Nguyen–Doan Q9](https://arxiv.org/pdf/2612.41146v1#page=64)|4|3|**完整候选解**：[紧流形例外锥与相对指数和](adjacent-math/boundary-degree/paper/ManifoldExceptionalCone.md)，局部梯度度数+半球无零粘接，非定向亦成立；原文不保证历史文献开放。|
 |集合论／强逻辑|[Duncan–Karagila–Osinski Q6.4](https://arxiv.org/html/2612.26418v1#S6)|5|3|**完整候选肯定解**：[ZF rank-indexed sort logic 表达性](problems/choiceless-sort-logic/paper/RankIndexedExpressivity.md)，逐次良基外延 end-extension 与非良序合取；Fact6.2/6.3 均覆盖，Conj6.5仍开。|
 |复分析|[Kosiński–McCarthy 2026 P6.3](https://ems.press/content/serial-article-files/52362#page=11)|5|4|**完整候选解**：[Carathéodory 距离相等但无等范数延拓](adjacent-math/caratheodory-sets/paper/DistanceWithoutExtension.md)，四复直线、平衡凸包及Schwarz等号；与已知tridisk后续结果不同。|
 |理论计算机科学|[Kiefer–Ryzhikov MFCS2025 §9](https://doi.org/10.4230/LIPIcs.MFCS.2025.62)|4|4|**完整候选解**：[k-image-bounded 死亡词 n^(k+1) 渐近紧下界](adjacent-math/image-bounded-automata/paper/SharpMortalityLength.md)，CRT独立reservoir tokens，二元强连通亦成立；不要求unambiguous。|
@@ -380,3 +381,5 @@
 - 2026-12-27 07:52：同一 Nguyen–Doan 论文另外 Q5（a103ea1，Hilbert全一般异常值精确公式）和 Q2（8ed16be，两次local refinement足够的forced zeros完整判据）经原文及证明核查上传，增加2个完整候选问题。累计113项候选完整纸面答案、20项完整补充、1条旧归档。其他问题继续，不将长证明或未全解项加入。
 
 - 2026-12-27 07:57：Duncan–Karagila–Osinski Q6.4 ZF表达性（b77bd79，原文及2024 thesis定义核对；不保同一精确复杂度层级，Conj6.5未解），Kosiński–McCarthy 2026 P6.3 一般Cartan pair反例（154952f），Kiefer–Ryzhikov MFCS2025 §9 精确死亡词阶（13dd9bf），计3项。半群素数平方及有限交换环/格组合补充13ffe51，主数不加。累计116项候选完整纸面答案、21项完整补充、1条旧归档。Nguyen–Doan 原文§8声明九问是研究中提出、并不声称全是文献未解；严格候选口径保留这一重要限制，标准技术与新推导分别归因（详台账）。
+
+- 2026-12-27 07:59：同文Nguyen–Doan Q9全维紧流形的精确异常锥和指标和（2b26b9e）已上传，计1个候选完整问题；累计117项候选完整纸面答案、21项完整补充、1条旧归档。继续核对原文其余问及已有理论，尤其该作者并未宣称九问均历史文献开放。
