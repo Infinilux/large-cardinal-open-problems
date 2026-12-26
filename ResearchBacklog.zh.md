@@ -38,7 +38,7 @@
 |---|---|---:|---:|---|
 |分析／概率密度|[Leonetti §1.4](https://arxiv.org/abs/2612.39853)|5|5|**完整解决**：[任意度量空间上下密度收敛度共同表示充要条件](adjacent-math/degrees-of-convergence/paper/JointUpperLowerDensityClassification.md)，非紧空间只需h=f−g上半连续/正支撑可分与质量约束；可数紧空间加逐点外部容量不等式。不可数紧原已知。|
 |拓扑／Wilker|[Wang–Tang Q5.4/5.5/5.6](https://arxiv.org/pdf/2611.06060#page=18)|4|5|**两项完整解答**：[上Vietoris W反射及性质S削弱序条件反例](adjacent-math/wilker-properties/paper/PropertySAndHyperspaceReflection.md)。5.6 任意不可数基数放大例，仍依赖原可数核心；5.1–5.3与5.4 Wi部分已有文内结果，不计。|
-|特殊函数／q差分|[Ahmad Ali §5](https://arxiv.org/html/2612.28506v1#S5)|4|4|**两个明确方向完成**：[近零实际连接公式（含整数共振与非恒log周期系数）](adjacent-math/q-extended-beta-gamma/paper/ExactConnectionFormulaAtZero.md)、[Gamma/Beta单、双参数Mellin变换与对角Mellin–Barnes式](adjacent-math/q-extended-beta-gamma/paper/ExtensionParameterMellinTransforms.md)；最小阶与其他q-Macdonald归一化问题另攻。|
+|特殊函数／q差分|[Ahmad Ali §5](https://arxiv.org/html/2612.28506v1#S5)|4|4|**三个明确方向完成**：[近零实际连接公式（含整数共振与非恒log周期系数）](adjacent-math/q-extended-beta-gamma/paper/ExactConnectionFormulaAtZero.md)、[Gamma/Beta单、双参数Mellin变换与对角Mellin–Barnes式](adjacent-math/q-extended-beta-gamma/paper/ExtensionParameterMellinTransforms.md)；[扩展参数p最小q差分阶全实参数精确分类](adjacent-math/q-extended-beta-gamma/paper/MinimalExtensionDifferenceOrder.md)，普通阶3/整数差阶2及负整数和共振例外阶1/2；第一参数x最小阶及q-Macdonald归一化另攻。|
 |群论／树自同构|[Fariña-Asategui–Merladet Urigüen–Ng Q23、Theorem4双序性](https://arxiv.org/abs/2612.40770)|5|5|**两项全解**：[G₃非branch，第一层刚性稳定子商Z⁴⊕(Z/2)²](adjacent-math/rfrs-branch-groups/paper/FirstLevelRigidQuotient.md)；[任意branch群含广义扭元、非双序](adjacent-math/rfrs-branch-groups/paper/BranchGroupsGeneralizedTorsion.md)，原Theorem4问题否定；Q7一般weakly branch仍开。|
 |自动机／计算理论|[Cho–Fazekas–Wiedenhöft §6](https://arxiv.org/pdf/2608.24246#page=12)|4|5|**完整解答**：[固定字母表 DFA 两个带宽界相等的精确分类](adjacent-math/deterministic-bandwidth/paper/MatchingBoundsClassification.md)，U=B iff U=最大不同后继数，存在无穷取等族但共同带宽不能无界。判定部分：[所有固定k多项式时间、一般NP上界](adjacent-math/deterministic-bandwidth/paper/FixedBandwidthDecision.md)，圆形见证线性提升≤kD+1；一般P/困难性仍开。|
 |拓扑／连续分离|[Yang–Wu Problem9.2](https://arxiv.org/pdf/2608.13086v2#page=30)|4|5|**9.2完整肯定**：[Q与无理数都是CT₃](adjacent-math/continuous-separation/paper/ZeroDimensionalCT3.md)，推广全部第二可数零维T₁空间及任意超度量空间；**9.1完整否定**：[Q∪[0,1] 甚至不是CT₂](adjacent-math/continuous-separation/paper/DenseSubspaceCounterexample.md)，由连通段和Vietoris连续性冲突。**9.3 CT₃存在子问、9.4 完整解答**：[非可度量且唯一非孤立点的CT₃空间](adjacent-math/continuous-separation/paper/NonmetrizableOnePointCT3.md)，ω×ω₁加一点，CT₄存在仍开。9.6 [参数化Urysohn子问](adjacent-math/continuous-separation/paper/ParametricUrysohn.md) 完整证明，闭集对与点同时连续；Tietze 部分仍开。|
@@ -267,3 +267,5 @@
 - 2026-12-27 06:23：Wilker Q5.5 序条件不能删、Q5.4 的P_S(X)∈W⇒X∈W 两问完成；5.6 有任意不可数基数例但仍依赖可数核心，仅部分；其余文内已有不计。累计86项候选完整新解、6项完整补充、1条旧归档。
 
 - 2026-12-27 06:24：Leonetti §1.4 上下渐近密度共同表示对所有度量空间的精确分类完整解决，特别是非紧及可数紧的两个剩余类型。累计87项候选完整新解、6项完整补充、1条旧归档。
+
+- 2026-12-27 06:26：Ahmad Ali §5 扩展参数 p 的最小 q-差分阶对所有实 x,y 完整分类（通常3或2，负整数和非整数分支另有1/2阶例外）。累计88项候选完整新解、6项完整补充、1条旧归档。
