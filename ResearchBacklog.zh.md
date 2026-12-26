@@ -9,6 +9,10 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|集合论／强逻辑|[Duncan–Karagila–Osinski Q6.4](https://arxiv.org/html/2612.26418v1#S6)|5|3|**完整候选肯定解**：[ZF rank-indexed sort logic 表达性](problems/choiceless-sort-logic/paper/RankIndexedExpressivity.md)，逐次良基外延 end-extension 与非良序合取；Fact6.2/6.3 均覆盖，Conj6.5仍开。|
+|复分析|[Kosiński–McCarthy 2026 P6.3](https://ems.press/content/serial-article-files/52362#page=11)|5|4|**完整候选解**：[Carathéodory 距离相等但无等范数延拓](adjacent-math/caratheodory-sets/paper/DistanceWithoutExtension.md)，四复直线、平衡凸包及Schwarz等号；与已知tridisk后续结果不同。|
+|理论计算机科学|[Kiefer–Ryzhikov MFCS2025 §9](https://doi.org/10.4230/LIPIcs.MFCS.2025.62)|4|4|**完整候选解**：[k-image-bounded 死亡词 n^(k+1) 渐近紧下界](adjacent-math/image-bounded-automata/paper/SharpMortalityLength.md)，CRT独立reservoir tokens，二元强连通亦成立；不要求unambiguous。|
+|半群／代数|[Araújo等 P15.7/15.12](https://arxiv.org/html/2608.25092v1#S15)|4|4|**完整子类补充**：[素数/素数平方阶正交半群运算精确最大数及有限交换环/格同时complete mapping分类](adjacent-math/complete-mappings/paper/PrimeSquareOrthogonalityAndRings.md)，一般问题未全解。|
 |泛函分析／固定点|[Nguyen–Doan Q5](https://arxiv.org/pdf/2612.41146v1#page=56)|5|3|**完整候选解**：[任意Hilbert闭有界集紧映射异常值充要条件](adjacent-math/boundary-degree/paper/ExceptionalValuesHilbert.md)，weak shell闭包的定量极限+紧致延拓，包含原反例，不需凸性。|
 |凸几何／拓扑|[Nguyen–Doan Q2](https://arxiv.org/pdf/2612.41146v1#page=37)|4|4|**完整候选解**：[任意凸体强制零点精确判据](adjacent-math/boundary-degree/paper/ForcedZerosTwoRefinements.md)，两次局部Glaeser refinement即稳定，Michael选择实现全部可行值。|
 |非线性分析／拓扑度|[Nguyen–Doan Q4/Q6(a)](https://arxiv.org/pdf/2612.41146v1#page=47)|4|4|**两个明确子问完整候选解**：[多面体异常锥有限Taylor决定及condensing延拓](adjacent-math/boundary-degree/paper/FiniteJetAndCondensing.md)，实际保留原两定理全部条件；一般凸体有限阶反例。|
@@ -374,3 +378,5 @@
 - 2026-12-27 07:49：Nguyen–Doan Q4多面体有限Taylor决定及Q6(a)原两定理保留全部条件（73fcb93），Gravier–Petiteau–Sivignon §6窄环面全分类（1030556）合计3个明确子问或问题。新增固定O全周期补充5500abe、Hospodár等SYDEF/PSEP精确复杂度证明744b752（公开摘要/结语明确复杂度缺口但完整正式表格访问受限，保守暂不计主数），共2完整补充。总数111项候选完整纸面答案、20项完整补充、1旧归档。排除 Martín–Perreau–Rueda Zoca 2024正式版Q7.9/7.14/7.15已有WRS P002216/P002650/P001725；原独立证明不计。Rosas–Ribeiro/Bras–Amorós Conj6.1 SSRN 7566078 已有相关解，不计。
 
 - 2026-12-27 07:52：同一 Nguyen–Doan 论文另外 Q5（a103ea1，Hilbert全一般异常值精确公式）和 Q2（8ed16be，两次local refinement足够的forced zeros完整判据）经原文及证明核查上传，增加2个完整候选问题。累计113项候选完整纸面答案、20项完整补充、1条旧归档。其他问题继续，不将长证明或未全解项加入。
+
+- 2026-12-27 07:57：Duncan–Karagila–Osinski Q6.4 ZF表达性（b77bd79，原文及2024 thesis定义核对；不保同一精确复杂度层级，Conj6.5未解），Kosiński–McCarthy 2026 P6.3 一般Cartan pair反例（154952f），Kiefer–Ryzhikov MFCS2025 §9 精确死亡词阶（13dd9bf），计3项。半群素数平方及有限交换环/格组合补充13ffe51，主数不加。累计116项候选完整纸面答案、21项完整补充、1条旧归档。Nguyen–Doan 原文§8声明九问是研究中提出、并不声称全是文献未解；严格候选口径保留这一重要限制，标准技术与新推导分别归因（详台账）。
