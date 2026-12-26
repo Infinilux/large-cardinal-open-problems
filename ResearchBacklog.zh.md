@@ -36,8 +36,8 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
-|代数拓扑／Spin覆盖|[Jauhari Q6.3](https://arxiv.org/pdf/2503.04532v2#page=22)|5|5|**完整分类**：[非定向曲面对称积的orientable double cover恰g=2且n偶时spin](adjacent-math/symmetric-product-spin/paper/SpinCoverClassification.md)，Wu/Gysin及群上障碍；强化最小有限spin覆盖次数，标注2026已有Stiefel–Whitney公式，未见直接覆盖结论。|
-|同调代数／图论|[Hanlon–Moon–Park Conj6.3](https://arxiv.org/pdf/2612.37901#page=15)|5|5|**完整肯定**：[所有环图的2-step Lie同调granularity](adjacent-math/granular-graph-lie-homology/paper/CyclesAreGranular.md)，相邻异约束链复形消元缩环、统一约束独立复形，任意环长度非枚举。其它树/图分类仍开。|
+|代数拓扑／Spin覆盖|[Jauhari Q6.3](https://arxiv.org/pdf/2503.04532v2#page=22)|5|5|**完整分类**：[非定向曲面对称积的orientable double cover恰g=2且n偶时spin](adjacent-math/symmetric-product-spin/paper/SpinCoverClassification.md)，Wu/Gysin及群上障碍；强化最小有限spin覆盖次数，标注2026已有Stiefel–Whitney公式，未见直接覆盖结论。同文[普通mod2零因子杯长精确式及高阶顶长度充要判据](adjacent-math/symmetric-product-spin/paper/SequentialTopologicalComplexityBounds.md)，大量参数TC精确，一般TC仍未全结。|
+|同调代数／图论|[Hanlon–Moon–Park Conj6.3](https://arxiv.org/pdf/2612.37901#page=15)|5|5|**完整肯定**：[所有环图的2-step Lie同调granularity](adjacent-math/granular-graph-lie-homology/paper/CyclesAreGranular.md)，相邻异约束链复形消元缩环、统一约束独立复形，任意环长度非枚举。[Problem6.1 全部树/森林精确分类](adjacent-math/granular-graph-lie-homology/paper/GranularTreesClassification.md)：蜘蛛树或恰两个分支点且距离2，链压缩阻碍与Boolean sl₂两层谱序列；[任意环总Betti闭式](adjacent-math/granular-graph-lie-homology/paper/CycleTotalBettiFormula.md) 作完整补充。任意图6.2仍开。|
 |形式语言／复杂度|[Hughes §4、§14](https://arxiv.org/pdf/2608.27755v2#page=4)|5|5|**§4完整解答**：[CFL受限交叉自闭包Π⁰₁完全](adjacent-math/constrained-crossover/paper/OneStepComplexity.md)，二元字母表，NFA PSPACE完全/DFA NL完全；[有限阶段稳定：CFL不可判定、正则可判定且最小阶段可算](adjacent-math/constrained-crossover/paper/RegularFiniteConvergence.md) 作完整补充（CFL Σ⁰₂上界/co-r.e.困难，不声称精确层级）。其它No-Gap已有先案不重复。|
 |特殊函数／扩展Heine|[Ahmad Ali §5](https://arxiv.org/html/2612.34270v1#S5)|4|5|**经典极限问完整解答**：[q→1 裂平面C∖[1,∞)局部一致收敛](adjacent-math/q-extended-beta-gamma/paper/ExtendedHeineClassicalLimit.md)，正混合测度矩收敛和核一致估计；[显式齐次6阶与泛型恰6、特殊a=1恰4及Pfaff亚纯前因子障碍](adjacent-math/q-extended-beta-gamma/paper/ExtendedHeineDifferenceOrderAndPfaffObstruction.md) 部分，所有共振及一般变换未结。|
 |泛函分析／范数常数|[Li–Zhao–Li §7](https://arxiv.org/pdf/2612.38658#page=55)|4|5|**第一问完整解决**：[复ℓ¹₂圆式Dunkl–Williams常数原下界精确锐](adjacent-math/circular-dunkl-williams/paper/SharpComplexL1PlaneConstant.md)，复相位对偶及圆盘凸组合。第三问[全部经典复Lₚ各有限q最小值精确分类](adjacent-math/circular-dunkl-williams/paper/FiniteCircularMeansOnLp.md) 为完整子类补充（p=2任意q或p=q=4，非一维且有不交支持），一般Banach仍开。第二问 [维数无关DWC−2≤144(CNJ−1)及此方向最优线性阶](adjacent-math/circular-dunkl-williams/paper/DimensionFreeOneSidedLinearBound.md)，反向待证。|
@@ -298,3 +298,5 @@
 - 2026-12-27 06:45：Hanlon–Moon–Park 猜想6.3任意环granularity完整肯定，通过真实链复形消元与独立复形周期。累计100项候选完整新解、8项完整补充、1条旧归档（严格先案已剔除，仍待外审）。
 
 - 2026-12-27 06:48：Jauhari Q6.3 精确spin覆盖分类，增强最小有限覆盖次数，明确引用已有群与特征类相关文献。累计101项候选完整新解、8项完整补充、1条旧归档。
+
+- 2026-12-27 06:51：Hanlon–Moon–Park 6.1 全部树及森林分类完整证明；环总Betti数精确闭式作完整补充。Jauhari TC若干参数及mod2 zcl部分入表。累计102项候选完整新解、9项完整补充、1条旧归档。
