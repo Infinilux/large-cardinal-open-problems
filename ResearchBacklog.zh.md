@@ -24,6 +24,7 @@
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
 |ZF／弱选择公理|[Hu，实树最小子覆盖](https://arxiv.org/pdf/2612.11815#page=43)|4|3|**全部有限阶推广完成，独立核查通过**：D>2r 无局部有限限制时全开 AC≤m−1，全闭或混合 AC≤m；一般任意凸集合亦得到 AC≤m。通过有向入边排序分解有限森林。[完整证明](adjacent-math/real-tree-weak-choice/paper/AllFiniteOrders.md)，属于原论文 m≤4 分类的自然推广，而非单独编号原题。|
+|泛函分析／Banach 空间|[Mishra 等，Question 3.36](https://arxiv.org/pdf/2607.10353v2#page=23)|4|5|**完整肯定且最优，独立核查通过**：任意 n 维实赋范空间都有等距 1-补超平面嵌入，ambient BCN=n+2；ℓ∞^n BCN=2n，增加 n−2 达到最佳；最小反例 4 维含 3 维，5 对 6 个球。[证明](adjacent-math/ball-covering-banach/paper/SharpSubspaceIncrease.md)。|
 |图论／超图|[Chudnovsky–Nguyen–Scott–Seymour，§3 三条件充分性问题](https://arxiv.org/pdf/2506.03603#page=7)|4|5|**最小反例证毕，独立核查通过**：五点三集合，Helly、弦图及全部局部区间条件满足但无树路径表示；一般有限识别已由 Brandes 等 2012 年解决，本结论专门回答 2026 论文所提三条件。[证明](adjacent-math/tree-path-hypergraphs/paper/LocalConditionsCounterexample.md)。同论文边路径条件的[四种显式禁止集合模板](adjacent-math/tree-path-hypergraphs/paper/EdgePathSetMinorCriterion.md)亦已给出（显式改写非独立新定理）。|
 |图论／离散几何|[Ambrose 等，Conj. 2.7](https://arxiv.org/pdf/2509.20572v2#page=8)|4|5|**纸面证明完成，独立核查通过**：任意固定 d 强网格 burning number ~ ((d+1)/2^d)^(1/(d+1)) n^(d/(d+1))，且 Θ 上下界对 n,d 一致成立；d=1,2 已知，d≥3 为推广。[证明](adjacent-math/strong-path-burning/paper/SharpAsymptotic.md)。|
 |数值线代／逼近论|[Simons Workshop，Problem 6.4](https://arxiv.org/pdf/2602.05394v3#page=46)|4|5|**反例完整、独立核查通过**：连续 L² 与离散等权 ℓ² 两种自然解释均不具有等振荡性质，且都真正满足两次矩阵乘法的原预算。[完整证明](adjacent-math/simons-matrix-questions/paper/LeastSquaresEquioscillation.md)。|
@@ -75,3 +76,5 @@
 - 2026-12-27 02:18 更新：Simons 6.3/6.5 及 liminal burning 两个子方向得到严格部分结论，尚未达到原问题全解；另新加入 Simons 4.7、自由格刚性两个候选。
 - 2026-12-27 02:26 更新：2026 三条件充分性问题得到五点三集合最小反例、任意非二分图泛化并复核，补充同文边路径显式改写；Simons 4.7 得到更强通用界及严格定量反例等部分成果，加入点集投影奇偶性新候选。
 - 2026-12-27 02:30 更新：Nation–Paolini 自由格刚性问题排除全部有限呈示反例，由有限闭合依赖集证明；原有限生成但非有限呈示情形仍未解，暂不计完成。
+
+- 2026-12-27 02:34 更新：Banach 空间球覆盖数 Q3.36 完全肯定，并给出任意实赋范空间余维1等距补嵌入的最优构造、最大差和最小维数。
