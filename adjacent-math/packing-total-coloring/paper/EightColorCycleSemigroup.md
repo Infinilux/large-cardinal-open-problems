@@ -1,6 +1,6 @@
 # Exactly which long cycles admit an eight-color packing total coloring
 
-**Literature audit pending:** the WRS archive [20 December 2026, WRS-P010929](https://worldresearchstate.com/research/browse/2026-12/22/) lists an earlier report titled *A numerical semigroup for packing total colourings of cycles*. Its individual page was initially inaccessible. This may overlap the eight-color period classification, so provisionally exclude the long-cycle question from new-result counts until its precise scope is confirmed. The exact nine/ten-color arguments and finite certificate are retained.
+**Literature audit (confirmed):** Zixuan He, [WRS-P010929-v1, 20 December 2026](https://worldresearchstate.com/research/papers/WRS-P010929/v/1/), already states the same full classification including semigroup 27N₀+53N₀, n=14,16, and all remaining n, and the 424-state SCC. Our independently derived feedback-vertex/first-return verification and elementary modular obstruction at n=14 are retained as alternative proof details, not counted as a new solution.
 
 Source: Ferme–Mesarič Štesl [On packing total coloring](https://arxiv.org/abs/2508.08691), §5. For every n>=14,
     
