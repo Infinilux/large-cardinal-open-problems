@@ -1,5 +1,7 @@
 # Exact packing total numbers of long paths and least infinite-family value
 
+**Literature audit:** the exact threshold for paths is reported as computer-known in the source's later revision; the recurrence below independently verifies it, not counted as a new solution. The separate question of the least value occurring for infinitely many connected finite graphs is explicitly open in §5; searches of the WRS source-index returned only the cycle classification and strict-gap articles. Note the connected restriction: literally for arbitrary disconnected graphs the answer is 1 via arbitrarily many isolates.
+
 Source: Jasmina Ferme and Daša Mesarič Štesl, [On packing total coloring](https://arxiv.org/abs/2508.08691), Theorem 5 and open questions in §5. Two answers: every P_n with n>=14 has packing total chromatic number 8, and the least integer k realized by infinitely many pairwise nonisomorphic connected graphs is 8. First we give a proof of the latter independent of computer enumeration.
 
 ## Least k with infinitely many connected examples
