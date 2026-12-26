@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|图论／染色|[Benkaci–Bouchou–Ikhlef Eschouf Q5.1](https://doiserbia.nb.rs/img/doi/0354-5180/2025/0354-51802518437B.pdf#page=8)|4|5|**完整候选分类**：[支配染色数n−2精确局部禁形与至多52顶点有限模板](adjacent-math/dominated-coloring/paper/DefectTwoClassification.md)，利用距离2图匹配和真孪生扩张；原Thm3.2已知部分明确归属。|
 |构造数学／测度论|[Isaev §1.1、Corollary2.33 后](https://arxiv.org/html/2612.34465v1)|5|3|**一般构造性问题完整否定候选**：[完整正则积分空间无法由布尔测度环重建的sheaf反模型](problems/choice-free-integration/paper/SheafCountermodel.md)，任意Cauchy filter完整性、Dedekind real、经验测度原子碰撞、局部非满射逐项证明；并非经典ZFC反例，Haar特例仍开。|
 |可计算性／模型论|[Chen–Gonzalez–Harrison-Trainor Q1.4](https://arxiv.org/html/2505.00893v2#S1)|5|4|**完整候选解**：[每个非零可计算序数的固定back-and-forth截面最优lightface阶](problems/back-and-forth-types/paper/OptimalLightfaceRank.md)，两方向同一个可计算M达到Π⁰_{2α}且非Σ⁰_{2α}；后继统一有效数字归约，极限由已有boldface-hard例的可计算表示。[Conj3.3 全部四个存在问](problems/back-and-forth-types/paper/ExactParityRanks.md)，另一奇偶精确2n−1阶由可判定存在图实现，计该猜想的一项候选新解；3.4仍开。|
 |分形几何|[Banaji–Kolossváry Q2.8](https://arxiv.org/html/2111.05625v2#S2.SS3)|4|4|**完整候选肯定解**：[两种不兼容网格的全实数 L^q 谱相等](adjacent-math/bedford-mcmullen/paper/EqualLqIncompatibleGrids.md)，显式参数 (16,256),(64,2^24)，球packing与近似方块质量双向比较包括负q。原文其他问题仍在研究。|
@@ -329,3 +330,5 @@
 - 2026-12-27 07:12：Chen–Gonzalez–Harrison-Trainor Conj3.3(2)(3) 的精确低一级别存在问也证明（b925795）。采用改良base及带参数可判定存在图，奇偶对应两方向恰Π⁰_{2n−1}且非Σ⁰_{2n−1}；四项猜想全闭合，(2)按明显Π/Σ笔误的拟议含义。与Q1.4重合(1)(4)不重复计数，额外计1个猜想。累计108项候选完整新解、12项完整补充、1条旧归档。
 
 - 2026-12-27 07:15：granular cographs全族精确分类（e5fa71c），结构归约与三种显式障碍、38个小阶矩阵秩证书给充要条件，作一项完整额外子族补充。累计108项候选完整新解、13项完整补充、1条旧归档。
+
+- 2026-12-27 07:15：Benkaci等2025 Q5.1 支配染色数n−2全分类，局部充要判据及52顶点真孪生模板构造（4a3fc6e），已知α₀=3部分明确引原文定理。累计109项候选完整新解、13项完整补充、1条旧归档。
