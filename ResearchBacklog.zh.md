@@ -13,7 +13,7 @@
 |图论／列表染色|[List rainbow connection number of graphs, Problems 15, 28](https://arxiv.org/pdf/2503.08964#page=11)|4|3|**部分进展**：[n=10 精确等于4，n=14,23,32,…上界降低1](adjacent-math/list-rainbow-connection/paper/WheelBounds.md)，是引用已有深刻列表染色定理的直接推论，不计完整解。一般轮图及普通彩虹连通数与列表版本是否相等仍开。2026 正式版仍列为开放。|
 |描述集合论／代数|[Tianyuan Workshop，He Problem 5.2](https://arxiv.org/pdf/2608.26628v2#page=8)|5|2|**部分解决**：[任意具有 Borel 兼容域序的 Borel 域均有 Borel 代数闭包](problems/tianyuan-borel-fields/paper/OrderedBorelFields.md)，用有限截面判据、实闭包根编码及量词消去；[其他完整子类及归约](problems/tianyuan-borel-fields/paper/AdditionalBorelClosureCases.md) 包括仅可数有限可分扩张、孤立域序和 Borel 基底上的纯超越域；任意 Borel ACF 扩张等价于 Borel 代数闭包。无序一般情形暂缓。|
 |图论／极值|[Caro–Tuza, Albertson–Turán §6(1)(2)](https://arxiv.org/pdf/2612.16388#page=11)|4|3|**部分解决**：[r=3 的全 n 精确式及 supersaturation](adjacent-math/albertson-turan/paper/ThreeColourCase.md)，无长度4度单调路的边数极值等于互异完全三部图极值；超过该极值的同度边数全部精确求出。一般 r≥4 仍开。|
-|图论／饱和|[Randjelović, degree-monotone saturation, Problem 15](https://arxiv.org/pdf/2612.26514#page=12)|4|2|**k=5 精确问题已全解；一般极限及 k=6 精确值仍开**。可参考已完成条目中的四个余数证明。|
+|图论／饱和|[Randjelović, degree-monotone saturation, Problem 15](https://arxiv.org/pdf/2612.26514#page=12)|4|2|**k=5 精确问题已全解；k=6 部分解决**：[新统一下界 h(n,6)≥⌈5n/4⌉ 和模12余9精确式](adjacent-math/degree-monotone-saturation/paper/SixSaturationLowerBound.md)，12m+9 点时 h=15m+12；其他余数和一般极限仍开。|
 |数值线代／逼近论|[Simons Workshop，Problem 6.3、6.5](https://arxiv.org/pdf/2602.05394v3#page=46)|4|3|**新候选**：矩阵乘法预算下符号函数逼近的误差渐近；比较三次多项式复合与一般乘法程序。6.4 已独立解决；[6.3/6.5 固定谱隙下严格渐近分离](adjacent-math/simons-matrix-questions/paper/CompositionSeparation.md)，三次复合所需 T 至少 (log₂5)m/4−O(1)、至多 m+O(1)，精确最优系数与 δ 依赖未确定。|
 |图论／组合博弈|[Bonato 等，liminal burning，§6](https://arxiv.org/pdf/2505.10727#page=26)|4|3|**新候选**：路径 P_n 的 k-liminal burning 精确式与 k≈n/log n 复杂性；k=2 已有 Ambrose 等论文，固定 k 大维超立方体已有公开 Lean 结果，不重复。[新部分证明](adjacent-math/liminal-burning/paper/PathsAndNearLinearCapacity.md)：固定 k 路径主项 n/(k+1)，k≈n/log n 的判定 coNP-hard，并有 O(log n) 次交替的多项式时间上界；全精确式及匹配复杂性仍开。|
 |数值线代／矩阵谱|[Simons Workshop，Problem 4.7](https://arxiv.org/pdf/2602.05394v3#page=36)|4|3|**新候选**：给定特征值的最坏最优列子集 Nyström 误差与体积抽样误差之比，k=n−1 已知等号；[新部分证明](adjacent-math/simons-matrix-questions/paper/VolumeSamplingTightnessBounds.md)：普适 y/x≤min(k+1,n−k)，单离群谱全 k 等号；四维双重双谱严格分离，最优普适常数未定。|
@@ -114,3 +114,5 @@
 - 2026-12-27 03:31 更新：完成 h(n,5) 的最后余数2；四个剩余模6情形及全部小阶例外均得精确证明，整个 h(n,5) 问题计一条完整新解，而一般 k 极限及 k=6 精确仍未解。
 
 - 2026-12-27 03:38 更新：Baumeler–Tselentis–Wolf §6 的 bi-causal 全面不等式得到完整割矩阵代数刻画，证明标准强连通割多面体极点与全部非箱面一一对应，并得到完整概率提升与多项式时间归属判定。Qsrc 及字面 weak-causal 等式已分别被 [公开证明](https://www.trureturing.org/research/baumeler-tselentis-wolf-2025-source-digraph-polytope/) 和 [公开反驳](https://www.trureturing.org/research/baumeler-tselentis-wolf-2025-correlation-lift/)，不计本仓库新解。同样排除 Gaiser–Zavhorodko §5 两题的已有公开解报告。
+
+- 2026-12-27 03:42 更新：h(n,6) 得到新的统一下界 h(n,6)≥⌈5n/4⌉，并构造9点12边块实现模12余9的全部精确值。纸面逐案核查及跨块相容性证明完成；一般精确问题尚未完成，计为部分结果。
