@@ -1,5 +1,7 @@
 # Exactly which long cycles admit an eight-color packing total coloring
 
+**Literature audit pending:** the WRS archive [20 December 2026, WRS-P010929](https://worldresearchstate.com/research/browse/2026-12/22/) lists an earlier report titled *A numerical semigroup for packing total colourings of cycles*. Its individual page was initially inaccessible. This may overlap the eight-color period classification, so provisionally exclude the long-cycle question from new-result counts until its precise scope is confirmed. The exact nine/ten-color arguments and finite certificate are retained.
+
 Source: Ferme–Mesarič Štesl [On packing total coloring](https://arxiv.org/abs/2508.08691), §5. For every n>=14,
     
     χ''_ρ(C_n)=8  iff  n∈27 N₀ + 53 N₀.
