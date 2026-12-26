@@ -9,7 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
-|模型论／群论|[Fazyl–Markhabatov Q6.1](https://arxiv.org/abs/2612.41135)|5|2|**部分解决**：[Heisenberg 域族完全刻画与共同理论的真算术复杂度](problems/pseudo-nilpotent-groups/paper/HeisenbergFieldClassification.md)，域必须伪有限；中心及阿贝尔商初等理论不足、共同理论不可递归公理化。一般全类仍开。|
+|模型论／群论|[Fazyl–Markhabatov Q6.1](https://arxiv.org/abs/2612.41135)|5|2|**部分解决**：[Heisenberg 域族完全刻画与共同理论的真算术复杂度](problems/pseudo-nilpotent-groups/paper/HeisenbergFieldClassification.md)，域必须伪有限；中心及阿贝尔商初等理论不足、共同理论不可递归公理化；中心商有限的全部二步幂零群亦精确归约为中心的阿贝尔分类。一般全类仍开。|
 |交换代数／图论|[Das–Kumar–Kushwaha Q1.1](https://arxiv.org/abs/2612.41228)|4|4|**字面不交并版本为已有结果的直接推论**，原2024问题要求连通，一般仍开；转向同文献族的局部环图 v 数。|
 |图论／隔离数|[Xiao–Zhang Problem 4.2](https://arxiv.org/abs/2612.41321)|4|3|**部分解决**：[小阶尖锐值与高连通度同阶上下界](adjacent-math/total-clique-isolation/paper/ConnectivityBounds.md)，n≤2k+2 的2-边连通精确值2（k≥3），n=2k+4 精确3；ℓ/k→∞ 的 log 项同阶必要；一般锐常数仍开。|
 |可计算性理论|[Webb Questions 1.4/1.5](https://arxiv.org/abs/2612.40960)|5|2|**排除：原文是历史问题及已证定理**。Q1.4 1977 Marandžjan、Kinber 已否定；Q1.5 正是该论文 Theorem 3.1 否定并给出 Corollary3.9，不计新解。|
@@ -173,3 +173,5 @@
 - 2026-12-27 04:46：DSP 10.10 完整否定（真实 polyhedral c₀ 等价范数、固定极点），10.11 全解（迹类实复所有 Hilbert 维数最佳共同平方根模数，复原模数对、实线性模数错）。Kumar–Pomeroy–Tran 2025 Q5.10 精确算出所有环图局部 v 数，消除 singleton interval 的 gap；全局 v 已知不重复。另上传 Heisenberg 子类与真算术复杂度、总团隔离数高连通部分结果，不计全解。累计41条完整纸面成果、3条完整补充、1条旧归档。
 
 - 2026-12-27 04:48：DSP 10.2 获所有具体实/复 JC* 三重系统（包括非幺正完全 tripotent）的统一正模数，通过谱投影分割和平滑化，把反极元实际构造在原空间内；抽象 exceptional JB* 分支仍开，计部分。
+
+- 2026-12-27 04:49：Q6.1 补中心商有限的全子类刻画及固定奇素数指数的反例，仍不计一般全解。
