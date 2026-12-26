@@ -13,6 +13,8 @@ In particular each of the first four conditions for this family is equivalent to
 
 ## 1. Uniform first-order field interpretation
 
+The interpretation itself is classical Mal'tsev machinery; see Harrison-Trainor et al., [Interpreting a field in its Heisenberg group](https://arxiv.org/abs/2006.11805). We use it to derive the specific pseudo-class characterization, not claim the field interpretation as new.
+
 Use coordinates \((a,b,c)\) with group law
 \[
  (a,b,c)(a',b',c')=(a+a',b+b',c+c'+ab').
@@ -49,5 +51,7 @@ In contrast let \(K=\prod_{\mathcal U}\mathbb F_{p_i}\) for primes \(p_i\to\inft
  H(F)/Z(H(F))=H(F)/[H(F),H(F)]\cong(F,+)^2 .
 \]
 All four corresponding abelian groups in the two examples have identical elementary theories: they are nonzero torsion-free divisible abelian groups. Thus even the elementary theories of these natural abelian sections do not distinguish a group that satisfies every requested pseudo-property from one satisfying none. The commutator pairing encodes extra nonabelian field structure, essential for any general classification.
+
+More generally the same interpretation works for \(H(R)\) over any nonzero commutative unital ring \(R\), using ring rather than field axioms. It gives the precise reduction: \(H(R)\) is pseudo-finitely-generated class-two nilpotent if and only if \(R\) is elementarily equivalent to an ultraproduct of commutative unital rings whose additive groups are finitely generated. Necessity is the same interpretation in the center of finitely generated class-two groups, applied to each finite conjunction of the ring theory. Sufficiency follows because for an additive finite generating list of \(R_i\), the elementary \(x(a_j),y(a_j),z(a_j)\) coordinate generators generate \(H(R_i)\) (write every coordinate as a sum and adjust the central coordinate by its generators). The field case turns this reduction into the concrete finite-field classification.
 
 The complete characterization proved here concerns the Heisenberg-field family, not all class-two nilpotent groups or all soluble groups in Question 6.1. Independent mathematical checking completed; external review pending.
