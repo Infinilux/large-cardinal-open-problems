@@ -1,0 +1,15 @@
+name = "goldberg"
+version = "0.1.0"
+defaultTargets = ["Goldberg"]
+
+[leanOptions]
+warningAsError = true
+autoImplicit = false
+
+[[lean_lib]]
+name = "Goldberg"
+
+[[require]]
+name = "YesMetaZFC"
+git = "https://github.com/lanxinge/YesMetaZFC.git"
+rev = "fdf328e5e071457225cbe981b98f7091b7e341b5"
