@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|可计算性／模型论|[Chen–Gonzalez–Harrison-Trainor Q1.4](https://arxiv.org/html/2505.00893v2#S1)|5|4|**完整候选解**：[每个非零可计算序数的固定back-and-forth截面最优lightface阶](problems/back-and-forth-types/paper/OptimalLightfaceRank.md)，两方向同一个可计算M达到Π⁰_{2α}且非Σ⁰_{2α}；后继统一有效数字归约，极限由已有boldface-hard例的可计算表示。附Conj3.3(1)(4)，其他精确低阶存在问未计。|
 |分形几何|[Banaji–Kolossváry Q2.8](https://arxiv.org/html/2111.05625v2#S2.SS3)|4|4|**完整候选肯定解**：[两种不兼容网格的全实数 L^q 谱相等](adjacent-math/bedford-mcmullen/paper/EqualLqIncompatibleGrids.md)，显式参数 (16,256),(64,2^24)，球packing与近似方块质量双向比较包括负q。原文其他问题仍在研究。|
 |模型论／群论|[Fazyl–Markhabatov Q6.1](https://arxiv.org/abs/2612.41135)|5|2|**部分解决**：[Heisenberg 域族完全刻画与共同理论的真算术复杂度](problems/pseudo-nilpotent-groups/paper/HeisenbergFieldClassification.md)，域必须伪有限；中心及阿贝尔商初等理论不足、共同理论不可递归公理化；中心商有限的全部二步幂零群亦精确归约为中心的阿贝尔分类。一般全类仍开。|
 |交换代数／图论|[Das–Kumar–Kushwaha Q1.1](https://arxiv.org/abs/2612.41228)|4|4|**字面不交并版本为已有结果的直接推论**，原2024问题要求连通，一般仍开；转向同文献族的局部环图 v 数。|
@@ -317,3 +318,5 @@
 - 2026-12-27 07:01：排除长度优化研讨会 [MDS 2026 Q1.2 Gilbert–Steiner 分支度](https://arxiv.org/abs/2611.03403)，独立多项式上界已被更强先案 [Hexagon 2612.08064v1](https://hexagonmath.org/2612.08064v1) 与 [aiXiv 2612.10837](https://aixiv.online/abs/2612.10837) 覆盖，不计新成果。
 
 - 2026-12-27 07:03：Banaji–Kolossváry Q2.8 完整候选肯定解，两个不能同网格的不均匀纤维carpet有相同全实数 L^q 谱；纸面证明8ad957d，实际多索引查重无精确命中。累计105项候选完整新解、11项完整补充、1条旧归档。
+
+- 2026-12-27 07:04：Chen–Gonzalez–Harrison-Trainor Q1.4 完整候选解，两方向所有非零可计算序数最优lightface阶，已上传a91271e。Conj3.3(1)(4)同一结果覆盖但不重复计数。Bedford–McMullen Q2.17 已由 Huang–Zhang 反例解决（Rao–Xu–Zhang 2025 正式版明确引述），排除。累计106项候选完整新解、11项完整补充、1条旧归档。
