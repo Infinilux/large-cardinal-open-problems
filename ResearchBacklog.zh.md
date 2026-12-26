@@ -13,7 +13,7 @@
 |图论／列表染色|[List rainbow connection number of graphs, Problems 15, 28](https://arxiv.org/pdf/2503.08964#page=11)|4|3|**部分进展**：[n=10 精确等于4，n=14,23,32,…上界降低1](adjacent-math/list-rainbow-connection/paper/WheelBounds.md)，是引用已有深刻列表染色定理的直接推论，不计完整解。一般轮图及普通彩虹连通数与列表版本是否相等仍开。2026 正式版仍列为开放。|
 |描述集合论／代数|[Tianyuan Workshop，He Problem 5.2](https://arxiv.org/pdf/2608.26628v2#page=8)|5|2|**部分解决**：[任意具有 Borel 兼容域序的 Borel 域均有 Borel 代数闭包](problems/tianyuan-borel-fields/paper/OrderedBorelFields.md)，用有限截面判据、实闭包根编码及量词消去；[其他完整子类及归约](problems/tianyuan-borel-fields/paper/AdditionalBorelClosureCases.md) 包括仅可数有限可分扩张、孤立域序和 Borel 基底上的纯超越域；任意 Borel ACF 扩张等价于 Borel 代数闭包。无序一般情形暂缓。|
 |图论／极值|[Caro–Tuza, Albertson–Turán §6(1)(2)](https://arxiv.org/pdf/2612.16388#page=11)|4|3|**部分解决**：[r=3 的全 n 精确式及 supersaturation](adjacent-math/albertson-turan/paper/ThreeColourCase.md)，无长度4度单调路的边数极值等于互异完全三部图极值；超过该极值的同度边数全部精确求出。一般 r≥4 仍开。|
-|图论／饱和|[Randjelović, degree-monotone saturation, Problem 15](https://arxiv.org/pdf/2612.26514#page=12)|4|3|**部分解决**：[余数5精确式](adjacent-math/degree-monotone-saturation/paper/ResidueFive.md)：h(6t+5,5)=7t+7（t≥1），h(5,5)=9；构造11点14边块并给严格计数排除及所有插边类型。[余数4精确式](adjacent-math/degree-monotone-saturation/paper/ResidueFour.md)：h(6t+4,5)=7t+6（t≥0），严格结构计数排除下界。[余数3精确式](adjacent-math/degree-monotone-saturation/paper/ResidueThree.md)：h(6t+3,5)=7t+5（t≥2），h(9,5)=11、h(3,5)=3；两三角形块及9点例外。仅余数2及一般 k 极限仍开。|
+|图论／饱和|[Randjelović, degree-monotone saturation, Problem 15](https://arxiv.org/pdf/2612.26514#page=12)|4|2|**k=5 精确问题已全解；一般极限及 k=6 精确值仍开**。可参考已完成条目中的四个余数证明。|
 |数值线代／逼近论|[Simons Workshop，Problem 6.3、6.5](https://arxiv.org/pdf/2602.05394v3#page=46)|4|3|**新候选**：矩阵乘法预算下符号函数逼近的误差渐近；比较三次多项式复合与一般乘法程序。6.4 已独立解决；[6.3/6.5 固定谱隙下严格渐近分离](adjacent-math/simons-matrix-questions/paper/CompositionSeparation.md)，三次复合所需 T 至少 (log₂5)m/4−O(1)、至多 m+O(1)，精确最优系数与 δ 依赖未确定。|
 |图论／组合博弈|[Bonato 等，liminal burning，§6](https://arxiv.org/pdf/2505.10727#page=26)|4|3|**新候选**：路径 P_n 的 k-liminal burning 精确式与 k≈n/log n 复杂性；k=2 已有 Ambrose 等论文，固定 k 大维超立方体已有公开 Lean 结果，不重复。[新部分证明](adjacent-math/liminal-burning/paper/PathsAndNearLinearCapacity.md)：固定 k 路径主项 n/(k+1)，k≈n/log n 的判定 coNP-hard，并有 O(log n) 次交替的多项式时间上界；全精确式及匹配复杂性仍开。|
 |数值线代／矩阵谱|[Simons Workshop，Problem 4.7](https://arxiv.org/pdf/2602.05394v3#page=36)|4|3|**新候选**：给定特征值的最坏最优列子集 Nyström 误差与体积抽样误差之比，k=n−1 已知等号；[新部分证明](adjacent-math/simons-matrix-questions/paper/VolumeSamplingTightnessBounds.md)：普适 y/x≤min(k+1,n−k)，单离群谱全 k 等号；四维双重双谱严格分离，最优普适常数未定。|
@@ -28,6 +28,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|图论／饱和|[Randjelović §5，h(n,5) 全精确式](https://arxiv.org/pdf/2612.26514#page=12)|4|5|**完整解决、独立数学核查通过**：[全部阶分类](adjacent-math/degree-monotone-saturation/paper/ExactFiveSaturation.md)；余数2、3、4、5的[各自精确证明](adjacent-math/degree-monotone-saturation/paper/) 包含8、9、11点相容块与结构性计数排除。n=5、9有例外，n≤4直接完全图；现给出任意 n。原论文仅已知余数0、1和渐近，Problem15 的一般 k 极限与 k=6 精确值仍开。|
 |数理逻辑／可计算性|[Tianyuan Workshop，Nies Problem 2.3](https://arxiv.org/pdf/2608.26628v2#page=4)|5|4|**完整肯定、独立核查通过**：[有效闭 MAD 构造](problems/tianyuan-recursive-mad/paper/EffectivelyClosedMAD.md)。利用非递归树的等待块编解码 Π₂ 真值、有限历史唯一证书及列横截，可构造有效闭类，其可计算成员恰为在递归无限集合中极大的无限几乎不交族，且所有闭类成员都无限。|
 |离散几何／数论|[Roldán, Sophie Taeuber-Arp Problem, Q10.3](https://arxiv.org/pdf/2612.12915#page=35)|4|5|**完整肯定、独立数学核查通过**：[三菱形条带构造](adjacent-math/taeuber-arp/paper/SublinearDefect.md) 得 S△(n)≤428n^(5/6)=o(n)，解决六边形分割最小缺口亚线性问题；引用方形已有思路并自包含给出子集和及全局非全等论证。同文形状计数缺口得到[统一 c(k)=Ω(k/log k)，liminf c(k)log k/k≥1/24](adjacent-math/taeuber-arp/paper/ConvexPolyiamondShapeCount.md)，为未单独编号的完整补充。Q10.1/Q10.2 仍开。|
 |ZF／弱选择公理|[Hu，实树最小子覆盖](https://arxiv.org/pdf/2612.11815#page=43)|4|3|**全部有限阶推广完成，独立核查通过**：D>2r 无局部有限限制时全开 AC≤m−1，全闭或混合 AC≤m；一般任意凸集合亦得到 AC≤m。通过有向入边排序分解有限森林。[完整证明](adjacent-math/real-tree-weak-choice/paper/AllFiniteOrders.md)，属于原论文 m≤4 分类的自然推广，而非单独编号原题。|
@@ -109,3 +110,4 @@
 
 - 2026-12-27 03:15 更新：h(n,5) 余数4又完整精确解决；余数2、3未结，不计为完整大题。
 - 2026-12-27 03:22 更新：h(n,5) 余数3精确式及9点特例已经证明。余数2是最后一个未结情形。
+- 2026-12-27 03:31 更新：完成 h(n,5) 的最后余数2；四个剩余模6情形及全部小阶例外均得精确证明，整个 h(n,5) 问题计一条完整新解，而一般 k 极限及 k=6 精确仍未解。
