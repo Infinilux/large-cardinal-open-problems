@@ -1,5 +1,7 @@
 # Exact ordinary and symbolic square v-numbers of edge ideals
 
+**Earlier peer-research preprint:** Kumar–Minh–Vu, *V-numbers of symbolic-ordinary discrepancy modules*, [arXiv:2609.22872v2, Theorems 4.2, 4.5 and 4.7](https://arxiv.org/html/2609.22872v2#S4.T7), already gives the same exact symbolic, ordinary and equality characterizations. The independently derived proof below is retained as a reproduction and is not counted as a new answer.
+
 Source: Chau–Hà–Jayanthan–Vu, [arXiv:2608.26591](https://arxiv.org/abs/2608.26591), Question 2.8. This note gives an explicit graph-theoretic classification for the equality asked there. Paper proof; external review and Lean formalization pending. The triangle-colon identity also occurs in the source's Theorem 2.7; we use it in an exact minimization.
 
 Let G be a finite simple graph, I its edge ideal over any field. Put h(G)=min{|A|: A independent, N(A) is a minimal vertex cover}. For an edgeless graph h=0. This is v(I): a squarefree monomial on an independent set A has colon precisely the variables in N(A); that colon is prime iff N(A) is a vertex cover, in which case it is minimal because each of its vertices has an edge to A. Conversely any monomial prime witness has independent support, and reducing exponents preserves that colon. Monomial ideals admit monomial witnesses for v by their multigrading.
