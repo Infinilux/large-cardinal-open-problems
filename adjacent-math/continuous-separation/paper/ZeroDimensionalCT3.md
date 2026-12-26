@@ -1,6 +1,6 @@
 # Continuous point–closed-set separation in zero-dimensional spaces
 
-Source: Yang–Wu, [Axioms of Continuous Separation](https://arxiv.org/abs/2608.13086), Section 9, the problem asking whether the rationals Q and irrationals P are CT₃ (HTML v2 Problem 9.51). We answer both affirmatively in a common theorem.
+Source: Yang–Wu, [Axioms of Continuous Separation](https://arxiv.org/abs/2608.13086), PDF v2 Problem 9.2, the problem asking whether the rationals Q and irrationals P are CT₃ (HTML v2 Problem 9.51). We answer both affirmatively in a common theorem.
 
 Write Cld(X) for nonempty closed subsets with the Vietoris topology, whose subbasic open sets are U⁺={F:F⊂U} and U⁻={F:F∩U≠∅}, for open U⊂X. In the point–closed-set separation domain T₃(X)={(x,F):F∈Cld(X), x∉F}, a CT₃-map assigns a pair (A,B) of nonempty closed subsets continuously so that x∉A, F∩B=∅, A∪B=X.
 
