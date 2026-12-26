@@ -55,6 +55,12 @@ f(x,y,z)=(1-y^2-z^2-a(x)y-b(x)z,\;xa(x),\;xb(x)).
 $
 It is globally Lipschitz on $C$ (the derivatives of $a,b$ are bounded by $(1+x)^{-1}$, and $y,z$ are bounded), and $|f(x,y,z)|\ge x\sim|(x,y,z)|$ at infinity. The boundary sign is satisfied with equality, since the radial inner product is $x(1-y^2-z^2)$, which is positive on the cylinder interior and vanishes on both the circular side and the end cap. Its normalized profile on the recession ray oscillates rather than converging. Thus the thin-cone Lipschitz criterion applies when both the radial sign on spherical caps and a fixed asymptotic directional profile fail.
 
+A quantitative variant dispenses even with a prescribed rate of growth. For $x\in\operatorname{int}C$ put $r=|x|$ and $d=\operatorname{dist}(x,\partial C)<r$, and let $y$ be a nearest boundary point. If $f(x)=\mu x$ with $\mu>0$, then $\langle y,f(x)\rangle\ge(r-d)|f(x)|$ and $|y|\le r+d$. By the sign condition at $y$,
+$
+|f(y)-f(x)|\ge |f(x)|\frac{r-d}{r+d}.
+$
+Therefore any local Lipschitz bound $L_x$ on the segment $[x,y]$ satisfying $L_xd<|f(x)|(r-d)/(r+d)$ excludes the radial alternative at $x$. If this holds eventually, it is an asymptotic exclusion condition. For an unbounded strip with bounded boundary distance, global Lipschitz continuity plus $|f(x)|\to\infty$ suffices, even for sublinear growth.
+
 ## 4. A recession separator without a growth profile
 
 Suppose there exists a vector $u$ such that $u\cdot v>0$ for every $v\in D$ and
