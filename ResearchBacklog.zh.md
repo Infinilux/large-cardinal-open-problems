@@ -36,6 +36,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|特殊函数／q差分|[Ahmad Ali §5](https://arxiv.org/html/2612.28506v1#S5)|4|4|**两个明确方向完成**：[近零实际连接公式（含整数共振与非恒log周期系数）](adjacent-math/q-extended-beta-gamma/paper/ExactConnectionFormulaAtZero.md)、[Gamma/Beta单、双参数Mellin变换与对角Mellin–Barnes式](adjacent-math/q-extended-beta-gamma/paper/ExtensionParameterMellinTransforms.md)；最小阶与其他q-Macdonald归一化问题另攻。|
 |群论／树自同构|[Fariña-Asategui–Merladet Urigüen–Ng Q23、Theorem4双序性](https://arxiv.org/abs/2612.40770)|5|5|**两项全解**：[G₃非branch，第一层刚性稳定子商Z⁴⊕(Z/2)²](adjacent-math/rfrs-branch-groups/paper/FirstLevelRigidQuotient.md)；[任意branch群含广义扭元、非双序](adjacent-math/rfrs-branch-groups/paper/BranchGroupsGeneralizedTorsion.md)，原Theorem4问题否定；Q7一般weakly branch仍开。|
 |自动机／计算理论|[Cho–Fazekas–Wiedenhöft §6](https://arxiv.org/pdf/2608.24246#page=12)|4|5|**完整解答**：[固定字母表 DFA 两个带宽界相等的精确分类](adjacent-math/deterministic-bandwidth/paper/MatchingBoundsClassification.md)，U=B iff U=最大不同后继数，存在无穷取等族但共同带宽不能无界。判定部分：[所有固定k多项式时间、一般NP上界](adjacent-math/deterministic-bandwidth/paper/FixedBandwidthDecision.md)，圆形见证线性提升≤kD+1；一般P/困难性仍开。|
 |拓扑／连续分离|[Yang–Wu Problem9.2](https://arxiv.org/pdf/2608.13086v2#page=30)|4|5|**9.2完整肯定**：[Q与无理数都是CT₃](adjacent-math/continuous-separation/paper/ZeroDimensionalCT3.md)，推广全部第二可数零维T₁空间及任意超度量空间；**9.1完整否定**：[Q∪[0,1] 甚至不是CT₂](adjacent-math/continuous-separation/paper/DenseSubspaceCounterexample.md)，由连通段和Vietoris连续性冲突。**9.3 CT₃存在子问、9.4 完整解答**：[非可度量且唯一非孤立点的CT₃空间](adjacent-math/continuous-separation/paper/NonmetrizableOnePointCT3.md)，ω×ω₁加一点，CT₄存在仍开。9.6 [参数化Urysohn子问](adjacent-math/continuous-separation/paper/ParametricUrysohn.md) 完整证明，闭集对与点同时连续；Tietze 部分仍开。|
@@ -258,3 +259,5 @@
 - 2026-12-27 06:17：Yang–Wu 9.3 的 CT₃ 存在子问及9.4 唯一非孤立点猜想均由同一非可度量空间完整解决。累计81项候选完整新解、6项完整补充、1条旧归档（按明确子问计）。
 
 - 2026-12-27 06:18：Yang–Wu 9.6 的 Urysohn 明确子问完整解决：双闭集输入和求值变量联合连续的分离函数，Tietze仍开。累计82项候选完整新解、6项完整补充、1条旧归档。
+
+- 2026-12-27 06:21：Ahmad Ali q-Gamma 在零点实际连接公式及整数共振、Gamma/Beta 扩展参数 Mellin 变换精确解，分别完成两条明确研究方向。累计84项候选完整新解、6项完整补充、1条旧归档；其他归一化和最小阶问题仍开。
