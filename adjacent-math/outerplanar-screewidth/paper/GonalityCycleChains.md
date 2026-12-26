@@ -1,6 +1,6 @@
 # Outerplanar gonality: a negative answer via alternating cycle lengths
 
-**Status:** paper proof candidate refuting the square-root upper bound in Rivera Laboy Question 5.2; independent auditing under way. The construction generalizes the equal-cycle-length chain technique of Hendrey.
+**Status:** complete paper proof refuting the square-root upper bound in Rivera Laboy Question 5.2. Independent mathematical audit completed with no unresolved gap found; no external peer review or Lean verification claimed. The construction generalizes the equal-cycle-length chain technique of Hendrey.
 
 Source question: Doel Rivera Laboy, *The scramble number of outerplanar graphs*, arXiv:2609.03755v2, Question 5.2, https://arxiv.org/pdf/2609.03755v2#page=13. Source technique: Kevin Hendrey, *Sparse graphs of high gonality*, arXiv:1606.06412v2, §4, especially Lemmas 8, 13–16, https://arxiv.org/pdf/1606.06412v2.
 
