@@ -36,6 +36,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|群论／树自同构|[Fariña-Asategui–Merladet Urigüen–Ng Q23、Theorem4双序性](https://arxiv.org/abs/2612.40770)|5|5|**两项全解**：[G₃非branch，第一层刚性稳定子商Z⁴⊕(Z/2)²](adjacent-math/rfrs-branch-groups/paper/FirstLevelRigidQuotient.md)；[任意branch群含广义扭元、非双序](adjacent-math/rfrs-branch-groups/paper/BranchGroupsGeneralizedTorsion.md)，原Theorem4问题否定；Q7一般weakly branch仍开。|
 |自动机／计算理论|[Cho–Fazekas–Wiedenhöft §6](https://arxiv.org/pdf/2608.24246#page=12)|4|5|**完整解答**：[固定字母表 DFA 两个带宽界相等的精确分类](adjacent-math/deterministic-bandwidth/paper/MatchingBoundsClassification.md)，U=B iff U=最大不同后继数，存在无穷取等族但共同带宽不能无界。判定部分：[所有固定k多项式时间、一般NP上界](adjacent-math/deterministic-bandwidth/paper/FixedBandwidthDecision.md)，圆形见证线性提升≤kD+1；一般P/困难性仍开。|
 |拓扑／连续分离|[Yang–Wu Problem9.2](https://arxiv.org/pdf/2608.13086v2#page=30)|4|5|**9.2完整肯定**：[Q与无理数都是CT₃](adjacent-math/continuous-separation/paper/ZeroDimensionalCT3.md)，推广全部第二可数零维T₁空间及任意超度量空间；**9.1完整否定**：[Q∪[0,1] 甚至不是CT₂](adjacent-math/continuous-separation/paper/DenseSubspaceCounterexample.md)，由连通段和Vietoris连续性冲突。|
 |抽象代数／代数几何|[Kaygorodov–Khudoyberdiyev–Yusupov 2612.38449](https://arxiv.org/abs/2612.38449)|5|5|**五项完整命题解决**：[Q3三类维数与非闭性、Q2 Nq、Conj9/10](adjacent-math/multiplicative-basis-algebras/paper/ExactDimensionsAndDegenerationObstructions.md)，精确Jacobian核为对角、一般及交换反交换维数；Nq(n)=n+1；两个退化猜想否定（9按其明示locus闭包，非单轨道退化）。Q7 [所有有限维代数统一严格 magma 嵌入](adjacent-math/multiplicative-basis-algebras/paper/UniversalStrictMagmaEmbedding.md) 全解；Q8 [零乘积直和消去](adjacent-math/multiplicative-basis-algebras/paper/ZeroSummandCancellation.md) 子类完整，其余一般情形未解。|
@@ -251,3 +252,5 @@
 - 2026-12-27 06:07：固定字母表 DFA 带宽上下界同时取等的问题完整解答，包括不可能无界和任意固定字母表的具体无穷族。累计76项候选完整新解、6项完整补充、1条旧归档，未外审。
 
 - 2026-12-27 06:08：Yang–Wu 9.1 完整反例（稠密 Q∪[0,1] 连CT₂也不满足）；DFA 进一步给所有固定k多项式及一般NP上界（仍非一般复杂性全解）；7.1 含C₀(L)新子类。累计77项候选完整新解、6项完整补充、1条旧归档。
+
+- 2026-12-27 06:16：RFRS branch 群 Q23（G₃非branch及刚性稳定子商精确式）、Theorem4双序性（所有branch群非双序）两题完整证明。累计79项候选完整新解、6项完整补充、1条旧归档。
