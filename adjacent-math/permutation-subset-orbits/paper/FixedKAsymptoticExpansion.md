@@ -1,5 +1,7 @@
 # Optimal fixed-k convergence and all-order expansion for orbits of permutation subsets
 
+**Literature audit:** Zixuan He, [WRS-P003163-v1, 4 December 2026](https://worldresearchstate.com/research/papers/WRS-P003163/v/1/), already establishes the fixed-k leading term in Problem 3. This leading term is not counted as new. The all-orders expansion with explicit coefficients requested by Problem 4 is not contained in that earlier report and remains the distinct contribution here.
+
 Source: Bouthat–Tripathi, [Number of orbits of k-subsets of permutations](https://arxiv.org/pdf/2508.07463#page=16), Problems 3 and 4 (2025). For each fixed integer \(k\ge3\), we obtain the exact optimal convergence rate, answering Problem 3, and a full asymptotic expansion with explicit combinatorial coefficients, answering the natural fixed-\(k\) interpretation of Problem 4. The latter wording says “for each fixed \(n\)” while expanding in powers of \(1/n\); an asymptotic expansion in \(n\to\infty\) necessarily fixes \(k\) instead. We make that interpretation explicit and do not assert a uniform full expansion for varying \(k\).
 
 Let \(N=n!\), \(T(n,k)\) be the number of orbits of \(k\)-subsets of \(S_n\) under left-right multiplication by \(S_n\times S_n\), and \(\Lambda_n(k)=\binom Nk/N^2\). Write \(R(n,k)=T(n,k)/\Lambda_n(k)-1\) as in the source. We prove
