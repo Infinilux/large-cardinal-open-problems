@@ -33,6 +33,8 @@ Let C=⊕_{i∈K} C_i≅⊕_ω Z/mZ. Restrict s to C^#, project the value onto j
 
 and its composition with ⊕(J_i→C_i) is the identity of C. The target is bounded of exponent dividing m². By the Straightening Theorem, for some infinite S⊆K, for every subset F⊆S of size m, the element f(∑_{i∈F} y_i) belongs to (⊕J_i)[m]. Its projection to each i∈F would then be an m-torsion lift of y_i in J_i. This is impossible. This proves the asserted general necessary condition.
 
+Equivalently, for each fixed positive integer m, only finitely many coordinates can violate m-purity, i.e. have B_i∩mX_i≠mB_i. Indeed a witness mx∈B_i\mB_i determines y=p_i(x) killed by m with no m-torsion lift (a lift would differ by a member of B_i and contradict the witness). Its exact order r divides m, is >1, and no r-torsion lift exists either. Infinitely many violations of m-purity would give infinitely many bad coordinates of the same exact order r by finite pigeonhole. Conversely the same obstruction at a fixed exact order m yields a failure of m-purity by choosing any lift. This necessary condition is purely algebraic; it does not assert that a family with only finitely many failures for each m has a continuous section.
+
 ## 3. Bounded-exponent quotient classification
 
 Suppose N A_i=0 for every i. By the standard Prüfer structure theorem for bounded Abelian groups, each A_i is a direct sum of cyclic groups of orders dividing N. If p_i fails to split algebraically, then at least one cyclic generator y_i of order m_i>1 in such a decomposition has no m_i-torsion lift to X_i: otherwise choose a lift of each cyclic generator of its own order, define a homomorphism from the direct sum of the cyclic groups, and obtain an algebraic section.
