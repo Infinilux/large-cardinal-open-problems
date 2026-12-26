@@ -13,7 +13,7 @@
 |图论／组合博弈|[Bonato 等，liminal burning，§6](https://arxiv.org/pdf/2505.10727#page=26)|4|3|**新候选**：路径 P_n 的 k-liminal burning 精确式与 k≈n/log n 复杂性；k=2 已有 Ambrose 等论文，固定 k 大维超立方体已有公开 Lean 结果，不重复。[新部分证明](adjacent-math/liminal-burning/paper/PathsAndNearLinearCapacity.md)：固定 k 路径主项 n/(k+1)，k≈n/log n 的判定 coNP-hard，并有 O(log n) 次交替的多项式时间上界；全精确式及匹配复杂性仍开。|
 |数值线代／矩阵谱|[Simons Workshop，Problem 4.7](https://arxiv.org/pdf/2602.05394v3#page=36)|4|3|**新候选**：给定特征值的最坏最优列子集 Nyström 误差与体积抽样误差之比，k=n−1 已知等号；[新部分证明](adjacent-math/simons-matrix-questions/paper/VolumeSamplingTightnessBounds.md)：普适 y/x≤min(k+1,n−k)，单离群谱全 k 等号；四维双重双谱严格分离，最优普适常数未定。|
 |离散几何|[Kalmanovich–Nivasch，line-all-even sets §5](https://arxiv.org/pdf/2612.11566#page=8)|4|3|**新候选**：最小非共面 line-all-even 点集（现10–40）、平面三角形是否可由 all-even 集合 Hausdorff 逼近、最佳 spread 的球形逼近；R³ all-even 主问题难度更高。|
-|模型论／代数|[Nation–Paolini，free lattices III，Problem 1.2](https://arxiv.org/pdf/2511.13149#page=2)|5|2|自由格的有限生成一阶刚性仍开；优先检索后续并找可直接应用的有限生成结构分离判据。|
+|模型论／代数|[Nation–Paolini，free lattices III，Problem 1.2](https://arxiv.org/pdf/2511.13149#page=2)|5|2|**部分解决**：[有限呈示格的一阶刚性](problems/nation-paolini-free-lattice-rigidity/paper/FinitelyPresentedModels.md) 严格证明；所有可能反例必须有限生成但非有限呈示。已知 lower-bounded 情形不计新解；一般有限生成仍开。|
 |图论／平面图|[Connor 等的 scramble number 猜想；Rivera Laboy §5](https://arxiv.org/pdf/2609.03755v2#page=12)|4|2|任意简单平面图的 scramble number 是否 O(√n)，先处理高阶顶点与分隔切口。|
 |强迫/正则性|[MA(I) and a Failure of Separation on the third Level, Q3](https://arxiv.org/pdf/2507.01187#page=17)|4|2|从不可达基数出发同时保持所有投射集 Lebesgue 可测和分离失败。|
 |证明论|[Le Houérou–Patey–Yokoyama, Q1.1](https://arxiv.org/pdf/2404.18974#page=2)|5|1|Ramsey pairs 的保守性剩余 ∀Π^0_5 层，2026 年修订版已达 ∀Π^0_4；不重复已知证明。|
@@ -74,3 +74,4 @@
 
 - 2026-12-27 02:18 更新：Simons 6.3/6.5 及 liminal burning 两个子方向得到严格部分结论，尚未达到原问题全解；另新加入 Simons 4.7、自由格刚性两个候选。
 - 2026-12-27 02:26 更新：2026 三条件充分性问题得到五点三集合最小反例、任意非二分图泛化并复核，补充同文边路径显式改写；Simons 4.7 得到更强通用界及严格定量反例等部分成果，加入点集投影奇偶性新候选。
+- 2026-12-27 02:30 更新：Nation–Paolini 自由格刚性问题排除全部有限呈示反例，由有限闭合依赖集证明；原有限生成但非有限呈示情形仍未解，暂不计完成。
