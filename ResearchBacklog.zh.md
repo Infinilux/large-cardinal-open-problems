@@ -36,6 +36,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|自动机／计算理论|[Cho–Fazekas–Wiedenhöft §6](https://arxiv.org/pdf/2608.24246#page=12)|4|5|**完整解答**：[固定字母表 DFA 两个带宽界相等的精确分类](adjacent-math/deterministic-bandwidth/paper/MatchingBoundsClassification.md)，U=B iff U=最大不同后继数，存在无穷取等族但共同带宽不能无界。其他判定复杂性仍开。|
 |拓扑／连续分离|[Yang–Wu Problem9.2](https://arxiv.org/pdf/2608.13086v2#page=30)|4|5|**完整肯定**：[Q与无理数都是CT₃](adjacent-math/continuous-separation/paper/ZeroDimensionalCT3.md)，推广全部第二可数零维T₁空间及任意超度量空间；9.1 无内点稠密子类成立，一般仍开。|
 |抽象代数／代数几何|[Kaygorodov–Khudoyberdiyev–Yusupov 2612.38449](https://arxiv.org/abs/2612.38449)|5|5|**五项完整命题解决**：[Q3三类维数与非闭性、Q2 Nq、Conj9/10](adjacent-math/multiplicative-basis-algebras/paper/ExactDimensionsAndDegenerationObstructions.md)，精确Jacobian核为对角、一般及交换反交换维数；Nq(n)=n+1；两个退化猜想否定（9按其明示locus闭包，非单轨道退化）。Q7 [所有有限维代数统一严格 magma 嵌入](adjacent-math/multiplicative-basis-algebras/paper/UniversalStrictMagmaEmbedding.md) 全解；Q8 [零乘积直和消去](adjacent-math/multiplicative-basis-algebras/paper/ZeroSummandCancellation.md) 子类完整，其余一般情形未解。|
 |泛函分析／有序度量|[Çevik II Problem7.1](https://arxiv.org/pdf/2612.38010#page=18)|4|4|**7.1 带序单位 Archimedean 向量格完整分类**：[序下降到零 iff gauge-null；实 C(K) 特化 almost P-space](adjacent-math/vector-metric-contractions/paper/AlmostPCompactSpaces.md)，充分主理想gauge条件和普适反例；另完整分类序连续范数及σ-Dedekind完备 Banach 格（当且仅当有限维）、排除所有非序列序连续范数Banach格；一般pre-Riesz仍开，不计7.1整个原题。**7.2 给出完整明确组合**：[coupled/k-tupled最大型记忆收缩与标量化](adjacent-math/vector-metric-contractions/paper/CoupledMemoryContractions.md)，签名可比关系、第二型、双单调、非单调均统一；独立列清楚唯一性额外条件及统一ray标量化条件。|
@@ -246,3 +247,5 @@
 - 2026-12-27 06:03：Çevik II 7.2 完成明确的 coupled/k-tupled 最大型记忆定理和逐类型标量化；7.1 从 C(K) 推广至全部带序单位 Archimedean 向量格的充要分类（原全 pre-Riesz 问题仍开）。累计74项候选完整新解、6项完整补充、1条旧归档。外审及Lean待统一。
 
 - 2026-12-27 06:06：Yang–Wu PDF Problem9.2（HTML9.51）完整肯定，实数有理/无理子空间均CT₃，推广所有第二可数零维T₁与所有超度量空间。7.1另补σ-Dedekind完备Banach格分类。累计75项候选完整新解、6项完整补充、1条旧归档。
+
+- 2026-12-27 06:07：固定字母表 DFA 带宽上下界同时取等的问题完整解答，包括不可能无界和任意固定字母表的具体无穷族。累计76项候选完整新解、6项完整补充、1条旧归档，未外审。
