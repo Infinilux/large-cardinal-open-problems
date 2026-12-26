@@ -27,3 +27,16 @@ By Hashiguchi's [limitedness theorem for finite automata with distance functions
 Thus both self-constrained and fixed-source constrained crossover finite stabilization and exact least stage are decidable for regular languages, without claiming the analogous context-free finite convergence issue is settled.
 
 Status: a complete restricted-family theorem, using the published limitedness theorem. External review pending.
+
+
+## Context-free finite convergence is undecidable
+
+Use the same segment characterization, but reduce from context-free universality. Let K⊂Σ* be a CFL with ε∈K; this condition can be checked beforehand, and a failing input may be replaced by a fixed nonuniversal language satisfying it, e.g. {ε} over a nonempty alphabet. Add separator # and let
+    L=(K#)* Σ* (#K)*   over Γ=Σ∪{#}.
+This is effectively context free by the closure operations, and regular if K is regular. Its words are exactly the separator-block strings having at most one block outside K. Both Σ^n and the word #^n are in L for every n (the latter uses ε∈K), so every position in every length admits all of Γ in the coordinate-projection closure. Hence the eventual union of constrained-crossover stages is Γ*.
+
+If K is universal, L=Γ* and it is already closed. Otherwise choose nonempty w∉K and v_r=#w#w#…#w# with r copies of w. In any valid partition of v_r into t witness segments, at most t of the r occurrences of #w# are wholly contained in one segment: each would constitute a complete bad block in its original witness word, and that witness has at most one bad block. Every remaining occurrence must contain at least one partition boundary strictly between its first and last character. Distinct occurrences of #w# share at most a boundary separator character, so each such internal cut can account for at most one occurrence. There are only t−1 cuts. Hence
+    r≤t+(t−1),   τ(v_r)≥(r+1)/2.
+All these τ values are finite by the full coordinate-projection product, yet they are unbounded. Neither fixed-source nor parallel self-crossover reaches finite stabilization. This proves finite convergence iff K is universal in the constructed instance, so it is undecidable for CFL inputs and PSPACE-hard for NFA inputs. The regular decidability theorem remains applicable to the NFA case.
+
+More explicitly finite convergence is co-r.e.-hard for CFL inputs and lies in Σ⁰₂: boundedness says there exists a block bound k such that all words with finite τ qualify for τ≤k, where both predicates are decidable for a given word by finite search in the corresponding length layer and CFL membership tests. We do not assert Σ⁰₂-completeness.
