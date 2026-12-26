@@ -1,5 +1,7 @@
 # Sharp centralizer ratios under arbitrary permutation powers (Problem 5)
 
+**Earlier solution:** Zixuan He, [WRS-P003163-v1, 4 December 2026](https://worldresearchstate.com/research/papers/WRS-P003163/v/1/), already gives the same exact optimization formula for Problem 5. Our independent derivation is retained but not counted as a new answer.
+
 Source: Bouthat–Tripathi, [Number of orbits of k-subsets of permutations](https://arxiv.org/pdf/2508.07463#page=17), Problem 5. We give a sharp multiplicative bound for \(z_{\nu^m}\) in terms of \(z_\nu\), with exact optimization for every \(m,n\). This extends the special cases \(m=2,3\) discussed in the paper to all \(m\ge1\). The usual pointwise formula for power cycle counts is included, but the new step is the sharp reduction of the optimal ratio to permutations of order dividing \(m\).
 
 For a permutation of type \(\nu=1^{a_1}2^{a_2}\cdots\), its \(m\)-th power has \(b_r\) cycles of length \(r\), where
