@@ -61,3 +61,19 @@ This is not a counterexample to Notaro's Q4. The example is countable, and the f
 - 若格满足 join-semidistributive 条件，Q4 的结论在任意基数、任意有限 breadth 下直接成立；证明用每个下覆盖对应的最小 join 见证。
 - 若能在新的宽度二纤维里找到与旧层混合并运算兼容的 2-ladder，那么一次拼接就成功。
 - 但任意旧层固定后都能兼容拼接这一命题是假的：M3 钻石链乘二元链给出明确反例。因此下一步必须全局选择可兼容的旧层，不能简单重复宽度二构造。原始 Q3/Q4 仍未解决。
+
+## 4. The obstruction persists even for an old 2-ladder
+
+It is tempting to repair the failure in §3 by strengthening the old layer C from a 3-ladder to a 2-ladder. That alone does not suffice: the join image of a 2-ladder can have diamonds with three lower covers, even inside ambient breadth three.
+
+Construct a finite 2-ladder H with bottom 0, atoms a,b,c, elements m=a∨b and n=a∨c, and top 1=m∨n=b∨c. Its order is the transitive closure of these relations. In particular m∧n=a; joins and meets are well-defined, and no element has more than two lower covers. The map h:H→M_3 fixes the bottom, sends a,b,c to the three distinct atoms, and sends m,n,1 to the top. It is a surjective join homomorphism (check joins of atoms and joins of comparable or incomparable higher elements). It need not preserve meets.
+
+Let C be the countable ordinal sum of copies of H, identifying top/bottom between successive copies, and let D be the countable ordinal sum of the corresponding diamonds M_3. The blockwise maps induce a surjective join homomorphism f:C→D; preimages of finite principal ideals of D are finite. C is a lower finite 2-ladder and D is the breadth-two diamond chain of §3.
+
+Form the disjoint union P=C⊔D with their own orders, no d∈D below any c∈C, and with the mixed order c≤d precisely when f(c)≤d. This is a lower finite lattice. For a mixed join it has c∨d=f(c)∨_D d, while same-side joins are the original joins (for two c's, the least upper bound in C is also below every upper bound in D by join preservation). For a mixed meet, take the greatest element of the finite nonempty join-closed set {t∈C:t≤c and f(t)≤d}. For two D-elements, their D-meet is also above every common lower bound in C by the mixed order. Lower finiteness follows from finiteness of the f-preimages of initial ideals.
+
+Its breadth is at most three. A finite join involving D is determined within D by the original D-elements and the f-images of the original C-elements. Breadth two of D lets at most two such elements attain the join; if neither selected element was originally in D, include one original D-element as a third. A finite join only in C has breadth at most two. Breadth exactly three is witnessed by two distinct atoms of the first H-block in C and the bottom of D: the D-join is the first diamond top, and none of these three can be omitted.
+
+C is an ideal in P, and for the bottom x of D we have x∨C=D. If C' is any join-subsemilattice containing C and some d∈D, then every e∈D with e≥d belongs to C', since choose c∈C with f(c)=e and compute d∨c=e. Thus C' contains later whole diamond blocks of D. For a sufficiently late diamond top e∈D, the three D-atoms below e are genuine covers of e in P. There is also a fourth lower cover in C: the greatest element c_e of {c∈C:f(c)≤e}, which is the corresponding block top and satisfies f(c_e)=e. No D-element strictly below e can dominate c_e, by the mixed order, and no C-element larger than c_e can be below e. Hence c_e is also a lower cover of e, distinct from the three D-atoms. All four belong to C'.
+
+So even a 2-ladder old layer cannot in general be kept intact while adding a new layer and maintaining the 3-ladder bound. The examples remain countable and do not decide Q4, which does not require keeping the old layer intact.
