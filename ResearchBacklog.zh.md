@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|理论计算机科学|[Mráz–Otto 2023正式版 Q4](https://doi.org/10.1051/ita/2023009)|4|4|**完整候选肯定解**：[任意固定字母表nrDFAwtl成员判定O(n log n)对数成本RAM](adjacent-math/translucent-automata/paper/LinearWordRAMMembership.md)，分块掩码、表及并查集O(n)字操作；2022会议版Q3。|
 |欧氏几何|[Mabry–Nikonorov Conj.1](https://arxiv.org/html/2612.31904v1#S3.SS2)|4|5|**完整候选反例**：[Popoviciu面积极值猜想否定](adjacent-math/popoviciu-pentagons/paper/Conjecture1Counterexample.md)，k=10严格凸有理坐标，s/S>4/25>M(10)；正五边形亦反驳所有充分大k。真实最优C₂(k)仍开。|
 |图论／染色|[Benkaci–Bouchou–Ikhlef Eschouf Q5.1](https://doiserbia.nb.rs/img/doi/0354-5180/2025/0354-51802518437B.pdf#page=8)|4|5|**完整候选分类**：[支配染色数n−2精确局部禁形与至多52顶点有限模板](adjacent-math/dominated-coloring/paper/DefectTwoClassification.md)，利用距离2图匹配和真孪生扩张；原Thm3.2已知部分明确归属。|
 |构造数学／测度论|[Isaev §1.1、Corollary2.33 后](https://arxiv.org/html/2612.34465v1)|5|3|**一般构造性问题完整否定候选**：[完整正则积分空间无法由布尔测度环重建的sheaf反模型](problems/choice-free-integration/paper/SheafCountermodel.md)，任意Cauchy filter完整性、Dedekind real、经验测度原子碰撞、局部非满射逐项证明；并非经典ZFC反例，Haar特例仍开。|
@@ -335,3 +336,5 @@
 - 2026-12-27 07:15：Benkaci等2025 Q5.1 支配染色数n−2全分类，局部充要判据及52顶点真孪生模板构造（4a3fc6e），已知α₀=3部分明确引原文定理。累计109项候选完整新解、13项完整补充、1条旧归档。
 
 - 2026-12-27 07:16：Mabry–Nikonorov 2612.31904 Conj.1 完整否定（044c65a），k=10有理凸五边形精确面积比违背猜想，亦证所有充分大k可失败。累计110项候选完整新解、13项完整补充、1条旧归档。
+
+- 2026-12-27 07:17：Mráz–Otto 2023正式版Q4（2022会议版Q3）完整肯定：固定非返回透明字母自动机成员判定 O(n)字RAM操作、O(n log n)原对数成本，22b0883。2025输入驱动PDA三闭包问2026正式版全文未核，不误计。累计111项候选完整新解、13项完整补充、1条旧归档。
