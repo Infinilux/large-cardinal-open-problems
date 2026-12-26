@@ -1,6 +1,6 @@
 # Mellin transforms of the symmetric q-extended beta and gamma functions
 
-Source: S. Ahmad Ali, [A symmetric q-extended beta function and its gamma companion](https://arxiv.org/html/2612.28506v1#S5), Section 5, the open direction of transforms in the extension parameter. We give exact Mellin transforms of the gamma companion, the auxiliary two-parameter beta integral, and the symmetric one-parameter beta integral.
+Source: S. Ahmad Ali, [A symmetric q-extended beta function and its gamma companion](https://arxiv.org/html/2612.28506v2#S5), Section 5, the open direction of transforms in the extension parameter. We give exact Mellin transforms of the gamma companion, the auxiliary two-parameter beta integral, and the symmetric one-parameter beta integral.
 
 Fix 0<q<1, c_q=(1−q)/log(1/q), and use the source's ordinary q-Gamma Γ_q and its weight w_{x,y}. Write K(u)=1/(-u;q)_∞, so e_q(-w)=K((1−q)w). Let Γ without subscript be the ordinary gamma.
 
