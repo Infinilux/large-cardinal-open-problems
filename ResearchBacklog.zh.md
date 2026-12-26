@@ -36,6 +36,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|图论／排列统计|[Yaqubi–Mirzavaziri Q8.5](https://arxiv.org/pdf/2612.39302#page=12)|4|5|**第二个明确问句完整肯定**：[最小方差给色数更尖锐整数下界](adjacent-math/graph-supported-excedances/paper/ChromaticNumberSharperVarianceBound.md)，K₄严格从原只能≥3提升到正确≥4。Q8.3已有Hexagon先案，不计；Q8.4与一般最优顺序继续研究。|
 |组合／数论游戏|[Schürenberg–Freudenberg §6第4问](https://arxiv.org/pdf/2612.34504#page=18)|4|5|**完整解答**：[任意初态可达最小极差精确公式](adjacent-math/doubling-rule-balancing/paper/MinimumReachableSpread.md)，k≥3只可能0,g,2g，规范化奇偶判据及可逆混合奇偶和单奇构造；k=2有限模轨道；30353个辅助有限分支检验一致。|
 |代数拓扑／Spin覆盖|[Jauhari Q6.3](https://arxiv.org/pdf/2503.04532v2#page=22)|5|5|**完整分类**：[非定向曲面对称积的orientable double cover恰g=2且n偶时spin](adjacent-math/symmetric-product-spin/paper/SpinCoverClassification.md)，Wu/Gysin及群上障碍；强化最小有限spin覆盖次数，标注2026已有Stiefel–Whitney公式，未见直接覆盖结论。同文[普通mod2零因子杯长精确式及高阶顶长度充要判据](adjacent-math/symmetric-product-spin/paper/SequentialTopologicalComplexityBounds.md)，大量参数TC精确，一般TC仍未全结。|
 |同调代数／图论|[Hanlon–Moon–Park Conj6.3](https://arxiv.org/pdf/2612.37901#page=15)|5|5|**完整肯定**：[所有环图的2-step Lie同调granularity](adjacent-math/granular-graph-lie-homology/paper/CyclesAreGranular.md)，相邻异约束链复形消元缩环、统一约束独立复形，任意环长度非枚举。[Problem6.1 全部树/森林精确分类](adjacent-math/granular-graph-lie-homology/paper/GranularTreesClassification.md)：蜘蛛树或恰两个分支点且距离2，链压缩阻碍与Boolean sl₂两层谱序列；[任意环总Betti闭式](adjacent-math/granular-graph-lie-homology/paper/CycleTotalBettiFormula.md) 作完整补充。任意图6.2仍开。|
@@ -303,3 +304,5 @@
 - 2026-12-27 06:51：Hanlon–Moon–Park 6.1 全部树及森林分类完整证明；环总Betti数精确闭式作完整补充。Jauhari TC若干参数及mod2 zcl部分入表。累计102项候选完整新解、9项完整补充、1条旧归档。
 
 - 2026-12-27 06:53：Schürenberg–Freudenberg §6 第4问最小极差任意k及初态全解，混合奇偶可逆轨道与piggy bank变式。累计103项候选完整新解、9项完整补充、1条旧归档。
+
+- 2026-12-27 06:54：Yaqubi–Mirzavaziri Q8.5色数更尖锐方差下界完整，K₄严格改进。累计104项候选完整新解、9项完整补充、1条旧归档。
