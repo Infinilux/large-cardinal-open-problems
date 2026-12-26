@@ -117,3 +117,21 @@ A lower finite join-semilattice of breadth at most two admits a cofinal 2-ladder
 Apply this with h(A) (including h of the old bottom). Then T can be taken to contain h(A), so C' contains the prescribed A. The local thinning proposition therefore extends the old 3-ladder cofinally upward in a new ideal while preserving any preassigned **countable** subset.
 
 This is genuine progress beyond the fixed-layer counterexamples: one may discard old points yet protect arbitrary countably many anchors. It does not yield a transfinite construction through omega_2, where at an uncountable stage one may need to preserve aleph_1 many committed points and mixed-join compatibility across all layers. The unresolved global fusion is precisely the new obstacle.
+
+## 8. A global structural restriction at the target size
+
+An independent application of Notaro's Theorem 2.2 gives a useful global description. Suppose P is a lower finite lattice of breadth three and size aleph_2, and fix any ideal I⊆P of size aleph_1.
+
+**Claim.** P/I is a chain of size aleph_2, and every principal initial segment of that chain has size at most aleph_1. For each class [x], the join-subsemilattice x∨I is cofinal in the class and has breadth exactly two.
+
+For every x, the map i↦x∨i gives |x∨I|≤aleph_1; the converse inequality holds because I is contained in the union of the finite principal ideals below its image. Thus |x∨I|=aleph_1. It cannot be a chain since a lower finite chain is at most countable. For x∉I Lemma 2.3 gives breadth(x∨I)≤2. If x∈I, x∨I is still of size aleph_1 and breadth at most two: a proper ideal I of a breadth-three semilattice cannot have breadth three and size restrictions alone do not rule that out, so we only assert the exact breadth-two conclusion for the nonzero quotient classes x∉I. The zero quotient class may contain wider configurations.
+
+For any class [x], Theorem 2.2 supplies a representative y with breadth(y∨I)≤3−breadth_(P/I)([x]). Since y∨I is uncountable lower finite, its breadth is at least two. Therefore every local breadth in P/I is at most one, forcing P/I to be a chain. Moreover, every class has at most aleph_1 representatives since, by the quotient definition, any u equivalent to x satisfies u≤x∨i for some i∈I. This also bounds the number of classes below [x]: if [u]≤[x], then u∨x is equivalent to x, so u≤x∨i for some i∈I. Since |P|=aleph_2, the quotient chain must have size aleph_2. Its principal initial segments having size at most aleph_1 implies that its cofinality is aleph_2: otherwise the union of at most aleph_1 such segments would cover the chain, impossible. It therefore has a strictly increasing cofinal sequence of length omega_2. Finally, if u is equivalent to x then u≤x∨i for some i∈I and x∨i remains in [x]; this proves fiber cofinality (including the zero class).
+
+For selected representatives x_alpha of such quotient classes, alpha<beta implies x_alpha∨x_beta is equivalent to x_beta. Hence there exists i_(alpha,beta)∈I such that x_alpha≤x_beta∨i_(alpha,beta). Consequently
+    x_alpha∨j ≤ x_beta∨j
+for all j∈I with j≥i_(alpha,beta).
+
+This reduces the global geometry to an omega_2-long chain of cofinal breadth-two fibers over one common aleph_1 ideal, with pairwise eventual comparison. It does not furnish a join-compatible system of thinned fibers: the threshold i_(alpha,beta) depends on the pair, and the local countable-anchor argument in §7 does not make all the thresholds compatible simultaneously. The main question remains open.
+
+**Audit note:** the exact breadth-two statement applies to nonzero classes only; the argument for the quotient uses the lower bound of two for all classes and requires no upper bound on the breadth of the zero-class fiber.
