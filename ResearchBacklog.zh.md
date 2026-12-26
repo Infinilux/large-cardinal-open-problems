@@ -5,11 +5,10 @@
 
 ## 进行中与待攻榜
 
-已从榜单移出完全完成或暂缓的题目，避免重复。外平面图 Q5.1、Q5.2 已完成，优先处理同论文其他可较快推进的小题和 Bohr 拓扑。较易攻题排在后续深层大基数题之前。每次开始新问题再检查最新文献。
+已从榜单移出完全完成或暂缓的题目，避免重复。外平面图两题和普通弱分裂扩张已经完成，Bohr 拓扑一般问题暂缓；下一步按顺序尝试 I1 完美集和伊卡洛斯基数问题。较易攻题排在后续深层大基数题之前。每次开始新问题再检查最新文献。
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
-|拓扑代数|[Ferrer 等，Bohr 拓扑 Q5.24（正式版 Q2）](https://arxiv.org/pdf/2606.08069#page=27)|3|3|Bohr 拓扑下直和扩张的弱分裂判据，原文已有非分裂例。不能直接沿用余积连续性。|
 |I1|[Dimonte–Iannella–Lücke，I1 Q5.2](https://arxiv.org/pdf/2311.00376#page=20)|5|2|I0 可推出目标，I2 不能普遍推出；先处理 Σ1 参数的首问，不提前声称整个多层问题。|
 |伊卡洛斯|[Dimonte, I0 and rank-into-rank axioms, Q10.8](https://arxiv.org/pdf/1707.02613#page=63)|5|2|在单参数 L(X,V_(lambda+1)) 中分离 weakly proper 和 proper；不能把已知 L(N) 构造当答案。|
 |I0 内模型|[同文 Q11.3](https://arxiv.org/pdf/1707.02613#page=65)|5|2|判断 V 是否一定不同于 L(V_(lambda+1))[U_j]；避免隐含使用 V=HOD 或选择公理在内模型成立。|
@@ -22,6 +21,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|拓扑代数|[Ferrer 等，Bohr 拓扑 Q5.24（正式版 Q2）](https://arxiv.org/pdf/2606.08069#page=27)|3|3|**暂缓，一般未解决**：[逐坐标截面完整判据](adjacent-math/weak-split-extensions/paper/BohrCoordinatewiseCriterion.md)；[商群统一有界指数时完整 iff](adjacent-math/weak-split-extensions/paper/BohrBoundedExponentCriterion.md)，任意截面也适用。原题包含 2002 ACCS 老问题。|
 |图论／chip-firing|[Rivera Laboy，外平面图 gonality Q5.2](https://arxiv.org/pdf/2609.03755v2#page=13)|4|3|**反例证明完成、独立核查通过**：连通简单外平面图族 gonality = Ω(n/log²n)（更简单交替环族 Ω(n^(2/3))），否定 O(√n)。[完整证明](adjacent-math/outerplanar-screewidth/paper/GonalityCycleChains.md)；未外审，Lean 待统一。|
 |拓扑代数|[Weak-split extensions of topological Abelian groups, Q5.22（正式版 Q1）](https://arxiv.org/pdf/2606.08069#page=26)|3|3|**纸面证明完成、独立核查通过**：任意指标集的弱分裂扩张在拓扑 Abel 群余积中仍弱分裂。[证明](adjacent-math/weak-split-extensions/paper/CoproductSections.md)；另 Q5.24/Bohr 版不由此推出。|
 |广义描述集合论|[Dimonte–Iannella–Lücke, Q5.1](https://arxiv.org/pdf/2311.00376#page=20)|4|3|**暂缓，条件性证明**：[固定参数序列的间隙迭代](problems/dimonte-iannella-luecke-perfect-sets/paper/GapIterationCriterion.md) 已证；尚缺从 |X|>λ 抽取满足迭代分离条件的同一个 x，原题与强参数版本未解决。|
@@ -47,3 +47,5 @@
 - 2026-12-27 01:40 更新：I2 Q5.1 的条件性间隙迭代证毕，一般问题暂缓；弱分裂扩张 Q5.22/正式版 Q1 证明完成且独立复核通过，外平面图 screewidth 也完成独立复核。
 
 - 2026-12-27 01:44 更新：Rivera Laboy 图论 Q5.2 否定，给出接近线性的 Ω(n/log²n) 连通简单外平面图族；与 Q5.1 的平方根 screewidth 上界构成分离，独立数学复核通过。
+
+- 2026-12-27 01:48 更新：Bohr Q5.24 的逐坐标与统一有界指数商群子类均有完整判据；一般情况涉及长期 ACCS 问题，暂缓不计完全解决。
