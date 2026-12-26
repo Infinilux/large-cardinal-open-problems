@@ -37,7 +37,7 @@
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
 |抽象代数／代数几何|[Kaygorodov–Khudoyberdiyev–Yusupov 2612.38449](https://arxiv.org/abs/2612.38449)|5|5|**五项完整命题解决**：[Q3三类维数与非闭性、Q2 Nq、Conj9/10](adjacent-math/multiplicative-basis-algebras/paper/ExactDimensionsAndDegenerationObstructions.md)，精确Jacobian核为对角、一般及交换反交换维数；Nq(n)=n+1；两个退化猜想否定（9按其明示locus闭包，非单轨道退化）。Q7 [所有有限维代数统一严格 magma 嵌入](adjacent-math/multiplicative-basis-algebras/paper/UniversalStrictMagmaEmbedding.md) 全解；Q8 [零乘积直和消去](adjacent-math/multiplicative-basis-algebras/paper/ZeroSummandCancellation.md) 子类完整，其余一般情形未解。|
-|泛函分析／有序度量|[Çevik II Problem7.1](https://arxiv.org/pdf/2612.38010#page=18)|4|4|**全部实C(K)精确分类**：[almost P-space iff vector Matkowski](adjacent-math/vector-metric-contractions/paper/AlmostPCompactSpaces.md)，充分主理想gauge条件和普适反例；一般pre-Riesz仍开，不计整个原题。|
+|泛函分析／有序度量|[Çevik II Problem7.1](https://arxiv.org/pdf/2612.38010#page=18)|4|4|**7.1 带序单位 Archimedean 向量格完整分类**：[序下降到零 iff gauge-null；实 C(K) 特化 almost P-space](adjacent-math/vector-metric-contractions/paper/AlmostPCompactSpaces.md)，充分主理想gauge条件和普适反例；一般pre-Riesz仍开，不计7.1整个原题。**7.2 给出完整明确组合**：[coupled/k-tupled最大型记忆收缩与标量化](adjacent-math/vector-metric-contractions/paper/CoupledMemoryContractions.md)，签名可比关系、第二型、双单调、非单调均统一；独立列清楚唯一性额外条件及统一ray标量化条件。|
 |组合／多项式实根性|[Real-Rootedness via Pendant Extensions §7](https://arxiv.org/pdf/2612.40931#page=17)|4|5|**首问完整解答**：[任意非均匀 pendant-edge 多变量恒等式](adjacent-math/pendant-hypergraph-independence/paper/NonuniformPendantTransform.md)，每点独立列表、任意边大小及选择性附加；共同异尺寸列表普适保实根 iff b≤2，非均匀每点一个也有三次反例。进一步固定基图普适判据：b=1 iff clique graph 是团并，b=2 iff无边，b≥3只空图；一般单峰分类仍开。|
 |模型论／可计算性|[Alvir–Csima–Harrison-Trainor 2025 §4](https://arxiv.org/html/2504.09626v2#S4)|5|5|**完整证明**：[普通 Π₂ Scott sentence 指数集 Π⁰₄-m 完备](problems/optimal-scott-sentences/paper/Pi2ScottIndexCompleteness.md)，COF bouquet 构造；最大度5简单无向图亦成立。不混同 computable Scott句子或有参数rank。|
 |代数几何／群论|[Favacchio Q3.8](https://arxiv.org/pdf/2512.19811#page=11)|4|5|**完整有效参数化**：[固定根阶的有限表＋正特征分类](adjacent-math/pgl2-skew-line-groups/paper/DiagonalRootOfUnityClassification.md)：非对角解两根决定坐标、有限兼容图，特征0为共轭反射及方向角判据，最优基数奇N≤N、偶N≤N+1；Q3.16/3.17 已有解不重复。3.18 [有限Abelian子类](adjacent-math/pgl2-skew-line-groups/paper/FiniteAbelianRealization.md) 已分类，非Abelian一般题仍开。|
@@ -241,3 +241,5 @@
 - 2026-12-27 05:59：多重乘法基 Q3、Q2 Nq 子问、Conj9（集合闭包命题）、Conj10 四项解答完成。Q8零直和、Çevik C(K)、Favacchio有限Abelian、Nguyen–Doan Q1 均保存严格部分。累计72项候选完整新解、6项完整补充、1条旧归档（先案已排除）。新增检索 aiXiv / Transoperability；未声明全球首解。
 
 - 2026-12-27 06:00：乘法基 Q7 完整肯定，任意域的 n 维代数均嵌入同一个至多 n(n³+1)+1 元的严格 magma 代数。累计73项候选完整新解、6项完整补充、1条旧归档；未外审，查新后暂列。
+
+- 2026-12-27 06:03：Çevik II 7.2 完成明确的 coupled/k-tupled 最大型记忆定理和逐类型标量化；7.1 从 C(K) 推广至全部带序单位 Archimedean 向量格的充要分类（原全 pre-Riesz 问题仍开）。累计74项候选完整新解、6项完整补充、1条旧归档。外审及Lean待统一。
