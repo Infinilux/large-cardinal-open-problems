@@ -11,7 +11,6 @@
 |---|---|---:|---:|---|
 |动力系统／模糊集合|[Alvarez–López-Martínez, Problem 6.1(a–c)](https://arxiv.org/pdf/2510.20240#page=33)|4|3|**(a) 完整肯定、独立核查通过**：[任意度量空间强敏感性传递](adjacent-math/fuzzy-dynamics/paper/EndographStrongSensitivity.md)。 (b) **完整反例、独立核查通过**：[符号分层反例](adjacent-math/fuzzy-dynamics/paper/EndographSensitivityCounterexample.md)，紧集系统敏感而 endograph 模糊系统不敏感；原问题允许不完备空间。(c) **部分解决**：[完备度量空间及 Baire 紧集积空间肯定](adjacent-math/fuzzy-dynamics/paper/ProximalBaireReduction.md)；任意非 Baire 度量空间仍需处理。|
 |图论／列表染色|[List rainbow connection number of graphs, Problems 15, 28](https://arxiv.org/pdf/2503.08964#page=11)|4|3|**部分进展**：[n=10 精确等于4，n=14,23,32,…上界降低1](adjacent-math/list-rainbow-connection/paper/WheelBounds.md)，是引用已有深刻列表染色定理的直接推论，不计完整解。一般轮图及普通彩虹连通数与列表版本是否相等仍开。2026 正式版仍列为开放。|
-|数理逻辑／可计算性|[Tianyuan Workshop，Nies Problem 2.3](https://arxiv.org/pdf/2608.26628v2#page=4)|5|2|**新候选**：是否存在有效闭类，其递归成员构成无限的、在递归无限集合中极大的几乎不交族。独立攻关；均匀可计算枚举的族不能直接满足。|
 |描述集合论／代数|[Tianyuan Workshop，He Problem 5.2](https://arxiv.org/pdf/2608.26628v2#page=8)|5|2|**部分解决**：[任意具有 Borel 兼容域序的 Borel 域均有 Borel 代数闭包](problems/tianyuan-borel-fields/paper/OrderedBorelFields.md)，用有限截面判据、实闭包根编码及量词消去；无序域及特征 p 仍需处理。|
 |数值线代／逼近论|[Simons Workshop，Problem 6.3、6.5](https://arxiv.org/pdf/2602.05394v3#page=46)|4|3|**新候选**：矩阵乘法预算下符号函数逼近的误差渐近；比较三次多项式复合与一般乘法程序。6.4 已独立解决；[6.3/6.5 固定谱隙下严格渐近分离](adjacent-math/simons-matrix-questions/paper/CompositionSeparation.md)，三次复合所需 T 至少 (log₂5)m/4−O(1)、至多 m+O(1)，精确最优系数与 δ 依赖未确定。|
 |图论／组合博弈|[Bonato 等，liminal burning，§6](https://arxiv.org/pdf/2505.10727#page=26)|4|3|**新候选**：路径 P_n 的 k-liminal burning 精确式与 k≈n/log n 复杂性；k=2 已有 Ambrose 等论文，固定 k 大维超立方体已有公开 Lean 结果，不重复。[新部分证明](adjacent-math/liminal-burning/paper/PathsAndNearLinearCapacity.md)：固定 k 路径主项 n/(k+1)，k≈n/log n 的判定 coNP-hard，并有 O(log n) 次交替的多项式时间上界；全精确式及匹配复杂性仍开。|
@@ -27,6 +26,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|数理逻辑／可计算性|[Tianyuan Workshop，Nies Problem 2.3](https://arxiv.org/pdf/2608.26628v2#page=4)|5|4|**完整肯定、独立核查通过**：[有效闭 MAD 构造](problems/tianyuan-recursive-mad/paper/EffectivelyClosedMAD.md)。利用非递归树的等待块编解码 Π₂ 真值、有限历史唯一证书及列横截，可构造有效闭类，其可计算成员恰为在递归无限集合中极大的无限几乎不交族，且所有闭类成员都无限。|
 |离散几何／数论|[Roldán, Sophie Taeuber-Arp Problem, Q10.3](https://arxiv.org/pdf/2612.12915#page=35)|4|5|**完整肯定、独立数学核查通过**：[三菱形条带构造](adjacent-math/taeuber-arp/paper/SublinearDefect.md) 得 S△(n)≤428n^(5/6)=o(n)，解决六边形分割最小缺口亚线性问题；引用方形已有思路并自包含给出子集和及全局非全等论证。同文形状计数缺口得到[统一 c(k)=Ω(k/log k)，liminf c(k)log k/k≥1/24](adjacent-math/taeuber-arp/paper/ConvexPolyiamondShapeCount.md)，为未单独编号的完整补充。Q10.1/Q10.2 仍开。|
 |ZF／弱选择公理|[Hu，实树最小子覆盖](https://arxiv.org/pdf/2612.11815#page=43)|4|3|**全部有限阶推广完成，独立核查通过**：D>2r 无局部有限限制时全开 AC≤m−1，全闭或混合 AC≤m；一般任意凸集合亦得到 AC≤m。通过有向入边排序分解有限森林。[完整证明](adjacent-math/real-tree-weak-choice/paper/AllFiniteOrders.md)，属于原论文 m≤4 分类的自然推广，而非单独编号原题。|
 |泛函分析／Banach 空间|[Mishra 等，Question 3.36](https://arxiv.org/pdf/2607.10353v2#page=23)|4|5|**完整肯定且最优，独立核查通过**：任意 n 维实赋范空间都有等距 1-补超平面嵌入，ambient BCN=n+2；ℓ∞^n BCN=2n，增加 n−2 达到最佳；最小反例 4 维含 3 维，5 对 6 个球。[证明](adjacent-math/ball-covering-banach/paper/SharpSubspaceIncrease.md)。|
@@ -98,3 +98,5 @@
 - 2026-12-27 02:54 更新：Roldán Q10.3 完整肯定，从方形条带法出发构造三个宽度区间不同的菱形分割，证明 S△(n)=O(n^(5/6))；另解决凸 polyiamond 数量的增长下界缺口（不混计正式编号数）。原 Q10.1/Q10.2 仍开。
 
 - 2026-12-27 02:58：增加 Tianyuan 逻辑工作会议两题。固定域基底蕴含 AC（Q6.1）已有 [2026 年完整 ZF 证明](https://arxiv.org/abs/2612.11596)，不重复；选择性 Mathias forcing 的泛型等价已有 [2026 年 hyperfiniteness 结果](https://arxiv.org/abs/2612.07318)，需区分序列坐标相等与集合的有限差，暂不列为新攻题。模糊动力 6.1(c) 非 Baire 一般情况经独立攻关暂缓。
+
+- 2026-12-27 03:01 更新：Tianyuan Workshop Nies Problem 2.3 完整肯定，等待块及非递归树编码法；独立复核 Π₁ 性、极大性与几乎不交性通过，尚待外审与统一 Lean 形式化。
