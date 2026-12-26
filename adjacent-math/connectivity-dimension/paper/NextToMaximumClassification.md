@@ -1,6 +1,6 @@
 # Structural classification of graphs with connectivity dimension n−2
 
-**Literature audit pending:** the same earlier WRS-P010970 report listed [20 December 2026](https://worldresearchstate.com/research/browse/2026-12/21/) may cover this classification. The individual report was initially inaccessible, so provisionally exclude this question from new-result counts pending scope comparison. Below is an independent proof.
+**Literature audit (confirmed):** Zixuan He, [WRS-P010970-v1, 20 December 2026](https://worldresearchstate.com/research/papers/WRS-P010970/v/1/), already gives the two-template classification for cdim=n−2. Below is an independent proof, not counted as a new solution.
 
 Source: Gottwald–Hofmann, [The connectivity dimension of a graph](https://arxiv.org/abs/2508.09336), Open Problem 1, second subquestion. This answers the n−2 part; the dimension-two part is separate.
 
