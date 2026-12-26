@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|构造数学／测度论|[Isaev §1.1、Corollary2.33 后](https://arxiv.org/html/2612.34465v1)|5|3|**一般构造性问题完整否定候选**：[完整正则积分空间无法由布尔测度环重建的sheaf反模型](problems/choice-free-integration/paper/SheafCountermodel.md)，任意Cauchy filter完整性、Dedekind real、经验测度原子碰撞、局部非满射逐项证明；并非经典ZFC反例，Haar特例仍开。|
 |可计算性／模型论|[Chen–Gonzalez–Harrison-Trainor Q1.4](https://arxiv.org/html/2505.00893v2#S1)|5|4|**完整候选解**：[每个非零可计算序数的固定back-and-forth截面最优lightface阶](problems/back-and-forth-types/paper/OptimalLightfaceRank.md)，两方向同一个可计算M达到Π⁰_{2α}且非Σ⁰_{2α}；后继统一有效数字归约，极限由已有boldface-hard例的可计算表示。附Conj3.3(1)(4)，其他精确低阶存在问未计。|
 |分形几何|[Banaji–Kolossváry Q2.8](https://arxiv.org/html/2111.05625v2#S2.SS3)|4|4|**完整候选肯定解**：[两种不兼容网格的全实数 L^q 谱相等](adjacent-math/bedford-mcmullen/paper/EqualLqIncompatibleGrids.md)，显式参数 (16,256),(64,2^24)，球packing与近似方块质量双向比较包括负q。原文其他问题仍在研究。|
 |模型论／群论|[Fazyl–Markhabatov Q6.1](https://arxiv.org/abs/2612.41135)|5|2|**部分解决**：[Heisenberg 域族完全刻画与共同理论的真算术复杂度](problems/pseudo-nilpotent-groups/paper/HeisenbergFieldClassification.md)，域必须伪有限；中心及阿贝尔商初等理论不足、共同理论不可递归公理化；中心商有限的全部二步幂零群亦精确归约为中心的阿贝尔分类。一般全类仍开。|
@@ -322,3 +323,5 @@
 - 2026-12-27 07:04：Chen–Gonzalez–Harrison-Trainor Q1.4 完整候选解，两方向所有非零可计算序数最优lightface阶，已上传a91271e。Conj3.3(1)(4)同一结果覆盖但不重复计数。Bedford–McMullen Q2.17 已由 Huang–Zhang 反例解决（Rao–Xu–Zhang 2025 正式版明确引述），排除。累计106项候选完整新解、11项完整补充、1条旧归档。
 
 - 2026-12-27 07:07：granular graphs强必要条件：任何含K₂,₃子图者均非granular（不必诱导），并完全分类全部完全多部图（306500f），作完整补充。累计106项候选完整新解、12项完整补充、1条旧归档。
+
+- 2026-12-27 07:08：Isaev 2612.34465 §1.1 一般构造性无选择重建问题否定：在 Sh(P([0,1])) 中的完整正则积分空间，Boolean简单函数闭包不能逼近非恒定截面；全Cauchy filter完整性已证（43bf38d）。不是经典ZFC反例，Haar特例仍开。累计107项候选完整新解、12项完整补充、1条旧归档。
