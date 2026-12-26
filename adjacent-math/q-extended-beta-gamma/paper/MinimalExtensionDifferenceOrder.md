@@ -1,6 +1,6 @@
 # Minimal order of the extension-parameter q-difference equation
 
-Source: S. Ahmad Ali, [A symmetric q-extended beta function and its gamma companion](https://arxiv.org/html/2612.28506v1#S5), the question of minimal order of (3.22) in the extension parameter. For fixed 0<q<1 and real x,y, consider f(p)=B_q(x,y;p) on p>0. Here an annihilating operator of order r is a nonzero sum Σ_{j=0}^r c_j(p)f(q^jp), with real rational coefficients c_j(p), identically zero (clear denominators for polynomial coefficients). We determine its least order.
+Source: S. Ahmad Ali, [A symmetric q-extended beta function and its gamma companion](https://arxiv.org/html/2612.28506v2#S5), the question of minimal order of (3.22) in the extension parameter. For fixed 0<q<1 and real x,y, consider f(p)=B_q(x,y;p) on p>0. Here an annihilating operator of order r is a nonzero sum Σ_{j=0}^r c_j(p)f(q^jp), with real rational coefficients c_j(p), identically zero (clear denominators for polynomial coefficients). We determine its least order.
 
 **Theorem.** For x,y>0 the order is two exactly when x−y∈Z, and three otherwise. More generally for all real x,y:
 * If x,y are both nonintegral and x+y is a nonpositive integer, the order is one for x−y∈Z and two otherwise.
