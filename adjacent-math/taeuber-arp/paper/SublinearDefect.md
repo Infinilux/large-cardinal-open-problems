@@ -1,5 +1,7 @@
 # Sublinear defect in the triangular-lattice hexagon
 
+**Earlier solution found in source-index audit:** Zixuan He, [WRS-P007615-v1, 12 December 2026](https://worldresearchstate.com/research/papers/WRS-P007615/v/1/), addresses the same Q10.3 with an O(n^{5/6}) bound. Accordingly we retain the independent proof below but exclude the original question from new-result counts.
+
 **Affirmative answer to Question 10.3** of É. Roldán, [*The Sophie Taeuber-Arp Problem: Partitioning Hexagons into Non-Congruent Convex Polyiamonds*](https://arxiv.org/pdf/2612.12915#page=35).
 
 Let \(S_\triangle(n)\) denote the minimum difference between the largest and smallest areas in a partition of the regular triangular-lattice hexagon of side \(n\) into at least two pairwise noncongruent geometrically convex polyiamonds; area is measured in unit triangles.
