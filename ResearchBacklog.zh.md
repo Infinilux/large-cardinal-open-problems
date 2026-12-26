@@ -9,6 +9,10 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|非线性分析／拓扑度|[Nguyen–Doan Q4/Q6(a)](https://arxiv.org/pdf/2612.41146v1#page=47)|4|4|**两个明确子问完整候选解**：[多面体异常锥有限Taylor决定及condensing延拓](adjacent-math/boundary-degree/paper/FiniteJetAndCondensing.md)，实际保留原两定理全部条件；一般凸体有限阶反例。|
+|图论|[Gravier–Petiteau–Sivignon §6](https://arxiv.org/pdf/2603.09475#page=37)|4|4|**完整候选解**：[窄环面 C₃□C_q 奇偶无环定向全分类](adjacent-math/parity-orientations/paper/SmallTori.md)，有限小基例+无穷插两列归纳。|
+|计算复杂度／自动机|[Hospodár–Olejár–Šebej 2026](https://doi.org/10.1016/j.tcs.2026.116049)|4|4|**完整证明补充；原正式表格访问受限暂不计主数**：[SYDEF NFA PSPACE/DFA NL，PSEP DFA/NFA PSPACE完整](adjacent-math/subregular-membership/paper/SymmetricDefiniteAndPowerSeparating.md)，二元归约、已有prime-cycle构造注明。|
+|动力系统|[Zabarianska–Proskurnikov §V 周期行为](https://doi.org/10.1109/LCSYS.2024.3479275)|3|4|**完整补充**：[固定有界O、固定两固执锚点、仅改第三人的初值实现所有最小周期](adjacent-math/set-based-opinion/paper/AllPeriodsWithTwoStubbornAgents.md)，Thue–Morse无立方结构。|
 |描述集合论／强迫|[Calderoni–Sinapova Q5.13](https://arxiv.org/html/2503.14811v4#S5)|5|4|**完整候选否定解**：[Mathias 强迫反例](problems/generic-equivalence-uniformization/paper/MathiasCounterexample.md)，Weltsch 已知超有限性 + Ramsey 齐性排除 Borel 不变 Cohen 泛型输出；Q5.11仅此强迫，未全解。|
 |代数／因子分解|[Tringali Q5.3](https://arxiv.org/pdf/2602.15754v3#page=16)|3|5|**明确第一子问完整候选解**：[普通长度并集必为区间](adjacent-math/power-monoid-arithmetic/paper/OrdinaryUnionsOfLengths.md)，已有定理与有限单生成结构综合；极小长度并集仍开。|
 |图论|[Caro–Petruševski–Škrekovski P6.1](https://arxiv.org/pdf/2203.01088#page=17)|4|4|**完整候选解**：[4色 d≥3,g≥6；5色 d≥3 恰好](adjacent-math/proper-conflict-free-coloring/paper/BranchDistanceAndGirth.md)，存在性构造和反例双向；分支距离三。|
@@ -364,3 +368,5 @@
 - 2026-12-27 07:35：对现有候选逐论文/问题/明确子问重新加总（[逐题计数台账](research-audits/2026-12-27-count-ledger.md)），106历史累加调整为105可一一对应的独立明文问句计数，再将Marcilon最佳指数（论文提出改进方向而非正式单列精确指数问）移作补充，严格计数104项。LinkStones §6 block/cactus完整子族补充3664b7a，累计18项完整补充（另1条旧归档）。备注：候选不是经同行评审或可保证全球首创的成果。独立审计已覆盖主要源论文和早期未完成项目，留存全部来源、明确子问、已知与部分状态。
 
 - 2026-12-27 07:43：Tringali Q5.3 普通并集独立子问、Calderoni–Sinapova Q5.13 完整负解、Caro 等 P6.1 完整锐条件、Zabarianska–Proskurnikov §V 多项式终止时间猜想反例均已上传，逐题加4；累计108项候选完整纸面答案、18项完整补充、1条旧归档。原问题未答部分不计；已知成分与新推导分别注明。
+
+- 2026-12-27 07:49：Nguyen–Doan Q4多面体有限Taylor决定及Q6(a)原两定理保留全部条件（73fcb93），Gravier–Petiteau–Sivignon §6窄环面全分类（1030556）合计3个明确子问或问题。新增固定O全周期补充5500abe、Hospodár等SYDEF/PSEP精确复杂度证明744b752（公开摘要/结语明确复杂度缺口但完整正式表格访问受限，保守暂不计主数），共2完整补充。总数111项候选完整纸面答案、20项完整补充、1旧归档。排除 Martín–Perreau–Rueda Zoca 2024正式版Q7.9/7.14/7.15已有WRS P002216/P002650/P001725；原独立证明不计。Rosas–Ribeiro/Bras–Amorós Conj6.1 SSRN 7566078 已有相关解，不计。
