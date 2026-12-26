@@ -341,3 +341,5 @@
 - 2026-12-27 07:17：Mráz–Otto 2023正式版Q4（2022会议版Q3）完整肯定：固定非返回透明字母自动机成员判定 O(n)字RAM操作、O(n log n)原对数成本，22b0883。2025输入驱动PDA三闭包问2026正式版全文未核，不误计。累计111项候选完整新解、13项完整补充、1条旧归档。
 
 - 2026-12-27 07:19：Zakharov等 Q6.1 全路径与有叶核心一端度2的caterpillar树族精确随机渗流临界值及Poisson窗口（9beb877）。一般F仍开，作完整子族补充。累计111项候选完整新解、14项完整补充、1条旧归档。
+
+- 2026-12-27 07:20：排除 Piontkovski–Zitan 2612.40168 Q9.2 重根plenary train algebra幂等公式，Transoperability [#1380](https://www.transoperability.com/research/1380/) 有相同 P−c₁ 公式；Q9.1及9.3亦已有相关成果。不计新解。
