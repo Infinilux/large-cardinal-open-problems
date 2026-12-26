@@ -18,6 +18,7 @@
 |图论／组合博弈|[Bonato 等，liminal burning，§6](https://arxiv.org/pdf/2505.10727#page=26)|4|3|**新候选**：路径 P_n 的 k-liminal burning 精确式与 k≈n/log n 复杂性；k=2 已有 Ambrose 等论文，固定 k 大维超立方体已有公开 Lean 结果，不重复。[新部分证明](adjacent-math/liminal-burning/paper/PathsAndNearLinearCapacity.md)：固定 k 路径主项 n/(k+1)，k≈n/log n 的判定 coNP-hard，并有 O(log n) 次交替的多项式时间上界；全精确式及匹配复杂性仍开。|
 |数值线代／矩阵谱|[Simons Workshop，Problem 4.7](https://arxiv.org/pdf/2602.05394v3#page=36)|4|3|**新候选**：给定特征值的最坏最优列子集 Nyström 误差与体积抽样误差之比，k=n−1 已知等号；[新部分证明](adjacent-math/simons-matrix-questions/paper/VolumeSamplingTightnessBounds.md)：普适 y/x≤min(k+1,n−k)，单离群谱全 k 等号；四维双重双谱严格分离，最优普适常数未定。|
 |离散几何|[Kalmanovich–Nivasch，line-all-even sets §5](https://arxiv.org/pdf/2612.11566#page=8)|4|3|**部分成果，暂缓**：[平面集中障碍](adjacent-math/line-all-even/paper/PlaneConcentrationObstruction.md) 排除仅1–2点在任一平面外的非共面配置；最小点数仍在10–40之间。其他三角形及最佳 spread 逼近问题仍开。|
+|模型论／PA|[Abdul-Quader，Q2–Q4](https://arxiv.org/pdf/2612.27406#page=9)|5|3|**部分解决**：[唯一原子及任意有限次 principal-filter doubling 的全部格](problems/abdul-quader-pa-lattices/paper/UniqueAtomAndDoubling.md) 能在每个可数 PA 模型上通过 elementary end extension 实现（含标准模型）；结合新 Theorem A 和 Schmerl 已发表定理。一般 Q3/Q4、不可数 Q2 仍开。|
 |模型论／代数|[Nation–Paolini，free lattices III，Problem 1.2](https://arxiv.org/pdf/2511.13149#page=2)|5|2|**部分解决**：[有限呈示格的一阶刚性](problems/nation-paolini-free-lattice-rigidity/paper/FinitelyPresentedModels.md) 严格证明；所有可能反例必须有限生成但非有限呈示。已知 lower-bounded 情形不计新解；一般有限生成仍开。|
 |图论／平面图|[Connor 等的 scramble number 猜想；Rivera Laboy §5](https://arxiv.org/pdf/2609.03755v2#page=12)|4|2|任意简单平面图的 scramble number 是否 O(√n)，先处理高阶顶点与分隔切口。|
 |强迫/正则性|[MA(I) and a Failure of Separation on the third Level, Q3](https://arxiv.org/pdf/2507.01187#page=17)|4|2|从不可达基数出发同时保持所有投射集 Lebesgue 可测和分离失败。|
@@ -119,3 +120,5 @@
 - 2026-12-27 03:42 更新：h(n,6) 得到新的统一下界 h(n,6)≥⌈5n/4⌉，并构造9点12边块实现模12余9的全部精确值。纸面逐案核查及跨块相容性证明完成；一般精确问题尚未完成，计为部分结果。
 
 - 2026-12-27 03:45 更新：完成 Mooney-Foley Q6.7（含更强 Δ₂ 版本）。利用 Dec16 Lockhart 的已有定理与 Dec19 原文的刻画给出严格非 c.e. age 障碍；并刻画整族有效实现，独立核查通过。原论文另提经典有限模型与有限子模型问题，本构造不否定它。
+
+- 2026-12-27 03:47 更新：PA 模型有限中间格 Q3/Q4 对唯一原子格及其所有有限次 principal-filter doubling 完整肯定，是新 cofinal 表示定理结合 Schmerl 既有结果的严格推论，一般末端扩张问题仍开，不计全解。
