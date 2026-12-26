@@ -1,0 +1,38 @@
+# The three local conditions do not suffice for vertex-set path representations
+
+**Status:** complete negative answer to the proposed sufficiency question following Theorem 3.2 in Chudnovsky–Nguyen–Scott–Seymour, *The vertex sets of subtrees of a tree*, arXiv:2506.03603, PDF p. 7, https://arxiv.org/pdf/2506.03603#page=7. It is not a classification of all representable hypergraphs. Independent verification pending.
+
+The authors ask whether a finite family of nonempty subsets of W admits a tree on W in which each subset is the vertex set of a path, given the finite Helly property, chordality of the intersection graph, and the property that for each S_0, the intersections of other members with S_0 admit a common interval ordering (equivalently, satisfy Theorem 3.1 in the source).
+
+## Counterexample
+
+Let W={1,2,3,a,b,c,d}. Take the six subsets
+
+S={a,1,2,3,b},   T={c,1,2,3,d},
+A={a,1},   B={b,2},   C={c,1},   D={d,3}.
+
+Every set is nonempty.
+
+### Finite Helly
+
+In the intersection graph, S and T are adjacent to each other and to all four two-element sets. Among those latter sets the only edge is A–C, since A∩C={1}. Every clique is contained in one of the three maximal cliques {S,T,A,C}, {S,T,B}, {S,T,D}; their intersections contain 1, 2, and 3 respectively. Hence any pairwise-intersecting subfamily has nonempty common intersection.
+
+### Chordality
+
+The same graph is chordal. Indeed S and T are universal vertices. Deleting them leaves one edge and two isolated vertices. No induced cycle of length at least four can contain a universal vertex, and the remaining graph has no cycle at all.
+
+### Every local family has an interval ordering
+
+On S use the order a,1,3,2,b. Its nontrivial proper intersections with the family are S∩T={1,2,3}, S∩A={a,1}, S∩B={b,2}, S∩C={1}, and S∩D={3}. These are consecutive in that order.
+
+On T use the order c,1,2,3,d. Its intersections with S, C, D are the consecutive sets {1,2,3}, {c,1}, {d,3}; its intersections with A and B are the singletons {1},{2}. Every subset of any of the two-element sets has an interval representation in either ordering of that set (the empty intersection imposes no constraint). Thus all six local tests hold, including Tucker's condition by the equivalence in Theorem 3.1.
+
+### No global tree of paths
+
+Suppose a tree U on W represented every member as the vertex set of a path. The two-element sets force the four edges a1,b2,c1,d3 in U. The intersection Q=S∩T={1,2,3} must be the vertex set of a path: connected subgraphs of a tree meeting nontrivially have connected vertex intersection, and a connected segment of a path is a path. In particular U[Q] is a single three-vertex path.
+
+Because U[S] must itself be a path, the edges a1 and b2 imply that neither 1 nor 2 can be the middle vertex of U[Q]; otherwise that vertex would have three incident edges within U[S]. Therefore the two endpoints of U[Q] must be 1,2 and its middle vertex must be 3.
+
+But applying the same reasoning to U[T] using c1 and d3 forces the endpoints of U[Q] to be 1,3 and its middle vertex to be 2. This is impossible. The contradiction proves that no such U exists.
+
+All hypotheses of the proposed sufficient condition hold, with only seven vertices and six members. Hence the answer to the sufficiency question is negative, already in the finite case.
