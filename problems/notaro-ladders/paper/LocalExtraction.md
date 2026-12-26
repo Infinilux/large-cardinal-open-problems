@@ -83,3 +83,15 @@ So even a 2-ladder old layer cannot in general be kept intact while adding a new
 An independent second derivation strengthens §4 to every finite k≥3. Replace H by the finite lattice whose nonzero nodes form a rooted full binary tree with k leaves, ordered by ancestry toward the root (root above all leaves), with an extra bottom below all leaves. Joins of nonzero nodes are least common ancestors; if two nodes are incomparable their meet is the extra bottom. Each internal node has two lower covers, each leaf has one, and any finite join is witnessed by at most two points. Map the k leaves bijectively to the k atoms of M_k, the extra bottom to the bottom, and all internal nodes to the top. This is a surjective join homomorphism: comparable nodes are immediate, and incomparable nonzero nodes have an internal least common ancestor; their images join to the top.
 
 Taking ordinal sums and the same disjoint-union mixed-order construction as §4 yields a breadth-three lower finite lattice P with a 2-ladder old ideal C and x∨C=D, where D consists of infinitely many M_k blocks. Every join-subsemilattice containing C and any new-layer element has in a later block an element with at least k+1 lower covers. This shows that no finite uniform bound on cover multiplicity follows merely from controlling the breadth and old 2-ladder width under the mixed-join requirement. Again, this only refutes the fixed-old-layer architecture, not the global Q4.
+
+## 6. A cardinality obstruction for upper semimodularity
+
+A further independent result shows why modular/distributive lattice constructions cannot yield a genuine aleph_2 example here.
+
+**Proposition.** Every lower finite upper semimodular lattice of finite breadth is countable.
+
+Indeed, each finite principal ideal is an upper semimodular finite lattice; its height function is a rank function and satisfies
+    r(x∨y)+r(x∧y)≤r(x)+r(y).
+These ranks agree between principal ideals because their lower intervals are unchanged. Fix a positive integer k and assume infinitely many elements of rank at most k. For any finite selection of them, breadth n means its join can be expressed as a join of at most n selected elements. Iterating rank subadditivity gives rank at most nk. But recursively choose another low-rank point outside the finite principal ideal of the previous join, making successive finite joins strictly increase. Their ranks then increase by at least one each time, contradicting the uniform bound nk. Thus there are only finitely many points of rank at most k for each k. Every point has finite rank, so the lattice is a countable union of finite sets.
+
+In particular, a lower finite modular or distributive finite-breadth lattice cannot have cardinality aleph_2. The join-semidistributive sufficient result of §1 did not assume upper semimodularity; the proposition warns against replacing that hypothesis by a stronger subclass where the target-cardinality example cannot exist.
