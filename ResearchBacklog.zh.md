@@ -9,6 +9,8 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|拓扑／组合几何|[Feldman–Wilce Q3](https://arxiv.org/html/2608.13320v1#S5)|5|4|**完整候选解**：[球面S²开放正交无关染色数恰6](adjacent-math/open-orthogonality-coloring/paper/ExactSphereOpenChromaticNumber.md)，单位分解映射拓扑度下界、六有理双帽上界；一般n有二次拓扑下界及指数上界，原Q1/Q2已有先案不计。|
+|半群论|[Araújo–Bentz–Cameron–Hendrey–Kinyon P15.2](https://arxiv.org/html/2608.25092v1#S15)|5|4|**明确非零型子问完整候选解**：[任意无限无零Rees矩阵半群均有complete mapping](adjacent-math/semigroup-complete-mappings/paper/InfiniteReesAndPrincipalFactors.md)，主因子逆向一般失败，Rees0两个基数区间完整；广义regular/inverse及一般Rees0未全解。|
 |分形分析／函数空间|[Liu–Shi–Zhang Q3.20](https://arxiv.org/html/2605.25037v2#S3)|5|4|**spaceability明确子问完整候选分类**：[指定下盒维的闭线性空间](adjacent-math/fractal-graph-spaceability/paper/LowerBoxSpaceability.md)，有限α时β有限或𝔠肯定，其他由原否定及Hamel维数障碍排除；lineability α<𝔟肯定，其余未全解。Q3.19已有2610.15992不计。|
 |概率／超立方体渗流|[Zakharov–Zhu–Zhukovskii Q6.1](https://arxiv.org/pdf/2612.40963#page=13)|5|4|**完整子族补充**：[任意路径及有叶核心caterpillar的精确临界概率与Poisson极限窗](adjacent-math/hypercube-graph-bootstrap/paper/PathAndCaterpillarThresholds.md)，一份F−e种子即激活全立方；一般最小度1图仍开。|
 |理论计算机科学|[Mráz–Otto 2023正式版 Q4](https://doi.org/10.1051/ita/2023009)|4|4|**完整候选肯定解**：[任意固定字母表nrDFAwtl成员判定O(n log n)对数成本RAM](adjacent-math/translucent-automata/paper/LinearWordRAMMembership.md)，分块掩码、表及并查集O(n)字操作；2022会议版Q3。|
@@ -351,3 +353,5 @@
 - 2026-12-27 07:27：审计发现Leonetti §1.4早在02:04已完成，06:24独立再证误计一次，合并榜单条目扣1。新增Liu–Shi–Zhang Q3.20的spaceability明确子问全分类（3d04a3f，有限源维/有限或𝔠目标维肯定；其他否定，lineability α<𝔟范围肯定）加1。经此次调整仍105项候选完整新解、15项完整补充、1条旧归档；文献审计继续。
 
 - 2026-12-27 07:28：Roldán-Pensado Q3 原线性上界128dr改进为24dr，耐受rt+24dr，同一题强化ffd6b5a不重复计。Randjelović h(n,5) 先案WRS-P010255已有有限有界公式、六步递推；严格口径将全余数显式闭式由候选全解转为完整补充，避免等价题的优先权争议。总计104项候选完整新解、16项完整补充、1条旧归档。源审计覆盖大量原始版本与正式版，尚不能保证无其他先案。
+
+- 2026-12-27 07:33：Feldman–Wilce Q3精确S²开放色数6及一般界（c71479c），原作者仓库目前仍列Q3 open，实际查重多索引无。Araújo等P15.2无限无零Rees矩阵完整肯定，另给主因子逆向反例及Rees0子类（bf4a956）；仅非零Rees明确子问计1。累计106项候选完整新解、16项完整补充、1条旧归档；独立源审计继续。
