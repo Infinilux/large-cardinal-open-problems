@@ -1,6 +1,6 @@
 # The three local conditions do not suffice for vertex-set path representations
 
-**Status:** complete negative answer to the proposed sufficiency question following Theorem 3.2 in Chudnovsky–Nguyen–Scott–Seymour, *The vertex sets of subtrees of a tree*, arXiv:2506.03603, PDF p. 7, https://arxiv.org/pdf/2506.03603#page=7. It is not a classification of all representable hypergraphs. Independent verification pending.
+**Status:** complete negative answer to the proposed sufficiency question following Theorem 3.2 in Chudnovsky–Nguyen–Scott–Seymour, *The vertex sets of subtrees of a tree*, arXiv:2506.03603, PDF p. 7, https://arxiv.org/pdf/2506.03603#page=7. It is not a classification of all representable hypergraphs. Independent mathematical verification passed; outside review and Lean formalization pending. The question remains in the published article, Electronic Journal of Combinatorics 33(2), P2.7, 2026, https://doi.org/10.37236/14646, PDF p. 7. No subsequent solution was found in our search.
 
 The authors ask whether a finite family of nonempty subsets of W admits a tree on W in which each subset is the vertex set of a path, given the finite Helly property, chordality of the intersection graph, and the property that for each S_0, the intersections of other members with S_0 admit a common interval ordering (equivalently, satisfy Theorem 3.1 in the source).
 
