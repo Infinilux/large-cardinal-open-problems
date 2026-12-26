@@ -1,6 +1,6 @@
 # Larger exponential arborescence ratios than the Cayley family (Question 4.5)
 
-Source: Gilman, [Ratios of Bounds on Arborescences](https://arxiv.org/pdf/2612.00800#page=17), Question 4.5. The answer is **negative** even if the question is read as asking whether the indicated Cayley graphs maximize their actual maximum/minimum ratio (not merely whether the paper's exhibited lower-bound base is largest). For all sufficiently large even orders \(N\) we construct a connected simple Eulerian graph with strictly larger ratio.
+Source: Gilman, [Ratios of Bounds on Arborescences](https://arxiv.org/pdf/2612.00800#page=17), Question 4.5. A negative answer has already appeared as a [public finite determinant-certificate refutation](https://the-omega-institute.github.io/trureturing-mdbook/Blueprint/D5/S3/Combinatorics/Graph/Eulerian/CirculantArborescenceRatioRefutation.html) at order 24. Our independent asymptotic proof is stronger (all sufficiently large even orders), but is **not counted as a newly resolved question**. The answer is **negative** even if the question is read as asking whether the indicated Cayley graphs maximize their actual maximum/minimum ratio (not merely whether the paper's exhibited lower-bound base is largest). For all sufficiently large even orders \(N\) we construct a connected simple Eulerian graph with strictly larger ratio.
 
 Write \(\operatorname{arb}(D)\) for the number of directed spanning trees oriented toward a fixed root in a connected Eulerian orientation \(D\) (independent of the root), and \(\operatorname{maxarb}(H),\operatorname{minarb}(H)\) for its extremal values over Eulerian orientations of \(H\).
 
@@ -67,4 +67,4 @@ Substituting into (3) gives the genuine maximal ratio upper bound
  \frac{\operatorname{maxarb}(X_N)}{\operatorname{minarb}(X_N)}
  \le \frac{14}{6N}(6/M)^N(1+o(1)).
 \]
-The base \(6/M\) is strictly less than \(\sqrt2\). Thus (1) is strictly larger for all sufficiently large even \(N\), not merely larger than the earlier exhibited lower bound. This conclusively negates Question 4.5. It does not determine the largest possible ratio among all Eulerian graphs, which remains a different optimization problem. Independent mathematical checking completed; external review pending.
+The base \(6/M\) is strictly less than \(\sqrt2\). Thus (1) is strictly larger for all sufficiently large even \(N\), not merely larger than the earlier exhibited lower bound. This conclusively negates Question 4.5. It does not determine the largest possible ratio among all Eulerian graphs, which remains a different optimization problem. Independent mathematical checking completed; this is an independent strengthening of an existing answer, not a claim to resolve a previously unanswered question.
