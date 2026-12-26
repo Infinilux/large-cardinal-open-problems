@@ -49,7 +49,11 @@ Suppose the asymptotic profile in Section 2 holds on all of $C$ (including its b
 
 There is also a non-profile version for thin recession cones. If $\operatorname{int}K=\varnothing$, then $\operatorname{dist}(x,\partial C)/|x|\to0$ along $x\in C$ at infinity. To prove it for any sequence with lengths $r_j\to\infty$, pass to a subsequence of normalized directions converging to $v\in D$. Choose unit $u_m\notin K$ with $u_m\to v$. For each fixed $m$ the corresponding ray leaves $C$ beyond a finite radius. Choose indices $m(j)\to\infty$ slowly enough that $r_j u_{m(j)}\notin C$. The segment from $x_j$ to that outside point then contains $y_j\in\partial C$ with $|y_j-x_j|/r_j\to0$. This disproves any sequence with boundary distance bounded away from zero after scaling, and hence proves the uniform assertion.
 
-If in addition $f$ is globally Lipschitz on $C$ and $\liminf_{|x|\to\infty,x\in C}|f(x)|/|x|>0$, no radial sequence exists: $f(x_j)=\mu_jx_j$ would satisfy $|f(x_j)|\ge cr_j$ and $\langle x_j,f(x_j)\rangle\ge cr_j^2$. The boundary points above have $|y_j-x_j|=o(r_j)$; Lipschitz continuity gives $|f(y_j)-f(x_j)|=o(r_j)$ and $|f(x_j)|=O(r_j)$. Thus $\langle y_j,f(y_j)\rangle=\langle x_j,f(x_j)\rangle+o(r_j^2)>0$, a contradiction. More generally it suffices to assume relative asymptotic continuity $|f(y_j)-f(x_j)|/|f(x_j)|\to0$ for all such relatively nearby points with $f(x_j)\ne0$; dividing by $r_j|f(x_j)|$ gives the same contradiction. No limiting profile is needed for these versions.
+If in addition $f$ is globally Lipschitz on $C$ and $\liminf_{|x|\to\infty,x\in C}|f(x)|/|x|>0$, no radial sequence exists: $f(x_j)=\mu_jx_j$ would satisfy $|f(x_j)|\ge cr_j$ and $\langle x_j,f(x_j)\rangle\ge cr_j^2$. The boundary points above have $|y_j-x_j|=o(r_j)$; Lipschitz continuity gives $|f(y_j)-f(x_j)|=o(r_j)$ and $|f(x_j)|=O(r_j)$. Thus $\langle y_j,f(y_j)\rangle=\langle x_j,f(x_j)\rangle+o(r_j^2)>0$, a contradiction. More generally it suffices to assume relative asymptotic continuity $|f(y_j)-f(x_j)|/|f(x_j)|\to0$ for all such relatively nearby points with $f(x_j)\ne0$; dividing by $r_j|f(x_j)|$ gives the same contradiction. No limiting profile is needed for these versions. For example take the cylinder $C=[0,\infty)\times\{(y,z):y^2+z^2\le1\}$. Write $a(x)=\cos(\log(1+x))$ and $b(x)=\sin(\log(1+x))$, and let
+$
+f(x,y,z)=(1-y^2-z^2-a(x)y-b(x)z,\;xa(x),\;xb(x)).
+$
+It is globally Lipschitz on $C$ (the derivatives of $a,b$ are bounded by $(1+x)^{-1}$, and $y,z$ are bounded), and $|f(x,y,z)|\ge x\sim|(x,y,z)|$ at infinity. The boundary sign is satisfied with equality, since the radial inner product is $x(1-y^2-z^2)$, which is positive on the cylinder interior and vanishes on both the circular side and the end cap. Its normalized profile on the recession ray oscillates rather than converging. Thus the thin-cone Lipschitz criterion applies when both the radial sign on spherical caps and a fixed asymptotic directional profile fail.
 
 ## 4. A recession separator without a growth profile
 
@@ -67,7 +71,7 @@ Suppose that for every sufficiently large interior $x$ there exists $b(x)$ with 
 $$
 \langle x-b(x),f(x)\rangle\le0.
 $$
-The points $b(x)$ need not be continuous, and any bounded choices are sufficient at large radii. If $f(x)=\mu x$ then the left side is at least $\mu(1-\theta)|x|^2>0$, impossible.
+In fact $|b(x)|<|x|$ suffices pointwise, by strict Cauchy–Schwarz in the radial calculation. The points $b(x)$ need not be continuous, and any bounded choices are sufficient at large radii. If $f(x)=\mu x$ then the left side is at least $\mu(1-\theta)|x|^2>0$, impossible.
 
 Here is how to deduce this hypothesis from a variational-inequality condition using the recession cone. Set $G=-f$. Suppose $G$ is pseudomonotone in the usual two-point sense on $C$:
 $$
@@ -75,7 +79,7 @@ $$
 \langle G(b),b-a\rangle\ge0
 \quad(a,b\in C).
 $$
-Assume there is a fixed $b_0\in C$ with $\langle G(b_0),v\rangle>0$ for every $v\in D$. By the normalized-direction lemma, $\langle G(b_0),x-b_0\rangle>0$ for all sufficiently large $x\in C$. Pseudomonotonicity then gives $\langle G(x),x-b_0\rangle\ge0$, or the preceding shifted dissipativity with $b(x)=b_0$. Thus the radial alternative is excluded. Monotonicity of $G$ implies the stated pseudomonotonicity and is a special case. This explicitly links the exceptional-ray argument to the coercive criterion for variational inequalities suggested in the original question.
+Assume there is a fixed $b_0\in C$ with $\langle G(b_0),v\rangle>0$ for every $v\in D$. By the normalized-direction lemma, $\langle G(b_0),x-b_0\rangle>0$ for all sufficiently large $x\in C$. Pseudomonotonicity then gives $\langle G(x),x-b_0\rangle\ge0$, or the preceding shifted dissipativity with $b(x)=b_0$. Thus the radial alternative is excluded. Monotonicity of $G$ implies the stated pseudomonotonicity and is a special case. This explicitly links the exceptional-ray argument to the coercive criterion for variational inequalities suggested in the original question. Such smaller-norm tests and homogeneous recession conditions are established techniques for exceptional families in variational inequalities; see Y. Zhao, Operations Research Letters 25 (1999), 231–239 ([paper](https://web.mat.bham.ac.uk/Y.Zhao/My%20publication/oper.pdf)), and G. Isac and M. Cojocaru ([condition $(\theta)$](https://www.math.ubbcluj.ro/~nodeacj/download.php?f=020Isac.pdf)). The contribution here is their explicit adaptation to the radial alternative, plus the thin-recession boundary geometry.
 
 ## 6. Consequence for zeros
 
