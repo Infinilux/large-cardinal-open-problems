@@ -5,13 +5,13 @@
 
 ## 进行中与待攻榜
 
-已从榜单移出完全完成或暂缓的题目，避免重复。外平面图两题和普通弱分裂扩张已经完成，Bohr 拓扑一般问题暂缓；下一步按顺序尝试 I1 完美集和伊卡洛斯基数问题。较易攻题排在后续深层大基数题之前。每次开始新问题再检查最新文献。
+动态扩充榜单，主动搜索跨领域近期论文及其开放问题。较易攻题排在长期难题之前；开工前再次核对近期研究；已知、纯条件性及暂缓结论不计为完整解答。
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
-|I1|[Dimonte–Iannella–Lücke，I1 Q5.2](https://arxiv.org/pdf/2311.00376#page=20)|5|2|I0 可推出目标，I2 不能普遍推出；先处理 Σ1 参数的首问，不提前声称整个多层问题。|
-|伊卡洛斯|[Dimonte, I0 and rank-into-rank axioms, Q10.8](https://arxiv.org/pdf/1707.02613#page=63)|5|2|在单参数 L(X,V_(lambda+1)) 中分离 weakly proper 和 proper；不能把已知 L(N) 构造当答案。|
-|I0 内模型|[同文 Q11.3](https://arxiv.org/pdf/1707.02613#page=65)|5|2|判断 V 是否一定不同于 L(V_(lambda+1))[U_j]；避免隐含使用 V=HOD 或选择公理在内模型成立。|
+|交换代数／图论|[Das–Kumar–Kushwaha，连通图 v-number=regularity](https://arxiv.org/pdf/2612.41228#page=12)|4|4|**新优先项**：任意整数 ν≥2 是否存在连通图 G，使 v(J_G)=reg(S/J_G)=ν？C4、C5 和不连通并已有，需连通构造。|
+|分析／概率|[Leonetti，§1.4 联合密度收敛表示](https://arxiv.org/pdf/2612.39853#page=10)|4|4|**新候选**：将 Theorem 1.8 的联合上、下密度表示刻画推广到任意度量空间；先做有限、可数紧及非紧空间，注意无原子余量与逃逸质量。|
+|ZF／弱选择公理|[Hu，实树最小子覆盖，结尾讨论](https://arxiv.org/pdf/2612.11815#page=43)|4|3|**新候选**：D>2r、阶≤5 的点有限球覆盖（无需局部有限）最小子覆盖的精确弱选择公理；原文只给 m=2,3,4。先查 all-open 情形 AC≤4 是否充分。|
 |图论／平面图|[Connor 等的 scramble number 猜想；Rivera Laboy §5](https://arxiv.org/pdf/2609.03755v2#page=12)|4|2|任意简单平面图的 scramble number 是否 O(√n)，先处理高阶顶点与分隔切口。|
 |强迫/正则性|[MA(I) and a Failure of Separation on the third Level, Q3](https://arxiv.org/pdf/2507.01187#page=17)|4|2|从不可达基数出发同时保持所有投射集 Lebesgue 可测和分离失败。|
 |证明论|[Le Houérou–Patey–Yokoyama, Q1.1](https://arxiv.org/pdf/2404.18974#page=2)|5|1|Ramsey pairs 的保守性剩余 ∀Π^0_5 层，2026 年修订版已达 ∀Π^0_4；不重复已知证明。|
@@ -21,6 +21,9 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|I1|[Dimonte–Iannella–Lücke，I1 Q5.2](https://arxiv.org/pdf/2311.00376#page=20)|5|2|**首问已由原作者公开宣布；高层问题暂缓**：2024 Bristol 讲义第21页已宣布 Σ1 参数版本；[文献核对](problems/dimonte-iannella-luecke-perfect-sets/paper/I1LiteratureStatus.md)，不计本仓库新解。|
+|伊卡洛斯|[Dimonte，Q10.8](https://arxiv.org/pdf/1707.02613#page=63)|5|2|**条件结论，暂缓**：cf^V Θ>ω 时 weakly proper 必定 proper；非 proper 必有共尾轨道，不能由一般 L(N) 非 proper 例子解决。[证明](problems/dimonte-icarus/paper/ThetaAndMeasureModelBounds.md)。|
+|I0 内模型|[Dimonte，Q11.3](https://arxiv.org/pdf/1707.02613#page=65)|5|2|**条件结论，暂缓**：若上方存在可测基数，则 V≠L(V_(lambda+1))[U_j]；无条件仍未解。[证明](problems/dimonte-icarus/paper/ThetaAndMeasureModelBounds.md)。|
 |拓扑代数|[Ferrer 等，Bohr 拓扑 Q5.24（正式版 Q2）](https://arxiv.org/pdf/2606.08069#page=27)|3|3|**暂缓，一般未解决**：[逐坐标截面完整判据](adjacent-math/weak-split-extensions/paper/BohrCoordinatewiseCriterion.md)；[商群统一有界指数时完整 iff](adjacent-math/weak-split-extensions/paper/BohrBoundedExponentCriterion.md)，任意截面也适用。原题包含 2002 ACCS 老问题。|
 |图论／chip-firing|[Rivera Laboy，外平面图 gonality Q5.2](https://arxiv.org/pdf/2609.03755v2#page=13)|4|3|**反例证明完成、独立核查通过**：连通简单外平面图族 gonality = Ω(n/log²n)（更简单交替环族 Ω(n^(2/3))），否定 O(√n)。[完整证明](adjacent-math/outerplanar-screewidth/paper/GonalityCycleChains.md)；未外审，Lean 待统一。|
 |拓扑代数|[Weak-split extensions of topological Abelian groups, Q5.22（正式版 Q1）](https://arxiv.org/pdf/2606.08069#page=26)|3|3|**纸面证明完成、独立核查通过**：任意指标集的弱分裂扩张在拓扑 Abel 群余积中仍弱分裂。[证明](adjacent-math/weak-split-extensions/paper/CoproductSections.md)；另 Q5.24/Bohr 版不由此推出。|
@@ -49,3 +52,5 @@
 - 2026-12-27 01:44 更新：Rivera Laboy 图论 Q5.2 否定，给出接近线性的 Ω(n/log²n) 连通简单外平面图族；与 Q5.1 的平方根 screewidth 上界构成分离，独立数学复核通过。
 
 - 2026-12-27 01:48 更新：Bohr Q5.24 的逐坐标与统一有界指数商群子类均有完整判据；一般情况涉及长期 ACCS 问题，暂缓不计完全解决。
+
+- 2026-12-27 02:00 更新：主动搜索新增三个不同方向的新候选（连通图 v-number、联合密度表示、实树弱选择）；I1 首问已有原作者宣布，伊卡洛斯及 I0 两题得到部分条件但暂缓。开始攻连通图构造。
