@@ -36,6 +36,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|拓扑／Wilker|[Wang–Tang Q5.4/5.5/5.6](https://arxiv.org/pdf/2611.06060#page=18)|4|5|**两项完整解答**：[上Vietoris W反射及性质S削弱序条件反例](adjacent-math/wilker-properties/paper/PropertySAndHyperspaceReflection.md)。5.6 任意不可数基数放大例，仍依赖原可数核心；5.1–5.3与5.4 Wi部分已有文内结果，不计。|
 |特殊函数／q差分|[Ahmad Ali §5](https://arxiv.org/html/2612.28506v1#S5)|4|4|**两个明确方向完成**：[近零实际连接公式（含整数共振与非恒log周期系数）](adjacent-math/q-extended-beta-gamma/paper/ExactConnectionFormulaAtZero.md)、[Gamma/Beta单、双参数Mellin变换与对角Mellin–Barnes式](adjacent-math/q-extended-beta-gamma/paper/ExtensionParameterMellinTransforms.md)；最小阶与其他q-Macdonald归一化问题另攻。|
 |群论／树自同构|[Fariña-Asategui–Merladet Urigüen–Ng Q23、Theorem4双序性](https://arxiv.org/abs/2612.40770)|5|5|**两项全解**：[G₃非branch，第一层刚性稳定子商Z⁴⊕(Z/2)²](adjacent-math/rfrs-branch-groups/paper/FirstLevelRigidQuotient.md)；[任意branch群含广义扭元、非双序](adjacent-math/rfrs-branch-groups/paper/BranchGroupsGeneralizedTorsion.md)，原Theorem4问题否定；Q7一般weakly branch仍开。|
 |自动机／计算理论|[Cho–Fazekas–Wiedenhöft §6](https://arxiv.org/pdf/2608.24246#page=12)|4|5|**完整解答**：[固定字母表 DFA 两个带宽界相等的精确分类](adjacent-math/deterministic-bandwidth/paper/MatchingBoundsClassification.md)，U=B iff U=最大不同后继数，存在无穷取等族但共同带宽不能无界。判定部分：[所有固定k多项式时间、一般NP上界](adjacent-math/deterministic-bandwidth/paper/FixedBandwidthDecision.md)，圆形见证线性提升≤kD+1；一般P/困难性仍开。|
@@ -261,3 +262,5 @@
 - 2026-12-27 06:18：Yang–Wu 9.6 的 Urysohn 明确子问完整解决：双闭集输入和求值变量联合连续的分离函数，Tietze仍开。累计82项候选完整新解、6项完整补充、1条旧归档。
 
 - 2026-12-27 06:21：Ahmad Ali q-Gamma 在零点实际连接公式及整数共振、Gamma/Beta 扩展参数 Mellin 变换精确解，分别完成两条明确研究方向。累计84项候选完整新解、6项完整补充、1条旧归档；其他归一化和最小阶问题仍开。
+
+- 2026-12-27 06:23：Wilker Q5.5 序条件不能删、Q5.4 的P_S(X)∈W⇒X∈W 两问完成；5.6 有任意不可数基数例但仍依赖可数核心，仅部分；其余文内已有不计。累计86项候选完整新解、6项完整补充、1条旧归档。
