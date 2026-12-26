@@ -29,6 +29,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|交换代数／模论|[Leoreanu-Fotea–Cumpăratu Problem 9.2](https://arxiv.org/pdf/2612.40528#page=23)|4|5|**完整否定，独立核查通过**：[最终常值布尔环的局部化反例](adjacent-math/image-multiplication-modules/paper/LocalizationCounterexample.md)，二生成忠实模全部自同态为标量，但在极限点局部化成二维向量空间，失去 IMM；严格非有限呈示。9.1、9.3 仍开。|
 |模型论／可计算性|[Mooney-Foley Question 6.7](https://arxiv.org/pdf/2612.27939#page=29)|5|5|**完整肯定，独立核查通过**：[非 c.e. 年龄分离](problems/mooney-foley-cohesive-products/paper/EffectiveAgeSeparation.md)。利用 Lockhart 有限子模型定理与停机集编码，构造单二元关系 ℵ₀-categorical 有向图、理论恰为0′度；所有 cohesive set 的任意有限因素积可实现它，年龄内因素无一次实现。完整刻画整个锦标赛族的有效实现。不是经典非有效问题的反例。|
 |组合优化／因果理论|[Baumeler–Tselentis–Wolf §6，bi-causal 全 facet](https://arxiv.org/pdf/2511.22552#page=28)|4|4|**完整代数刻画，独立核查通过**：[全部 facet 的有向割矩阵公式](adjacent-math/graphical-causality/paper/BiCausalCutFacets.md)，非箱面与强连通生成子图 fractional cut blocker 的所有极点一一对应；概率版完整符号提升，及 O(n³) 变量的多项式时间判定 LP。不宣称紧凑图案分类。另两条弱因果问题已有公开解，排除。|
 |图论／饱和|[Randjelović §5，h(n,5) 全精确式](https://arxiv.org/pdf/2612.26514#page=12)|4|5|**完整解决、独立数学核查通过**：[全部阶分类](adjacent-math/degree-monotone-saturation/paper/ExactFiveSaturation.md)；余数2、3、4、5的[各自精确证明](adjacent-math/degree-monotone-saturation/paper/) 包含8、9、11点相容块与结构性计数排除。n=5、9有例外，n≤4直接完全图；现给出任意 n。原论文仅已知余数0、1和渐近，Problem15 的一般 k 极限与 k=6 精确值仍开。|
@@ -122,3 +123,5 @@
 - 2026-12-27 03:45 更新：完成 Mooney-Foley Q6.7（含更强 Δ₂ 版本）。利用 Dec16 Lockhart 的已有定理与 Dec19 原文的刻画给出严格非 c.e. age 障碍；并刻画整族有效实现，独立核查通过。原论文另提经典有限模型与有限子模型问题，本构造不否定它。
 
 - 2026-12-27 03:47 更新：PA 模型有限中间格 Q3/Q4 对唯一原子格及其所有有限次 principal-filter doubling 完整肯定，是新 cofinal 表示定理结合 Schmerl 既有结果的严格推论，一般末端扩张问题仍开，不计全解。
+
+- 2026-12-27 03:48 更新：Leoreanu-Fotea–Cumpăratu Problem9.2 完整否定，最终常值 F₂ 序列环及周期三线商模构造，独立复核全局自同态和局部化通过。矩阵 Q2.5 已有 [公开完整证明](https://www.trureturing.org/research/sababheh-bourin-2026-crossed-heinz-question-2-5/)，以及 arXiv:2611.35532v2 的相关已知结果，不重复。
