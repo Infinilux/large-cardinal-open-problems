@@ -29,6 +29,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|交换代数／迹理想|[Weaver，Questions 5.1–5.2](https://arxiv.org/pdf/2612.39942#page=10)|4|5|**两问完整解决，独立核查通过**：[faithful trace 与导子等式及最大重数反例](adjacent-math/faithful-trace/paper/ConductorAndMultiplicity.md)。5.1 所有一维 Noetherian 局部整环 ftr=c（无正规化有限假设）；5.2 一般否定，一维有限正规化时最大值长度(R/c)，无限正规化无界，甚至完整二维 Gorenstein 超曲面 R=k[[x,y,z]]/(xy)、I_n=(x,zⁿ) 也有重数 n 无界。|
 |交换代数／模论|[Leoreanu-Fotea–Cumpăratu Problem 9.2](https://arxiv.org/pdf/2612.40528#page=23)|4|5|**完整否定，独立核查通过**：[最终常值布尔环的局部化反例](adjacent-math/image-multiplication-modules/paper/LocalizationCounterexample.md)，二生成忠实模全部自同态为标量，但在极限点局部化成二维向量空间，失去 IMM；严格非有限呈示，并推广至任意域、任意秩≥2的 coherent/absolutely flat ring。9.1 [极大理想维数3全部同构分类（无系数字段/混合特征亦成立）](adjacent-math/image-multiplication-modules/paper/DimensionThreeClassification.md)，F₂ 恰107类；任意维数给出精确线性子空间轨道参数化，d≥4 显式正规形未分类。9.3 [全部平方零 Artinian 局部环的个别商模充要判据及此反例族分类](adjacent-math/image-multiplication-modules/paper/QuotientFamilyClassification.md)，一般环仍开。|
 |模型论／可计算性|[Mooney-Foley Question 6.7](https://arxiv.org/pdf/2612.27939#page=29)|5|5|**完整肯定，独立核查通过**：[非 c.e. 年龄分离](problems/mooney-foley-cohesive-products/paper/EffectiveAgeSeparation.md)。利用 Lockhart 有限子模型定理与停机集编码，构造单二元关系 ℵ₀-categorical 有向图、理论恰为0′度；所有 cohesive set 的任意有限因素积可实现它，年龄内因素无一次实现。完整刻画整个锦标赛族的有效实现。不是经典非有效问题的反例。|
 |组合优化／因果理论|[Baumeler–Tselentis–Wolf §6，bi-causal 全 facet](https://arxiv.org/pdf/2511.22552#page=28)|4|4|**完整代数刻画，独立核查通过**：[全部 facet 的有向割矩阵公式](adjacent-math/graphical-causality/paper/BiCausalCutFacets.md)，非箱面与强连通生成子图 fractional cut blocker 的所有极点一一对应；概率版完整符号提升，及 O(n³) 变量的多项式时间判定 LP。不宣称紧凑图案分类。另两条弱因果问题已有公开解，排除。|
@@ -129,3 +130,5 @@
 - 2026-12-27 03:49 更新：IMM 反例推广到任意域任意秩且底环 coherent absolutely flat；同文9.3 完成该二生成反例的全部商模精确分类，一般仍开。
 
 - 2026-12-27 03:52 更新：IMM 同论文9.1 的最大理想维数3全部固定环同构类（含混合特征）严格分类：F₂ 余域恰107类；任意更高维给出明确 Grassmann 轨道参数化而非简洁正规形。9.3 的全部平方零 Artinian 局部环个别商判据完整，其它环仍开。独立核查通过，不重复计为一般题全解。
+
+- 2026-12-27 03:56 更新：Weaver Q5.1、Q5.2 全部解答；一维导子等式不要求正规化有限；Q5.2 不仅一维非有限正规化无最大值，在二维完整 Gorenstein 环也无界。独立核查通过，保留原文引理和出处。
