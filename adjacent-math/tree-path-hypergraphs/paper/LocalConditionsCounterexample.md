@@ -10,7 +10,7 @@ Let Q={1,2}, W=Q∪{a,b,c}, and take just the three sets Q∪{a,b}, Q∪{b,c}, Q
 
 If they were paths in a common tree, the intersection of the three paths would induce the edge on Q. The pairwise intersections induce the three paths Q∪{a}, Q∪{b}, Q∪{c}; hence each of a,b,c is adjacent to exactly one endpoint of Q. Because the paths Q∪{a,b}, Q∪{b,c}, Q∪{c,a} cannot have a degree-three vertex, each of the pairs (a,b),(b,c),(c,a) must attach to opposite endpoints of Q. Two endpoints cannot accommodate three pairwise-opposite attachments. Contradiction.
 
-This gives the direct negative answer with only five points and three hyperedges.
+This gives the direct negative answer with only five points and three hyperedges, and both counts are minimal. If |W|≤4 and W belongs to the family, the local condition on W gives a global path directly. Otherwise every member has at most three vertices; the source's finite Helly–chordal subtree theorem gives a tree support, and any connected subtree with at most three vertices is a path. Finally any family of at most two nonempty sets has a path support: order the first set minus the second, then their intersection, then the second minus the first, appending any unused points at the end. Disjoint sets are handled by the same ordering with an empty intersection.
 
 ## An infinite family: arbitrary bipartiteness obstructions
 
