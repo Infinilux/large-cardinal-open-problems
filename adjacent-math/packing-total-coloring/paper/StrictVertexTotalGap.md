@@ -1,5 +1,7 @@
 # Packing total coloring always needs an additional color
 
+**Literature audit pending:** the WRS archive [20 December 2026, WRS-P010977](https://worldresearchstate.com/research/browse/2026-12/21/) lists an earlier report titled *A strict gap between vertex and total packing chromatic numbers*. Its individual page was not accessible in the initial check; provisionally exclude this question from new-result counts until its scope is confirmed. The proof below was independently derived.
+
 Source: Ferme–Mesarič Štesl, [On packing total coloring](https://arxiv.org/abs/2508.08691), §5 first open question. The answer is no: no connected graph containing an edge has equal packing chromatic and packing total chromatic numbers. In fact the uniform bound
 
     χ_ρ(G) <= χ''_ρ(G)−1
