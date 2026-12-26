@@ -37,3 +37,16 @@ Every integer s≡r modulo m with s>=h_r admits that combination extended by cop
 Put S₀=(m−1)g_max+Σ_i g_i. For s>=S₀ and every F not containing vertex 1, both s−g_F and s−g_F−m are >=(m−1)g_max and in the same residue; the formula proves they are in Γ and their orders differ by exactly one. Therefore ν_s(F∪{1})=ν_s(F). Each nonvoid Δ_{s,d} is a cone at vertex 1, including the inner complex when nonvoid, so the augmented homology of either is zero, and the relative long exact sequence gives zero in every degree (void cases are likewise zero in augmented chains). Hence no s>=S₀ contributes to the Betti table. Together with 0<=ν_s(F)<=floor(s/m) (every representing generator is >=m), this gives a finite explicit range in both s and d. All computations reduce to integer semigroup-order values and finite simplicial homology over the chosen field.
 
 Thus the original open question is answered for the full tangent cone, including non-Cohen–Macaulay and field-dependent situations, not only special generator configurations.
+
+## Consequences of the filtration
+
+The complexes admit a direct factorization description: Δ_{s,d} is the union of the simplex supports of all actual factorizations of s of length at least d. Indeed such a factorization with support containing F exists iff one can subtract one copy of each g_j with j∈F and still find a factorization whose total length is at least d. This is precisely ν_s(F)>=d.
+
+Let Δ_s be the usual squarefree divisor complex, which equals Δ_{s,d} for d<=0. Write k_{s,q}=sum_d dim ker[H̃_q(Δ_{s,d+1};k)→H̃_q(Δ_{s,d};k)], with zero for q<−1. These sums are finite. From the exact sequence of each pair the dimension of relative H̃_q is the sum of the dimension of the cokernel at q and the kernel at q−1. Summing the cokernel dimensions telescopes to dim H̃_q(Δ_s)+k_{s,q}. Using the ordinary semigroup-ring squarefree divisor formula therefore gives the precise excess, at each semigroup degree s,
+
+    β_{i,s}(G_Γ) [summed over standard degrees] =
+    β_{i,s}(k[Γ]) + k_{s,i−1}+k_{s,i−2}.
+
+In particular Γ is of homogeneous type (all total Betti numbers coincide) iff every inclusion between adjacent filtration levels induces injections in every reduced homology degree, since the excess dimensions are nonnegative.
+
+Finally the ordinary complex X has at most e+1 vertices. When e<=4 all its reduced integral homology is torsion-free: for a complex on n<=5 vertices, the full-simplex case is trivial; otherwise combinatorial Alexander duality identifies reduced H_i with reduced cohomology in degree n−i−3 of the dual complex (the low and void cases have no torsion). For i>=1 the latter degree is <=1, and integral cohomology in degrees 0 and 1 is torsion-free by the universal coefficient theorem and freeness of H_0. Reduced H_0 and H_{−1} are also torsion-free. Thus in embedding dimension <=4 all tangent-cone Betti numbers are independent of the field characteristic. More generally for fixed e the integral augmented boundary matrices have at most 2^{e+1} rows/columns and each column has at most e+1 entries ±1. Hadamard bounds nonzero minors by (e+1)^{2^e}, so every prime above this bound gives the same boundary ranks and Betti numbers as characteristic zero, uniformly over Γ.
