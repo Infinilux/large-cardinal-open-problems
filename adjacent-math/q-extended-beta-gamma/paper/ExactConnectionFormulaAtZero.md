@@ -85,3 +85,25 @@ Let L=log(1/q), ω_j=2πj/L, and h_j be the Fourier coefficients of the continuo
 To see this, shifting the logarithmic argument by log u contributes u^{iω_j}; substitute v=1/u in the integral. For x<0 this is the original Mellin integral of K. For positive noninteger x, subtracting its Taylor polynomial at zero and integrating over the full half-line in the strip −m−1<Re s<−m gives precisely its meromorphic continuation. Indeed split at v=1: the integration of each subtracted monomial on [1,∞) gives the analytic continuation of its integral on [0,1) with the opposite sign. Formula (1) of the companion [Mellin note](ExtensionParameterMellinTransforms.md) proves the displayed K^*. For s=−x−iω_j this expression never vanishes: the classical gamma factors have no zeros or poles at these nonintegral real parts, and Γ_q(1+x+iω_j) has no pole nor zero for noninteger x. Therefore a nonzero coefficient h_j with j≠0 (which exists by continuity and nonconstancy) gives a nonzero b_j. Thus B_x is genuinely log periodic, and replacing it by a constant would not represent the integral.
 
 This supplies the actual connection formula, additional solution, and resonant prescription near zero for every real x. The independent question of comparison with other q-Macdonald normalizations is not claimed settled. External review and priority remain pending.
+
+
+## Relation to the standard first-kind q-Macdonald function
+
+For a nonintegral real x write a=q^x, s₀=2√(z/a), and d_ν=(q^{ν+1};q)_∞/(q;q)_∞. The modified first-kind q-Bessel notation of Rogov, [Integral representations of the q-Bessel-Macdonald functions](https://arxiv.org/abs/math/0010170), Definition 2.1 with δ=2 and the unscaled argument s₀, uses
+\[
+ I_\nu^{(1)}(s_0;q)=d_\nu(s_0/2)^\nu
+ \sum_{n\ge0}\frac{(s_0^2/4)^n}{(q;q)_n(q^{\nu+1};q)_n}.
+\]
+Thus (2) yields the precise comparison
+\[
+ z^{-x/2}F_x(z)=
+ \frac{\Gamma_q(x)a^{-x/2}}{d_{-x}}I_{-x}^{(1)}(s_0;q)
+ +\frac{a^{x/2}B_x(z)}{d_x}I_x^{(1)}(s_0;q).
+\]
+Here 0<z<a, and at integer x the explicit finite-part prescription above supplies the resonant version. All factors relating the powers and the basic-hypergeometric arguments are included.
+
+In Rogov's Definition 2.3 (2.13), using the base change in its notation (replace that author's q² by our q and use the corresponding unscaled Bessel argument), the first-kind q-Macdonald function is a constant-in-argument combination k_- I_{-x}^{(1)}+k_+ I_x^{(1)}, with the prescribed nonzero coefficient k_- at nonresonant parameters. Our comparison coefficient of I_{-x}^{(1)} is a nonzero constant, whereas the coefficient of I_x^{(1)} is provably nonconstant and q-periodic in z. The nonzero Casoratian on each q-orbit proves that this integral is not a constant multiple of that standard q-Macdonald function. Indeed even allowing a q-periodic multiplier would force it to be constant by comparing the first coefficients. Equivalently, subtract the fixed multiple \(\Gamma_q(x)a^{-x/2}/(d_{-x}k_-)\) of that q-Macdonald function; the remainder is an explicitly given q-periodic multiple of I_x^{(1)}. This comparison is with the named standard normalization and is not a claim about every other possible nonstandard q-Macdonald analogue.
+
+## Minimal order of the gamma companion
+
+As a further consequence, its own published equation (4.5) has minimal order two for every real x over rational coefficients in z. Use the indicial argument and endpoint expansion in [MinimalExtensionDifferenceOrder.md](MinimalExtensionDifferenceOrder.md), now with a single tail and analytic factor \(1/(-t/q^x;q)_\infty\). For noninteger x, the nonzero constant Γ_q(x) and the nonzero z^x branch force distinct roots 1,q^x. For positive integral x the constant and z^x log z do likewise. At x=0 the leading log term forces a double root 1. At negative integral x the first z^x power is nonzero, and the first logarithm at exponent zero is nonzero because the t^{-x} coefficient of the displayed reciprocal product is nonzero (its q-binomial Taylor coefficients are (-q^{-x})^j/(q;q)_j). These two terms force distinct roots q^x,1. Thus the order is never one and the published order-two equation is minimal.
