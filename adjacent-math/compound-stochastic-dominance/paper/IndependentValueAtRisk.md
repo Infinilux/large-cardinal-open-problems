@@ -1,6 +1,6 @@
 # Superadditivity of Value-at-Risk for independent nonidentical heavy-tailed risks
 
-Source: Zeng–Zou–Su–Hu, [arXiv:2511.00764](https://arxiv.org/abs/2511.00764), §6 first open question (p. 26 of PDF). We prove the proposed inequality for independent V-distributed risks, and disprove it for the larger class H*, even with strictly positive risks having infinite means. Paper proof; external review pending.
+Source: Zeng–Zou–Su–Hu, [arXiv:2511.00764](https://arxiv.org/abs/2511.00764), §6 first open question (p. 26 of PDF). We prove the proposed inequality for independent V-distributed risks, and disprove it for the larger class H*, even with strictly positive risks having infinite means. Literature correction: the same affirmative V and negative nonidentical H* results are already in [Universal Value-at-Risk superadditivity, arXiv:2606.22884](https://arxiv.org/abs/2606.22884), Theorem 4 and Example 7. The elementary staircase construction below is an independent alternate proof, not counted as a new open-question solution.
 
 Write VaR_β(X)=inf{x:F_X(x)>=β} for β∈(0,1). Distributions in V are preserved by positive scaling, as are distributions in H*.
 
