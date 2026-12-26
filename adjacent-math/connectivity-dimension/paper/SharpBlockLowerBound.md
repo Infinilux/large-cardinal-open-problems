@@ -1,5 +1,7 @@
 # The sharp two-thirds lower bound for connectivity dimension
 
+**Literature audit pending:** the WRS archive [20 December 2026, WRS-P010970](https://worldresearchstate.com/research/browse/2026-12/21/) lists *Connectivity dimension at the two extremes and a sharp block bound*. Its individual page was initially inaccessible. Provisionally exclude the question from new-result counts until comparison of the precise bound is possible. Below is an independent proof.
+
 Source: Kurt Klement Gottwald and Tobias Hofmann, [The connectivity dimension of a graph](https://arxiv.org/abs/2508.09336), Open Problem 2. We close the gap between the source's lower bound 1/2 and its explicit example ratio 2/3.
 
 **Theorem.** If G is a connected finite simple graph on at least two vertices with b(G) blocks, where a bridge counts as a two-vertex block, then cdim(G)>=ceil(2b(G)/3). The factor is optimal by the source's Example 18.
