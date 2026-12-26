@@ -9,6 +9,8 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|泛函分析／固定点|[Nguyen–Doan Q5](https://arxiv.org/pdf/2612.41146v1#page=56)|5|3|**完整候选解**：[任意Hilbert闭有界集紧映射异常值充要条件](adjacent-math/boundary-degree/paper/ExceptionalValuesHilbert.md)，weak shell闭包的定量极限+紧致延拓，包含原反例，不需凸性。|
+|凸几何／拓扑|[Nguyen–Doan Q2](https://arxiv.org/pdf/2612.41146v1#page=37)|4|4|**完整候选解**：[任意凸体强制零点精确判据](adjacent-math/boundary-degree/paper/ForcedZerosTwoRefinements.md)，两次局部Glaeser refinement即稳定，Michael选择实现全部可行值。|
 |非线性分析／拓扑度|[Nguyen–Doan Q4/Q6(a)](https://arxiv.org/pdf/2612.41146v1#page=47)|4|4|**两个明确子问完整候选解**：[多面体异常锥有限Taylor决定及condensing延拓](adjacent-math/boundary-degree/paper/FiniteJetAndCondensing.md)，实际保留原两定理全部条件；一般凸体有限阶反例。|
 |图论|[Gravier–Petiteau–Sivignon §6](https://arxiv.org/pdf/2603.09475#page=37)|4|4|**完整候选解**：[窄环面 C₃□C_q 奇偶无环定向全分类](adjacent-math/parity-orientations/paper/SmallTori.md)，有限小基例+无穷插两列归纳。|
 |计算复杂度／自动机|[Hospodár–Olejár–Šebej 2026](https://doi.org/10.1016/j.tcs.2026.116049)|4|4|**完整证明补充；原正式表格访问受限暂不计主数**：[SYDEF NFA PSPACE/DFA NL，PSEP DFA/NFA PSPACE完整](adjacent-math/subregular-membership/paper/SymmetricDefiniteAndPowerSeparating.md)，二元归约、已有prime-cycle构造注明。|
@@ -370,3 +372,5 @@
 - 2026-12-27 07:43：Tringali Q5.3 普通并集独立子问、Calderoni–Sinapova Q5.13 完整负解、Caro 等 P6.1 完整锐条件、Zabarianska–Proskurnikov §V 多项式终止时间猜想反例均已上传，逐题加4；累计108项候选完整纸面答案、18项完整补充、1条旧归档。原问题未答部分不计；已知成分与新推导分别注明。
 
 - 2026-12-27 07:49：Nguyen–Doan Q4多面体有限Taylor决定及Q6(a)原两定理保留全部条件（73fcb93），Gravier–Petiteau–Sivignon §6窄环面全分类（1030556）合计3个明确子问或问题。新增固定O全周期补充5500abe、Hospodár等SYDEF/PSEP精确复杂度证明744b752（公开摘要/结语明确复杂度缺口但完整正式表格访问受限，保守暂不计主数），共2完整补充。总数111项候选完整纸面答案、20项完整补充、1旧归档。排除 Martín–Perreau–Rueda Zoca 2024正式版Q7.9/7.14/7.15已有WRS P002216/P002650/P001725；原独立证明不计。Rosas–Ribeiro/Bras–Amorós Conj6.1 SSRN 7566078 已有相关解，不计。
+
+- 2026-12-27 07:52：同一 Nguyen–Doan 论文另外 Q5（a103ea1，Hilbert全一般异常值精确公式）和 Q2（8ed16be，两次local refinement足够的forced zeros完整判据）经原文及证明核查上传，增加2个完整候选问题。累计113项候选完整纸面答案、20项完整补充、1条旧归档。其他问题继续，不将长证明或未全解项加入。
