@@ -41,3 +41,16 @@ For finite N=N(x), φ(x)≤P(x)v_{N+1}, which cannot dominate v_N, by the strict
 Finally X is complete in the stated order sense: an unbounded sequence of naturals cannot be order-Cauchy because for a fixed sufficiently late index the distance to unbounded later indices, evaluated at any point of F, is unbounded, whereas its Cauchy-bound function is finite there. A bounded sequence which is not eventually constant has two distinct values occurring infinitely often. Their nonzero fixed distance would be a lower bound of every tail Cauchy bound, contrary to those bounds decreasing to zero. Thus any order-Cauchy sequence is eventually constant, hence convergent. This constructs an order-complete counterexample with a monotone globally order-null-iterating contraction and no fixed point.
 
 The equivalence is thereby proved for all real C(K) spaces, and the positive principal-ideal criterion applies more widely. It does not by itself classify all pre-Riesz spaces in the original question.
+
+
+## Extension: every Archimedean vector lattice with an order unit
+
+**Theorem.** Suppose E is an Archimedean vector lattice with order unit e. The universal Matkowski fixed-point property holds iff every sequence w_n↓0 in E converges to zero in the order-unit gauge of e. Uniform completeness is not needed.
+
+The forward construction proving sufficiency from gauge convergence was given above, with u=e. For necessity, use the standard Yosida representation of an Archimedean unital vector lattice: E embeds as a unital uniformly dense vector sublattice of C(K) for a compact Hausdorff K, with e represented by 1 and norm equal to its gauge. Suppose w_n↓0 in E but ||w_n||∞≥δ>0 for each n. Then F=∩_n{w_n≥δ} is a nonempty compact set. Write c=δ/2 and F_c=∩_n{w_n≥c}. The set F_c has empty interior: otherwise choose a continuous positive bump h of norm c/2 supported in the interior, uniformly approximate it by g∈E with error less than c/8, and take (g−c e/8)_+. This nonzero member of E is zero off F_c and bounded by c on it, hence would be a positive common lower bound of all w_n.
+
+Choose a strictly increasing subsequence n_j as follows. For every chosen n_j, the open set {w_{n_j}>c} contains F and thus contains some t outside F_c. For sufficiently large n_{j+1}>n_j, w_{n_{j+1}}(t)<c. Set v_j=(w_{n_j}−c e)_+/c, a member of E. Then v_j≥1 on F, v_j↓0 in E since v_j≤w_{n_j}/c, and v_j is not dominated by any finite multiple of v_{j+1} at the witness t. (Here ↓0 means order infimum in E, not necessarily in the completion.)
+
+Apply the preceding path-metric construction using these v_j and this F. Positivity/completeness of the path metric use only v_j≥1 on F and order-nullness; for P(x)=floor(min_F x) and N(x)=min{j:v_j≤x}, the formula φ(x)=x∧P(x)v_{N(x)+1} remains inside E because E is a vector sublattice, with the same zero convention. In the proof of order-null iteration, non-domination of v_j by finite multiples of v_{j+1} plays exactly the role of the original support witness. Thus the no-fixed-point complete example works inside E itself. Contraposition gives the necessity.
+
+This answers the question on every order-unit Archimedean vector lattice, including incomplete ones. The original problem asks for arbitrary Archimedean pre-Riesz spaces, so this is not a complete general answer.
