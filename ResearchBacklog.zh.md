@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|分形几何|[Banaji–Kolossváry Q2.8](https://arxiv.org/html/2111.05625v2#S2.SS3)|4|4|**完整候选肯定解**：[两种不兼容网格的全实数 L^q 谱相等](adjacent-math/bedford-mcmullen/paper/EqualLqIncompatibleGrids.md)，显式参数 (16,256),(64,2^24)，球packing与近似方块质量双向比较包括负q。原文其他问题仍在研究。|
 |模型论／群论|[Fazyl–Markhabatov Q6.1](https://arxiv.org/abs/2612.41135)|5|2|**部分解决**：[Heisenberg 域族完全刻画与共同理论的真算术复杂度](problems/pseudo-nilpotent-groups/paper/HeisenbergFieldClassification.md)，域必须伪有限；中心及阿贝尔商初等理论不足、共同理论不可递归公理化；中心商有限的全部二步幂零群亦精确归约为中心的阿贝尔分类。一般全类仍开。|
 |交换代数／图论|[Das–Kumar–Kushwaha Q1.1](https://arxiv.org/abs/2612.41228)|4|4|**字面不交并版本为已有结果的直接推论**，原2024问题要求连通，一般仍开；转向同文献族的局部环图 v 数。|
 |图论／隔离数|[Xiao–Zhang Problem 4.2](https://arxiv.org/abs/2612.41321)|4|3|**部分解决**：[小阶尖锐值与高连通度同阶上下界](adjacent-math/total-clique-isolation/paper/ConnectivityBounds.md)，n≤2k+2 的2-边连通精确值2（k≥3），n=2k+4 精确3；ℓ/k→∞ 的 log 项同阶必要；一般锐常数仍开。|
@@ -314,3 +315,5 @@
 - 2026-12-27 07:00：排除 Kania（[2610.02379 Q5.3](https://arxiv.org/abs/2610.02379)）的局部π基数分类。Carlson [2604.28092 Proposition 2.8](https://arxiv.org/abs/2604.28092) 已证中心化上界；[2610.12612](https://arxiv.org/abs/2610.12612) 已证 κ≤连续统的精确充分必要条件以及更一般结果。独立复证不计新解，仍为104项候选完整新解、11项完整补充、1条旧归档。
 
 - 2026-12-27 07:01：排除长度优化研讨会 [MDS 2026 Q1.2 Gilbert–Steiner 分支度](https://arxiv.org/abs/2611.03403)，独立多项式上界已被更强先案 [Hexagon 2612.08064v1](https://hexagonmath.org/2612.08064v1) 与 [aiXiv 2612.10837](https://aixiv.online/abs/2612.10837) 覆盖，不计新成果。
+
+- 2026-12-27 07:03：Banaji–Kolossváry Q2.8 完整候选肯定解，两个不能同网格的不均匀纤维carpet有相同全实数 L^q 谱；纸面证明8ad957d，实际多索引查重无精确命中。累计105项候选完整新解、11项完整补充、1条旧归档。
