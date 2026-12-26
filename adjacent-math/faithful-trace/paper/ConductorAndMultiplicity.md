@@ -42,4 +42,18 @@ e(R/\operatorname{ftr}(R))=e(R)<\infty.
 $$
 Such rings exist: the classical Akizuki one-dimensional Noetherian local domain with nonfinite normalization, for example the explicit construction in Miles Reid, [Akizuki's counterexample](https://arxiv.org/abs/alg-geom/9503017), theorem on p. 2, parts (i)–(iv), or the analytically ramified Noetherian local domain of dimension one in [Stacks Project Example 10.119.5](https://stacks.math.columbia.edu/tag/00P7) (finite normalization would imply analytical unramifiedness in dimension one). Thus the proposed general maximum and its attainment by faithful trace are false as stated, already for one-dimensional local domains. If one replaces maximum by an extended-real supremum, it is infinite here and still not given by $e(R/\operatorname{ftr}(R))$.
 
-In dimension one the maximum exists precisely when normalization is finite, with the exact formula above. Higher-dimensional refinements under additional hypotheses are not addressed. No claim that the standard conductor/trace calculation is itself new; the purpose is the direct resolution of the explicitly posed questions including nonfinite normalization. Paper proof, independently checked; external review and formalization pending.
+In dimension one the maximum exists precisely when normalization is finite, with the exact formula above.
+
+## 3. Stronger negative answer in dimension two, even complete Gorenstein
+
+Let $R=k[[x,y,z]]/(xy)$, a complete two-dimensional reduced Gorenstein local hypersurface. For each $n\ge1$, let $I_n=(x,z^n)\subset R$. Since $z^n$ is a nonzerodivisor, $I_n$ is faithful. The quotient $R/I_n\cong k[[y,z]]/(z^n)$ has depth one, while $R$ has depth two, so the depth lemma gives $\operatorname{depth}I_n=2$ (at least two by the lemma, at most the ambient dimension); thus $I_n$ is MCM.
+
+Because $I_n$ contains the regular element $z^n$, any homomorphism to $R$ is multiplication in the total quotient ring by $f(z^n)/z^n$: the equation $z^n f(a)=a f(z^n)$ follows from $R$-linearity. Consequently
+$
+\operatorname{Hom}_R(I_n,R)=\frac{1}{z^n}((z^n):_R I_n)=\frac{1}{z^n}(y,z^n).
+$
+For the last equality, modulo $(z^n)$ the annihilator of $x$ is exactly $(y)$, as follows directly from the power series presentation with relation $xy=0$ (equivalently in $k[[x,y,z]]$, colon $(xy,z^n):x=(y,z^n)$). Multiplying the fractional ideal by $I_n$ now gives
+$
+\operatorname{tr}(I_n)=(x,z^n)\frac{(y,z^n)}{z^n}=(x,y,z^n)
+$
+since $xy=0$. In particular $R/\operatorname{tr}(I_n)\cong k[[z]]/(z^n)$ has length and multiplicity precisely $n$. These multiplicities are unbounded even among faithful MCM ideals of a fixed complete Gorenstein ring. On the other hand, $\operatorname{ftr}(R)\subseteq\bigcap_n(x,y,z^n)=(x,y)$, with nonzero quotient of positive dimension, so $e(R/\operatorname{ftr}(R))$ is finite, not a supremum of the unbounded values. This dispels either possible interpretation of 'higher dimension' and requires no nonfinite normalization hypothesis. Further restricted higher-dimensional cases (e.g. normal domains) are not addressed. No claim that the standard conductor/trace calculation is itself new; the purpose is the direct resolution of the explicitly posed questions including nonfinite normalization. Paper proof, independently checked; external review and formalization pending.
