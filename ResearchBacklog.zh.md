@@ -37,7 +37,7 @@
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
 |图论／排列统计|[Yaqubi–Mirzavaziri Q8.5](https://arxiv.org/pdf/2612.39302#page=12)|4|5|**第二个明确问句完整肯定**：[最小方差给色数更尖锐整数下界](adjacent-math/graph-supported-excedances/paper/ChromaticNumberSharperVarianceBound.md)，K₄严格从原只能≥3提升到正确≥4。Q8.3已有Hexagon先案，不计；[multitheta子族Q8.4是否达N、多元最小和最大方差顺序完整分类](adjacent-math/graph-supported-excedances/paper/MultithetaPolynomialAndVariance.md) 作补充；一般图仍开。|
-|组合／数论游戏|[Schürenberg–Freudenberg §6第4问](https://arxiv.org/pdf/2612.34504#page=18)|4|5|**完整解答**：[任意初态可达最小极差精确公式](adjacent-math/doubling-rule-balancing/paper/MinimumReachableSpread.md)，k≥3只可能0,g,2g，规范化奇偶判据及可逆混合奇偶和单奇构造；k=2有限模轨道；30353个辅助有限分支检验一致。|
+|组合／数论游戏|[Schürenberg–Freudenberg §6第4问](https://arxiv.org/pdf/2612.34504#page=18)|4|5|**完整解答**：[任意初态可达最小极差精确公式](adjacent-math/doubling-rule-balancing/paper/MinimumReachableSpread.md)，k≥3只可能0,g,2g，规范化奇偶判据及可逆混合奇偶和单奇构造；k=2有限模轨道；30353个辅助有限分支检验一致。[等分目标k≥4两人胜负和棋精确分类、两种good pairs最坏最短步数](adjacent-math/doubling-rule-balancing/paper/TwoPlayerEqualTargetAndShortestSubcases.md) 作完整子类补充，一般三场与非整除最短未结。|
 |代数拓扑／Spin覆盖|[Jauhari Q6.3](https://arxiv.org/pdf/2503.04532v2#page=22)|5|5|**完整分类**：[非定向曲面对称积的orientable double cover恰g=2且n偶时spin](adjacent-math/symmetric-product-spin/paper/SpinCoverClassification.md)，Wu/Gysin及群上障碍；强化最小有限spin覆盖次数，标注2026已有Stiefel–Whitney公式，未见直接覆盖结论。同文[普通mod2零因子杯长精确式及高阶顶长度充要判据](adjacent-math/symmetric-product-spin/paper/SequentialTopologicalComplexityBounds.md)，大量参数TC精确，一般TC仍未全结。|
 |同调代数／图论|[Hanlon–Moon–Park Conj6.3](https://arxiv.org/pdf/2612.37901#page=15)|5|5|**完整肯定**：[所有环图的2-step Lie同调granularity](adjacent-math/granular-graph-lie-homology/paper/CyclesAreGranular.md)，相邻异约束链复形消元缩环、统一约束独立复形，任意环长度非枚举。[Problem6.1 全部树/森林精确分类](adjacent-math/granular-graph-lie-homology/paper/GranularTreesClassification.md)：蜘蛛树或恰两个分支点且距离2，链压缩阻碍与Boolean sl₂两层谱序列；[任意环总Betti闭式](adjacent-math/granular-graph-lie-homology/paper/CycleTotalBettiFormula.md) 作完整补充。任意图6.2仍开。|
 |形式语言／复杂度|[Hughes §4、§14](https://arxiv.org/pdf/2608.27755v2#page=4)|5|5|**§4完整解答**：[CFL受限交叉自闭包Π⁰₁完全](adjacent-math/constrained-crossover/paper/OneStepComplexity.md)，二元字母表，NFA PSPACE完全/DFA NL完全；[有限阶段稳定：CFL不可判定、正则可判定且最小阶段可算](adjacent-math/constrained-crossover/paper/RegularFiniteConvergence.md) 作完整补充（CFL Σ⁰₂上界/co-r.e.困难，不声称精确层级）。其它No-Gap已有先案不重复。|
@@ -308,3 +308,5 @@
 - 2026-12-27 06:54：Yaqubi–Mirzavaziri Q8.5色数更尖锐方差下界完整，K₄严格改进。累计104项候选完整新解、9项完整补充、1条旧归档。
 
 - 2026-12-27 06:55：multitheta 图两项明确子族分类完成（达到多项式数上界 iff 各臂长度不同或diamond；最值顺序由奇偶/最均衡加权二分决定），作为一个完整补充，不误计一般图问题。累计104项候选完整新解、10项完整补充、1条旧归档。
+
+- 2026-12-27 06:57：倍增游戏等分目标k≥4（禁止空场）的胜负和棋全部分类、两类good pairs最坏最短步数，原更一般题仍开，计一个完整补充。累计104项候选完整新解、11项完整补充、1条旧归档。
