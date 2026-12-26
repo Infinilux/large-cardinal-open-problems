@@ -64,3 +64,8 @@ The source's Example 13 gives the three-dimensional Lie algebra on h,x,y with [h
 The strictly multiplicative n-dimensional algebras are represented by finitely many multiplication tables on n named basis vectors (deterministic magma products, and even if a zero product is allowed there are still finitely many). Each GL_n orbit closure has dimension at most n². The finite union of these closures has dimension at most n². But the closure of the full multiplicative-basis locus has dimension 2n²−n>n² for n>=2, by Section 1. Therefore the latter locus itself is not contained in the union of the former orbit closures; otherwise so would its closure. In fact a generic member of a maximum-dimensional fixed-type family in Section 1 is outside this finite union. Thus not every ordinary multiplicative-basis algebra is a same-dimension degeneration of a strictly multiplicative magma algebra. This disproves Conjecture 10 for every n>=2.
 
 Each argument is algebraic or dimension-theoretic and holds for the full stated dimension ranges; no computational enumeration of multiplication tables or numerical Jacobian ranks is used.
+
+
+## Literature correction (2026-12-27)
+
+The renewed literature audit identified [Transoperability research #1372, 2026-12-26](https://www.transoperability.com/research/1372/) covering Q2 (N_q(n)=n+1), Q3 (dimensions and nonclosedness), and a stronger single-orbit nondegeneration formulation of Conjecture 9, with earlier work attributed there to P. Bijwe (2026-12-24). The three results in this file are retained as independent arguments and removed from the candidate new-answer count. Conjecture 10 is separately under priority audit.
