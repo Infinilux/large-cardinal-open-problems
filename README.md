@@ -1,4 +1,4 @@
-# Mathematical Open Problems & Proofs
+# 小题狂做 · Mathematical Open Problems & Proofs
 
 ## 中文介绍
 
