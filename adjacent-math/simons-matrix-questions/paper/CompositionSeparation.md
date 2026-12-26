@@ -9,13 +9,13 @@ Source: Amsel et al., *Linear Systems and Eigenvalue Problems: Open Questions fr
 For constants positive and dependent only on δ, as m,T→∞,
 
 * log(1/C_{2T}) = Θ_δ(2^T);
-* c_δ·3^{floor(m/3)} ≤ log(1/E_m) ≤ C_δ·2^m;
+* c_δ·5^{floor(m/4)} ≤ log(1/E_m) ≤ C_δ·2^m;
 * consequently log(1/E_{2T}) / log(1/C_{2T}) → ∞ and C_{2T}/E_{2T} → ∞;
 * writing T_min(m,δ) for the smallest T for which C_{2T}≤E_m, we have
 
-  (log₂ 3)m/3 − O_δ(1) ≤ T_min(m,δ) ≤ m+O_δ(1).
+  (log₂ 5)m/4 − O_δ(1) ≤ T_min(m,δ) ≤ m+O_δ(1).
 
-In particular T_min(m,δ)=Θ_δ(m) and the cubic composition requires strictly more matrix products asymptotically than the unrestricted budget (liminf 2T_min/m≥2log₂(3)/3>1). These estimates do not claim the exact leading coefficient or uniform δ-dependence.
+In particular T_min(m,δ)=Θ_δ(m) and the cubic composition requires strictly more matrix products asymptotically than the unrestricted budget (liminf 2T_min/m≥log₂(5)/2>1). These estimates do not claim the exact leading coefficient or uniform δ-dependence.
 
 ## 1. Lower bound for cubic composition
 
@@ -45,6 +45,8 @@ Let H(x)=x(15−10x²+3x⁴)/8. This odd quintic has derivative (15/8)(1−x²)^
 
 After a δ-dependent finite burn-in the scaled residual sqrt(5/2)e is strictly below 1 and contracts by cubing at each stage. With floor(m/3) repeated quintics this yields E_m≤exp(−c_δ3^{floor(m/3)}) for sufficiently large m.
 
+An even faster construction uses the ninth-degree endpoint-flat polynomial H_5(x)=a∫_0^x(1−u²)^4 du, with a chosen so H_5(1)=1. On [0,1] it is strictly increasing and strictly concave in the interior, hence H_5(x)>x for 0<x<1. Its error satisfies 1−H_5(1−e)≤(16a/5)e^5, giving fifth-order contraction after a fixed burn-in. Write H_5(A)=A·P(A²) with quartic P(B)=p_4B^4+p_3B^3+p_2B²+p_1 B+p_0 I. Four products suffice: B=A², C=B², D=C(p_4 C+p_3 B), then A(D+p_2 C+p_1 B+p_0 I). Iteration now gives the stronger E_m≤exp(−c_δ5^{floor(m/4)}).
+
 At m=2T the base 3^{2/3} exceeds 2. Consequently log(1/E_{2T}) grows at least as fast as a constant times (3^{2/3})^T while log(1/C_{2T}) is at most a constant times 2^T; their ratio tends to infinity. The ratio of errors C_{2T}/E_{2T} likewise tends to infinity. This establishes a genuine same-budget separation for every fixed gap.
 
 ## 4. Lower bound for unrestricted methods and overhead
@@ -55,8 +57,8 @@ A polynomial obtained with m matrix products has degree at most 2^m, by inductio
 
 where ρ_δ=(1+sqrt(δ))/(1−sqrt(δ))>1. Thus E_m≥exp(−(logρ_δ)2^m).
 
-Combine the cubic lower bound and unrestricted upper bound: to have C_{2T}≤E_m, it is necessary that C'_δ2^T≥c_δ3^{floor(m/3)}. Taking base-2 logs gives the stated lower bound for T_min. Conversely the cubic upper bound beats the unrestricted lower bound once c'_δ2^T≥(logρ_δ)2^m, which holds with T=m+O_δ(1). This proves the linear-scale comparison.
+Combine the cubic lower bound and unrestricted upper bound: to have C_{2T}≤E_m, it is necessary that C'_δ2^T≥c_δ3^{floor(m/3)} even with just the quintic map. Using the strengthened construction below, the necessary inequality is C'_δ2^T≥c_δ5^{floor(m/4)}; taking base-2 logs gives the stated lower bound for T_min. Conversely the cubic upper bound beats the unrestricted lower bound once c'_δ2^T≥(logρ_δ)2^m, which holds with T=m+O_δ(1). This proves the linear-scale comparison.
 
 Finally for T=1, equality C_2=E_2 holds for every δ: all two-product polynomials have degree≤4, a degree≤4 best uniform approximant can be made odd by averaging with its reflected negative without increasing error, and every odd cubic is computable with two products and is an admissible one-stage composition. This edge case does not contradict the asymptotic separation.
 
-The higher-order sign iterations used here are classical in matrix function computation. The comparison proof is the combination of their explicitly bounded rates with the universal cubic-stage width lower bound; we claim no novelty for the individual iteration maps.
+The higher-order sign iterations used here are classical in matrix function computation. In particular Amsel et al., *The Polar Express*, arXiv:2505.16932, https://arxiv.org/abs/2505.16932, Theorems 3.1 and 3.3 and Appendix B, already establish globally optimal fixed-odd-degree compositions and discuss the classical higher-order Newton–Schulz maps. The paper's Appendix F gives the cubic optimum; our bounds concern comparison with the unrestricted multiplication-budget class. No claim is made that the cubic contraction or fixed-degree compositional minimax algorithm itself is new. The comparison proof is the combination of their explicitly bounded rates with the universal cubic-stage width lower bound; we claim no novelty for the individual iteration maps.
