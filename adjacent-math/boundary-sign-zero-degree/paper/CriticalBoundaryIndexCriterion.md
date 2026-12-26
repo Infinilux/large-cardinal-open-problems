@@ -66,4 +66,49 @@ For general \(S\), the index vector is similarly locally constant in the uniform
 
 On the flat cylinder \(M=(\mathbb R/\mathbb Z)\times\mathbb R\), \(o=(0,0)\), take \(C=[0,1/2]\times[-a,a]\) with \(a>0\). At \(q=(1/2,0)\) the two minimizing directions are opposite horizontal vectors, so \(Q_q\) is the entire vertical line. But along the boundary \(x=(1/2,y)\) with \(y\ne0\), the two directions are proportional to \((\pm1/2,-y)\); any admissible boundary vector necessarily satisfies \(yV_y(x)\le0\). Approaching from positive and negative \(y\) forces \(V_y(q)=0\), while \(Q_q\) forces \(V_s(q)=0\). Equivalently \(L_q=\{0\}\), even though \(Q_q\) allows nonzero vectors. In contrast, for \(C=[0,1/2]\times[0,a]\), downward vertical \(W(q)\) is compatible and the downward constant field is everywhere nonzero and satisfies the boundary condition. Thus a pointwise polar test alone cannot replace (1).
 
+
+## 5. Separating the local basepoint contribution from the cut-locus correction
+
+In fact the dependence of the above indices on the prescribed value at \(o\) has an explicit formula. Write \(S'=S\setminus\{o\}\), a compact set because \(o\) is isolated in \(S\). Define
+\[
+ A_o=\{v\in T_oM:\langle v,u\rangle\le0
+ \text{ for every limiting unit normal-coordinate direction }u
+ \text{ of }\partial C\setminus\{o\}\text{ at }o\}.
+\]
+Then \(L_o=A_o\). Indeed for nearby boundary points the cone condition is a single halfspace with outward normal \(z/|z|\) under radial parallel transport, \(z=\log_o x\). The distance to that halfspace is exactly the positive part of the radial scalar product; the limiting-distance criterion (1) is precisely the polar condition. If no boundary approaches \(o\), the polar is the whole tangent space.
+
+For any continuous nonzero feasible \(W'\) on \(S'\), choose a reference field \(Y_{W'}\) on \(C\) with boundary values \(W'\) on \(S'\), strict inward sign on \(\partial C\setminus(S'\cup\{o\})\), and equal to \(-P_z z\) on a small normal ball at \(o\) (\(P_z\) is radial transport). To construct it, apply the same strict-extension patching as in Section 1 on the boundary away from \(o\), use the radial field near \(o\) and interpolate with a cutoff away from \(S'\). Equivalently first construct an admissible boundary field away from a smaller normal ball, then use local strict choices and the partition of unity on that annulus. Extend to \(C\), patching to the radial field on the entire smaller ball. The value at \(o\) is zero, but all other zeros are compactly contained in \(\Omega\). Let \(J_O(W')\) be the index of this reference field in component \(O\) of \(\Omega\); it is independent of all choices by the same relative homotopy argument, with a common smaller normal ball on which the references agree.
+
+For \(v\in A_o\setminus\{0\}\), the short positive ray \(\exp_o(tv)\), \(t>0\), cannot contain arbitrarily near boundary points, since these would have limiting direction \(v/|v|\). Therefore for sufficiently small \(t>0\) the ray is either wholly outside \(C\) or wholly in one component \(O_v\) of \(\Omega\). Write \(\mathbf e_{O_v}\) for the unit index vector at that component in the latter case, and zero in the former.
+
+We claim the following exact formula, as vectors indexed by the components of \(\Omega\):
+\[
+ \boxed{\ I(W'\oplus v)=J(W')+(-1)^n\mathbf e_{O_v}.\ } \tag{3}
+\]
+Here \(W'\oplus v\) is the section on \(S\) with that basepoint value. To prove it, use a radial frame near \(o\), and on the near boundary replace \(v\) by
+\[
+ K(z)=v-\left(\left\langle v,\frac{z}{|z|}\right\rangle\right)_+\frac{z}{|z|},
+ \qquad K(0)=v .
+\]
+In view of \(v\in A_o\) this is continuous on the relevant boundary subset at zero. Extend the correction \(K-v\) continuously to the small normal-coordinate region with value zero at the origin (coordinatewise Tietze extension on its closed subset, using a cutoff if needed). Then \(K(z)\to v\) on the full region, and it has nonpositive radial product on the boundary. Choose a cutoff \(\rho\in[0,1]\) supported where the reference is radial, equal to 1 near zero and with support disjoint from \(S'\); shrink the neighborhood so \(\langle K(z),v\rangle>0\) and \(K(z)\ne0\). Perturb by \(Y_{W'}+\varepsilon\rho P_z K(z)\). On the regular boundary near the origin the strict negative radial product of \(Y_{W'}\) remains strict; elsewhere the boundary values are unchanged. The value at \(o\) is \(\varepsilon v\), and a continuous positive rescaling equal to \(1/\varepsilon\) at \(o\) and 1 near \(S'\) changes it to \(v\) without changing indices or signs.
+
+In the index calculation, homotope the perturbing vector \(K(z)\) to the constant \(v\) by straight interpolation. No boundary zero appears: where the cutoff is positive and the reference radial, a hypothetical zero would imply \(z=\varepsilon\rho((1-t)K(z)+tv)\). Pairing with \(K(z)\) contradicts its nonpositive radial product on the boundary and its positive product with the interpolated vector. At \(o\) the homotopy is the constant nonzero \(\varepsilon v\); outside the support it is unchanged. The resulting field \(Y_{W'}+\varepsilon\rho P_z v\) has just one new possible zero in the normal ball, \(z=\varepsilon v\): any solution satisfies \(|z|\le\varepsilon|v|\), so for small enough \(\varepsilon\) the cutoff is 1. The zero has index \((-1)^n\) by the radial frame, which is nonsingular and agrees at the origin with the normal-coordinate frame. This zero is inside \(C\) exactly when the ray is inside; all the old zeros away from the basepoint are unchanged. Formula (3) follows.
+
+There is also an exact geometric relation between the ray and the full tangent polar:
+\[
+ v\in T^\circ\quad\Longleftrightarrow\quad
+ \text{the short positive ray lies outside }C
+ \qquad(v\in A_o\setminus\{0\}).
+\]
+The inward ray itself witnesses a direction with positive pairing. Conversely, if some limiting direction of \(C\) pairs positively with \(v\), choose a strictly positive threshold below that pairing. In small normal-coordinate spheres, the spherical cap of directions pairing above that threshold avoids \(\partial C\), by \(v\in A_o\). It is connected (in dimension one it is a singleton, when nonempty). For a sequence of small radii the cap contains the chosen point of \(C\), so contains its ray direction \(v/|v|\), since membership in \(C\) is locally constant off its boundary. The ray thus has points of \(C\) arbitrarily near \(o\) and is eventually interior.
+
+Finally let \(\mathcal J_C\) be the set of all index vectors \(J(W')\) as \(W'\) ranges over feasible nonzero sections on \(S'\); when \(S'\) is empty there is a single such vector. Combining (2) and (3),
+\[
+ \boxed{\mathcal E_C=\{v\in A_o\setminus\{0\}:
+           (-1)^{n+1}\mathbf e_{O_v}\in\mathcal J_C\}.}
+\]
+The original alternative holds unchanged exactly when none of the components reached by an inward ray of \(A_o\setminus\{0\}\) has its signed unit index vector in \(\mathcal J_C\). If \(S'\) is finite there are at most \(2^{|S'|}\) index vectors to test. For general \(S'\), each vector is constant on every component of the feasible critical-boundary section space.
+
+For example the circle counterexample in the source has \(C=[0,3/5]\) on \(\mathbb R/\mathbb Z\), \(o=0\), \(S'=\varnothing\). The reference field points left near zero and right at \(3/5\) (the shortest direction back to zero there is positive), giving index \(+1\) on the interior interval. The inward positive ray contributes \(-1\), cancelling exactly; the outward ray does not, explaining why the constant positive field is a counterexample. This demonstrates the explicit integer correction induced by the cut locus even without boundary critical points.
+
 This completes the stated exact critical-set/index characterization and the finite-critical-set classification. Finding more explicit geometric classifications of the relevant continuous sections for arbitrary infinite critical sets remains a separate task. Independent mathematical checking completed; external review pending.
