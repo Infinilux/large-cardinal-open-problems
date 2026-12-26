@@ -54,3 +54,20 @@ Choose a strictly increasing subsequence n_j as follows. For every chosen n_j, t
 Apply the preceding path-metric construction using these v_j and this F. Positivity/completeness of the path metric use only v_j≥1 on F and order-nullness; for P(x)=floor(min_F x) and N(x)=min{j:v_j≤x}, the formula φ(x)=x∧P(x)v_{N(x)+1} remains inside E because E is a vector sublattice, with the same zero convention. In the proof of order-null iteration, non-domination of v_j by finite multiples of v_{j+1} plays exactly the role of the original support witness. Thus the no-fixed-point complete example works inside E itself. Contraposition gives the necessity.
 
 This answers the question on every order-unit Archimedean vector lattice, including incomplete ones. The original problem asks for arbitrary Archimedean pre-Riesz spaces, so this is not a complete general answer.
+
+
+## Exact classification for Banach lattices with order-continuous norm
+
+**Theorem.** A real Banach lattice with order-continuous norm has the universal property iff it is finite-dimensional.
+
+The positive direction follows from the finite-dimensional cone argument above. For the negative direction, use the standard Banach lattice facts (e.g. Schaefer, *Banach Lattices and Positive Operators*, the order-continuous norm theorem; or Meyer-Nieberg, *Banach Lattices*, §2.4): an order-continuous Banach lattice is Dedekind complete, every band admits a projection, and every order-bounded disjoint sequence converges to zero in norm. In an infinite-dimensional vector lattice there is a countably infinite disjoint family of nonzero positive vectors; normalize these to ||e_n||=1 (n≥1).
+
+Let P_n be the band projection of e_n. Their bands are mutually disjoint; let P be the band projection onto the band they generate together. Define the positive linear operator A by
+```
+Ax = sup_N Σ_{n=1}^N (1−2^{−n})P_n x   (x≥0)
+```
+and extend linearly by positive and negative parts. The sums increase and are bounded by x, so the supremum exists; additivity and homogeneity follow by the order-supremum identities for increasing sequences. A≤id. On each band, P_n A=(1−2^{−n})P_n, while (I−P)A=0. Thus A^k x↓0: for a nonnegative common lower bound v, all P_n v=0 and (I−P)v=0, which forces v=0 by the definition of the generated band.
+
+The E-valued metric d(x,y)=|x−y| on X=E is complete in the required sequential order sense: order-Cauchy bounds b_j↓0 yield norm-Cauchy by order continuity of the norm; for its norm limit x, the bounds |x_n−x|≤b_j for all sufficiently large n follow by norm-closedness of the positive cone. Set b=Σ_{n≥1}2^{−n}e_n, a norm-convergent series, and T(x)=Ax+b. Positivity gives |Tx−Ty|≤A|x−y|, and φ=A satisfies the required order-null iterate condition. If x=Tx, then applying P_n gives P_n x=e_n for every n; in particular |x|≥e_n for all n. This contradicts order-continuous norm since the e_n are disjoint and have norm one. Therefore T has no fixed point.
+
+This includes the usual infinite-dimensional ℓ^p (1≤p<∞), c₀, and order-continuous L^p spaces. It is a complete subclass result, not the remaining general pre-Riesz classification.
