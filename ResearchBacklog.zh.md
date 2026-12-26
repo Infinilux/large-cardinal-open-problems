@@ -36,6 +36,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|特殊函数／扩展Heine|[Ahmad Ali §5](https://arxiv.org/html/2612.34270v1#S5)|4|5|**经典极限问完整解答**：[q→1 裂平面C∖[1,∞)局部一致收敛](adjacent-math/q-extended-beta-gamma/paper/ExtendedHeineClassicalLimit.md)，正混合测度矩收敛和核一致估计；变换、最小阶另外研究。|
 |泛函分析／范数常数|[Li–Zhao–Li §7](https://arxiv.org/pdf/2612.38658#page=55)|4|5|**第一问完整解决**：[复ℓ¹₂圆式Dunkl–Williams常数原下界精确锐](adjacent-math/circular-dunkl-williams/paper/SharpComplexL1PlaneConstant.md)，复相位对偶及圆盘凸组合。第三问[全部经典复Lₚ各有限q最小值精确分类](adjacent-math/circular-dunkl-williams/paper/FiniteCircularMeansOnLp.md) 为完整子类补充（p=2任意q或p=q=4，非一维且有不交支持），一般Banach仍开。|
 |实分析／函数方程|[Almira Remark5.2](https://arxiv.org/pdf/2612.39565#page=11)|5|5|**两问完整**：[任意未假设可测f的中间指数Hölder–Zygmund分解与混合差分乘积界](adjacent-math/frechet-stability/paper/IntermediateExponentDecompositionAndMixedBounds.md)。齐次有限差解释肯定；无界区间非齐次全局有界要求则原反例否定。|
 |程序综合／可计算性|[Krogmeier–Madhusudan §6 (OOPSLA 2025)](https://arxiv.org/pdf/2508.16063v2#page=22)|5|5|**完整否定**：[解析树大小DSL综合不可判定、解集非正则](adjacent-math/dsl-synthesis/paper/ParseTreeSizeUndecidability.md)，正整丢番图归约，甚至无环无宏有限语言、固定基语言/学习实例；非正则另给独立构造。|
@@ -284,3 +285,5 @@
 - 2026-12-27 06:33：Ahmad Ali §5 的第一参数x最小q差分阶也完成（两个精确共振例外阶2，其余阶3，无阶1）。累计95项候选完整新解、6项完整补充、1条旧归档，两方向按明确子问计。
 
 - 2026-12-27 06:35：圆式Dunkl–Williams常数第一问复ℓ¹₂精确值完成；全复Lₚ有限q取最小常数完整子类作补充。累计96项候选完整新解、7项完整补充、1条旧归档。
+
+- 2026-12-27 06:36：扩展 Heine §5 经典极限全解，增强为整个复裂平面紧集上一致。累计97项候选完整新解、7项完整补充、1条旧归档。
