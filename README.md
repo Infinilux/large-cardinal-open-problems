@@ -8,7 +8,7 @@ A private research collection for narrowly scoped questions in large-cardinal se
 |---|---|---|---|
 | Goldberg Q5.1 | [Exact original snapshot](problems/goldberg-q5-1/source) | [Paper proof](problems/goldberg-q5-1/source/goldberg-q5-1.md) | Completed in the original repository; no new audit claimed here |
 | Goldberg Q5.2 | [Research-branch Lean snapshot](problems/goldberg-q5-2/source) | [Collaborator notes](problems/goldberg-q5-2/source/Q52-Research.md), [independent notes](problems/goldberg-q5-2/independent-paper/GoldbergQ5.2.md) | Open; verified prerequisites and conditional results only |
-| Dimonte LD-algebras beyond I0 | [Lean core](problems/dimonte-ld/lean) | [Paper proof and open questions](problems/dimonte-ld/paper) | In progress: first inequality paper proof; second inequality and freeness open |
+| Dimonte LD-algebras beyond I0 | [Lean core](problems/dimonte-ld/lean) | [Paper proof and open questions](problems/dimonte-ld/paper) | First inequality paper proof; abstract Lean core checked (axiom audit empty); second inequality and freeness open |
 
 ## Provenance and non-destructive migration
 
