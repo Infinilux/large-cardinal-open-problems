@@ -36,8 +36,9 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|图论／染色|[Ferme–Mesarič Štesl §5](https://arxiv.org/pdf/2508.08691#page=21)|4|5|**两项完整回答**：[无限连通图族最小颜色数8（纯数学证明）及路径精确阈值14](adjacent-math/packing-total-coloring/paper/PathsAndInfiniteFamilies.md)，n≥14 一律8；有限状态递推严格核验 frontier 为空，独立运行计数一致。任意环精确值仍开。|
 |代数／Leibniz 双模|[Feldvoss–Wagemann §3、Remark4.3](https://arxiv.org/pdf/2411.01044#page=24)|4|5|**两问完整解决**：[两个截断张量积不相等](adjacent-math/leibniz-bimodule-tensors/paper/TwoTruncationsCounterexample.md)，一维零括号代数、两二维幂零作用双模，商维4与3，任意域；[弱双模反对称核右不变性](adjacent-math/leibniz-bimodule-tensors/paper/WeakAntisymmetricKernelInvariant.md) 完整肯定，亦证明弱 T₀ 截断商有定义。|
-|模型论／可计算性|[Cipriani 等 Q3.10](https://arxiv.org/pdf/2512.09832v2#page=7)|5|5|**完整回答（自然规范族意义）**：[无界元数必要且可计算约化根模板族充分](problems/cograph-jump/paper/UnboundedArityNecessity.md)，任何有界元数 Σ₁/Π₁ 关系族均无法实现 jump；给出通过有限反例测试定义的 essential 模板族，不主张全局最小。Q4.8/4.9 为后续公开 Vaught 反例与 Steel 定理的[文献推论](problems/cograph-jump/paper/FaithfulBorelLiteratureConsequence.md)，不计为独立新解。|
+|模型论／可计算性|[Cipriani 等 Q3.10](https://arxiv.org/pdf/2512.09832v2#page=7)|5|5|**完整回答（自然规范族意义）**：[无界元数必要且可计算约化根模板族充分](problems/cograph-jump/paper/UnboundedArityNecessity.md)，任何有界元数 Σ₁/Π₁ 关系族均无法实现 jump；给出通过有限反例测试定义的 essential 模板族，不主张全局最小。Q1.1 [GI-complete 遗传图类但无第一阶解释归约](problems/cograph-jump/paper/GICompleteWithoutFOInterpretation.md) 完整肯定：可识别类 |V|≤girth³ 或森林，高扩展性质及 CFI 计数等价排除固定维 FO 单向归约（允许商）。Q4.8/4.9 为后续公开 Vaught 反例与 Steel 定理的[文献推论](problems/cograph-jump/paper/FaithfulBorelLiteratureConsequence.md)，不计为独立新解。|
 |概率／随机序|[Zeng–Zou–Su–Hu §5](https://arxiv.org/pdf/2511.00764#page=25)|4|5|**两项完整否定**：[复合负二项反例](adjacent-math/compound-stochastic-dominance/paper/NegativeBinomialCounterexample.md)：每个形状α>0均用 Pareto(1) 二阶稀有事件展开同时反驳 SD 与 SD* 的充分性，严格保留原条件；必要性仍由一阶展开成立。§6 (6.2) [联合部分和随机序反例](adjacent-math/compound-stochastic-dominance/paper/JointPartialSumCounterexample.md) 完整否定，二元两尺度 Pareto 混合，增加一问。VaR 两类已有2026年6月文献，存[独立替代证明](adjacent-math/compound-stochastic-dominance/paper/IndependentValueAtRisk.md)，不计新解。|
 |图论／局部连通度|[Gottwald–Hofmann OP1、OP2](https://arxiv.org/pdf/2508.09336#page=20)|5|5|**OP2 精确全解**：[最佳比值 2/3](adjacent-math/connectivity-dimension/paper/SharpBlockLowerBound.md)，原1/2下界提升至精确常数，森林计数与原论文极值族吻合。**OP1 的 n−2 子问完整分类**：[局部连通矩阵两类正规形](adjacent-math/connectivity-dimension/paper/NextToMaximumClassification.md)；cdim=2 [多块图的完整结构归约及最大局部连通类](adjacent-math/connectivity-dimension/paper/DimensionTwoBlockClassification.md) 已证，剩单任意2-connected块，原子问仍开。|
 |计算复杂性／图论|[Marcilon–Silva §5](https://arxiv.org/pdf/2511.11546v4#page=17)|5|5|**两项解决**：[算法与核下界](adjacent-math/reversible-critical-set/paper/QuadraticExponentAndKernelLowerBound.md)：k 单参数不存在多项式核除非 NP⊆coNP/poly；确定性 2^(O(k²))poly(n)，ETH 下排除 2^(o(k²))poly(n)，达到最佳指数阶。另得对数级近似困难（一般匹配上界未解）。不可逆 treewidth 已有结果不计。|
@@ -209,3 +210,5 @@
 - 2026-12-27 05:30：连通维数2的多块图结构和最大局部连通类公式已上传，单2-connected图一般尚未全解，仍累计70条完整纸面成果、5条补充、1条旧归档。
 
 - 2026-12-27 05:32：Feldvoss–Wagemann 两个开问题全解，两个截断张量积反例及弱 Leibniz 双模反对称核右不变性（两者任意域）。累计72条完整纸面成果、5条完整补充、1条旧归档。
+
+- 2026-12-27 05:34：Cipriani 等 Q1.1 独立构造多项式可识别遗传 GI-complete 类并严格排除统一固定维 FO 解释归约；Ferme 等 packing total 最小无限族颜色数和所有路径阈值两问完成。累计75条完整纸面成果、5条完整补充、1条旧归档。Feldvoss §5 幂结合性已有作者2026补篇解决，排除、不计。外审及 Lean 待统一。
