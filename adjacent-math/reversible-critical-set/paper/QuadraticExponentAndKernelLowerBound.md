@@ -1,5 +1,7 @@
 # Tight parameter dependence and a kernel lower bound for reversible f-Critical Set
 
+**Literature audit:** Zixuan He, [WRS-P005017-v1, 10 December 2026](https://worldresearchstate.com/research/papers/WRS-P005017/v/1/), already proved the k-only polynomial kernel lower bound, even with stronger graph restrictions. Section 4 below is an independent alternate derivation, not counted as a new solution. Sections 1–3 and 5 are separately subject to novelty audit.
+
 Source: Marcilon–Silva, [Parameterized complexity of the f-Critical Set problem](https://arxiv.org/abs/2511.11546v4), §5, Discrete Applied Mathematics 388 (2026), 222–236, [DOI](https://doi.org/10.1016/j.dam.2026.03.040). The section explicitly asks for improved parameter dependence and whether parameter k alone permits polynomial kernels. We give an algorithm, a matching exponential-order lower bound under ETH, and rule out polynomial kernels under the standard NP ⊄ coNP/poly assumption. External review pending.
 
 For positive thresholds, a set S is critical iff
