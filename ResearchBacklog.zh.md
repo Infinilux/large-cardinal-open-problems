@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|动力系统／模糊集合|[Alvarez–López-Martínez, Problem 6.1(a–c)](https://arxiv.org/pdf/2510.20240#page=33)|4|3|**新候选**：endograph 度量下强敏感性、敏感性和稠密近端关系在原系统、紧集空间与模糊集空间之间的传递；优先判断任意度量空间是否有反例。|
 |数值线代／逼近论|[Simons Workshop，Problem 6.3、6.5](https://arxiv.org/pdf/2602.05394v3#page=46)|4|3|**新候选**：矩阵乘法预算下符号函数逼近的误差渐近；比较三次多项式复合与一般乘法程序。6.4 已独立解决；[6.3/6.5 固定谱隙下严格渐近分离](adjacent-math/simons-matrix-questions/paper/CompositionSeparation.md)，三次复合所需 T 至少 (log₂5)m/4−O(1)、至多 m+O(1)，精确最优系数与 δ 依赖未确定。|
 |图论／组合博弈|[Bonato 等，liminal burning，§6](https://arxiv.org/pdf/2505.10727#page=26)|4|3|**新候选**：路径 P_n 的 k-liminal burning 精确式与 k≈n/log n 复杂性；k=2 已有 Ambrose 等论文，固定 k 大维超立方体已有公开 Lean 结果，不重复。[新部分证明](adjacent-math/liminal-burning/paper/PathsAndNearLinearCapacity.md)：固定 k 路径主项 n/(k+1)，k≈n/log n 的判定 coNP-hard，并有 O(log n) 次交替的多项式时间上界；全精确式及匹配复杂性仍开。|
 |数值线代／矩阵谱|[Simons Workshop，Problem 4.7](https://arxiv.org/pdf/2602.05394v3#page=36)|4|3|**新候选**：给定特征值的最坏最优列子集 Nyström 误差与体积抽样误差之比，k=n−1 已知等号；[新部分证明](adjacent-math/simons-matrix-questions/paper/VolumeSamplingTightnessBounds.md)：普适 y/x≤min(k+1,n−k)，单离群谱全 k 等号；四维双重双谱严格分离，最优普适常数未定。|
