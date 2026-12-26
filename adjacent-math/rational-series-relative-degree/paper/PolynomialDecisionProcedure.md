@@ -1,5 +1,7 @@
 # Polynomial-time decision procedure for relative degree of rational series
 
+**Literature audit:** Zixuan He [WRS-P012410-v1, 24 December 2026](https://worldresearchstate.com/research/papers/WRS-P012410/v/1/) already proves this exact criterion and polynomial-time decision, plus sharper complexity results. The below independent derivation is retained only as an alternate proof, not counted as a new answer.
+
 Source: Lorenzo Clemente, [Autobóz open problem 25.3, Relative degree for rational series](https://automata.exchange/25.3-relative-degree-for-rational-series/), July 1, 2025. Affirmative decidability answer; polynomial time in a rational linear representation. External review pending.
 
 Let Σ={a,b} and f:Σ*→Q be a rational series, supplied by a finite linear representation f(w)=λ A_w γ of dimension d, with rational row λ, column γ and two transition matrices A_a,A_b (products taken in word order). The question is whether there is a nonnegative integer r such that
