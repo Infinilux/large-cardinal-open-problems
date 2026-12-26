@@ -36,7 +36,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
-|抽象代数／代数几何|[Kaygorodov–Khudoyberdiyev–Yusupov 2612.38449](https://arxiv.org/abs/2612.38449)|5|5|**四项完整命题解决**：[Q3三类维数与非闭性、Q2 Nq、Conj9/10](adjacent-math/multiplicative-basis-algebras/paper/ExactDimensionsAndDegenerationObstructions.md)，精确Jacobian核为对角、一般及交换反交换维数；Nq(n)=n+1；两个退化猜想否定（9按其明示locus闭包，非单轨道退化）。Q8 [零乘积直和消去](adjacent-math/multiplicative-basis-algebras/paper/ZeroSummandCancellation.md) 子类完整，其余一般情形未解。|
+|抽象代数／代数几何|[Kaygorodov–Khudoyberdiyev–Yusupov 2612.38449](https://arxiv.org/abs/2612.38449)|5|5|**五项完整命题解决**：[Q3三类维数与非闭性、Q2 Nq、Conj9/10](adjacent-math/multiplicative-basis-algebras/paper/ExactDimensionsAndDegenerationObstructions.md)，精确Jacobian核为对角、一般及交换反交换维数；Nq(n)=n+1；两个退化猜想否定（9按其明示locus闭包，非单轨道退化）。Q7 [所有有限维代数统一严格 magma 嵌入](adjacent-math/multiplicative-basis-algebras/paper/UniversalStrictMagmaEmbedding.md) 全解；Q8 [零乘积直和消去](adjacent-math/multiplicative-basis-algebras/paper/ZeroSummandCancellation.md) 子类完整，其余一般情形未解。|
 |泛函分析／有序度量|[Çevik II Problem7.1](https://arxiv.org/pdf/2612.38010#page=18)|4|4|**全部实C(K)精确分类**：[almost P-space iff vector Matkowski](adjacent-math/vector-metric-contractions/paper/AlmostPCompactSpaces.md)，充分主理想gauge条件和普适反例；一般pre-Riesz仍开，不计整个原题。|
 |组合／多项式实根性|[Real-Rootedness via Pendant Extensions §7](https://arxiv.org/pdf/2612.40931#page=17)|4|5|**首问完整解答**：[任意非均匀 pendant-edge 多变量恒等式](adjacent-math/pendant-hypergraph-independence/paper/NonuniformPendantTransform.md)，每点独立列表、任意边大小及选择性附加；共同异尺寸列表普适保实根 iff b≤2，非均匀每点一个也有三次反例。进一步固定基图普适判据：b=1 iff clique graph 是团并，b=2 iff无边，b≥3只空图；一般单峰分类仍开。|
 |模型论／可计算性|[Alvir–Csima–Harrison-Trainor 2025 §4](https://arxiv.org/html/2504.09626v2#S4)|5|5|**完整证明**：[普通 Π₂ Scott sentence 指数集 Π⁰₄-m 完备](problems/optimal-scott-sentences/paper/Pi2ScottIndexCompleteness.md)，COF bouquet 构造；最大度5简单无向图亦成立。不混同 computable Scott句子或有参数rank。|
@@ -239,3 +239,5 @@
 - 2026-12-27 05:54：非均匀 pendant-edge transform §7 首问全解，允许每点不同列表并得到普适实根边界。查新后累计68项候选完整新解、6项完整补充、1条旧归档（不含已知先案）；外审及 Lean 待统一。
 
 - 2026-12-27 05:59：多重乘法基 Q3、Q2 Nq 子问、Conj9（集合闭包命题）、Conj10 四项解答完成。Q8零直和、Çevik C(K)、Favacchio有限Abelian、Nguyen–Doan Q1 均保存严格部分。累计72项候选完整新解、6项完整补充、1条旧归档（先案已排除）。新增检索 aiXiv / Transoperability；未声明全球首解。
+
+- 2026-12-27 06:00：乘法基 Q7 完整肯定，任意域的 n 维代数均嵌入同一个至多 n(n³+1)+1 元的严格 magma 代数。累计73项候选完整新解、6项完整补充、1条旧归档；未外审，查新后暂列。
