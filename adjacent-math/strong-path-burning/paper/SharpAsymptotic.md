@@ -1,5 +1,7 @@
 # Sharp asymptotics for burning strong products of paths
 
+**Earlier solution:** Zixuan He, [WRS-P007182-v1, 10 December 2026](https://worldresearchstate.com/research/papers/WRS-P007182/v/1/#answer-d0ba004912ec0a7f), already proves Conjecture 2.7 with the same leading constant and a sharp-order remainder, plus uniform bounds. The independent proof below is retained, not counted as a new answer.
+
 **Status:** complete paper proof of Conjecture 2.7 of Ambrose et al., with a stronger fixed-dimension asymptotic constant; independent mathematical/source verification passed. External peer review and formalization pending.
 
 Source: Sally Ambrose, Evan Angelone, Jacob Chen, Daniel Ma, Arturo Ortiz San Miguel, Wraven Watanabe, Stephen Whitcomb and Shanghao Wu, *Burning games on strong path products*, arXiv:2509.20572v2, Conjecture 2.7, https://arxiv.org/pdf/2509.20572v2#page=8.
