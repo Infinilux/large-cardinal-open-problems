@@ -5,7 +5,7 @@
 |方向|原问题|重要性|易攻度|首个约化任务|
 |---|---|---:|---:|---|
 |有限图论／优化|[Grigoriev–Faulkner, §3.2 连续顶点覆盖松弛比](https://arxiv.org/pdf/2501.14554#page=7)|3|5|**纸面证明完成**：β(G)≤2β₁(Γ(G))，且同论文 §3.1 的独立集比值精确为 ⌊n/2⌋（n≥2）。[证明](adjacent-math/continuous-graph-relaxation/paper/RelaxationGaps.md)；首版 [Lean 核心](adjacent-math/continuous-graph-relaxation/lean/RelaxationCore.lean) 已云端核查，完整形式化按用户要求后续统一做。|
-|无限组合／格论|[Notaro, A solution to Ditor's problem, Q4](https://arxiv.org/pdf/2606.28844#page=22)|4|4|**下一项正在研究**：宽度三的下有限格是否总含共尾的 3-ladder；先研究有限格的局部构造与可推广性。|
+|无限组合／格论|[Notaro, A solution to Ditor's problem, Q4](https://arxiv.org/pdf/2606.28844#page=22)|4|4|**正在研究，未完成**：[纸面正例、相对拼接反例](problems/notaro-ladders/paper/LocalExtraction.md)，反例已强化到旧层为 2-ladder 且下覆盖数任意大；[同论文 Q5 的坍缩归约](problems/notaro-ladders/paper/MaximalityCollapseReduction.md)。独立代理继续全局抽取方向。|
 |大基数理想|[Cody Q7.2](https://arxiv.org/pdf/2102.09591#page=35)；[Cody–Holy Q10.8](https://www.cambridge.org/core/journals/journal-of-symbolic-logic/article/ideal-operators-and-higher-indescribability/6A6CD19BC5C6D7BA99EBE9A1077D9A87)|4|3|把 Baumgartner 局部齐次集引理推广至 pre-Ramsey 理想；后续论文明确仍提出更强版本，先证有限复杂度。|
 |ZF 临界基数|[Karagila–Yuan, Critical embeddings, Q4.1](https://link.springer.com/article/10.1007/s00605-026-02215-0)|5|3|作者 2026 年正式发表版本提出既有 ultrapower embedding 又无闭目标的模型；先研究 U-AC_kappa 与对称扩张提升条件。|
 |广义描述集合论|[Dimonte–Iannella–Lücke, Q5.1](https://arxiv.org/pdf/2311.00376#page=20)|4|3|把 I2 的完美集论证减弱至一列 <lambda-supercompact。分离第一个参数范围与更强参数版本。|
@@ -22,3 +22,5 @@
 - Chen–He–Lai–Li Conj. 6.1：发现[公开的完整 Lean 证明报告](https://the-omega-institute.github.io/trureturing-mdbook/Problems/chen-he-lai-li-2026-local-average-dominating-stem.html)，不重复攻这道题；该报告未在这里独立复编译。
 - Notaro 原论文 Ditor 主问题已在[2026 年后续论文](https://arxiv.org/abs/2606.28844)给出相对 Mahlo 基数的一致性反例；改为此文新 Q4，不把旧问题的结论当未进展。
 - Erdős 整数无和子集的 n/3+无界增量问题已由 [Bedert 2025](https://arxiv.org/abs/2502.08624)解决，不列入新榜。
+
+- 2026-12-27 更新：Dimonte 两条小不等式和连续图两条松弛比已有纸面成果；完整自由性与 Notaro Q3/Q4/Q5 仍开放。新题全部纸面优先，Lean 待后续统一完成。
