@@ -43,7 +43,15 @@ $$
 $$
 If $\mathcal L$ is disjoint from the sphere diagonal, the alternative is excluded; by compactness this is equivalent to a uniform positive lower bound for the directional difference at sufficiently large nonzero values. It need not be necessary: on $C=\mathbb R^2$ take $f(x)=x+Jx/(1+|x|)$ where $J$ rotates by $\pi/2$. It is never parallel to nonzero $x$, although its normalized directions approach the diagonal.
 
-## 3. A recession separator without a growth profile
+## 3. Sharper criteria exploiting the original boundary sign
+
+Suppose the asymptotic profile in Section 2 holds on all of $C$ (including its boundary). For every $v\in D\cap\partial K$, one automatically has $\langle v,F(v)\rangle\le0$. Indeed choose unit directions $v_j\notin K$ tending to $v$. The ray $\mathbb R_+v_j$ meets $C$ in a bounded interval (otherwise the normalization lemma, or closedness and convexity directly, would give $v_j\in K$). Choose $T_j\to\infty$ with $T_jv_j\notin C$. The segment between $T_jv\in C$ and $T_jv_j\notin C$ contains a point $y_j\in\partial C$. Then $y_j/T_j\to v$, so its normalized direction tends to $v$ and its length tends to infinity. Divide the boundary sign inequality at $y_j$ by $|y_j|\rho(|y_j|)$ and pass to the limit. Consequently for the profile criterion one may impose $F(v)\ne0$ on $D$ and rule out positive radial profiles only for $v\in D\cap\operatorname{int}K$. In particular if the recession cone has empty interior, a nonvanishing uniform scaled profile on all of $C$ is enough, regardless of its angular behavior.
+
+There is also a non-profile version for thin recession cones. If $\operatorname{int}K=\varnothing$, then $\operatorname{dist}(x,\partial C)/|x|\to0$ along $x\in C$ at infinity. To prove it for any sequence with lengths $r_j\to\infty$, pass to a subsequence of normalized directions converging to $v\in D$. Choose unit $u_m\notin K$ with $u_m\to v$. For each fixed $m$ the corresponding ray leaves $C$ beyond a finite radius. Choose indices $m(j)\to\infty$ slowly enough that $r_j u_{m(j)}\notin C$. The segment from $x_j$ to that outside point then contains $y_j\in\partial C$ with $|y_j-x_j|/r_j\to0$. This disproves any sequence with boundary distance bounded away from zero after scaling, and hence proves the uniform assertion.
+
+If in addition $f$ is globally Lipschitz on $C$ and $\liminf_{|x|\to\infty,x\in C}|f(x)|/|x|>0$, no radial sequence exists: $f(x_j)=\mu_jx_j$ would satisfy $|f(x_j)|\ge cr_j$ and $\langle x_j,f(x_j)\rangle\ge cr_j^2$. The boundary points above have $|y_j-x_j|=o(r_j)$; Lipschitz continuity gives $|f(y_j)-f(x_j)|=o(r_j)$ and $|f(x_j)|=O(r_j)$. Thus $\langle y_j,f(y_j)\rangle=\langle x_j,f(x_j)\rangle+o(r_j^2)>0$, a contradiction. More generally it suffices to assume relative asymptotic continuity $|f(y_j)-f(x_j)|/|f(x_j)|\to0$ for all such relatively nearby points with $f(x_j)\ne0$; dividing by $r_j|f(x_j)|$ gives the same contradiction. No limiting profile is needed for these versions.
+
+## 4. A recession separator without a growth profile
 
 Suppose there exists a vector $u$ such that $u\cdot v>0$ for every $v\in D$ and
 $$
@@ -53,7 +61,7 @@ Compactness of $D$ and Section 1 give $u\cdot x\ge c|x|>0$ for sufficiently larg
 
 For instance for $C=\mathbb R_+^2$, let $f(x,y)=(10y,-10y)$. It satisfies the original boundary sign condition on both axes; $u=(1,1)$ is positive on unit recession directions and $u\cdot f=0$. Although $\langle (x,y),f(x,y)\rangle=10y(x-y)$ is positive on a large part of the interior, the radial alternative cannot occur.
 
-## 4. Shifted dissipativity and a pseudomonotone variational-inequality criterion
+## 5. Shifted dissipativity and a pseudomonotone variational-inequality criterion
 
 Suppose that for every sufficiently large interior $x$ there exists $b(x)$ with $|b(x)|\le\theta|x|$ for some fixed $\theta<1$ such that
 $$
@@ -69,8 +77,8 @@ $$
 $$
 Assume there is a fixed $b_0\in C$ with $\langle G(b_0),v\rangle>0$ for every $v\in D$. By the normalized-direction lemma, $\langle G(b_0),x-b_0\rangle>0$ for all sufficiently large $x\in C$. Pseudomonotonicity then gives $\langle G(x),x-b_0\rangle\ge0$, or the preceding shifted dissipativity with $b(x)=b_0$. Thus the radial alternative is excluded. Monotonicity of $G$ implies the stated pseudomonotonicity and is a special case. This explicitly links the exceptional-ray argument to the coercive criterion for variational inequalities suggested in the original question.
 
-## 5. Consequence for zeros
+## 6. Consequence for zeros
 
-Under any of Sections 2–4, Proposition 8.50 yields a zero in $C$ unless its origin normal-cone alternative holds. For instance if $0\in\operatorname{int}C$, the normal cone there is $\{0\}$ so that alternative is impossible. More generally it suffices that $f(0)\notin N_C(0)\setminus\{0\}$ (including $f(0)=0$, which is already a zero).
+Under any of Sections 2–5, Proposition 8.50 yields a zero in $C$ unless its origin normal-cone alternative holds. For instance if $0\in\operatorname{int}C$, the normal cone there is $\{0\}$ so that alternative is impossible. More generally it suffices that $f(0)\notin N_C(0)\setminus\{0\}$ (including $f(0)=0$, which is already a zero).
 
 These are concrete sufficient conditions addressing Question 7's requested recession/asymptotic alternatives, including one with no imposed radial sign at infinity and a pseudomonotone variant. They do not assert that such hypotheses are necessary for exclusion. The recession geometry and variational-inequality ingredients are standard; the application is to this specific exceptional alternative. Independently checked, with the usual caveat that searches do not establish priority.
