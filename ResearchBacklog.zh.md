@@ -36,6 +36,9 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|泛函分析／Banach 空间|[Aliaga 等 Q8.1/8.2/8.4/8.6](https://arxiv.org/pdf/2510.21234#page=37)|4|5|**四问完整解决**：8.1 [ℓ¹和的反例及充要局部统一判据](adjacent-math/almost-preserved-extreme-points/paper/L1SumOriginCounterexample.md)，8.2 [ℓᵖ和坐标半径精确判据](adjacent-math/almost-preserved-extreme-points/paper/LpSumExactCriterion.md)，8.4 [ℓ∞和的坐标与 c₀商双重判据](adjacent-math/almost-preserved-extreme-points/paper/LInfinitySumExactCriterion.md)，8.6 [非零张量 APEP 可选择 APEP 因子](adjacent-math/almost-preserved-extreme-points/paper/TensorAPEPFactors.md)。其他问题继续核。|
+|组合／结构扩张|[Bradley-Williams 等 Q4.7](https://arxiv.org/pdf/2311.07995#page=10)|5|5|**原题明确要求的上界改善完整实现**：[奇偶 valuation 见证](adjacent-math/graph-eppa/paper/ParityValuationWitness.md)，任意 n≥2 图的 EPPA 及 coherent EPPA ≤n2^(n−2)，原上界减半。精确 EPPA 数仍开。|
+|图论／染色|[Anders等 Q7.1/7.2](https://arxiv.org/pdf/2508.06711#page=21)|4|5|**两问完整解决**：[极端 wild 数及染色无关图分类](adjacent-math/wild-number/paper/ExtremeAndColorIndependent.md)，wld=n−1 iff 每个 bond 缺一种颜色；简单图恰树、环，允许重边额外二顶点束；wld=1 亦充要。|
 |交换代数／组合树|[Dey–Jayanthan–Saha 2024 Conjecture 4.11(2)](https://arxiv.org/pdf/2405.15354#page=13)|5|5|**完整解决并推广**：[满 d 叉树 v 数](adjacent-math/binomial-edge-ideals/paper/FullAryTreeVNumber.md)，任意 d≥2、高度 n 取 Σ d^(n−1−3j)；对应二叉原猜想。纯组合支撑下界，不靠枚举，任意域。|
 |组合／群作用|[Bouthat–Tripathi 2025 Problems 3、4、5](https://arxiv.org/pdf/2508.07463#page=16)|4|5|**三问完整解决（4 按自然固定 k 解释）**：[固定 k 的最佳渐近速率及任意阶展开](adjacent-math/permutation-subset-orbits/paper/FixedKAsymptoticExpansion.md)，R∼2^(k−2)n^(−2(k−2))，显式非负整数组合系数；原4的 fixed n 与 n→∞ 笔误已注明。[任意 m 中心化子尖锐比值](adjacent-math/permutation-subset-orbits/paper/SharpPowerCentralizerRatio.md) 由 order|m 的类型达成最优，divisor DP精确。P1/P2 已有公开解答，P6 尚开。|
 |可计算性／阿贝尔群|[Melnikov–Ng Q16.4](https://arxiv.org/pdf/2612.34110#page=109)|5|4|**全有限简单子类及非普适性补充完成**：[带常量阿贝尔群 Aut 的有限简单群完整分类](problems/abelian-group-automorphisms/paper/NamedConstantsNonuniversality.md)：恰 C_p 或 GL_n(F₂)，n≥3；A₅ 有限关系结构不可与任何带有限常量的阿贝尔群 bi-interpret。一般 Aut 完整分类仍开，非普适性作为完整补充，不计一般全解。|
@@ -180,3 +183,5 @@
 - 2026-12-27 04:49：Q6.1 补中心商有限的全子类刻画及固定奇素数指数的反例，仍不计一般全解。
 
 - 2026-12-27 04:57：DSP 10.2 全部实复抽象 JB* 共模数完成，原子表示与 exceptional 紧致性在原 E 内构造反极元。2024 Dey 二叉树 v 数猜想严格证明并推广所有满 d 叉。Bouthat–Tripathi 2025 P3/P4/P5 三问完成：最优速率、全阶展开、一般幂中央化子尖锐比值；P4注明自然固定k解释，P1/2已有公开答案。Melnikov–Ng Q16.4 增有限简单群精确分类及参数 bi-interpret 非普适性的完整补充。累计46条完整纸面成果、4条完整补充、1条旧归档。
+
+- 2026-12-27 05:07：APEP Q8.1/8.2/8.4/8.6 四个原问全解；EPPA Q4.7 明确要求的上界减半完整实现（coherent 也成立），wild number Q7.1/Q7.2 两问完成。累计53条完整纸面成果、4条完整补充、1条旧归档。另核查排除 Gilman Q4.5（已有有限反例，独立全偶阶加强不计）与 Yang–Hu–Chu 路径幂猜想（2026年已有解，独立证明不计）；已在相应文件注明既有解答。
