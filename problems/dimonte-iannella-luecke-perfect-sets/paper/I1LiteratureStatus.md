@@ -1,0 +1,7 @@
+# Literature status of the I1 perfect-set question
+
+Question 5.2 of Dimonte–Iannella–Lücke, *Descriptive properties of I2-embeddings*, https://arxiv.org/pdf/2311.00376#page=20, has two parts. The first asks about set-theoretic Σ₁ definitions with parameters in V_{λ+1}; the second asks about projective definitions Σ¹_n over V_λ with such parameters.
+
+In Philipp Lücke's public Bristol workshop presentation, *Separating rank-into-rank axioms through their descriptive consequences* (8 February 2024), slide 21 explicitly announces a joint theorem with Vincenzo Dimonte answering the first part affirmatively: an I1 embedding forces the perfect set property for each set in that definability class. Primary source: https://www.math.uni-hamburg.de/home/luecke/talks/Bristol_2024_slides.pdf#page=21. The same team's published paper's Corollary 3.3 translates Σ¹₂ definitions over V_λ into set-theoretic Σ₁ definitions using the original second-order parameters and V_λ and a cofinal sequence as parameters; all these are allowed in V_{λ+1}. Therefore that announced result also implies the projective conclusion at n≤2.
+
+The slide is an announcement, not a published proof that we have checked; we do not claim these results as our own new work. No source found so far establishes the unrestricted higher projective levels n≥3 under I1. An I0 embedding does suffice for those levels by the source's Theorem 1.1. The higher-level extension remains a candidate for investigation rather than accepting redundant work on the announced low-level result.
