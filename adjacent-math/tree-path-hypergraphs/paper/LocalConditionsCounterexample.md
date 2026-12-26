@@ -12,6 +12,12 @@ If they were paths in a common tree, the intersection of the three paths would i
 
 This gives the direct negative answer with only five points and three hyperedges.
 
+## An infinite family: arbitrary bipartiteness obstructions
+
+The example extends uniformly to any finite simple graph H on X. Choose a disjoint two-point set Q={1,2}, and a ground set Q∪X. Include the hyperedges Q, Q∪{x} for all x∈X, and Q∪{x,y} for every xy∈E(H). All hyperedges contain Q, so the intersection graph is complete and Helly holds. The local interval test is automatic: any hyperedge has at most two elements outside Q. On a largest hyperedge Q∪{x,y}, order x,1,2,y; intersections with other hyperedges are Q, Q∪{x}, Q∪{y}, or the whole hyperedge, all intervals. The smaller hyperedges likewise admit such an order.
+
+The family is representable as paths of a tree on Q∪X exactly when H is bipartite. Indeed, Q forces an edge and Q∪{x} forces x to attach to exactly one endpoint. Each edge xy of H then requires those two attachments to be opposite, otherwise Q∪{x,y} branches. This gives a two-coloring of H. Conversely a two-coloring defines a tree by attaching each x as a leaf to its assigned endpoint of Q, and each required hyperedge is a path. Thus nonbipartite graphs give an infinite class of counterexamples to the three proposed conditions; the five-point example above already suffices without the redundant smaller hyperedges.
+
 ## Literature boundary: finite recognition was previously characterized
 
 The more general finite recognition question should not be described as open: Brandes, Cornelsen, Pampel and Sallaberry, *Path-based supports for hypergraphs*, Journal of Discrete Algorithms 14 (2012), 248–261, https://doi.org/10.1016/j.jda.2011.12.009, already provide a necessary-and-sufficient condition and polynomial-time recognition algorithm. Their criterion uses conflict graphs, and in the small example above the attachment conflict is exactly a triangle. The contribution here is specifically an explicit counterexample to the three conditions proposed in the 2026 paper, not a first finite recognition theorem. Their illustrative Figure 1 is not a counterexample satisfying those three conditions (it includes the whole ground set as a hyperedge, so the local condition there would demand an overall interval representation).
