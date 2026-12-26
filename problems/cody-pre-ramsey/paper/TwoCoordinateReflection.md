@@ -1,6 +1,6 @@
 # Reflection for two-coordinate regressive colorings
 
-**Status:** proved restricted case of Cody Q7.2, not the unrestricted problem. The proof gives simultaneous higher indescribability, not just the finite levels, but requires that colors use at most the first two coordinates of their argument.
+**Status:** proved restricted case of Cody Q7.2, not the unrestricted problem. The proof gives simultaneous higher indescribability, not just the finite levels, initially for colors using only the first two coordinates of their argument, and more generally for all pairwise-factorizable colorings (see §5).
 
 Sources: Brent Cody, [Large cardinal ideals, Q7.2 and Lemma 3.12](https://arxiv.org/pdf/2102.09591#page=35); Cody–Holy, [Ideal operators and higher indescribability, Theorems 3.1 and 3.4, Q10.8](https://www.cambridge.org/core/journals/journal-of-symbolic-logic/article/ideal-operators-and-higher-indescribability/6A6CD19BC5C6D7BA99EBE9A1077D9A87). The latter Q10.8 asks the stronger analogous question for arbitrary (omega,S)-sequences, with every higher indescribability level at the witness. We do not claim that stronger statement for unrestricted set-valued sequences.
 
@@ -69,3 +69,22 @@ This places alpha in A, contradicting alpha∈E'. The claim follows.
 For a completely general regressive f on finite subsets, the same coding trick makes the last coordinate in each arity immaterial on the reflected X. However, for a triple coloring one is still left with a binary dependence on the first two coordinates, and for arbitrary arities one loses just one coordinate. The reflected X is highly indescribable, not automatically subtle or pre-Ramsey, so one may not simply iterate the subtle-list theorem inside alpha. Normality of the simultaneous indescribability ideal permits pressing down unary functions, not arbitrary pair colorings. This is a genuine mathematical boundary on this route; it must not be silently ignored.
 
 中文：对于只依赖每个有限元组的前两个坐标的回归着色，先把以 beta 为第二坐标的全部着色值编码为一个 subtle-list。高阶不可描述反射给出与顶点 alpha 协调的高正性集合 X，于是第二坐标可以直接换成固定 alpha，所有着色退化成只依赖第一个坐标的可数列。将这列做成回归编码，利用所有高阶不可描述理想的并仍正规，即可同时压成常数并保留全部高阶正性。原问题的任意多坐标着色仍需要新的机制。
+
+## 5. Extension to pairwise-factorizable colorings
+
+The conclusion actually holds under a strictly broader structural hypothesis. Let (u_i)_{i<omega} be any countable family of unary regressive maps on S and (g_i)_{i<omega} any countable family of regressive maps on increasing pairs from S. Suppose that for each arity m the value f({a_0,...,a_(m−1)}) is a fixed function of the indexed array
+
+    (u_i(a_j) : i<omega, j<m),
+    (g_i(a_j,a_k) : i<omega, j<k<m).
+
+The function of the array may vary with m and use all entries. It has no dependence on the points of S other than through the displayed values. This allows genuine dependence on three or more coordinates, such as compositions using the values on all three pairs of a triple, and not merely the first two coordinates.
+
+Proof: repeat §§1–3 with all g_i coded in the list B_beta, and with both u_i(a) and g_i(a,alpha) in the sequence whose code is pressed down. This produces the same simultaneously positive H in which each primitive unary and binary coloring is constant. The entire indexed array above is consequently independent of the increasing tuple for each fixed m. Applying the fixed function of the array gives homogeneity for f in every arity. The contradiction alpha∈A is unchanged. No further reflection is needed.
+
+The hypothesis covers arbitrary compositions of a countable collection of these pairwise primitives. It does not imply that an arbitrary regressive ternary coloring admits such a factorization. In particular, this extension does not remove the obstruction in §4.
+
+## 6. Why separate finite-complexity witnesses do not suffice
+
+A conditional local example illustrates the logical gap: if a given alpha has mutually disjoint H_n (n<omega) that are Pi^1_n-positive but Pi^1_(n+1)-null, restrict to their union above omega. Color a pair by n+1 if both points are in H_n; otherwise color it 0. This is regressive. A homogeneous set of color n+1 is contained in H_n, and a homogeneous set of color 0 meets each H_n at most once and is countable. Hence each finite level can have a positive homogeneous set, but no homogeneous set is simultaneously positive at every finite level. This is an illustration conditional on the specified family H_n, not a construction of a pre-Ramsey counterexample. The full theorem still needs simultaneous reflection, not separate witnesses for each level.
+
+Independent proof exploration contributed the pairwise extension and this finite-level obstruction.
