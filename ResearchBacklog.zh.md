@@ -28,6 +28,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|组合优化／因果理论|[Baumeler–Tselentis–Wolf §6，bi-causal 全 facet](https://arxiv.org/pdf/2511.22552#page=28)|4|4|**完整代数刻画，独立核查通过**：[全部 facet 的有向割矩阵公式](adjacent-math/graphical-causality/paper/BiCausalCutFacets.md)，非箱面与强连通生成子图 fractional cut blocker 的所有极点一一对应；概率版完整符号提升，及 O(n³) 变量的多项式时间判定 LP。不宣称紧凑图案分类。另两条弱因果问题已有公开解，排除。|
 |图论／饱和|[Randjelović §5，h(n,5) 全精确式](https://arxiv.org/pdf/2612.26514#page=12)|4|5|**完整解决、独立数学核查通过**：[全部阶分类](adjacent-math/degree-monotone-saturation/paper/ExactFiveSaturation.md)；余数2、3、4、5的[各自精确证明](adjacent-math/degree-monotone-saturation/paper/) 包含8、9、11点相容块与结构性计数排除。n=5、9有例外，n≤4直接完全图；现给出任意 n。原论文仅已知余数0、1和渐近，Problem15 的一般 k 极限与 k=6 精确值仍开。|
 |数理逻辑／可计算性|[Tianyuan Workshop，Nies Problem 2.3](https://arxiv.org/pdf/2608.26628v2#page=4)|5|4|**完整肯定、独立核查通过**：[有效闭 MAD 构造](problems/tianyuan-recursive-mad/paper/EffectivelyClosedMAD.md)。利用非递归树的等待块编解码 Π₂ 真值、有限历史唯一证书及列横截，可构造有效闭类，其可计算成员恰为在递归无限集合中极大的无限几乎不交族，且所有闭类成员都无限。|
 |离散几何／数论|[Roldán, Sophie Taeuber-Arp Problem, Q10.3](https://arxiv.org/pdf/2612.12915#page=35)|4|5|**完整肯定、独立数学核查通过**：[三菱形条带构造](adjacent-math/taeuber-arp/paper/SublinearDefect.md) 得 S△(n)≤428n^(5/6)=o(n)，解决六边形分割最小缺口亚线性问题；引用方形已有思路并自包含给出子集和及全局非全等论证。同文形状计数缺口得到[统一 c(k)=Ω(k/log k)，liminf c(k)log k/k≥1/24](adjacent-math/taeuber-arp/paper/ConvexPolyiamondShapeCount.md)，为未单独编号的完整补充。Q10.1/Q10.2 仍开。|
@@ -111,3 +112,5 @@
 - 2026-12-27 03:15 更新：h(n,5) 余数4又完整精确解决；余数2、3未结，不计为完整大题。
 - 2026-12-27 03:22 更新：h(n,5) 余数3精确式及9点特例已经证明。余数2是最后一个未结情形。
 - 2026-12-27 03:31 更新：完成 h(n,5) 的最后余数2；四个剩余模6情形及全部小阶例外均得精确证明，整个 h(n,5) 问题计一条完整新解，而一般 k 极限及 k=6 精确仍未解。
+
+- 2026-12-27 03:38 更新：Baumeler–Tselentis–Wolf §6 的 bi-causal 全面不等式得到完整割矩阵代数刻画，证明标准强连通割多面体极点与全部非箱面一一对应，并得到完整概率提升与多项式时间归属判定。Qsrc 及字面 weak-causal 等式已分别被 [公开证明](https://www.trureturing.org/research/baumeler-tselentis-wolf-2025-source-digraph-polytope/) 和 [公开反驳](https://www.trureturing.org/research/baumeler-tselentis-wolf-2025-correlation-lift/)，不计本仓库新解。同样排除 Gaiser–Zavhorodko §5 两题的已有公开解报告。
