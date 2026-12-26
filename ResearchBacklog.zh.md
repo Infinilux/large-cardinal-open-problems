@@ -9,6 +9,10 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|描述集合论／强迫|[Calderoni–Sinapova Q5.13](https://arxiv.org/html/2503.14811v4#S5)|5|4|**完整候选否定解**：[Mathias 强迫反例](problems/generic-equivalence-uniformization/paper/MathiasCounterexample.md)，Weltsch 已知超有限性 + Ramsey 齐性排除 Borel 不变 Cohen 泛型输出；Q5.11仅此强迫，未全解。|
+|代数／因子分解|[Tringali Q5.3](https://arxiv.org/pdf/2602.15754v3#page=16)|3|5|**明确第一子问完整候选解**：[普通长度并集必为区间](adjacent-math/power-monoid-arithmetic/paper/OrdinaryUnionsOfLengths.md)，已有定理与有限单生成结构综合；极小长度并集仍开。|
+|图论|[Caro–Petruševski–Škrekovski P6.1](https://arxiv.org/pdf/2203.01088#page=17)|4|4|**完整候选解**：[4色 d≥3,g≥6；5色 d≥3 恰好](adjacent-math/proper-conflict-free-coloring/paper/BranchDistanceAndGirth.md)，存在性构造和反例双向；分支距离三。|
+|动力系统|[Zabarianska–Proskurnikov §V](https://doi.org/10.1109/LCSYS.2024.3479275)|4|5|**完整候选否定解**：[固定四人和信任集仍可任意久才终止](adjacent-math/set-based-opinion/paper/NoUniformTerminationBound.md)，原版多项式终止时间猜想；加入初始直径的修正版上界。|
 |组合博弈|[Oginuma–Shinoda LinkStones §6](https://arxiv.org/html/2612.31793v1#S6)|4|4|**完整子族补充**：[block graph 完整先后手判据、所有cactus与clique/cycle块图多项式胜负算法](adjacent-math/linkstones/paper/BlockAndCactusGraphs.md)，块覆盖各有≥2私有顶点、两端区间DP；非Sprague–Grundy全解，也非一般图。|
 |拓扑／组合几何|[Feldman–Wilce Q3](https://arxiv.org/html/2608.13320v1#S5)|5|4|**完整候选解**：[球面S²开放正交无关染色数恰6](adjacent-math/open-orthogonality-coloring/paper/ExactSphereOpenChromaticNumber.md)，单位分解映射拓扑度下界、六有理双帽上界；一般n有二次拓扑下界及指数上界，原Q1/Q2已有先案不计。|
 |半群论|[Araújo–Bentz–Cameron–Hendrey–Kinyon P15.2](https://arxiv.org/html/2608.25092v1#S15)|5|4|**明确非零型子问完整候选解**：[任意无限无零Rees矩阵半群均有complete mapping](adjacent-math/semigroup-complete-mappings/paper/InfiniteReesAndPrincipalFactors.md)，主因子逆向一般失败，Rees0两个基数区间完整；广义regular/inverse及一般Rees0未全解。|
@@ -358,3 +362,5 @@
 - 2026-12-27 07:33：Feldman–Wilce Q3精确S²开放色数6及一般界（c71479c），原作者仓库目前仍列Q3 open，实际查重多索引无。Araújo等P15.2无限无零Rees矩阵完整肯定，另给主因子逆向反例及Rees0子类（bf4a956）；仅非零Rees明确子问计1。累计106项候选完整新解、16项完整补充、1条旧归档；独立源审计继续。
 
 - 2026-12-27 07:35：对现有候选逐论文/问题/明确子问重新加总（[逐题计数台账](research-audits/2026-12-27-count-ledger.md)），106历史累加调整为105可一一对应的独立明文问句计数，再将Marcilon最佳指数（论文提出改进方向而非正式单列精确指数问）移作补充，严格计数104项。LinkStones §6 block/cactus完整子族补充3664b7a，累计18项完整补充（另1条旧归档）。备注：候选不是经同行评审或可保证全球首创的成果。独立审计已覆盖主要源论文和早期未完成项目，留存全部来源、明确子问、已知与部分状态。
+
+- 2026-12-27 07:43：Tringali Q5.3 普通并集独立子问、Calderoni–Sinapova Q5.13 完整负解、Caro 等 P6.1 完整锐条件、Zabarianska–Proskurnikov §V 多项式终止时间猜想反例均已上传，逐题加4；累计108项候选完整纸面答案、18项完整补充、1条旧归档。原问题未答部分不计；已知成分与新推导分别注明。
