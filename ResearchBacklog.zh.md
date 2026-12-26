@@ -11,7 +11,8 @@
 |---|---|---:|---:|---|
 |数值线代／逼近论|[Simons Workshop，Problem 6.3、6.5](https://arxiv.org/pdf/2602.05394v3#page=46)|4|3|**新候选**：矩阵乘法预算下符号函数逼近的误差渐近；比较三次多项式复合与一般乘法程序。6.4 已独立解决；[6.3/6.5 固定谱隙下严格渐近分离](adjacent-math/simons-matrix-questions/paper/CompositionSeparation.md)，三次复合所需 T 至少 (log₂5)m/4−O(1)、至多 m+O(1)，精确最优系数与 δ 依赖未确定。|
 |图论／组合博弈|[Bonato 等，liminal burning，§6](https://arxiv.org/pdf/2505.10727#page=26)|4|3|**新候选**：路径 P_n 的 k-liminal burning 精确式与 k≈n/log n 复杂性；k=2 已有 Ambrose 等论文，固定 k 大维超立方体已有公开 Lean 结果，不重复。[新部分证明](adjacent-math/liminal-burning/paper/PathsAndNearLinearCapacity.md)：固定 k 路径主项 n/(k+1)，k≈n/log n 的判定 coNP-hard，并有 O(log n) 次交替的多项式时间上界；全精确式及匹配复杂性仍开。|
-|数值线代／矩阵谱|[Simons Workshop，Problem 4.7](https://arxiv.org/pdf/2602.05394v3#page=36)|4|3|**新候选**：给定特征值的最坏最优列子集 Nyström 误差与体积抽样误差之比，k=n−1 已知等号；先研究 k=1、低秩尖峰谱和普适常数。|
+|数值线代／矩阵谱|[Simons Workshop，Problem 4.7](https://arxiv.org/pdf/2602.05394v3#page=36)|4|3|**新候选**：给定特征值的最坏最优列子集 Nyström 误差与体积抽样误差之比，k=n−1 已知等号；[新部分证明](adjacent-math/simons-matrix-questions/paper/VolumeSamplingTightnessBounds.md)：普适 y/x≤min(k+1,n−k)，单离群谱全 k 等号；四维双重双谱严格分离，最优普适常数未定。|
+|离散几何|[Kalmanovich–Nivasch，line-all-even sets §5](https://arxiv.org/pdf/2612.11566#page=8)|4|3|**新候选**：最小非共面 line-all-even 点集（现10–40）、平面三角形是否可由 all-even 集合 Hausdorff 逼近、最佳 spread 的球形逼近；R³ all-even 主问题难度更高。|
 |模型论／代数|[Nation–Paolini，free lattices III，Problem 1.2](https://arxiv.org/pdf/2511.13149#page=2)|5|2|自由格的有限生成一阶刚性仍开；优先检索后续并找可直接应用的有限生成结构分离判据。|
 |图论／平面图|[Connor 等的 scramble number 猜想；Rivera Laboy §5](https://arxiv.org/pdf/2609.03755v2#page=12)|4|2|任意简单平面图的 scramble number 是否 O(√n)，先处理高阶顶点与分隔切口。|
 |强迫/正则性|[MA(I) and a Failure of Separation on the third Level, Q3](https://arxiv.org/pdf/2507.01187#page=17)|4|2|从不可达基数出发同时保持所有投射集 Lebesgue 可测和分离失败。|
@@ -23,6 +24,7 @@
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
 |ZF／弱选择公理|[Hu，实树最小子覆盖](https://arxiv.org/pdf/2612.11815#page=43)|4|3|**全部有限阶推广完成，独立核查通过**：D>2r 无局部有限限制时全开 AC≤m−1，全闭或混合 AC≤m；一般任意凸集合亦得到 AC≤m。通过有向入边排序分解有限森林。[完整证明](adjacent-math/real-tree-weak-choice/paper/AllFiniteOrders.md)，属于原论文 m≤4 分类的自然推广，而非单独编号原题。|
+|图论／超图|[Chudnovsky–Nguyen–Scott–Seymour，§3 三条件充分性问题](https://arxiv.org/pdf/2506.03603#page=7)|4|5|**最小反例证毕，独立核查通过**：五点三集合，Helly、弦图及全部局部区间条件满足但无树路径表示；一般有限识别已由 Brandes 等 2012 年解决，本结论专门回答 2026 论文所提三条件。[证明](adjacent-math/tree-path-hypergraphs/paper/LocalConditionsCounterexample.md)。同论文边路径条件的[四种显式禁止集合模板](adjacent-math/tree-path-hypergraphs/paper/EdgePathSetMinorCriterion.md)亦已给出（显式改写非独立新定理）。|
 |图论／离散几何|[Ambrose 等，Conj. 2.7](https://arxiv.org/pdf/2509.20572v2#page=8)|4|5|**纸面证明完成，独立核查通过**：任意固定 d 强网格 burning number ~ ((d+1)/2^d)^(1/(d+1)) n^(d/(d+1))，且 Θ 上下界对 n,d 一致成立；d=1,2 已知，d≥3 为推广。[证明](adjacent-math/strong-path-burning/paper/SharpAsymptotic.md)。|
 |数值线代／逼近论|[Simons Workshop，Problem 6.4](https://arxiv.org/pdf/2602.05394v3#page=46)|4|5|**反例完整、独立核查通过**：连续 L² 与离散等权 ℓ² 两种自然解释均不具有等振荡性质，且都真正满足两次矩阵乘法的原预算。[完整证明](adjacent-math/simons-matrix-questions/paper/LeastSquaresEquioscillation.md)。|
 |交换代数／图论|[Das–Kumar–Kushwaha，连通图 v-number=regularity](https://arxiv.org/pdf/2612.41228#page=12)|4|4|**暂缓**：任意整数 ν≥2 是否存在连通图 G，使 v(J_G)=reg(S/J_G)=ν？C4、C5 和不连通并已有。根团拼接有[严格正则性障碍](adjacent-math/binomial-edge-v-number/paper/RootCliqueObstruction.md)：reg=ν+1；独立攻关后仅此障碍，未找到全对角线构造，不计完成。|
@@ -71,3 +73,4 @@
 
 
 - 2026-12-27 02:18 更新：Simons 6.3/6.5 及 liminal burning 两个子方向得到严格部分结论，尚未达到原问题全解；另新加入 Simons 4.7、自由格刚性两个候选。
+- 2026-12-27 02:26 更新：2026 三条件充分性问题得到五点三集合最小反例、任意非二分图泛化并复核，补充同文边路径显式改写；Simons 4.7 得到更强通用界及严格定量反例等部分成果，加入点集投影奇偶性新候选。
