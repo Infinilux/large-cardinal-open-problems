@@ -25,6 +25,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|离散几何／数论|[Roldán, Sophie Taeuber-Arp Problem, Q10.3](https://arxiv.org/pdf/2612.12915#page=35)|4|5|**完整肯定、独立数学核查通过**：[三菱形条带构造](adjacent-math/taeuber-arp/paper/SublinearDefect.md) 得 S△(n)≤428n^(5/6)=o(n)，解决六边形分割最小缺口亚线性问题；引用方形已有思路并自包含给出子集和及全局非全等论证。同文形状计数缺口得到[统一 c(k)=Ω(k/log k)，liminf c(k)log k/k≥1/24](adjacent-math/taeuber-arp/paper/ConvexPolyiamondShapeCount.md)，为未单独编号的完整补充。Q10.1/Q10.2 仍开。|
 |ZF／弱选择公理|[Hu，实树最小子覆盖](https://arxiv.org/pdf/2612.11815#page=43)|4|3|**全部有限阶推广完成，独立核查通过**：D>2r 无局部有限限制时全开 AC≤m−1，全闭或混合 AC≤m；一般任意凸集合亦得到 AC≤m。通过有向入边排序分解有限森林。[完整证明](adjacent-math/real-tree-weak-choice/paper/AllFiniteOrders.md)，属于原论文 m≤4 分类的自然推广，而非单独编号原题。|
 |泛函分析／Banach 空间|[Mishra 等，Question 3.36](https://arxiv.org/pdf/2607.10353v2#page=23)|4|5|**完整肯定且最优，独立核查通过**：任意 n 维实赋范空间都有等距 1-补超平面嵌入，ambient BCN=n+2；ℓ∞^n BCN=2n，增加 n−2 达到最佳；最小反例 4 维含 3 维，5 对 6 个球。[证明](adjacent-math/ball-covering-banach/paper/SharpSubspaceIncrease.md)。|
 |图论／超图|[Chudnovsky–Nguyen–Scott–Seymour，§3 三条件充分性问题](https://arxiv.org/pdf/2506.03603#page=7)|4|5|**最小反例证毕，独立核查通过**：五点三集合，Helly、弦图及全部局部区间条件满足但无树路径表示；一般有限识别已由 Brandes 等 2012 年解决，本结论专门回答 2026 论文所提三条件。[证明](adjacent-math/tree-path-hypergraphs/paper/LocalConditionsCounterexample.md)。同论文边路径条件的[四种显式禁止集合模板](adjacent-math/tree-path-hypergraphs/paper/EdgePathSetMinorCriterion.md)亦已给出（显式改写非独立新定理）。|
@@ -91,3 +92,5 @@
 - 2026-12-27 02:48 更新：轮图列表彩虹问题由既有染色定理得到 n=10 精确值和 14、23、32 等一组上界改进；完整问题暂缓，不计新解。
 
 - 2026-12-27 02:52 文献排除：Roldán 的 Sophie Taeuber-Arp 三片 Conj.6.3 已有[公开形式化完整解答](https://the-omega-institute.github.io/trureturing-mdbook/Blueprint/D5/S3/Geometry/Polygons/Roldan/Main.html)（12月10日），四片 defect 1/2 亦有[完整证明报告](https://the-omega-institute.github.io/trureturing-mdbook/Blueprint/D5/S3/Geometry/Polygons/Roldan/FourPiece/Main.html)、[Pell 必要性](https://the-omega-institute.github.io/trureturing-mdbook/Blueprint/D5/S3/Geometry/Polygons/Roldan/FourPiece/DefectTwo/Necessity.html)。本轮虽独立推得三片公式，既有公开解答，避免重复计数。未在本仓库复编译。
+
+- 2026-12-27 02:54 更新：Roldán Q10.3 完整肯定，从方形条带法出发构造三个宽度区间不同的菱形分割，证明 S△(n)=O(n^(5/6))；另解决凸 polyiamond 数量的增长下界缺口（不混计正式编号数）。原 Q10.1/Q10.2 仍开。
