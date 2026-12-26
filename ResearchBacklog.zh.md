@@ -29,7 +29,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
-|交换代数／模论|[Leoreanu-Fotea–Cumpăratu Problem 9.2](https://arxiv.org/pdf/2612.40528#page=23)|4|5|**完整否定，独立核查通过**：[最终常值布尔环的局部化反例](adjacent-math/image-multiplication-modules/paper/LocalizationCounterexample.md)，二生成忠实模全部自同态为标量，但在极限点局部化成二维向量空间，失去 IMM；严格非有限呈示，并推广至任意域、任意秩≥2的 coherent/absolutely flat ring。9.3 得到[此反例族全部商模的精确分类](adjacent-math/image-multiplication-modules/paper/QuotientFamilyClassification.md)，一般 9.1、9.3 仍开。|
+|交换代数／模论|[Leoreanu-Fotea–Cumpăratu Problem 9.2](https://arxiv.org/pdf/2612.40528#page=23)|4|5|**完整否定，独立核查通过**：[最终常值布尔环的局部化反例](adjacent-math/image-multiplication-modules/paper/LocalizationCounterexample.md)，二生成忠实模全部自同态为标量，但在极限点局部化成二维向量空间，失去 IMM；严格非有限呈示，并推广至任意域、任意秩≥2的 coherent/absolutely flat ring。9.1 [极大理想维数3全部同构分类（无系数字段/混合特征亦成立）](adjacent-math/image-multiplication-modules/paper/DimensionThreeClassification.md)，F₂ 恰107类；任意维数给出精确线性子空间轨道参数化，d≥4 显式正规形未分类。9.3 [全部平方零 Artinian 局部环的个别商模充要判据及此反例族分类](adjacent-math/image-multiplication-modules/paper/QuotientFamilyClassification.md)，一般环仍开。|
 |模型论／可计算性|[Mooney-Foley Question 6.7](https://arxiv.org/pdf/2612.27939#page=29)|5|5|**完整肯定，独立核查通过**：[非 c.e. 年龄分离](problems/mooney-foley-cohesive-products/paper/EffectiveAgeSeparation.md)。利用 Lockhart 有限子模型定理与停机集编码，构造单二元关系 ℵ₀-categorical 有向图、理论恰为0′度；所有 cohesive set 的任意有限因素积可实现它，年龄内因素无一次实现。完整刻画整个锦标赛族的有效实现。不是经典非有效问题的反例。|
 |组合优化／因果理论|[Baumeler–Tselentis–Wolf §6，bi-causal 全 facet](https://arxiv.org/pdf/2511.22552#page=28)|4|4|**完整代数刻画，独立核查通过**：[全部 facet 的有向割矩阵公式](adjacent-math/graphical-causality/paper/BiCausalCutFacets.md)，非箱面与强连通生成子图 fractional cut blocker 的所有极点一一对应；概率版完整符号提升，及 O(n³) 变量的多项式时间判定 LP。不宣称紧凑图案分类。另两条弱因果问题已有公开解，排除。|
 |图论／饱和|[Randjelović §5，h(n,5) 全精确式](https://arxiv.org/pdf/2612.26514#page=12)|4|5|**完整解决、独立数学核查通过**：[全部阶分类](adjacent-math/degree-monotone-saturation/paper/ExactFiveSaturation.md)；余数2、3、4、5的[各自精确证明](adjacent-math/degree-monotone-saturation/paper/) 包含8、9、11点相容块与结构性计数排除。n=5、9有例外，n≤4直接完全图；现给出任意 n。原论文仅已知余数0、1和渐近，Problem15 的一般 k 极限与 k=6 精确值仍开。|
@@ -127,3 +127,5 @@
 - 2026-12-27 03:48 更新：Leoreanu-Fotea–Cumpăratu Problem9.2 完整否定，最终常值 F₂ 序列环及周期三线商模构造，独立复核全局自同态和局部化通过。矩阵 Q2.5 已有 [公开完整证明](https://www.trureturing.org/research/sababheh-bourin-2026-crossed-heinz-question-2-5/)，以及 arXiv:2611.35532v2 的相关已知结果，不重复。
 
 - 2026-12-27 03:49 更新：IMM 反例推广到任意域任意秩且底环 coherent absolutely flat；同文9.3 完成该二生成反例的全部商模精确分类，一般仍开。
+
+- 2026-12-27 03:52 更新：IMM 同论文9.1 的最大理想维数3全部固定环同构类（含混合特征）严格分类：F₂ 余域恰107类；任意更高维给出明确 Grassmann 轨道参数化而非简洁正规形。9.3 的全部平方零 Artinian 局部环个别商判据完整，其它环仍开。独立核查通过，不重复计为一般题全解。
