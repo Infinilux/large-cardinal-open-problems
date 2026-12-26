@@ -1,5 +1,7 @@
 # Dimension two: complete multi-block classification, and a further single-block class
 
+**Literature audit:** Zixuan He, [WRS-P010970-v1, 20 December 2026](https://worldresearchstate.com/research/papers/WRS-P010970/v/1/), already addresses dimension two via a two-root min-cut criterion and multi-block constructions. We retain the independent structural arguments below without treating them as a new solution of OP1.
+
 Source: Gottwald–Hofmann [arXiv:2508.09336](https://arxiv.org/abs/2508.09336), Open Problem 1 (cdim=2). This is partial progress toward the original full classification: all connected graphs with at least two blocks are classified, while the arbitrary single 2-connected block case is left open. Also covers all maximally locally connected graphs and describes the disconnected reduction.
 
 Use the sharp block bound in [SharpBlockLowerBound](SharpBlockLowerBound.md): a connected graph with dimension two has at most three blocks.
