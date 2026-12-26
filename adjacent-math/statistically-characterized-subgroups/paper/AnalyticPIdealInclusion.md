@@ -1,6 +1,6 @@
 # Every characterized subgroup is I-characterized for analytic P-ideals
 
-Source: Lingsheng Zhong, Zhongbao Tang, Bin Zhao, [Statistically characterized subgroups of topological abelian groups](https://arxiv.org/abs/2612.37061), Question 3.15. Full affirmative answer. Paper proof, external review pending.
+Source: Lingsheng Zhong, Zhongbao Tang, Bin Zhao, [Statistically characterized subgroups of topological abelian groups](https://arxiv.org/abs/2612.37061), Question 3.15. Affirmative, but this is a direct generalization of an existing literature result, not counted as a new independent solution. Filipów–Kwela–Leonetti–Tryba [arXiv:2607.12192v2](https://arxiv.org/abs/2607.12192), Corollary 2.7, proved the same inclusion for the circle and all meager ideals via the finite-to-one Rudin–Blass embedding of Fin; the repetition method applies verbatim to arbitrary G. The submeasure proof below makes the specific analytic P-ideal case self-contained apart from Solecki's representation theorem.
 
 Let I be a proper ideal on N containing all finite sets. For a sequence u of continuous characters of a topological abelian group G, write s_u(G) for the subgroup where u_n(x) tends to 0 in the circle, and s^I_u(G) for the subgroup where for each ε>0 the set of n with ||u_n(x)||>=ε belongs to I. The families of these subgroups are Char(G) and Char_I(G), respectively.
 
