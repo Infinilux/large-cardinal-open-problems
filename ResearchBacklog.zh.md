@@ -10,7 +10,6 @@
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
 |交换代数／图论|[Das–Kumar–Kushwaha，连通图 v-number=regularity](https://arxiv.org/pdf/2612.41228#page=12)|4|4|**新优先项**：任意整数 ν≥2 是否存在连通图 G，使 v(J_G)=reg(S/J_G)=ν？C4、C5 和不连通并已有，需连通构造。|
-|分析／概率|[Leonetti，§1.4 联合密度收敛表示](https://arxiv.org/pdf/2612.39853#page=10)|4|4|**新候选**：将 Theorem 1.8 的联合上、下密度表示刻画推广到任意度量空间；先做有限、可数紧及非紧空间，注意无原子余量与逃逸质量。|
 |ZF／弱选择公理|[Hu，实树最小子覆盖，结尾讨论](https://arxiv.org/pdf/2612.11815#page=43)|4|3|**新候选**：D>2r、阶≤5 的点有限球覆盖（无需局部有限）最小子覆盖的精确弱选择公理；原文只给 m=2,3,4。先查 all-open 情形 AC≤4 是否充分。|
 |图论／平面图|[Connor 等的 scramble number 猜想；Rivera Laboy §5](https://arxiv.org/pdf/2609.03755v2#page=12)|4|2|任意简单平面图的 scramble number 是否 O(√n)，先处理高阶顶点与分隔切口。|
 |强迫/正则性|[MA(I) and a Failure of Separation on the third Level, Q3](https://arxiv.org/pdf/2507.01187#page=17)|4|2|从不可达基数出发同时保持所有投射集 Lebesgue 可测和分离失败。|
@@ -21,6 +20,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|分析／概率|[Leonetti，§1.4 联合密度收敛表示](https://arxiv.org/pdf/2612.39853#page=10)|4|4|**完整纸面证明，独立数学核查通过**：任意非空度量空间的上下渐近密度联合收敛度精确充要条件；可数紧空间新增排除单点后的容量总和条件，非紧空间通过紧化逃逸余量处理。[证明](adjacent-math/joint-density-representation/paper/ArbitraryMetricJointRepresentation.md)。未外审，Lean 待统一。|
 |I1|[Dimonte–Iannella–Lücke，I1 Q5.2](https://arxiv.org/pdf/2311.00376#page=20)|5|2|**首问已由原作者公开宣布；高层问题暂缓**：2024 Bristol 讲义第21页已宣布 Σ1 参数版本；[文献核对](problems/dimonte-iannella-luecke-perfect-sets/paper/I1LiteratureStatus.md)，不计本仓库新解。|
 |伊卡洛斯|[Dimonte，Q10.8](https://arxiv.org/pdf/1707.02613#page=63)|5|2|**条件结论，暂缓**：cf^V Θ>ω 时 weakly proper 必定 proper；非 proper 必有共尾轨道，不能由一般 L(N) 非 proper 例子解决。[证明](problems/dimonte-icarus/paper/ThetaAndMeasureModelBounds.md)。|
 |I0 内模型|[Dimonte，Q11.3](https://arxiv.org/pdf/1707.02613#page=65)|5|2|**条件结论，暂缓**：若上方存在可测基数，则 V≠L(V_(lambda+1))[U_j]；无条件仍未解。[证明](problems/dimonte-icarus/paper/ThetaAndMeasureModelBounds.md)。|
@@ -54,3 +54,6 @@
 - 2026-12-27 01:48 更新：Bohr Q5.24 的逐坐标与统一有界指数商群子类均有完整判据；一般情况涉及长期 ACCS 问题，暂缓不计完全解决。
 
 - 2026-12-27 02:00 更新：主动搜索新增三个不同方向的新候选（连通图 v-number、联合密度表示、实树弱选择）；I1 首问已有原作者宣布，伊卡洛斯及 I0 两题得到部分条件但暂缓。开始攻连通图构造。
+
+
+- 2026-12-27 02:04 更新：Leonetti §1.4 任意度量空间联合表示完全解决并独立复核；原作者结果的所有情形都保留。榜单不限定发表年份，须目前仍未有已知答案。
