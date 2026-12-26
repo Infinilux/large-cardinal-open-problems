@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|概率／超立方体渗流|[Zakharov–Zhu–Zhukovskii Q6.1](https://arxiv.org/pdf/2612.40963#page=13)|5|4|**完整子族补充**：[任意路径及有叶核心caterpillar的精确临界概率与Poisson极限窗](adjacent-math/hypercube-graph-bootstrap/paper/PathAndCaterpillarThresholds.md)，一份F−e种子即激活全立方；一般最小度1图仍开。|
 |理论计算机科学|[Mráz–Otto 2023正式版 Q4](https://doi.org/10.1051/ita/2023009)|4|4|**完整候选肯定解**：[任意固定字母表nrDFAwtl成员判定O(n log n)对数成本RAM](adjacent-math/translucent-automata/paper/LinearWordRAMMembership.md)，分块掩码、表及并查集O(n)字操作；2022会议版Q3。|
 |欧氏几何|[Mabry–Nikonorov Conj.1](https://arxiv.org/html/2612.31904v1#S3.SS2)|4|5|**完整候选反例**：[Popoviciu面积极值猜想否定](adjacent-math/popoviciu-pentagons/paper/Conjecture1Counterexample.md)，k=10严格凸有理坐标，s/S>4/25>M(10)；正五边形亦反驳所有充分大k。真实最优C₂(k)仍开。|
 |图论／染色|[Benkaci–Bouchou–Ikhlef Eschouf Q5.1](https://doiserbia.nb.rs/img/doi/0354-5180/2025/0354-51802518437B.pdf#page=8)|4|5|**完整候选分类**：[支配染色数n−2精确局部禁形与至多52顶点有限模板](adjacent-math/dominated-coloring/paper/DefectTwoClassification.md)，利用距离2图匹配和真孪生扩张；原Thm3.2已知部分明确归属。|
@@ -338,3 +339,5 @@
 - 2026-12-27 07:16：Mabry–Nikonorov 2612.31904 Conj.1 完整否定（044c65a），k=10有理凸五边形精确面积比违背猜想，亦证所有充分大k可失败。累计110项候选完整新解、13项完整补充、1条旧归档。
 
 - 2026-12-27 07:17：Mráz–Otto 2023正式版Q4（2022会议版Q3）完整肯定：固定非返回透明字母自动机成员判定 O(n)字RAM操作、O(n log n)原对数成本，22b0883。2025输入驱动PDA三闭包问2026正式版全文未核，不误计。累计111项候选完整新解、13项完整补充、1条旧归档。
+
+- 2026-12-27 07:19：Zakharov等 Q6.1 全路径与有叶核心一端度2的caterpillar树族精确随机渗流临界值及Poisson窗口（9beb877）。一般F仍开，作完整子族补充。累计111项候选完整新解、14项完整补充、1条旧归档。
