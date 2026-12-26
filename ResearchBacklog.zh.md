@@ -10,7 +10,6 @@
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
 |广义描述集合论|[Dimonte–Iannella–Lücke, Q5.1](https://arxiv.org/pdf/2311.00376#page=20)|4|3|**当前主攻**：把 I2 的完美集论证减弱至一列 <lambda-supercompact。分离第一个参数范围与更强参数版本。|
-|图论／chip-firing|[Rivera Laboy，外平面图 screewidth Q5.1](https://arxiv.org/pdf/2609.03755v2#page=13)|4|4|新候选：构造 O(√n) 的 tree-cut decomposition；先核查扇形图构造能否推广到任意外平面图。|
 |图论／chip-firing|[同文 Q5.2](https://arxiv.org/pdf/2609.03755v2#page=13)|4|3|外平面图 gonality 的 O(√n) 上界；先找可明确构造的除子与分隔策略。|
 |拓扑代数|[Weak-split extensions of topological Abelian groups, Q1/Q2](https://arxiv.org/pdf/2606.08069#page=20)|3|3|Bohr 拓扑下弱分裂扩张的充分必要条件；先从直和与连续局部截面核对，不重复文中例子。|
 |I1|[同文 Q5.2](https://arxiv.org/pdf/2311.00376#page=20)|5|2|I0 可推出目标，I2 不能普遍推出；先处理 Σ1 参数的首问，不提前声称整个多层问题。|
@@ -25,6 +24,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|图论／chip-firing|[Rivera Laboy，外平面图 screewidth Q5.1](https://arxiv.org/pdf/2609.03755v2#page=13)|4|4|**纸面证明完成**：所有简单外平面图 scw(G)≤4⌈√(3n)⌉；更一般简单平面图 scw(G)≤4⌈√((tw(G)+1)n)⌉。[证明](adjacent-math/outerplanar-screewidth/paper/StarSeparatorBound.md)，外审及 Lean 待后续。|
 |有限图论／优化|[Grigoriev–Faulkner, §3.2 连续顶点覆盖松弛比](https://arxiv.org/pdf/2501.14554#page=7)|3|5|**纸面证明完成**：β(G)≤2β₁(Γ(G))，且同论文 §3.1 的独立集比值精确为 ⌊n/2⌋（n≥2）。[证明](adjacent-math/continuous-graph-relaxation/paper/RelaxationGaps.md)；首版 [Lean 核心](adjacent-math/continuous-graph-relaxation/lean/RelaxationCore.lean) 已云端核查，完整形式化按用户要求后续统一做。|
 |ZF 临界基数|[Karagila–Yuan, Critical embeddings, Q4.1](https://link.springer.com/article/10.1007/s00605-026-02215-0)|5|3|**纸面证明完成、独立核查通过**：Q4.1 肯定；Q4.2 不高于单个可测基数。统一支持滤子和轨道拼名：[完整证明](problems/karagila-yuan-critical-embeddings/paper/UniformSupportConstruction.md)。原有界支持版本的[障碍](problems/karagila-yuan-critical-embeddings/paper/EastonSupportObstruction.md)；Q4.3 有[限制性闭包判据](problems/karagila-yuan-critical-embeddings/paper/RestrictedClosureCriterion.md)，未声称一般解。未外审，Lean 待统一。|
 |无限组合／格论|[Notaro, A solution to Ditor's problem, Q4](https://arxiv.org/pdf/2606.28844#page=22)|4|4|**暂缓，未解决**：[纸面正例、相对拼接反例及全局商链归约](problems/notaro-ladders/paper/LocalExtraction.md)，已证明可缩薄并保留可数锚点；仍缺保留 ℵ₁ 锚点的全局融合。另有[同论文 Q5 的标准坍缩归约](problems/notaro-ladders/paper/MaximalityCollapseReduction.md)。独立研究后暂缓。|
@@ -40,3 +40,5 @@
 - 2026-12-27 01:27 更新：Cody Q7.2 完成可分解着色特例，原题暂缓；Karagila–Yuan Q4.1/Q4.2 两条纸面证明经独立复核完成。下一项 Dimonte–Iannella–Lücke Q5.1。
 
 - 2026-12-27 01:33 更新：活动榜和历史状态分离；加入外平面图 screewidth/gonality、拓扑 Abel 群弱分裂、平面图 scramble、等周几何候选。当前正在攻 Dimonte–Iannella–Lücke Q5.1。
+
+- 2026-12-27 01:37 更新：Rivera Laboy 外平面图 Q5.1 完成纸面证明（星形树分割），不重复计为平面图总猜想。
