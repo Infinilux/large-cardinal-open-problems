@@ -92,3 +92,15 @@ Consider an insertion between a copy of \(F\) and \(J\). If the endpoint in \(F\
 Consequently the disjoint union of \(J\) and any number of copies of \(F\) is 5-DM-saturated. For \(n=6t+5\) use \(J\) plus \(t-1\) copies of \(F\). Its edge count is \(14+7(t-1)=7t+7\). Together with the lower bound this proves the theorem for every \(t\ge1\).
 
 The proof of the construction is by the finite types of inserted edge, and the lower bound is structural for arbitrary order. Paper proof; external peer review and Lean verification pending.
+
+## 3. The exceptional order five
+
+For completeness, \(h(5,5)=9\). A degree-monotone Hamiltonian path is the only possible forbidden path at this order. The lower bound from Davoodi gives at least six edges.
+
+If there are six edges, the counting identity (1) still applies, now with \(s=1\). All previous eliminations still hold except the subcase \((\ell,T,h_0,a)=(1,1,0,2)\), in which \(b=2\). In that case the two high vertices are \(z\) of degree four and \(v\) of degree three, adjacent to each other; the two singleton degree-two vertices \(p,q\) are both adjacent to \(z,v\), and the leaf \(w\) is adjacent to \(z\). Insert \(wp\). The two minimum-degree vertices \(w,q\) both have degree two and are nonadjacent. No degree-monotone Hamiltonian path is possible, so this graph is not saturated.
+
+With seven edges, the complement has three edges. Its nontrivial components are, up to isomorphism, a triangle, a three-edge star, a four-vertex path, or a three-vertex path plus an edge. In the first three cases some missing edge can be inserted leaving exactly two adjacent missing edges: insert any triangle or star edge, or an end edge of the missing path. In the new graph the unique degree-two vertex neighbors only vertices of degree four, while other vertices have degree three; hence no increasing Hamiltonian path is possible. In the fourth case label the missing edges \(ab,bc,de\). The original graph already has the increasing path \(b,d,a,e,c\) of degrees \(2,3,3,3,3\), so is not free.
+
+With eight edges, the two complement edges either are disjoint, say \(ab,cd\), or adjacent. For disjoint missing edges, \(a,c,b,d,e\) is already a degree-monotone Hamiltonian path (degrees \(3,3,3,3,4\)). For adjacent missing edges, inserting one leaves \(K_5\) minus one edge, which still has no degree-monotone Hamiltonian path. Thus no eight-edge graph is saturated.
+
+The nine-edge graph \(K_5\) minus one edge is free because its two degree-three vertices are nonadjacent, and adding its sole missing edge produces \(K_5\) and therefore an increasing Hamiltonian path. This establishes the exceptional value.
