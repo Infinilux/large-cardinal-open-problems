@@ -1,12 +1,12 @@
 # Coproducts of weak-split extensions of topological Abelian groups
 
-**Status:** complete paper-proof candidate for Question 5.22; awaiting independent check. The proof does not use the Bohr topology and does not answer Question 5.24.
+**Status:** paper proof completed for Question 5.22 and independently checked within this project; external review and Lean verification pending. The proof does not use the Bohr topology and does not answer Question 5.24.
 
 Source: M. V. Ferrer, S. Hernández-Muñoz, L. J. Hernández-Paricio, *Weak split extensions of topological Abelian groups*, arXiv:2606.08069v1, Question 5.22, https://arxiv.org/pdf/2606.08069#page=26 (also Question 1 in the published version, DOI 10.3934/era.2026078). The question asks whether arbitrary coproducts of weak-split extensions are weak-split, with the coproduct topology in the category of topological Abelian groups.
 
 ## 1. A coproduct neighborhood base
 
-Let A=⊕_{i∈I} A_i denote the algebraic direct sum with the topological Abelian group coproduct topology. Let ι_i be the canonical coordinate inclusions. Given for each i and positive integer n a symmetric zero-neighborhood V_{i,n} in A_i, put
+For the empty index set all three coproduct groups are trivial and the conclusion is immediate. Assume I is nonempty. Let A=⊕_{i∈I} A_i denote the algebraic direct sum with the topological Abelian group coproduct topology. Let ι_i be the canonical coordinate inclusions. Given for each i and positive integer n a symmetric zero-neighborhood V_{i,n} in A_i, put
 
     U(V) = ⋃_{k≥1} (W_1+⋯+W_k),
     W_n = ⋃_{i∈I} ι_i(V_{i,n}).
