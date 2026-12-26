@@ -1,5 +1,7 @@
 # Structural classification of graphs with connectivity dimension n−2
 
+**Literature audit pending:** the same earlier WRS-P010970 report listed [20 December 2026](https://worldresearchstate.com/research/browse/2026-12/21/) may cover this classification. The individual report was initially inaccessible, so provisionally exclude this question from new-result counts pending scope comparison. Below is an independent proof.
+
 Source: Gottwald–Hofmann, [The connectivity dimension of a graph](https://arxiv.org/abs/2508.09336), Open Problem 1, second subquestion. This answers the n−2 part; the dimension-two part is separate.
 
 For a graph G on n vertices, write K_{xy}=κ(x,y) for distinct vertices; the diagonal is the distinguished self-value infinity. Call two distinct vertices x,y connectivity twins if K_{xz}=K_{yz} for all z outside {x,y}; this defines an equivalence relation (transitivity uses symmetry for the possibly exceptional third vertex). Call K uniform if all off-diagonal entries are equal.
