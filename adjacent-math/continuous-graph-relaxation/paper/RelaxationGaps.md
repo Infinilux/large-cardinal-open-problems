@@ -51,3 +51,12 @@ The case n=1 has ratio 1 under the isolated-point convention, so the restriction
 Both proofs use the literal unit-edge shortest-path definitions. They do not use numerical enumeration or assumptions on graph connectivity, nor do they prove the other metric-graph questions in the source. The first is a rounding of any cover; the second is a packing argument. Proof assistants can check the discrete counting and metric implications separately. No claim of a completed full formalization is made at this point.
 
 **中文：** ① 每个半径 1 球中心换成所在边的两个端点。任何边的中点受到覆盖，意味着所选端点至少有一个落在该边上，因此得到最多两倍大的顶点覆盖。偶数完全图趋近 2。② 对连续独立集，每个点半径 1/2 内的顶点集合非空且互不相交，有边时不能正好覆盖 n 个单独顶点。若普通独立数为 1，图就是完全图，而连续独立点只能是互不相交边的中点。由此得到精确最大比值 floor(n/2)，完全图达到。 
+
+
+## 4. Same-paper triage
+
+The July 2025 revision of the source explicitly records the radius-1 identity α₁(Γ)+β₁(Γ)=n as already established by Hartmann (thesis Theorem 3.4.2). It is not counted as a new result here. That revision also reports known discretization, polynomial certification, and hardness for non-unit-fraction radii; these are not repeated.
+
+The remaining questions include general-radius bounds and approximation guarantees, metric coloring (including the planar three-color question), and recognition of bounded continuous bramble number. They are not consequences of the two relaxation-gap proofs above. The elementary bounds have been separated and recorded; the more general questions remain in the longer-term research pool rather than delaying the next ranked problem.
+
+The previously compiled file [RelaxationCore.lean](../lean/RelaxationCore.lean) checks the exact rational midpoint inequality and abstract finite rounding/packing count using Lean 4.36.0, warnings as errors, with only standard Lean axioms and no sorry. The user subsequently requested paper-first work; complete metric-graph formalization is deferred, not claimed.
