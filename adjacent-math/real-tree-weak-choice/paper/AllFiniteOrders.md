@@ -2,7 +2,7 @@
 
 Source: Xing-Yu Hu, *Weak choice and diameter thresholds for minimal subcovers in real trees*, arXiv:2612.11815, Lemma 6, Proposition 12, the gate setup of Lemma 13, Proposition 15, Proposition 18, and pp. 32–33 of the PDF (the closed-ball construction). The paper states the point-finite diameter classification only for orders two through four. This proof removes that restriction, and gives a replacement for the locally finite gate-level argument. It is an extension of the published range, not a claim of priority or a separately numbered open question.
 
-**Status:** proposed complete extension; independent mathematical check in progress.
+**Status:** complete paper proof of the finite-order extension; independent mathematical and source verification passed. External review and Lean formalization pending.
 
 ## Theorems (ZF)
 
