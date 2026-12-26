@@ -36,6 +36,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|分析／概率密度|[Leonetti §1.4](https://arxiv.org/abs/2612.39853)|5|5|**完整解决**：[任意度量空间上下密度收敛度共同表示充要条件](adjacent-math/degrees-of-convergence/paper/JointUpperLowerDensityClassification.md)，非紧空间只需h=f−g上半连续/正支撑可分与质量约束；可数紧空间加逐点外部容量不等式。不可数紧原已知。|
 |拓扑／Wilker|[Wang–Tang Q5.4/5.5/5.6](https://arxiv.org/pdf/2611.06060#page=18)|4|5|**两项完整解答**：[上Vietoris W反射及性质S削弱序条件反例](adjacent-math/wilker-properties/paper/PropertySAndHyperspaceReflection.md)。5.6 任意不可数基数放大例，仍依赖原可数核心；5.1–5.3与5.4 Wi部分已有文内结果，不计。|
 |特殊函数／q差分|[Ahmad Ali §5](https://arxiv.org/html/2612.28506v1#S5)|4|4|**两个明确方向完成**：[近零实际连接公式（含整数共振与非恒log周期系数）](adjacent-math/q-extended-beta-gamma/paper/ExactConnectionFormulaAtZero.md)、[Gamma/Beta单、双参数Mellin变换与对角Mellin–Barnes式](adjacent-math/q-extended-beta-gamma/paper/ExtensionParameterMellinTransforms.md)；最小阶与其他q-Macdonald归一化问题另攻。|
 |群论／树自同构|[Fariña-Asategui–Merladet Urigüen–Ng Q23、Theorem4双序性](https://arxiv.org/abs/2612.40770)|5|5|**两项全解**：[G₃非branch，第一层刚性稳定子商Z⁴⊕(Z/2)²](adjacent-math/rfrs-branch-groups/paper/FirstLevelRigidQuotient.md)；[任意branch群含广义扭元、非双序](adjacent-math/rfrs-branch-groups/paper/BranchGroupsGeneralizedTorsion.md)，原Theorem4问题否定；Q7一般weakly branch仍开。|
@@ -264,3 +265,5 @@
 - 2026-12-27 06:21：Ahmad Ali q-Gamma 在零点实际连接公式及整数共振、Gamma/Beta 扩展参数 Mellin 变换精确解，分别完成两条明确研究方向。累计84项候选完整新解、6项完整补充、1条旧归档；其他归一化和最小阶问题仍开。
 
 - 2026-12-27 06:23：Wilker Q5.5 序条件不能删、Q5.4 的P_S(X)∈W⇒X∈W 两问完成；5.6 有任意不可数基数例但仍依赖可数核心，仅部分；其余文内已有不计。累计86项候选完整新解、6项完整补充、1条旧归档。
+
+- 2026-12-27 06:24：Leonetti §1.4 上下渐近密度共同表示对所有度量空间的精确分类完整解决，特别是非紧及可数紧的两个剩余类型。累计87项候选完整新解、6项完整补充、1条旧归档。
