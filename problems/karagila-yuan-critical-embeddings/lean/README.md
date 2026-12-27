@@ -100,14 +100,25 @@ This directory contains pieces of the paper proof in
 | Relative ground | `KYPriorEastonAtomicRows.lean`, `KYPriorEastonRowAdmission.lean`, `KYPriorEastonFamilyAdmission.lean`, `KYGroundOrdinalPacking.lean`, `KYPriorEastonFiniteJoin.lean` | Actual prior-owned Cohen row and family names, atomic opposing writes, internal finite packing and compatible-union lemmas. |
 | Q4.2 | `KYGlobalTypedMeasure.lean`, `KYGlobalCollapseFromPure.lean`, `KYActualGlobalPureSentence.lean` | Reconstructs actual typed collapse from the pure candidate, and the conditional native W realizes the single global pure membership sentence Φ. Does not construct a generic or prove relative consistency. |
 | Relative ground | `KYPriorEastonConditions.lean`, `KYPriorEastonRows.lean`, `KYPriorEastonStages.lean`, `KYPriorEastonTransport.lean` | Internal ordinal/cardinal descriptions and the actual prior/target forcing and sparse-row code pools, with exact code transport along the prior-ground collapse |
+| Relative ground | `KYPriorEastonGroup.lean`, `KYPriorEastonGroupAction.lean`, `KYPriorEastonPresentation.lean`, `KYPriorEastonPairedPresentation.lean` | Actual native sparse row group, order-preserving action, normal block stabilizers, and native symmetric W satisfying ZF from the external head generic. |
+| Relative ground | `KYPriorEastonActualNoChoice.lean`, `KYPriorEastonTruthContext.lean`, `KYPriorEastonNativeNoChoice.lean` | Genuine no-choice conclusion for the native local family using ground-relative genericity, forcing truth and actual coherent two-bit condition extensions. |
+| Relative ground | `KYPriorGroundUltrapowerAmenable.lean`, `KYPriorNameTransportTable.lean`, `KYPriorTailSlice.lean`, `KYActualPriorTailSlice.lean` | Exact prior-owned graph of the ground ultrapower map on an admitted set, exact descendant-name image table, and internal recursion realizing a tail slice from a prior-owned condition projection. This does not yet prove amenability of the lifted embedding. |
+| Relative ground | `KYPriorSequenceCover.lean`, `KYPriorHighFamilySupport.lean`, `KYPriorHighTailUnion.lean`, `KYPriorFunctionSpaceCover.lean` | Prior-coded sequences with an internal index cover enter the lifted target. For the actual high-tail union, internal regularity bounds support; target-local smallness reduces to the internal cardinal union law. The native high-tail dense candidates have an exact prior-owned cover by the internal function space. |
+| Relative ground | `KYPriorGlobalPositive.lean`, `KYPriorInternalUltrapowerRestriction.lean` | Proper-ground positive endpoint with the paired lift and amenability supplied; any actual candidate internal ultrapower admits an exact collapse restriction on a W-owned set with an admitted rank bound. |
 | Q4.2 | `KYCriticalTargetSentence.lean`, `KYTarskiElementarity.lean`, `KYTarskiAssignmentBook.lean`, `KYTarskiCodebook.lean` | Pure rank-segment sentence, with genuine full Tarski elementarity. This is not the paper’s global consistency interpretation. |
 | §6 | `KYMeasurePreservation.lean`, `KYClosedDecision.lean`, `KYCollapsePoset.lean` | κ-completeness preservation criteria, closure and short-sequence decisions, and concrete Lévy collapse forcing |
 
 In particular, a quotient over all ambient Lean functions would not
-establish the internal ultrapower in §3. The remaining model-level
-work includes instantiating both forcing and lifting on the particular
-measurable-ultrapower ground models, identifying the actual transported action and support tables, admitting the specific construction names, and connecting the
-choice and obstruction conclusions in the same symmetric extension. In the concrete modules the ambient source is the ambient ZFSet universe, so the conditional head-generic inputs do not assert a filter exists in the same universe. They must be interpreted in a relative forcing construction; they are not a proof of the stated consistency implication.
+establish the internal ultrapower in §3. The proper prior-ground forcing now has an actual native group, a
+relative symmetric ZF model from the external head filter, and
+the literal split of its image forcing. The remaining model-level
+work includes constructing a prior-owned high generic using internal
+cardinal arithmetic, connecting the lifted name recursion and set
+amenability, and assembling the actual global obstruction in the same W.
+The earlier ambient-source conditional theorem does not assert a head
+filter exists over every dense set of the ambient ZFSet universe.
+Even a proper transitive-ground theorem would not alone give the
+syntactic relative consistency from ordinary Con without further work.
 
 Use Lean 4.36.0 and Mathlib v4.36.0
 (`fc4f59e577feb1a4956671bc04ac18aaaf8cd842`).
