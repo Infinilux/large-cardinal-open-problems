@@ -11,8 +11,6 @@
 |---|---|---:|---:|---|
 |集合论／Ramsey空间|[Unger–Yung Q5.23/Q5.24 (PDF)](https://arxiv.org/pdf/2611.12505#page=111)|4|5|**两编号题完整候选解**：[weak≠strong自然置换与空间间不可strong反例](problems/ramsey-projections/paper/WeakNotStrong.md)，另可两边都有最大元素、普通投影仍无strong。|
 |集合论／forcing多宇宙|[Scambler–Straffelini §6](https://arxiv.org/html/2610.31040v1#S6)|5|4|**明确猜想完整候选否定**：[完全有向泛型系统的并集外部不可数，不能等于单class collapse扩张](problems/set-theoretic-inevitability/paper/UncountableConvergentUnion.md)，原Theorem33不受影响。|
-|集合论／Ramsey空间|[Unger–Yung Q5.23/Q5.24 (PDF)](https://arxiv.org/pdf/2611.12505#page=111)|4|5|**两编号题完整候选解**：[weak≠strong自然置换，以及空间间不存在任何strong的反例](problems/ramsey-projections/paper/WeakNotStrong.md)，另可两边都有最大元素、普通投影仍无strong。|
-|集合论／forcing多宇宙|[Scambler–Straffelini §6 Theorem33后](https://arxiv.org/html/2610.31040v1#S6)|5|4|**明确猜想完整候选否定**：[完美多互泛型族构造forcing complete directed链的并集外部不可数](problems/set-theoretic-inevitability/paper/UncountableConvergentUnion.md)，不能等于任何单个class collapse扩张；原Theorem33不受影响。|
 |半群论／无限代数|[Bergman Q5.1](https://math.berkeley.edu/~gbergman/papers/prime_semigps.pdf#page=9)|5|4|**完整候选肯定解**：[二元素meet band在所有bands（允许无限）中Tarski-prime](adjacent-math/prime-semigroups/paper/PrimeBand.md)。Q2.9 [有限循环素幂群独立复证](adjacent-math/prime-semigroups/paper/CyclicPrimePowerFactors.md) 已有McKenzie 1968先案，不计。|
 |离散几何／拓扑|[Dagstuhl26122 §4.3 genus-zero](https://drops.dagstuhl.de/storage/04dagstuhl-reports/volume16/issue03/26122/DagRep.16.3.98/DagRep.16.3.98.pdf#page=13)|4|4|**明确球面变体完整候选否定解**：[闭球面单位方格面数必偶](adjacent-math/unit-square-surfaces/paper/SphericalParity.md)，中线交数与quaternion独立论证；高genus未全解。|
 |模型论／Fraïssé|[López-Callejas–Navarro-Castillo Q7.2](https://arxiv.org/html/2604.14461v3#S7)|4|5|**后半明确yes/no完整否定**：[SAP+FEP不能替代FAP，complete/multipartite反例](problems/fraisse-rank/paper/StrongAmalgamationIsNotEnough.md)，最弱充要条件未全解。|
@@ -456,3 +454,5 @@
 - 2026-12-27 09:06：Unger–Yung原PDF Q5.23/Q5.24 123c15b，385cd67强化有最大元素；Scambler–Straffelini §6 after Thm33 aea2a6b（b1248af澄清collapse convention），合计3。当前150项候选完整纸面答案、28项完整补充、1旧归档。
 
 - 2026-12-27 09:06：Unger–Yung PDF Q5.23/Q5.24 123c15b及385cd67、Scambler–Straffelini §6后 aea2a6b（b1248af修正collapse convention），加3。累计150项候选完整纸面答案、28项完整补充、1旧归档。
+
+- 2026-12-27 09:07：为整理集合论／模型论清单重新逐题审计，旧Nguyen–Doan 9项行与后来的严格6项行重复；剔除旧行9项，当前141项候选完整纸面答案、28项补充、1条旧归档。此为计数纠错，不是9项数学结论被推翻。同步去除榜单中Unger–Yung/Scambler两条重复展示。以最新严格台账为准。
