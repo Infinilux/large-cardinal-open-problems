@@ -1,6 +1,6 @@
 # 集合论与模型论：完整候选答案清单
 
-更新：2026-12-27 09:38（UTC+8）。依据[逐题计数台账](2026-12-27-count-ledger.md)和[研究榜单](../ResearchBacklog.zh.md)。核心范围 **26 项**（集合论、大基数、描述集合论及相关逻辑 17 项；模型论与计算模型论 9 项），另列紧密相邻的 4 项，不重复计入。这里“完整”指原论文全部问题或明文独立子问已取得完整候选纸面答案，未经过外部同行审阅；对全球优先权仍保留，已知先案、部分证明和条件归约不混入。
+更新：2026-12-27 09:39（UTC+8）。依据[逐题计数台账](2026-12-27-count-ledger.md)和[研究榜单](../ResearchBacklog.zh.md)。核心范围 **27 项**（集合论、大基数、描述集合论及相关逻辑 17 项；模型论与计算模型论 10 项），另列紧密相邻的 4 项，不重复计入。这里“完整”指原论文全部问题或明文独立子问已取得完整候选纸面答案，未经过外部同行审阅；对全球优先权仍保留，已知先案、部分证明和条件归约不混入。
 
 ## 一、集合论、大基数、描述集合论及交叉逻辑（17 项）
 
@@ -24,10 +24,11 @@
 |★★★★|[Unger–Yung Q5.23 (PDF)](https://arxiv.org/pdf/2611.12505#page=111)|普通 Ellentuck 空间的有限置换给出自然、连续的弱投影但非强投影。|[证明](../problems/ramsey-projections/paper/WeakNotStrong.md)|
 |★★★★|[Unger–Yung Q5.24 (PDF)](https://arxiv.org/pdf/2611.12505#page=111)|存在两个 A2 空间，弱投影存在而任何强投影均不存在；还给出更强的两边均有最大元且有普通投影的例子。|[证明](../problems/ramsey-projections/paper/WeakNotStrong.md)|
 
-## 二、模型论与计算模型论（9 项）
+## 二、模型论与计算模型论（10 项）
 
 |重要性|论文原问|结论及准确范围|证明|
 |---|---|---|---|
+|★★★★★|[Daans Q8.6](https://ems.press/content/serial-article-files/26638#page=18)|任意全局分式域的有限生成子环在原带参数环语言中统一10个全称量词足够。|[证明](../problems/global-field-definability/paper/UniformSubringQuantifierBound.md)|
 |★★★★★|[Kim v4 Q8.12](https://arxiv.org/html/2609.36394v4#S8)|稳定理论是所有 n-variable consistency/inconsistency dividing lines 的最小元素，Q8.11 ACF为直接推论。|[证明](../problems/n-variable-dividing-lines/paper/StableLeastElement.md)|
 |★★★★|[Kim v4 Q10.27](https://arxiv.org/html/2609.36394v4#S10)|按原定义 single-consistency straight pattern 并不总属于高元 n-var 框架，稳定纯相等理论反例；需限制pattern本身。|[证明](../problems/n-variable-dividing-lines/paper/StableLeastElement.md#higher-arity-extension-and-question-1027)|
 |★★★★★|[Aubone–Dueñez–Iovino Q31](https://arxiv.org/html/2611.02247v5)|原始实值无穷逻辑中的句子可表示所有有界 Borel、δ-Lipschitz 函数；不需原有有限取值或统一间隔假设。|[证明](../problems/infinitary-real-logic/paper/QuantitativeAnalyticSeparation.md)|
