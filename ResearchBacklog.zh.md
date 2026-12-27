@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|描述集合论／实分析|[Wang Q7.8](https://arxiv.org/pdf/2610.09707v3#page=28)|5|4|**完整候选肯定解**：[V=L下任意所问维数及正有限Hausdorff测度的coanalytic Hamel基](problems/coanalytic-hamel-measure/paper/PositiveFiniteMeasure.md)，紧独立种子及四仿射编码。Q7.5其余和Q7.9不计。|
 |优化／几何|[Eichfelder–Hoff §4](https://arxiv.org/pdf/2612.38536#page=28)|4|5|**第二明确方向候选完整解**：[扩展实数局部界与紧化弱前沿逼近](adjacent-math/local-bound-sets/paper/ExtendedBounds.md)；需要有误差保证的采样net，非强Pareto一般收敛；分离盒族是另问充分族，不计完整分类。|
 |凸几何|[CCCG2023 O'Rourke/Burago OP1](https://wadscccg2023.encs.concordia.ca/assets/pdf/cccg_open_problems.pdf#page=1)|5|4|**完整候选否定解**：[光滑凸曲面的标准正交cap覆盖数无统一有限界](adjacent-math/convex-cap-cover/paper/UnboundedSmoothCaps.md)，N个marks各cap至多3，C∞允许平面片，strict convex未解。|
 |图论／参数复杂性|[Das–Islam–Lokshtanov ESA2026 Q1](https://drops.dagstuhl.de/storage/00lipics/lipics-vol388-esa2026/html/LIPIcs.ESA.2026.152/LIPIcs.ESA.2026.152.html#sec-6)|4|5|**明确FPT子问完整候选解**：[平面Multipacking按解大小FPT](adjacent-math/multipacking/paper/PlanarFPT.md)，nowhere-dense FO、geodesic直径/树宽双论证，普通P/NP未全解。|
