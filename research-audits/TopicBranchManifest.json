@@ -39,6 +39,7 @@
         "adjacent-math/real-tree-weak-choice",
         "problems/amorphous-posets-woam",
         "problems/amorphous-projective-dual-finiteness",
+        "problems/arbitrary-vector-mad-nonmeager",
         "problems/basic-cohen-martin-axiom",
         "problems/boolean-tightly-filtered-quotients",
         "problems/bounded-borel-partition-independence",
@@ -96,7 +97,7 @@
         "problems/vector-space-mad-choice",
         "problems/weak-strong-ad-separation"
       ],
-      "last_synced_main_commit": "a64ff947e1463b9cd0703bf84fc975025dce4046"
+      "last_synced_main_commit": "d4447e95b6c99e04880d9d128a0fd61c076f7f0f"
     },
     {
       "branch": "topics/logic-model-theory",
