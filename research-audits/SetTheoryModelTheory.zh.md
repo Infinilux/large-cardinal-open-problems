@@ -1,6 +1,6 @@
 # 集合论与模型论：完整候选答案清单
 
-更新：2026-12-28 03:25（UTC+8）。依据[逐题计数台账](2026-12-27-count-ledger.md)和[研究榜单](../ResearchBacklog.zh.md)。本次已合并核心范围 **139 项**（集合论、大基数、描述集合论及相关逻辑 106 项；模型论与计算模型论 33 项），另列紧密相邻的 7 项，不重复计入。这里“完整”指原论文全部问题或明文独立子问已取得完整候选纸面答案，未经过外部同行审阅；对全球优先权仍保留，已知先案、部分证明和条件归约不混入。
+更新：2026-12-28 03:27（UTC+8）。依据[逐题计数台账](2026-12-27-count-ledger.md)和[研究榜单](../ResearchBacklog.zh.md)。本次已合并核心范围 **140 项**（集合论、大基数、描述集合论及相关逻辑 106 项；模型论与计算模型论 34 项），另列紧密相邻的 7 项，不重复计入。这里“完整”指原论文全部问题或明文独立子问已取得完整候选纸面答案，未经过外部同行审阅；对全球优先权仍保留，已知先案、部分证明和条件归约不混入。
 
 已对[独立研究台账](Dot-2026-12-27.md)首轮逐题协调，仍待优先权或定义澄清的问题保留未计。
 
@@ -95,10 +95,11 @@
 |★★★★|[Unger–Yung Q5.23 (PDF)](https://arxiv.org/pdf/2611.12505#page=111)|普通 Ellentuck 空间的有限置换给出自然、连续的弱投影但非强投影。|[证明](../problems/ramsey-projections/paper/WeakNotStrong.md)|
 |★★★★|[Unger–Yung Q5.24 (PDF)](https://arxiv.org/pdf/2611.12505#page=111)|存在两个 A2 空间，弱投影存在而任何强投影均不存在；还给出更强的两边均有最大元且有普通投影的例子。|[证明](../problems/ramsey-projections/paper/WeakNotStrong.md)|
 
-## 二、模型论与计算模型论（33 项）
+## 二、模型论与计算模型论（34 项）
 
 |重要性|论文原问|结论及准确范围|证明|
 |---|---|---|---|
+|★★★★★|[Ackerman等 C8.4](https://arxiv.org/html/2606.14675v1#S8)|源非平凡条件及实际κ测度集中假设下Cohen与随机泛型互斥，完整双向，整体计1。|[证明](../problems/invariant-measure-forcing-conjectures/paper/MutualExclusionUnderConcentration.md)|
 |★★★★★|[Ackerman–Freer–Golshani–Mirabi–Patel 2025 C8.1,8.6,8.7](https://arxiv.org/html/2606.14675v1#S8)|Cohen Fraïssé非等价、随机非刚性、一般Borel分离，三独立正式猜想完整候选。|[证明](../problems/invariant-measure-forcing-conjectures/paper/UnaryCounterexamplesAndExchangeableAverages.md)|
 |★★★★★|[Kurilić Q4.2](https://arxiv.org/pdf/2609.28606v1#page=11)|纯偏序Ehrenfeucht理论存在，且每n≥3恰n个可数模型，参数自由有限脊链编码保所有初等同价模型。|[证明](../problems/ehrenfeucht-partial-orders/paper/FiniteHeightPosetCoding.md)|
 |★★★★★|[Bazhenov 2021 §4](https://doi.org/10.33048/semi.2021.18.070)|closure代数 HKSS-complete，Boolean envelope保全维数、精确度谱和关系谱，双核；2026 Heyting定理明确归因。|[证明](../problems/closure-algebra-hkss-completeness/paper/ComputableBooleanEnvelope.md)|
@@ -127,7 +128,7 @@
 |★★★★|[López-Callejas–Navarro-Castillo Q7.4](https://arxiv.org/html/2604.14461v3#S7)|有限图 Fraïssé 秩增长 N(n)∼2ⁿ，且 2ⁿ−2≤N(n)≤2ⁿ−1，精确到一。|[证明](../problems/fraisse-rank/paper/GraphRankGrowth.md)|
 |★★★★|[López-Callejas–Navarro-Castillo Q7.2 后半子问](https://arxiv.org/html/2604.14461v3#S7)|强 amalgamation+FEP 不足以替代 free amalgamation；给出完全图和完全多部图的反例。前半“最弱条件”未解。|[证明](../problems/fraisse-rank/paper/StrongAmalgamationIsNotEnough.md)|
 
-## 三、相关的 7 项，不混入上面 139 项
+## 三、相关的 7 项，不混入上面 140 项
 
 - ★★★★★ [Nies，Tianyuan Workshop Problem 2.3](https://arxiv.org/pdf/2608.26628v2#page=4)（有效描述集合论/可计算性）：有效闭类的可计算成员构成要求的极大几乎不交族。[证明](../problems/tianyuan-recursive-mad/paper/EffectivelyClosedMAD.md)。
 - ★★★★★ [Bradley-Williams 等 Q4.7](https://arxiv.org/pdf/2311.07995#page=10)（模型论相邻的结构扩张/EPPA）：任意 n≥2 顶点图的 EPPA/coherent EPPA 见证规模上界 n·2^{n−2}，原上界减半，回答明确要求改进上界的问句；精确 EPPA 数未解。[证明](../adjacent-math/graph-eppa/paper/ParityValuationWitness.md)。
