@@ -37,3 +37,7 @@ The YesMetaZFC side owns the consistency lower bound, the syntactic or model-the
 4. **Audit.** Follow the same κ, W, U and diagonal graph through the endpoint; distinguish metatheoretic Choice from W's internal axioms; check that representatives are W-owned and that the negative quantifier is not silently reduced to normal ultrapowers. Check the rank-to-global bridge and the external-generics hypotheses separately.
 
 Build with Lean 4.36.0, `--trust=0 -DwarningAsError=true`. No `sorry`, `admit`, or axiomatized core conclusions; audit checked entry points with `#print axioms`. Keep the engineering separate unless both sides later agree on a precise interface.
+
+## Whole-model Mathlib endpoint
+
+`KaragilaYuan.GroundUltrapower.Actual.PosetPresentation.actual_Q41_global_from_single_head` in `KYActualGlobalQ41.lean` is the endpoint to audit first. Unlike the old rank theorem, it produces the entire global diagonal of the actual W-admitted ultrapower, and rules out global countable closure for a candidate indexed by any W set and its own W ultrafilter. The candidate need not carry a separately assumed W-coded restriction or U-choice. The contradiction uses the specific low-rank selected-row graph, and therefore excludes the global closure required in the paper. It still requires an external head generic, ambient ground normal measure, and `2^κ = κ⁺`. A nonvacuous external realization and syntactic consistency are separate obligations.

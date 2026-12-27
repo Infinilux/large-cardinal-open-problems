@@ -2,11 +2,12 @@
 
 This directory contains pieces of the paper proof in
 [UniformSupportConstruction.md](../paper/UniformSupportConstruction.md).
-**A conditional same-model rank-segment theorem is checked; the nonvacuous forcing interpretation and the exact global relative consistency statement are not complete.**
+**A conditional whole-model theorem answering the mathematical construction in Q4.1 is checked. The nonvacuous forcing interpretation and Q4.2 relative-consistency statement are not complete.**
 
 | Paper step | Lean entry point | Scope |
 | --- | --- | --- |
 | Conditional rank endpoint | `KYActualQ41EndpointLineage.lean` (`actual_Q41_from_single_head`) | Same W and κ, actual internal ultrapower and its critical diagonal restriction, and no relatively countably closed target for any W-coded rank-critical map. Requires an external ordinary head generic and the stated measure/GCH context. Does not equate rank-segment nonclosure with global target nonclosure. |
+| Conditional global endpoint | `KYActualGlobalQ41.lean` (`actual_Q41_global_from_single_head`), `KYActualGlobalUltrapowerNegative.lean` | The same W has a true whole-model ultrapower with critical point κ, and any actual internal ultrapower with critical point κ has no relatively countably closed transitive target. The negative proof constructs the candidate’s own set restriction. External head generic and ground measure/cardinal arithmetic remain explicit. |
 | Global components | `KYPositiveGlobalOrdinalBuckets.lean`, `KYActualGlobalClosureObstruction.lean` | Whole-model internal ultrapower and its W-coded set restrictions; independently, a genuine global target cannot be closed when its critical restriction is W-coded. The obstruction uses a selected row graph of rank below j(κ). |
 | §2 | `UniformSupportTail.lean` | Uniform block-kernel filter, pullback for the factored product, coding bound, and construction of an ordinal-enumerated generic filter |
 | §2 | `KYElementaryLift.lean`, `KYAmenableLiftGraph.lean` | Elementary lift from ground forcing transfer, and amenable restriction graph given ground code admission |
@@ -85,6 +86,7 @@ This directory contains pieces of the paper proof in
 | Relative ground | `KYPriorGroundUltrapower.lean`, `KYGroundRelationRecursion.lean` | Genuine set-coded functions in a supplied prior transitive ZF+Choice model support Łoś and diagonal elementarity; internal rank tables certify external well-foundedness for a bounded ground relation. This does not obtain a transitive model from mere consistency. |
 | §3 | `KYPositiveLineage.lean`, `KYPositiveOrdinalBucketsLineage.lean`, `KYGroundAbsoluteWellOrders.lean`, `KYPositiveGroundChoice.lean` | Keeps the exact constant-diagonal ultrapower lineage and proper ultrafilter laws; derives ordinal labels from the prior ground’s internal well-orders |
 | Relative ground | `KYGroundUltraWF.lean`, `KYGroundOmegaIteration.lean`, `KYActualBoundedGroundUltrapower.lean`, `KYActualPriorGroundCollapse.lean` | For a supplied prior transitive ground, internal completeness rules out admitted descents and certifies a true collapsed relative ultrapower. Does not supply the prior transitive ground or the forcing relative-consistency step. |
+| Relative ground | `KYPriorEastonAssembly.lean`, `KYPriorEastonAction.lean`, `KYPositiveGlobalGroundChoice.lean`, `KYGlobalCandidateUltrapower.lean` | Actual native relative stage/pool formation and row action closure; portable W choice and the exact measure of any candidate without U-choice or normality assumptions |
 | Relative ground | `KYPriorEastonConditions.lean`, `KYPriorEastonRows.lean`, `KYPriorEastonStages.lean`, `KYPriorEastonTransport.lean` | Internal ordinal/cardinal descriptions and the actual prior/target forcing and sparse-row code pools, with exact code transport along the prior-ground collapse |
 | Q4.2 | `KYCriticalTargetSentence.lean`, `KYTarskiElementarity.lean`, `KYTarskiAssignmentBook.lean`, `KYTarskiCodebook.lean` | Pure rank-segment sentence, with genuine full Tarski elementarity. This is not the paper’s global consistency interpretation. |
 | §6 | `KYMeasurePreservation.lean`, `KYClosedDecision.lean`, `KYCollapsePoset.lean` | κ-completeness preservation criteria, closure and short-sequence decisions, and concrete Lévy collapse forcing |
