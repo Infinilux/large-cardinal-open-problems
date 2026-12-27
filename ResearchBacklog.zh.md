@@ -9,6 +9,9 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|描述集合论／基数不变量|[Cardona–Mejía–Rivera-Madrid Q3.10](https://arxiv.org/html/2512.00235v3#S3)|5|5|**完整候选加强解**：[全部M_I与meager ideal Tukey等价](problems/meager-additive-scheme/paper/TukeyEquivalence.md)，共同粗化共尾偏序，非covering system等价。|
+|图论／参数复杂性|[Khargeliia–Sagunov ESA2026 Q4](https://drops.dagstuhl.de/storage/00lipics/lipics-vol388-esa2026/html/LIPIcs.ESA.2026.118/LIPIcs.ESA.2026.118.html#sec-6)|5|5|**完整候选复杂性解**：[weighted MaxCut above MaxST W[1]-hard](adjacent-math/maxcut-maxst/paper/WeightedHardness.md)；星树构造最大收益恰α(H)。|
+|图论／代数组合|[Souop–Bitjoka P3/P7](https://arxiv.org/html/2609.01486v3#S12)|5|4|**两明确方向完整候选解**：[Cartesian host比例趋0](adjacent-math/abelian-cayley-hosts/paper/CartesianProductSavings.md)；[cyclic/Abelian host比无界](adjacent-math/abelian-cayley-hosts/paper/UnboundedCyclicGap.md)，随机刚性和Roth；不宣称精确分类。|
 |描述集合论／分形几何|[Wang Q7.9](https://arxiv.org/pdf/2610.09707v3#page=28)|5|4|**两明文类别完整候选分类**：[共解析Hamel与超越基的联合Hausdorff和packing维数组合](problems/coanalytic-hamel-measure/paper/JointHausdorffPackingDimensions.md) 恰0≤s≤t≤d、t>0；proper subrings未解。|
 |代数群／不变量|[Domokos Conj7.1/7.2](https://arxiv.org/pdf/2202.07002v3#page=11)|5|4|**两独立猜想完整候选肯定解**：[稀疏关系格证明Helly维数精确1+rk及分离不变量支持界1+dim+rk，所有character group sharp](adjacent-math/diagonalizable-helly/paper/SparseRelationLattices.md)。已归因有限群和torus旧结论。|
 |描述集合论／预几何|[Wang Q7.5](https://arxiv.org/pdf/2610.09707v3#page=27)|5|4|**第一明确分问完整候选解**：[任意维数Hamel及transcendence basis含完美子集](problems/coanalytic-hamel-measure/paper/PerfectSubsetsInBases.md)，代数独立紧种子各有限幂零维、代数闭包零维、选择定理；subfields第二问未解。|
