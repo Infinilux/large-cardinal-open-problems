@@ -78,6 +78,7 @@
         "problems/rudin-blass-directedness",
         "problems/selective-ultrafilter-rank",
         "problems/shelah-ultrafilter-closed-forcing",
+        "problems/square-surjection-all-partitions",
         "problems/star-rothberger-generalized-psi",
         "problems/strong-ad-families-ldf",
         "problems/strong-density-like-ideal",
@@ -90,7 +91,7 @@
         "problems/vector-space-mad-choice",
         "problems/weak-strong-ad-separation"
       ],
-      "last_synced_main_commit": "538c1bca567a93bc19260ebe7c5c5b1d9b798aff"
+      "last_synced_main_commit": "987a02c138504c26ea61fd3851c3fe88df0c0592"
     },
     {
       "branch": "topics/logic-model-theory",
