@@ -9,6 +9,8 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|算子理论／复几何|[Puchała 等 2011 Q4](https://arxiv.org/pdf/1008.3482#page=14)|5|3|**完整候选解**：[三纯张量因子 PNR 可有任意多孔，双分部始终无孔](adjacent-math/product-numerical-range/paper/UnboundedGenusThreeFactors.md)，固定两个2×2正规因子，仅第三维变化；全部固定因子数最佳界。|
+|有限群论|[Yankovskiy §12.4](https://arxiv.org/pdf/2612.39889#page=16)|5|3|**完整候选解**：[非squarefree幂方程无概率gap最小导出长度恰3](adjacent-math/power-equation-gaps/paper/DerivedLengthThree.md)，所有有限metabelian有2^−(2n−2) gap、显式三阶构造，独立代理复核。|
 |集合论／大基数|[Duncan–Karagila–Osinski Q3.4](https://arxiv.org/html/2612.26418v1#S3)|5|3|**完整候选相对一致性否定解**：[fully critical 未必给出 Lκκ(QWF) 链紧致性](problems/choiceless-sort-logic/paper/FullyCriticalNotChainCompact.md)，Karagila–Yuan已知对称模型+单个 countable quantifier sentence；不把已知强迫障碍宣称新发明。|
 |理论计算机科学|[Borelli等 TIME2026 §6](https://doi.org/10.4230/OASIcs.TIME.2026.3)|4|4|**完整候选解**：[Σ-chain pastification DAG 复杂度精确线性](adjacent-math/sigma-chain-pastification/paper/LinearDAG.md)，共享测试和不相交reset partition；固定字母表下界。|
 |拓扑度|[Nguyen–Doan Q3(a)(b)](https://arxiv.org/pdf/2612.41146v1#page=41)|4|3|**完整候选解（两子问按一编号计）**：[边界退化指标不由原指定数据决定；原点向内/向外正规化指标和](adjacent-math/boundary-degree/paper/DegenerateBoundaryIndices.md)，光滑全局反例。|
@@ -389,3 +391,5 @@
 - 2026-12-27 07:59：同文Nguyen–Doan Q9全维紧流形的精确异常锥和指标和（2b26b9e）已上传，计1个候选完整问题；累计117项候选完整纸面答案、21项完整补充、1条旧归档。继续核对原文其余问及已有理论，尤其该作者并未宣称九问均历史文献开放。
 
 - 2026-12-27 08:04：Duncan–Karagila–Osinski Q3.4 相对可测基数的否定解 d79aa50（KY 2026已知模型和精确Dedekind-finite障碍、加单χ；未证明更广义的Q3.3），Borelli等TIME2026 §6 Σ-chain DFA pastification 线性锐bound 7e4d411，Nguyen–Doan Q3(a)(b) bd8e8d0（一个编号计1），合计新增3。另Q7/Q8 recession/cut locus c470fc9作1完整子类补充。累计120项候选完整纸面答案、22项补充、1旧归档。Yankovskiy Q12.5 的2^-class gap 有 Jaber–Wagner 2020 Cor6.7 精确先案，独立差分法不计新解。Q12.4另案待验证；一律不计不完整答案。
+
+- 2026-12-27 08:09：Puchała 等2011 Q4 三纯张量固定两个2×2因子产生任意多孔，另全一般双分部无孔精确最佳界 aa930ee；Yankovskiy §12.4 d_min=3 完整上下界、两代理独立核验 fb8b79f。加2，累计122项候选完整答案、22项补充、1旧归档。该文Q12.5有2020 Jaber–Wagner Cor6.7确切先案未计。Q3.3(2)、概率词与其他研究待进一步复核。
