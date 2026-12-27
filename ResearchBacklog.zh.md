@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|离散几何／重构图|[Gómez-Galicia等 §6](https://arxiv.org/html/2612.34065v1#S6)|5|4|**两个明确问题完整候选解**：[immovable点数指数降为线性 k·ceil((d+1)/2)，径向图普遍连通维数≤3（d=1非空约定）](adjacent-math/crossing-free-partitions/paper/SimplexLiftAndRadialConnectivity.md)，k=4/5未解。|
 |描述集合论|[Jackson–Kang Q2.22](https://arxiv.org/html/2612.23502v1#S2.SS3)|5|5|**完整候选否定解**：[Prüfer群全移位连续超有限](problems/continuous-hyperfiniteness/paper/PruferShift.md)，原不可能性可推广至任意非局部有限群。|
 |流计算／自动机|[Amarilli–Labbé–Paperman §6 常空间](https://arxiv.org/html/2602.13100v2#S6)|5|4|**明确常空间分支完整候选解**：[余数列内部换位判据及DFA NL-complete/NFA PSPACE-complete](adjacent-math/out-of-order-membership/paper/ConstantSpaceLanguages.md)，其余空间级别未全解。|
 |自动机理论|[Berry–Héam–Jecker CONCUR2026 §7](https://arxiv.org/abs/2604.25619)|4|5|**明确存在问完整肯定解**：[有限单词singleton的所有严格交分解因子必须无限](adjacent-math/finite-language-decomposition/paper/InfiniteFactors.md)，一般closure分类未解；归因Spenner既有有限语言criterion。|
@@ -464,3 +465,5 @@
 - 2026-12-27 09:11：MFCS2026 最小k-branching tree burning 67acb50，完整明确子问1，累计142项候选完整纸面答案、28补充、1旧归档。
 
 - 2026-12-27 09:15：上传CONCUR2026 finite factors 5bbaac1、ICALP2026常空间6636538、Jackson–Kang Q2.22 4694361，累计145项候选完整纸面答案、28补充、1旧归档。
+
+- 2026-12-27 09:17：Gómez-Galicia等§6 31874619 两明确子问，累计147项候选完整答案、28项补充、1旧归档。
