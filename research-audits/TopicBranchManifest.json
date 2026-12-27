@@ -109,9 +109,10 @@
         "problems/rainbow-block-arity-thresholds",
         "problems/ramsey-projections",
         "problems/tianyuan-borel-fields",
-        "problems/uncountable-wadge-semilinearity"
+        "problems/uncountable-wadge-semilinearity",
+        "problems/wadge-union-rank"
       ],
-      "last_synced_main_commit": "0e0c5a81b2465579626c86160b77d89e5ac72069"
+      "last_synced_main_commit": "bac97b398fedff3abf004b044f92037f2f365c6f"
     },
     {
       "branch": "topics/graph-combinatorics",
