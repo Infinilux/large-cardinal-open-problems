@@ -126,28 +126,45 @@ D=F(1,10**15)
 S=F("0.0000000000000080002")
 z=F(201,100)
 # Improved uniform prefactor; exact rational.
-c=F("0.26835")
+c1=F("0.26835")
+c2=F("0.317")
 factor=A*(1-16*S)**2*(1-40*D)
 d=Q[512][0][0]
 m=max(map(len,X.values()))-1
 w=[sum(Q[512][i][0]*kernel(i,j) for i in range(257))
    for j in range(m+1)]
 zpow=[z**j for j in range(m+1)]
+# Two-ended construction: a monochromatic two-leaf left block.
+y=[2,1,1]
+assert V[2]==y
+ynorm=sum(a*b for a,b in zip(zpow,y))
+c0=F(sum(a*b for a,b in zip(w,y)),d)-S*ynorm
+assert c0>0 and ynorm<=5*c0
+assert c2*L<=1 and c2*L**2<=2
+print("two-ended initial row and N=1,2 checks passed")
 power=L
-stand=attached=0
+stand1=attached1=stand2=attached2=0
 for s in range(1,513):
     x=X[s]
     # Exact inner product u_512^T T x_s and weighted l1 norm.
     core=F(sum(a*b for a,b in zip(w,x)),d)
     norm=sum(a*b for a,b in zip(zpow,x))
-    rhs=c*power
-    if s>0:
-        assert F(x[0])>=rhs,("standalone",s)
-        stand+=1
-    assert factor*(core-(S+5*D)*norm)>=rhs,("attached",s)
-    attached+=1
+    bracket=core-(S+5*D)*norm
+    rhs1=c1*power
+    assert F(x[0])>=rhs1,("one-ended standalone",s)
+    stand1+=1
+    assert factor*bracket>=rhs1,("one-ended attached",s)
+    attached1+=1
+    rhs2=c2*power*L**2
+    yTx=sum(y[i]*kernel(i,j)*xj for i in range(len(y)) for j,xj in enumerate(x))
+    assert yTx>=rhs2,("two-ended standalone",s)
+    stand2+=1
+    assert factor*c0*bracket>=rhs2,("two-ended attached",s)
+    attached2+=1
     power*=L
 print("permutations tested:",tested)
-print("standalone checks:",stand,"attached checks:",attached)
-print("verified uniform prefactor",c)
+print("one-ended standalone checks:",stand1,"attached checks:",attached1)
+print("verified one-ended uniform prefactor",c1)
+print("two-ended standalone checks:",stand2,"attached checks:",attached2)
+print("verified two-ended uniform prefactor",c2)
 
