@@ -1,8 +1,8 @@
 # 集合论与模型论：完整候选答案清单
 
-更新：2026-12-27 09:07（UTC+8）。依据[逐题计数台账](2026-12-27-count-ledger.md)和[研究榜单](../ResearchBacklog.zh.md)。核心范围 **22 项**（集合论、大基数、描述集合论及相关逻辑 15 项；模型论与计算模型论 7 项），另列紧密相邻的 3 项，不重复计入。这里“完整”指原论文全部问题或明文独立子问已取得完整候选纸面答案，未经过外部同行审阅；对全球优先权仍保留，已知先案、部分证明和条件归约不混入。
+更新：2026-12-27 09:15（UTC+8）。依据[逐题计数台账](2026-12-27-count-ledger.md)和[研究榜单](../ResearchBacklog.zh.md)。核心范围 **23 项**（集合论、大基数、描述集合论及相关逻辑 16 项；模型论与计算模型论 7 项），另列紧密相邻的 3 项，不重复计入。这里“完整”指原论文全部问题或明文独立子问已取得完整候选纸面答案，未经过外部同行审阅；对全球优先权仍保留，已知先案、部分证明和条件归约不混入。
 
-## 一、集合论、大基数、描述集合论及交叉逻辑（15 项）
+## 一、集合论、大基数、描述集合论及交叉逻辑（16 项）
 
 |重要性|论文原问|结论及准确范围|证明|
 |---|---|---|---|
@@ -14,6 +14,7 @@
 |★★★★★|[Duncan–Karagila–Osinski Q3.3 第二子问](https://arxiv.org/html/2612.26418v1#S3)|ZF 下 DC 等价于 L_{ω₁ω₁} 对良基性的可定义性。仅该明确子问完成。|[证明](../problems/choiceless-sort-logic/paper/WellFoundednessAndDC.md)|
 |★★★★★|[Duncan–Karagila–Osinski Q3.4](https://arxiv.org/html/2612.26418v1#S3)|相对一个可测基数，fully critical 不保证所问带良基性量词的链紧致性。|[证明](../problems/choiceless-sort-logic/paper/FullyCriticalNotChainCompact.md)|
 |★★★★★|[Duncan–Karagila–Osinski Q6.4](https://arxiv.org/html/2612.26418v1#S6)|ZF 下 rank-indexed sort logic 的表达能力，按原文明示替换方向解决。|[证明](../problems/choiceless-sort-logic/paper/RankIndexedExpressivity.md)|
+|★★★★★|[Jackson–Kang Q2.22](https://arxiv.org/html/2612.23502v1#S2.SS3)|可数无限 Prüfer 群的全移位作用具有连续超有限性，反驳对所有无限群的拟推广；非局部有限群则仍满足原不可能性。|[证明](../problems/continuous-hyperfiniteness/paper/PruferShift.md)|
 |★★★★★|[Calderoni–Sinapova Q5.13](https://arxiv.org/html/2503.14811v4#S5)|Mathias forcing 给出反例，超有限泛型等价关系并不保证 Borel 不变的 Cohen 泛型一致选取。|[证明](../problems/generic-equivalence-uniformization/paper/MathiasCounterexample.md)|
 |★★★★★|[Bahrke–Trang Q1](https://arxiv.org/html/2611.14366v1#S2)|仅 ZF+AD 即足够：可数共尾基数上不存在可良序化的所述 reaping 族。|[证明](../problems/determinacy-reaping/paper/CountableCofinalitySplitting.md)|
 |★★★★★|[Fernández-Bretón 等 Q3.21](https://arxiv.org/pdf/2412.13499v2#page=22)|选择性超滤迭代族的和之秩恰为 ρₚ(u+v)=ρₚ(v)+ρₚ(u)，通常序数加法，次序不可交换。|[证明](../problems/selective-ultrafilter-rank/paper/OrdinalAdditionFormula.md)|
@@ -34,7 +35,7 @@
 |★★★★|[López-Callejas–Navarro-Castillo Q7.4](https://arxiv.org/html/2604.14461v3#S7)|有限图 Fraïssé 秩增长 N(n)∼2ⁿ，且 2ⁿ−2≤N(n)≤2ⁿ−1，精确到一。|[证明](../problems/fraisse-rank/paper/GraphRankGrowth.md)|
 |★★★★|[López-Callejas–Navarro-Castillo Q7.2 后半子问](https://arxiv.org/html/2604.14461v3#S7)|强 amalgamation+FEP 不足以替代 free amalgamation；给出完全图和完全多部图的反例。前半“最弱条件”未解。|[证明](../problems/fraisse-rank/paper/StrongAmalgamationIsNotEnough.md)|
 
-## 三、相关的 3 项，不混入上面 22 项
+## 三、相关的 3 项，不混入上面 23 项
 
 - ★★★★★ [Nies，Tianyuan Workshop Problem 2.3](https://arxiv.org/pdf/2608.26628v2#page=4)（有效描述集合论/可计算性）：有效闭类的可计算成员构成要求的极大几乎不交族。[证明](../problems/tianyuan-recursive-mad/paper/EffectivelyClosedMAD.md)。
 - ★★★★★ [Bradley-Williams 等 Q4.7](https://arxiv.org/pdf/2311.07995#page=10)（模型论相邻的结构扩张/EPPA）：任意 n≥2 顶点图的 EPPA/coherent EPPA 见证规模上界 n·2^{n−2}，原上界减半，回答明确要求改进上界的问句；精确 EPPA 数未解。[证明](../adjacent-math/graph-eppa/paper/ParityValuationWitness.md)。
