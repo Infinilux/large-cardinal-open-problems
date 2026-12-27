@@ -308,6 +308,7 @@
         "adjacent-math/unit-square-surfaces",
         "adjacent-math/wilker-properties",
         "problems/affine-covering-number",
+        "problems/countable-ma-ultrafilter-height",
         "problems/dense-menger-versus-scheepers",
         "problems/density-zero-remainder-open-map",
         "problems/generalized-baire-condensation",
@@ -318,7 +319,7 @@
         "problems/sequential-fan-product-zf",
         "problems/strongly-nowhere-polish"
       ],
-      "last_synced_main_commit": "175e3940cd276edaf420f805d0ce898ccbb09c50"
+      "last_synced_main_commit": "7091e1f2ef5577f14b53bd9352d06ceaeb894659"
     },
     {
       "branch": "topics/analysis-probability",
