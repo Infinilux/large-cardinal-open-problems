@@ -41,4 +41,39 @@ theorem native_noChoice (a α : T) (ha : a.val∈S.A.val)
 
 #print axioms native_noChoice
 
+
+open KYGroundModel.ForcingTransfer (Presentation)
+
+theorem same_native_ground :
+    letI := actualMulAction S X
+    ∀ A : Presentation (Typed X.Q.val) (group S),
+      A.carrier=C.ground → A.enc=code (Q:=X.Q.val) → A.codeGround=codeGround C X.Q := by
+  letI := actualMulAction S X
+  intro A hA encA
+  cases A with
+  | mk enc inj carrier tr model chain ctx =>
+    change carrier=C.ground at hA
+    change enc=code (Q:=X.Q.val) at encA
+    subst carrier
+    subst enc
+    rfl
+
+theorem paired_source_noChoice
+    (a α : T) (ha : a.val∈S.A.val)
+    (hLα : ZFSet.pair a.val α.val∈S.L.val)
+    (F : Set (Typed X.Q.val)) (gF : ExternalF C X.Q F) :
+    letI := actualMulAction S X
+    ∀ A : Presentation (Typed X.Q.val) (group S),
+    A.carrier=C.ground → A.enc=code (Q:=X.Q.val) → A.chain=chain S →
+    ∃ p₀ : Typed X.Q.val, code p₀=∅ ∧
+      InW A.codeGround.arena (Generated A.chain) F (Name.val F (familyName C M p₀ a α S.Ω)) ∧
+      ¬ ∃ z, InW A.codeGround.arena (Generated A.chain) F z ∧
+        KYRankGraph.ChoiceFor (Name.val F (familyName C M p₀ a α S.Ω)) z := by
+  letI := actualMulAction S X
+  intro A hA encA chainA
+  rw [same_native_ground S X A hA encA,chainA]
+  exact native_noChoice S X a α ha hLα F gF
+
+#print axioms paired_source_noChoice
+
 end KYGroundModel.PriorEastonPresentation

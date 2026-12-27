@@ -86,7 +86,7 @@ theorem j_finite_tagSet (a : GroundType C) (ha : a.val=GroundAtomic.tagSet) :
 variable (S : System C M) (X : PosetPool S)
 variable (S' : System (liftedGround M AC hΩ hΩK hU) (liftedZF M AC hΩ hΩK hU)) (X' : PosetPool S')
 
-theorem paired_presentations (hQ : J X.Q = X'.Q) (hB : J S.B = S'.B) (hI : J S.Ω = S'.Ω) :
+theorem paired_literal_presentations (hQ : J X.Q = X'.Q) (hB : J S.B = S'.B) (hI : J S.Ω = S'.Ω) :
     letI := actualMulAction S X
     letI := actualMulAction S' X'
     ∃ A : Presentation (Typed X.Q.val) (group S),
@@ -94,12 +94,16 @@ theorem paired_presentations (hQ : J X.Q = X'.Q) (hB : J S.B = S'.B) (hI : J S.�
     ∃ hA : A.carrier=C.ground, ∃ _hB' : B.carrier=(V₁).ground,
       A.enc=code (Q:=X.Q.val) ∧ B.enc=code (Q:=X'.Q.val) ∧
       A.chain=chain S ∧ B.chain=chain S' ∧
+      (∀ n, (A.context.supports.indexCode n).val=natSet n) ∧
+      (∀ n, (B.context.supports.indexCode n).val=natSet n) ∧
+      (∀ g : group S, (A.context.supports.groupCode g).val=(groupCode S g).val) ∧
+      (∀ g : group S', (B.context.supports.groupCode g).val=(groupCode S' g).val) ∧
       ∃ T : Transport A B,
         ∀ a : A.Object, (T.map a).val=(J (retype hA a)).val := by
   letI := actualMulAction S X
   letI := actualMulAction S' X'
-  obtain ⟨A,hA,encA,chainA,condA,grpA,idxA,orderA,incA,actA⟩ := exists_presentation S X
-  obtain ⟨B,hB',encB,chainB,condB,grpB,idxB,orderB,incB,actB⟩ := exists_presentation S' X'
+  obtain ⟨A,hA,encA,chainA,condA,grpA,idxA,orderA,incA,actA,tagA,gcodeA⟩ := exists_literal_presentation S X
+  obtain ⟨B,hB',encB,chainB,condB,grpB,idxB,orderB,incB,actB,tagB,gcodeB⟩ := exists_literal_presentation S' X'
   let toA (a : A.Object) : GroundType C := retype hA a
   let toB (b : B.Object) : GroundType V₁ := retype hB' b
   let fromB (b : GroundType V₁) : B.Object := retype hB'.symm b
@@ -160,8 +164,45 @@ theorem paired_presentations (hQ : J X.Q = X'.Q) (hB : J S.B = S'.B) (hI : J S.�
       · exact congrArg Subtype.val eR
       · exact j_finite_code M AC hΩ hΩK hU (toA (A.parameters 10)) 0 natSet_zero.symm
   }
-  exact ⟨A,B,hA,hB',encA,encB,chainA,chainB,T,fun _ => rfl⟩
+  exact ⟨A,B,hA,hB',encA,encB,chainA,chainB,tagA,tagB,gcodeA,gcodeB,T,fun _ => rfl⟩
 
+theorem paired_tagged_presentations (hQ : J X.Q = X'.Q) (hB : J S.B = S'.B) (hI : J S.Ω = S'.Ω) :
+    letI := actualMulAction S X
+    letI := actualMulAction S' X'
+    ∃ A : Presentation (Typed X.Q.val) (group S),
+    ∃ B : Presentation (Typed X'.Q.val) (group S'),
+    ∃ hA : A.carrier=C.ground, ∃ _hB' : B.carrier=(V₁).ground,
+      A.enc=code (Q:=X.Q.val) ∧ B.enc=code (Q:=X'.Q.val) ∧
+      A.chain=chain S ∧ B.chain=chain S' ∧
+      (∀ n, (A.context.supports.indexCode n).val=natSet n) ∧
+      (∀ n, (B.context.supports.indexCode n).val=natSet n) ∧
+      ∃ T : Transport A B,
+        ∀ a : A.Object, (T.map a).val=(J (retype hA a)).val := by
+  letI := actualMulAction S X
+  letI := actualMulAction S' X'
+  obtain ⟨A,B,hA,hB,encA,encB,chainA,chainB,tagA,tagB,_,_,T,hT⟩ :=
+    paired_literal_presentations M AC hΩ hΩK hU S X S' X' hQ hB hI
+  exact ⟨A,B,hA,hB,encA,encB,chainA,chainB,tagA,tagB,T,hT⟩
+
+#print axioms paired_literal_presentations
+
+theorem paired_presentations (hQ : J X.Q = X'.Q) (hB : J S.B = S'.B) (hI : J S.Ω = S'.Ω) :
+    letI := actualMulAction S X
+    letI := actualMulAction S' X'
+    ∃ A : Presentation (Typed X.Q.val) (group S),
+    ∃ B : Presentation (Typed X'.Q.val) (group S'),
+    ∃ hA : A.carrier=C.ground, ∃ _hB' : B.carrier=(V₁).ground,
+      A.enc=code (Q:=X.Q.val) ∧ B.enc=code (Q:=X'.Q.val) ∧
+      A.chain=chain S ∧ B.chain=chain S' ∧
+      ∃ T : Transport A B,
+        ∀ a : A.Object, (T.map a).val=(J (retype hA a)).val := by
+  letI := actualMulAction S X
+  letI := actualMulAction S' X'
+  obtain ⟨A,B,hA,hB,encA,encB,chainA,chainB,_,_,T,hT⟩ :=
+    paired_tagged_presentations M AC hΩ hΩK hU S X S' X' hQ hB hI
+  exact ⟨A,B,hA,hB,encA,encB,chainA,chainB,T,hT⟩
+
+#print axioms paired_tagged_presentations
 #print axioms paired_presentations
 
 end KYGroundModel.PriorEastonPresentation

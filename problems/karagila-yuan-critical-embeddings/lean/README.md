@@ -105,16 +105,21 @@ This directory contains pieces of the paper proof in
 | Relative ground | `KYPriorGroundUltrapowerAmenable.lean`, `KYPriorNameTransportTable.lean`, `KYPriorTailSlice.lean`, `KYActualPriorTailSlice.lean` | Exact prior-owned graph of the ground ultrapower map on an admitted set, exact descendant-name image table, and internal recursion realizing a tail slice from a prior-owned condition projection. This does not yet prove amenability of the lifted embedding. |
 | Relative ground | `KYPriorSequenceCover.lean`, `KYPriorHighFamilySupport.lean`, `KYPriorHighTailUnion.lean`, `KYPriorFunctionSpaceCover.lean` | Prior-coded sequences with an internal index cover enter the lifted target. For the actual high-tail union, internal regularity bounds support; target-local smallness reduces to the internal cardinal union law. The native high-tail dense candidates have an exact prior-owned cover by the internal function space. |
 | Relative ground | `KYPriorGlobalPositive.lean`, `KYPriorInternalUltrapowerRestriction.lean` | Proper-ground positive endpoint with the paired lift and amenability supplied; any actual candidate internal ultrapower admits an exact collapse restriction on a W-owned set with an admitted rank bound. |
+| Relative lift | `KYPriorEastonFactoredPresentation.lean`, `KYPriorEastonFactoredModels.lean`, `KYPriorEastonNativeDiagonal.lean` | The literal prior ultrapower transports all eleven forcing parameters. Given an external head generic and a prior-owned generic trace for the target high tail, both actual symmetric models satisfy ZF and the actual lifted map is elementary. The native group homomorphism acts diagonally on the exact factor. |
+| Relative lift | `KYPriorImageGraphCompose.lean`, `KYPriorOwnedAmenability.lean`, `KYPriorGlobalOwnedProjection.lean` | Exact prior-owned sliced code table, same-W restriction graphs from literal transported action and projection, and whole-model positive endpoint with amenability derived. |
+| High generic | `KYPriorDenseDescent.lean`, `KYPriorDenseGeneric.lean`, `KYPriorHighTailSquare.lean` | Internal descending recursion and extraction of an actual prior-owned generic from the enumerated dense sets and prefix-closure hypothesis. For short target-coded families the actual high union needs only the internal ordinal-square injection at each active high stage. |
+| Relative negative | `KYPriorGlobalRank.lean`, `KYPriorGlobalSemantic.lean`, `KYPriorSelectorTail.lean`, `KYPriorSelectorOrbit.lean` | Actual selectors and their ground-owned root table produce one admitted orbit name. The native translated selectors agree above their support and the rank bound uses the internal inaccessible ordinal, not external uncountability. |
 | Q4.2 | `KYCriticalTargetSentence.lean`, `KYTarskiElementarity.lean`, `KYTarskiAssignmentBook.lean`, `KYTarskiCodebook.lean` | Pure rank-segment sentence, with genuine full Tarski elementarity. This is not the paper’s global consistency interpretation. |
 | §6 | `KYMeasurePreservation.lean`, `KYClosedDecision.lean`, `KYCollapsePoset.lean` | κ-completeness preservation criteria, closure and short-sequence decisions, and concrete Lévy collapse forcing |
 
 In particular, a quotient over all ambient Lean functions would not
 establish the internal ultrapower in §3. The proper prior-ground forcing now has an actual native group, a
 relative symmetric ZF model from the external head filter, and
-the literal split of its image forcing. The remaining model-level
-work includes constructing a prior-owned high generic using internal
-cardinal arithmetic, connecting the lifted name recursion and set
-amenability, and assembling the actual global obstruction in the same W.
+the literal split of its image forcing. From a supplied prior-owned high generic trace, the actual factored models
+and their elementary lift are constructed. The initial existence proof
+for that trace still needs internal cardinal arithmetic and exact coverage
+of the high-prefix lower bounds. The native whole-model ultrapower and
+full global obstruction still need final same-model assembly.
 The earlier ambient-source conditional theorem does not assert a head
 filter exists over every dense set of the ambient ZFSet universe.
 Even a proper transitive-ground theorem would not alone give the

@@ -87,7 +87,7 @@ variable (X : PosetPool S)
 /-- All tables are chosen from bounded Separation in the prior ground.
 Their literal specifications are preserved, rather than merely their graph
 behavior on an externally identified list of conditions. -/
-theorem exists_presentation :
+theorem exists_literal_presentation :
     letI := actualMulAction S X
     ∃ A : Presentation (Typed X.Q.val) (group S),
       A.carrier=C.ground ∧ A.enc=code (Q:=X.Q.val) ∧ A.chain=chain S ∧
@@ -95,7 +95,9 @@ theorem exists_presentation :
       A.context.supports.groups.val=S.B.val ∧ A.context.supports.indices.val=S.Ω.val ∧
       (∀ z : T, z.val∈A.context.poset.order.val ↔ OrderEntry C z X.Q) ∧
       (∀ z : T, z.val∈A.context.supports.incidence.val ↔ IncidenceEntry C z S.B S.Ω) ∧
-      (∀ z : T, z.val∈A.context.actions.actions.val ↔ ActionEntry C z S.B X.Q (zero C M)) := by
+      (∀ z : T, z.val∈A.context.actions.actions.val ↔ ActionEntry C z S.B X.Q (zero C M)) ∧
+      (∀ n, (A.context.supports.indexCode n).val=natSet n) ∧
+      (∀ g : group S, (A.context.supports.groupCode g).val=(groupCode S g).val) := by
   letI := actualMulAction S X
   obtain ⟨O,hO⟩ := orderTable C (M:=M) X.Q
   obtain ⟨I,hI⟩ := incidence_table C (M:=M) S.B S.Ω
@@ -172,8 +174,38 @@ theorem exists_presentation :
       exact (hR z).2 ⟨groupCode S g,p',q',rfl,groupCode_mem S g,code_mem p,code_mem q,h⟩
   let A : Presentation (Typed X.Q.val) (group S) :=
     ⟨code,code_injective,C.ground,C.transitive,modelN,chain S,⟨pos,sup,act,rfl⟩⟩
-  exact ⟨A,rfl,rfl,rfl,rfl,rfl,rfl,hO,hI,hR⟩
+  exact ⟨A,rfl,rfl,rfl,rfl,rfl,rfl,hO,hI,hR,fun _ => rfl,fun _ => rfl⟩
 
+theorem exists_tagged_presentation :
+    letI := actualMulAction S X
+    ∃ A : Presentation (Typed X.Q.val) (group S),
+      A.carrier=C.ground ∧ A.enc=code (Q:=X.Q.val) ∧ A.chain=chain S ∧
+      A.context.poset.conditions.val=X.Q.val ∧
+      A.context.supports.groups.val=S.B.val ∧ A.context.supports.indices.val=S.Ω.val ∧
+      (∀ z : T, z.val∈A.context.poset.order.val ↔ OrderEntry C z X.Q) ∧
+      (∀ z : T, z.val∈A.context.supports.incidence.val ↔ IncidenceEntry C z S.B S.Ω) ∧
+      (∀ z : T, z.val∈A.context.actions.actions.val ↔ ActionEntry C z S.B X.Q (zero C M)) ∧
+      (∀ n, (A.context.supports.indexCode n).val=natSet n) := by
+  letI := actualMulAction S X
+  obtain ⟨A,hC,henc,hChain,hQ,hB,hΩ,hO,hI,hR,hTags,_⟩ := exists_literal_presentation S X
+  exact ⟨A,hC,henc,hChain,hQ,hB,hΩ,hO,hI,hR,hTags⟩
+
+#print axioms exists_literal_presentation
+
+theorem exists_presentation :
+    letI := actualMulAction S X
+    ∃ A : Presentation (Typed X.Q.val) (group S),
+      A.carrier=C.ground ∧ A.enc=code (Q:=X.Q.val) ∧ A.chain=chain S ∧
+      A.context.poset.conditions.val=X.Q.val ∧
+      A.context.supports.groups.val=S.B.val ∧ A.context.supports.indices.val=S.Ω.val ∧
+      (∀ z : T, z.val∈A.context.poset.order.val ↔ OrderEntry C z X.Q) ∧
+      (∀ z : T, z.val∈A.context.supports.incidence.val ↔ IncidenceEntry C z S.B S.Ω) ∧
+      (∀ z : T, z.val∈A.context.actions.actions.val ↔ ActionEntry C z S.B X.Q (zero C M)) := by
+  letI := actualMulAction S X
+  obtain ⟨A,hC,henc,hChain,hQ,hB,hΩ,hO,hI,hR,_⟩ := exists_tagged_presentation S X
+  exact ⟨A,hC,henc,hChain,hQ,hB,hΩ,hO,hI,hR⟩
+
+#print axioms exists_tagged_presentation
 #print axioms chain_iff_fixes
 #print axioms exists_presentation
 
