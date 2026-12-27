@@ -9,6 +9,8 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|自由代数／模论|[Bahturin–Olshanskii P4](https://arxiv.org/pdf/0901.0566#page=27)|4|5|**完整候选否定解**：[skinny亚代数局部有限性强迫所有循环模有限维](adjacent-math/maximal-growth-actions/paper/SkinnySubalgebrasAndFixedRankGrowth.md)；仅限有限生成skinny的另题未解，原最终全文访问受限。P1固定秩parity精确判据记完整补充，Bradford变量秩已有。|
+|自动机／复杂度|[Cari–Muñoz–Riveros ESA2026 §4](https://arxiv.org/html/2607.06894v2#S4)|4|4|**完整复杂度补充**：[最优partition-oracle UFA的状态数一元K NP-complete，二元字母仍NP-hard](adjacent-math/ufa-disambiguation/paper/OptimalPartitionOracleComplexity.md)，无条件全局最优高效scheme原问不计主数。|
 |模型论／huge 基数|[Boney–Osinski Q4.7](https://arxiv.org/html/2505.15574v2#S4)|5|4|**完整候选肯定解，双独立核查**：[一阶逻辑单类型省略紧致性等价huge](problems/huge-type-omission/paper/FirstOrderHugeCompactness.md)，不假设模型良基，只强制κ以下序数锥；原文更强逻辑的已知方向注明。|
 |图算法／复杂度|[Bonnet Q3/Q4](https://arxiv.org/html/2501.10633v2#S1.SS3)|5|4|**两编号问题完整候选解**：[Dominating Set最大度编辑半径指数1、五个精确优化半径指数1/2与4/3](adjacent-math/sidestep-complexity/paper/DominationAndExactOptimization.md)，鲁棒gap blowup及平衡分组，未声称常数阈值；Q5/Q6仍开。|
 |度量几何|[Convergence-Symmetric Metric Spaces Q8.18](https://arxiv.org/html/2606.16402v1#S8)|4|4|**明确等距群子问完整候选解**：[左Hausdorff所有非空紧集等距群=底空间等距群](adjacent-math/left-hausdorff/paper/IsometriesAndDirectedGeodesics.md)，原定义Finsler反例，显式有序测地插值；不声称全部测地分类。|
@@ -420,3 +422,5 @@
 - 2026-12-27 08:27：Convergence-Symmetric Metric Spaces Q8.18 的等距群明确子问全解（16be61c，底空间等距群同构、原Finsler定义反例、正向测地插值），加1，累计131项候选完整纸面答案、25项补充、1旧归档。Osinski Q7.2 拟议大小受限版AC条件障碍6d3f9f9部分不计；原文μ-chain版已由Thm4.7覆盖。新几何 Petrunin 14 查到WRS P007272及旧MO评论先案，原题不计。
 
 - 2026-12-27 08:34：Boney–Osinski Q4.7 完整候选肯定解 d66bbe0，经两条独立论证核查，普通一阶单类型省略已足以刻画huge；Bonnet Q3/Q4 0d82f94 两个完整编号题。加3，同时复核早期台账剔除已公开先案Kaygorodov Q7/C10两项（MBMath #3/#1），Weaver Q5.1/Q5.2独立复核不重复计算。当前严格台账逐行相加132项候选完整纸面答案、25项完整补充、1旧归档。尚无外部评审或全局优先权保证。
+
+- 2026-12-27 08:39：Bahturin–Olshanskii P4 完整否定 b1eb0c5，原文未限有限生成skinny。P1指定rank精确parity判据在同文件为补充；Cari–Muñoz–Riveros §4 二元oracle精确最小化复杂性51e232c亦完整补充，不将原全局高效scheme问题计主数。Boney–Osinski Q4.7 同题扩展任意κ-robust I 8bbd7cf，不重复计。累计133项完整候选答案、27项完整补充、1旧归档。
