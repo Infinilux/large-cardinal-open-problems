@@ -335,9 +335,11 @@
         "problems/invariant-sigma-algebra-periodicity",
         "problems/krein-property-weak-topology",
         "problems/measurable-conditioning",
+        "problems/normed-lattice-monotone-boundedness",
+        "problems/sigma-subspace-closure",
         "problems/stone-perfect-measures"
       ],
-      "last_synced_main_commit": "298a0bbfb428c4bea15226d5c8e52f9fe91e29ff"
+      "last_synced_main_commit": "d2436d88fbed6b088fc5b646c798a6588c80e59b"
     },
     {
       "branch": "topics/algorithms-complexity",
