@@ -119,6 +119,7 @@
         "problems/global-field-definability",
         "problems/grassmann-graph-limit-theory",
         "problems/hamming-graph-limit-theory",
+        "problems/inductively-self-defining-sets",
         "problems/infinitary-real-logic",
         "problems/internal-algebraic-ehrenfeucht",
         "problems/invariant-measure-forcing-conjectures",
@@ -145,7 +146,7 @@
         "problems/weak-amalgamation-sop",
         "problems/weak-o-minimal-exchange-cuts"
       ],
-      "last_synced_main_commit": "0ea8634caa1d3521d925e6d1ddef5d8f4065e0aa"
+      "last_synced_main_commit": "7d3bec7e0ff80c7ecc24e4d9a689c63456cf86a3"
     },
     {
       "branch": "topics/infinite-combinatorics",
