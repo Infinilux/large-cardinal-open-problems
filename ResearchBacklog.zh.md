@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|集合论／测度树理想|[Michalski–Rałowski–Żeberski P3 (APAL 2026)](https://arxiv.org/pdf/2405.13775v1#page=9)|5|4|**完整候选肯定**：[闭零测生成理想保持定理](problems/splitting-tree-null-sums/paper/ClosedNullGeneratedSumsPreserved.md)，conull+compact-positive全空间反证；同篇P1/P2/P3现已全答。|
 |集合论／树强迫|[Michalski–Rałowski–Żeberski P1 (APAL 2026)](https://arxiv.org/pdf/2405.13775v1#page=4)|5|4|**完整肯定候选**：[每个splitting树有保持所有有限meager和的子树](problems/splitting-tree-null-sums/paper/MeagerSumsPreserved.md)，Schilhan互generic性归因，KU与模2消去；P3未解。|
 |模型论／弱o-minimal理论|[Acosta等 Q4.5/Q4.16](https://arxiv.org/html/2610.03628v1#S4)|5|3|**两原编号完整候选否定，独立双核**：[exchange不足以控制割映射](problems/weak-o-minimal-exchange-cuts/paper/ExchangeDoesNotControlDefinableCuts.md)，QE的三排序有序Q向量构造单排序reduct交换；两类割反例、非field。|
 |集合论／树理想|[Michalski–Rałowski–Żeberski P2 (APAL 2026)](https://arxiv.org/pdf/2405.13775v1#page=7)|5|4|**完整候选否定解**：[null集与每splitting子树求和得全空间](problems/splitting-tree-null-sums/paper/NullSetAllSplittingSubtrees.md)，模2校验码构造，P1/P3未解。|
@@ -654,3 +655,5 @@
 - 2026-12-28 01:48：c811334 Q4.5/Q4.16 完整反例双问，严格台账287。
 
 - 2026-12-28 01:50：96e081b 同篇P1独立完整肯定（P2反面已计），严格台账288。
+
+- 2026-12-28 01:52：d8c1bab P3同篇独立测度桥，三原问题均已答，严格台账289。
