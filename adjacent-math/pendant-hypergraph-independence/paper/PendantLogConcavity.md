@@ -23,7 +23,7 @@ M(z)=\prod_{i=1}^r(1+\lambda_i z),\qquad 0<\lambda_i\le4(\ell-1).
 
 Let $B(z)=\prod_{j=1}^b(1+a_jz)=\sum_{k=0}^b e_k z^k$ and $a=\min_j a_j$. We claim that $B(z)+\lambda z$ has strictly log-concave coefficients whenever $0\le\lambda<5a$.
 
-The positive coefficients $e_k$ are strictly log-concave at every interior index by Newton's normalized inequalities. Raising $e_1$ helps the inequality at index one, leaves every index $k\ge3$ unchanged, and can hurt only the index-two inequality. Its exact threshold is $\lambda<e_2^2/e_3-e_1$. By Newton at index two,
+For $\lambda=1$, the exceptional-index Newton argument already appears in [Galvin–Sharpe, §2.1, proof for a hyperstar](https://academicweb.nd.edu/~dgalvin1/pdf/journal/linear-hyperpaths_J.pdf#page=10). We need the bound for an entire interval of $\lambda$ to accommodate all matching roots. The positive coefficients $e_k$ are strictly log-concave at every interior index by Newton's normalized inequalities. Raising $e_1$ helps the inequality at index one, leaves every index $k\ge3$ unchanged, and can hurt only the index-two inequality. Its exact threshold is $\lambda<e_2^2/e_3-e_1$. By Newton at index two,
 \[
 \frac{e_2^2}{e_3}-e_1
 \ \ge\ \left(\frac{\binom b2^2}{\binom b1\binom b3}-1\right)e_1
