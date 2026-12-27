@@ -1,8 +1,8 @@
-# 候选完整解的逐题计数台账（2026-12-28 02:18）
+# 候选完整解的逐题计数台账（2026-12-28 02:25）
 
 本表只统计目前有**原论文明确问题、猜想或独立明确子问**，有完整候选纸面答案，且在截至本次审计的检索中尚未找到直接既有答案的条目。不是证明全球第一次解决；也不宣称每篇预印本已同行评审。原文未编号但明确提出的问题可以计入，单纯自然推广、已有结果的再证、部分情形、条件归约均不纳入本表；原文中的明确子问按其确切范围计，不能把同一问的多篇证明重复计算。含原文笔误或自然范围解释的项目须保留注释。候选证明的数学正确性仍待外部审阅。
 
-本汇总台账已经逐项合并 **294 项**，按条目逐项加总，不再沿用每一轮历史增量累加得出的旧数字。下列不同子问共用同一论文时才会使数目大于论文的数量。**范围校正：** 另有协作者独立维护的 [新研究记录](Dot-2026-12-27.md) 含独立成果。本次已逐项过目全部81行，按严格原论文独立问口径协调合并；暂缓优先权或原文歧义的题目、MO独立题和补充仍另列，保留原记录及归属。294 是当前已核合并的完整候选数，不是历史上传篇数或世界首解数。来源文件均可通过原文链接或 [研究榜单](../ResearchBacklog.zh.md) 对应的证明文件进一步检查。
+本汇总台账已经逐项合并 **295 项**，按条目逐项加总，不再沿用每一轮历史增量累加得出的旧数字。下列不同子问共用同一论文时才会使数目大于论文的数量。**范围校正：** 另有协作者独立维护的 [新研究记录](Dot-2026-12-27.md) 含独立成果。本次已逐项过目全部81行，按严格原论文独立问口径协调合并；暂缓优先权或原文歧义的题目、MO独立题和补充仍另列，保留原记录及归属。295 是当前已核合并的完整候选数，不是历史上传篇数或世界首解数。来源文件均可通过原文链接或 [研究榜单](../ResearchBacklog.zh.md) 对应的证明文件进一步检查。
 
 |原论文/预印本/正式版|计数的确切问题或明确子问|项数|
 |---|---|---:|
@@ -212,9 +212,9 @@
 |[Acosta–Halevi–Hasson–Johnson–Peterzil Q4.5、Q4.16](https://arxiv.org/html/2610.03628v1#S4)|exchange下非估值cut局部常无限像、估值cut非局部常；两明确编号|2|
 |[Benediktsson–Macpherson–Adler §6 Hamming and Grassmann directions](https://arxiv.org/html/2610.40054v1#S6)|Hamming三极限regimes完整理论；固定有限域PGJ/Grassmann完整理论、任意模型分类、ω稳定/MR/monadic NIP，两个明确方向|2|
 |[Yago Open Problem 2](https://arxiv.org/html/2608.07780v3#S3)|P2 exact universal criterion: principal iff all structures, κ⁺-complete iff all structures size≤κ; P1 supplement not counted|1|
-|[Hu–Luo Q7.1](https://arxiv.org/html/2608.02686v1#S7)|Q7.1 CH affirmative (source) and MA_ω1(σ-centered) negative, independence|1|
+|[Hu–Luo Q7.1/Q7.2](https://arxiv.org/html/2608.02686v1#S7) / [Kowalczuk Q3.4 same GLB question](https://arxiv.org/pdf/2603.00674v1#page=7)|Q7.1 dense-set dependence CH yes (source), MA_ω1(σ-centered) no; Q7.2/Q3.4 full-order GLB CH no, fixed finite-alphabet strong-Q model yes; two independent questions|2|
 |[Feller–Holy Q29](https://arxiv.org/html/2608.20883v1#S10)|Q29 fourth explicit bullet: inaccessible in L, relative nontrivial consistency strength|1|
-|**合计**||**294**|
+|**合计**||**295**|
 
 说明：原 Chen Q1.4、Alvir 普通 Π₂ 指数、Kaygorodov Q2/Q3/Q7/C9/C10、复ℓ¹₂ DWC、Rand h5 及其他已知先案均未计入；Leonetti 同题两证明只计一次。Chen C3.3 只计低阶两项合为一个剩余猜想贡献，(1)(4) 不重复；原(2)的 Π/Π 笔误需按预期含义理解。Marcilon 最优指数属于开放定量改进方向，而非作者单列的明文编号问题；为更严格回应用户对正式问题的要求，保守放入补充。所有余下未解部分和子族补充不加入本表。
 
@@ -345,3 +345,5 @@ Nguyen–Doan 原文 §8 明确其九问来自作者研究过程，**并未宣�
 
 2026-12-28 02:13：60e174e Hu–Luo Q7.2/Kowalczuk Q3.4 同题 CH下任意严格下降ω1链全序无GLB；条件结果暂不计。
 2026-12-28 02:18：c892c75+d6079e8 Feller–Holy Q29(4)完整肯定：Def8外部countable completeness使Prop25的M-ultrapower真正良基；crit λ≤κ正则V，Lκ⊂M，P_Lα及surj反证强极限in L。推出L有不可达、内部Con(ZFC)与相对一致性下界，不混淆内部Con(ZFC+inaccessible)。Q29(2)(3)字面由全局ω1强紧致单调性已有直接推论不计，首问未解。当前三台账、WRS/TR实际目录与源搜索无直接先案，累计294。
+
+2026-12-28 02:25：ace5014 Hu–Luo Q7.2/Kowalczuk Q3.4 完整独立性，双核。CH全序无GLB见60e174e；正相容固定h(n)=2^(n+1)有限色uniformizable AD，Steprāns Lemma10显式有限amalgamation/FS ω2 ccc，另一Chodounský tower扩张备证；任意K≤convα的maps经finite-to-one趋近identity归一化颜色到h，所有K≤chart intersection J。非仅稠密积，Q3.7特别候选不计；WRS/TR实际目录、两个source及public source查重无直接先案。同一GLB两个编号只计1，累计295。
