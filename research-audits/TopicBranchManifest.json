@@ -61,6 +61,7 @@
         "problems/meager-additive-scheme",
         "problems/normal-measure-tukey-character",
         "problems/notaro-ladders",
+        "problems/ordinal-collapse-dedekind-finite",
         "problems/projective-narrow-coverings",
         "problems/raisonnier-sparse-slaloms",
         "problems/random-algebra-tukey",
@@ -75,7 +76,7 @@
         "problems/ultrafilter-selecting-number",
         "problems/weak-strong-ad-separation"
       ],
-      "last_synced_main_commit": "5bc9ae66a2bde2f6b420bee45befdb751cea892f"
+      "last_synced_main_commit": "6fe3cdddd2a5f8111dc4f833d59c0ea5e1787113"
     },
     {
       "branch": "topics/logic-model-theory",
