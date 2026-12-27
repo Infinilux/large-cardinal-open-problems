@@ -103,6 +103,8 @@ for all sufficiently large j. The infinite set \(Y\) belongs to \(M[G]\) because
 
 It contradicts the definition of well-splitting applied to M, p and f. ∎
 
+The iterated-function construction (2) is the mechanism already used by Repovš–Zdomskyy in their Lemma 2.1 to preserve the full ground-model family of functions. The strengthening here is the additional choice of the even intervals from one member of an arbitrary given unbounded family, while still well-splitting M on both parities.
+
 The key point is the use of *one member* a of the ground-model unbounded family to place all the even intervals of f, not an attempt to choose a bound for the entire family. The odd gaps simultaneously ensure that f really satisfies both requirements in the well-splitting definition.
 
 ## 3. Consequences and the answer to Question 1.2
