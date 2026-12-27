@@ -66,3 +66,20 @@ This proves the source's existence question. No well-defined multiplication on M
 ## Source and priority audit
 
 The source v1 (16 Dec 2026) states the question explicitly. Searches of the author's publications, actual WRS paper/answer data, TR, Transoperability, IIS, Diderot, math.distributed and AIxIV, and conventional literature searches found no matching counterexample. An online discussion of a different quotient multiplication assumption does not resolve this exact character-ideal question. As an auxiliary independent check the 13³ triples and the Gram matrix determinant were verified directly, but associativity and nondegeneracy here have mathematical proofs independent of finite testing. Candidate proof pending external review.
+
+## 3. Stronger construction preserving a well-defined orbit quotient
+
+There is also an 18-element example satisfying the additional condition Ga=aG for every a, and hence GaGb=Gab. It answers the same numbered question and is not a second count.
+
+Take G=C₂×C₂ and denote two independent coordinate maps p,q:G→F₂. Let N={0,A_i,B_i,C_i,D_i (i=0,1),h,k,u,v,t}, disjoint from G. Indices are in F₂. On A_i, the left G-action translates i by p(g) and the right by q(g); on B_i the actions translate by q(g) and p(g), respectively; on C_i both translate by q(g); on D_i both by p(g). All of h,k,u,v,t are fixed on both sides. These actions make Ga=aG. Define nonzero products in N by
+
+    B_i A_j=C_{i+j};    A_i B_j=D_{i+j};
+    A_i h=k A_i=u;      h B_i=B_i k=v;
+    C_i h=h C_i=t;      D_i k=k D_i=t;
+    u B_i=B_i u=t;      v A_i=A_i v=t.
+
+All other products in N vanish, 0 is absorbing, and G retains its group law. For triples with unit factors, left and right equivariance follows from the stated coordinate actions; balancing in the middle of A_iB_j uses q on both sides and of B_iA_j uses p on both, and all other listed outputs with possibly nontrivial actions on their inputs are index-independent. For triples entirely in N, nonzero values can occur only for the cyclic rotations of B_i A_j h and A_i B_j k (the products C_i,D_i,u,v in the table identify exactly these triples). In each rotation both parenthesizations equal t. All other triples give zero, proving associativity, N³={0,t}, and N⁴={0}. Again only 0,1 are idempotents. For the character χ(g)=(-1)^{q(g)}, the left stabilizer of A_0 is ker p, not contained in ker q, but that of B_0A_0=C_0 equals ker q. Thus I_χ is not a left ideal.
+
+To check Frobenius, write e_s for the four primitive group algebra idempotents indexed by the characters s=0,p,q,p+q. Denote plus and minus half sums of A_i,B_i,C_i,D_i respectively by a,α; b,β; c,γ; d,δ. The (0,0) Peirce block has basis e_0,a,b,h,k,c,d,u,v,t. Its four lower elements (a,b,h,k) pair in each direction with (v,u,c,d) via the identity times t, and the upper four multiply each other to zero. The (p,p) block is spanned by e_p,δ, the (q,q) block by e_q,γ, and the (p+q,p+q) block by e_{p+q}. The offdiagonal (p,q),(q,p) blocks are spanned by α,β, with αβ=δ and βα=γ; other blocks are zero.
+
+Set λ(t)=λ(C_0)=λ(D_0)=λ(e_{p+q})=1, λ to zero on the other original nonunit basis elements and on the other three primitive idempotents. In the (0,0) block the e_0,t pair and the four dual lower/upper pairs yield an invertible Gram matrix just as in §2 (subtract suitable multiples of t to remove e_0 pairings). The p and q diagonal blocks are dual-number algebras with nonzero λ-value on δ,γ, respectively, hence nondegenerate. The one-dimensional (p+q) block has nonzero λ(e_{p+q}). The offdiagonal pair has λ(αβ)=λ(βα)=1/2, both nonzero, while λ vanishes on offdiagonal elements, so these blocks do not pair with the diagonal blocks. The whole bilinear form is nondegenerate, giving a Frobenius contracted algebra. Thus even adding the well-defined orbit quotient hypothesis from the author's related results does not force the character-stabilizer ideal property. The stronger example was independently checked but the proof above is by the displayed multiplication and algebraic pairings, not enumeration.
