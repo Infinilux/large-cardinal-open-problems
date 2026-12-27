@@ -123,7 +123,7 @@ We obtain:
 
 Recall that a set \(X\) is power Dedekind finite if \(\mathcal P(X)\) is Dedekind finite; equivalently \(X\) admits no surjection onto \(\omega\), as in the source paper's statement of Kuratowski's theorem.
 
-**Lemma (ZF).** Every power Dedekind-finite set is dually Dedekind finite: each surjection \(f:X\to X\) is injective.
+**Lemma (ZF; standard).** Every power Dedekind-finite set is dually Dedekind finite: each surjection \(f:X\to X\) is injective. This is the contrapositive of the known implication from dual to weak Dedekind infinitude, stated for example in Martin Goldstern, [*A Note on Superamorphous Sets and Dual Dedekind-Infinity*, arXiv:math/9504201v1](https://arxiv.org/pdf/math/9504201#page=2), Remark 1.3. The short proof is included to make the obstruction self-contained.
 
 **Proof.** Suppose \(f\) is onto but not injective. There is an element \(w\in X\) that is not periodic under \(f\). Indeed if every element were periodic, each point would belong to a finite directed cycle, with exactly one predecessor in its cycle. Every predecessor of that point would be periodic and belong to the same cycle, hence would be the unique predecessor. Thus \(f\) would be injective.
 
@@ -143,4 +143,4 @@ This does not rule out embeddings of some or all doubly ordered sets with an ant
 
 ## Attribution and status
 
-The labeled permutation-model strategy and ground-preserving transfer are Shen–Zhou's. The additional feature for Theorem 1 is the coherent, unique injection copy per free node and type, which makes the stabilizer's fixed points in each individual \(S_p\) finite without destroying either of the order comparisons. Theorem 2 is an elementary obstruction using a standard relation among finiteness notions. Together they answer arXiv Question 14 / published Question 16 in its stated generality. The published article's open-question section was checked, along with searches by title, authors, question number and Dedekind-finite embedding keywords; no matching later answer was located. No claim is made that the literature search was exhaustive.
+The labeled permutation-model strategy and ground-preserving transfer are Shen–Zhou's. The additional feature for Theorem 1 is the coherent, unique injection copy per free node and type, which makes the stabilizer's fixed points in each individual \(S_p\) finite without destroying either of the order comparisons. Theorem 2 is a direct answer to the stronger source question using Goldstern's recorded standard relation among finiteness notions, rather than a new finiteness theorem. Together they answer arXiv Question 14 / published Question 16 in its stated generality. The published article's open-question section was checked, along with searches by title, authors, question number and Dedekind-finite embedding keywords; no matching later answer was located. No claim is made that the literature search was exhaustive.
