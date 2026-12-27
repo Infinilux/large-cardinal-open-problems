@@ -112,6 +112,7 @@
         "problems/borel-two-edge-weighting-complexity",
         "problems/cantor-cube-universal-baire",
         "problems/classical-form-ramsey-degrees",
+        "problems/coanalytic-bases-perfect-seeds",
         "problems/coanalytic-hamel-measure",
         "problems/continuous-hyperfiniteness",
         "problems/generic-equivalence-uniformization",
@@ -130,7 +131,7 @@
         "problems/uncountable-wadge-semilinearity",
         "problems/wadge-union-rank"
       ],
-      "last_synced_main_commit": "89349f6fb96571cb46d6e6328f64ebd0d8e0452a"
+      "last_synced_main_commit": "f28f3603e4cda76396e8f28b324ebed0ffdfeb25"
     },
     {
       "branch": "topics/graph-combinatorics",
