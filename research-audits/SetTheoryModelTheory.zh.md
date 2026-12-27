@@ -1,12 +1,13 @@
 # 集合论与模型论：完整候选答案清单
 
-更新：2026-12-28 00:30（UTC+8）。依据[逐题计数台账](2026-12-27-count-ledger.md)和[研究榜单](../ResearchBacklog.zh.md)。核心范围 **34 项**（集合论、大基数、描述集合论及相关逻辑 24 项；模型论与计算模型论 10 项），另列紧密相邻的 4 项，不重复计入。这里“完整”指原论文全部问题或明文独立子问已取得完整候选纸面答案，未经过外部同行审阅；对全球优先权仍保留，已知先案、部分证明和条件归约不混入。
+更新：2026-12-28 00:32（UTC+8）。依据[逐题计数台账](2026-12-27-count-ledger.md)和[研究榜单](../ResearchBacklog.zh.md)。核心范围 **35 项**（集合论、大基数、描述集合论及相关逻辑 25 项；模型论与计算模型论 10 项），另列紧密相邻的 4 项，不重复计入。这里“完整”指原论文全部问题或明文独立子问已取得完整候选纸面答案，未经过外部同行审阅；对全球优先权仍保留，已知先案、部分证明和条件归约不混入。
 
-## 一、集合论、大基数、描述集合论及交叉逻辑（24 项）
+## 一、集合论、大基数、描述集合论及交叉逻辑（25 项）
 
 |重要性|论文原问|结论及准确范围|证明|
 |---|---|---|---|
 |★★★★★|[Cieślak–Gappo–Martínez-Celis–Yamazoe Q3.22](https://arxiv.org/pdf/2601.07428#page=17)|相对ZFC，一致存在tall Borel理想cof*=ℵω<cof*_ω；双核核证。|[证明](../problems/idealized-miller-null/paper/SingularCofinalityTallBorelIdeal.md)|
+|★★★★★|[Cieślak–Gappo–Martínez-Celis–Yamazoe Q3.39 第一存在问](https://arxiv.org/pdf/2601.07428#page=21)|相对ZFC一致存在Fσ理想non*=ℵ1<non*_ω=ℵ2，双核确认；原三个指定理想未判。|[证明](../problems/idealized-miller-null/paper/SoleckiSummableJoin.md)|
 |★★★★★|[Cardona–Mejía–Rivera-Madrid Q3.10](https://arxiv.org/html/2512.00235v3#S3)|任意区间划分所对应的第一纲加性理想方案 M_I 作为有向偏序均与 M Tukey 等价；不声称覆盖关系相同。|[证明](../problems/meager-additive-scheme/paper/TukeyEquivalence.md)|
 |★★★★★|[Wang Q7.9 Hamel 基类别](https://arxiv.org/pdf/2610.09707v3#page=28)|V=L 下联合 Hausdorff／packing 维数组合恰为 0≤s≤t≤1 且 t>0。|[证明](../problems/coanalytic-hamel-measure/paper/JointHausdorffPackingDimensions.md)|
 |★★★★★|[Wang Q7.9 超越基类别](https://arxiv.org/pdf/2610.09707v3#page=28)|V=L 下 C 的超越基联合维数组合恰为 0≤s≤t≤2 且 t>0；第三类真子环未解。|[证明](../problems/coanalytic-hamel-measure/paper/JointHausdorffPackingDimensions.md)|
@@ -46,7 +47,7 @@
 |★★★★|[López-Callejas–Navarro-Castillo Q7.4](https://arxiv.org/html/2604.14461v3#S7)|有限图 Fraïssé 秩增长 N(n)∼2ⁿ，且 2ⁿ−2≤N(n)≤2ⁿ−1，精确到一。|[证明](../problems/fraisse-rank/paper/GraphRankGrowth.md)|
 |★★★★|[López-Callejas–Navarro-Castillo Q7.2 后半子问](https://arxiv.org/html/2604.14461v3#S7)|强 amalgamation+FEP 不足以替代 free amalgamation；给出完全图和完全多部图的反例。前半“最弱条件”未解。|[证明](../problems/fraisse-rank/paper/StrongAmalgamationIsNotEnough.md)|
 
-## 三、相关的 4 项，不混入上面 34 项
+## 三、相关的 4 项，不混入上面 35 项
 
 - ★★★★★ [Nies，Tianyuan Workshop Problem 2.3](https://arxiv.org/pdf/2608.26628v2#page=4)（有效描述集合论/可计算性）：有效闭类的可计算成员构成要求的极大几乎不交族。[证明](../problems/tianyuan-recursive-mad/paper/EffectivelyClosedMAD.md)。
 - ★★★★★ [Bradley-Williams 等 Q4.7](https://arxiv.org/pdf/2311.07995#page=10)（模型论相邻的结构扩张/EPPA）：任意 n≥2 顶点图的 EPPA/coherent EPPA 见证规模上界 n·2^{n−2}，原上界减半，回答明确要求改进上界的问句；精确 EPPA 数未解。[证明](../adjacent-math/graph-eppa/paper/ParityValuationWitness.md)。
