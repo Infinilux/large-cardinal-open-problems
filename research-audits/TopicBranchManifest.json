@@ -60,6 +60,7 @@
         "problems/hartogs-lindenbaum-regular-spectrum",
         "problems/katetov-ef-ideals",
         "problems/luzin-shiftability-nonlocally-compact",
+        "problems/mammen-reaping-bound",
         "problems/meager-additive-scheme",
         "problems/non-galvin-club-filters",
         "problems/normal-measure-tukey-character",
@@ -80,7 +81,7 @@
         "problems/ultrafilter-selecting-number",
         "problems/weak-strong-ad-separation"
       ],
-      "last_synced_main_commit": "7f3fb4dc45b596b31637d7567925d42b619d4681"
+      "last_synced_main_commit": "3a08951f3f4d8dc3b7f2f23ee7d27a680146c98b"
     },
     {
       "branch": "topics/logic-model-theory",
@@ -309,10 +310,11 @@
         "adjacent-math/vector-metric-contractions",
         "adjacent-math/weighted-tree-decoration",
         "problems/banach-ideal-complexity",
+        "problems/invariant-measure-inner-regularity",
         "problems/invariant-sigma-algebra-periodicity",
         "problems/stone-perfect-measures"
       ],
-      "last_synced_main_commit": "252c7a3d539448c8657e1370c8177b6650819a6f"
+      "last_synced_main_commit": "d74a5fc8374121c38511a0cf0c06888e7b235743"
     },
     {
       "branch": "topics/algorithms-complexity",
