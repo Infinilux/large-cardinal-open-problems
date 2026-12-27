@@ -1,8 +1,8 @@
-# 候选完整解的逐题计数台账（2026-12-27 08:34）
+# 候选完整解的逐题计数台账（2026-12-27 08:39）
 
 本表只统计目前有**原论文明确问题、猜想或独立明确子问**，有完整候选纸面答案，且在截至本次审计的检索中尚未找到直接既有答案的条目。不是证明全球第一次解决；也不宣称每篇预印本已同行评审。原文未编号但明确提出的问题可以计入，单纯自然推广、已有结果的再证、部分情形、条件归约均不纳入本表；原文中的明确子问按其确切范围计，不能把同一问的多篇证明重复计算。含原文笔误或自然范围解释的项目须保留注释。候选证明的数学正确性仍待外部审阅。
 
-表中共 **132 项**，按条目逐项加总，不再沿用每一轮历史增量累加得出的旧数字。下列不同子问共用同一论文时才会使数目大于论文的数量。来源文件均可通过原文链接或 [研究榜单](../ResearchBacklog.zh.md) 对应的证明文件进一步检查。
+表中共 **133 项**，按条目逐项加总，不再沿用每一轮历史增量累加得出的旧数字。下列不同子问共用同一论文时才会使数目大于论文的数量。来源文件均可通过原文链接或 [研究榜单](../ResearchBacklog.zh.md) 对应的证明文件进一步检查。
 
 |原论文/预印本/正式版|计数的确切问题或明确子问|项数|
 |---|---|---:|
@@ -81,7 +81,8 @@
 |[Convergence-Symmetric Metric Spaces Q8.18](https://arxiv.org/html/2606.16402v1#S8)|所有非空紧集的左Hausdorff等距群明确子问（并判断Finsler）|1|
 |[Bonnet, Answering Related Questions, Q3/Q4](https://arxiv.org/html/2501.10633v2#S1.SS3)|Q3；Q4全部五个优化问题合计一个编号题|2|
 |[Boney–Osinski Q4.7](https://arxiv.org/html/2505.15574v2#S4)|Q4.7 一阶逻辑单类型省略紧致性刻画huge|1|
-|**合计**||**132**|
+|[Bahturin–Olshanskii, Open Problem4](https://arxiv.org/pdf/0901.0566#page=27)|P4 任意skinny unital subalgebras上的局部有限性，原题两备选同计1|1|
+|**合计**||**133**|
 
 说明：原 Chen Q1.4、Alvir 普通 Π₂ 指数、Kaygorodov Q2/Q3/Q7/C9/C10、复ℓ¹₂ DWC、Rand h5 及其他已知先案均未计入；Leonetti 同题两证明只计一次。Chen C3.3 只计低阶两项合为一个剩余猜想贡献，(1)(4) 不重复；原(2)的 Π/Π 笔误需按预期含义理解。Marcilon 最优指数属于开放定量改进方向，而非作者单列的明文编号问题；为更严格回应用户对正式问题的要求，保守放入补充。所有余下未解部分和子族补充不加入本表。
 
@@ -91,3 +92,4 @@
 Nguyen–Doan 原文 §8 明确其九问来自作者研究过程，**并未宣称这是已确认的文献史上开放问题**。本表仅以其明确提出未答的原问、截至审计未见同题先案、及完成的候选答案计数。尤其 Q6(a) 使用了标准 condensing continuation 技术，不将这些经典技术宣称为新发明。
 
 08:34 更正：Kaygorodov Q7/C10 旧台账仍误保留2项，现已按2026-12-24公开 [MBMath #3](https://github.com/khudoyberdiyevabror/MBMath/issues/3) 和 [#1](https://github.com/khudoyberdiyevabror/MBMath/issues/1) 确切先案剔除；保留独立复证文件。Weaver Q5.1/Q5.2 本次独立复核已经是原台账两问，不重复加数。Bonnet新增2与Boney–Osinski新增1，净加1。
+08:39：Cari–Muñoz–Riveros的精确oracle优化NP-hard是完整复杂性补充，不计原开放方案全部解决；Bahturin–Olshanskii P1固定rank精确判据比Bradford 2026变量rank先案强，保守只计补充，P4原文任意skinny亚代数全否计1。
