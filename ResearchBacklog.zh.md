@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|集合论／无选择正则性|[Chen Q8.3 明文AC_WO子问](https://arxiv.org/html/2608.21649v1#S8)|5|3|**完整候选否定子问**：[Truss三原则与良序集合族选择分离](problems/truss-choice-fragment-separation/paper/RealPrinciplesWithoutOrdinalChoice.md)，高分配对称扩张保全部实数集与DC、无ω₁ pairs choice；全三原则蕴涵图未解。|
 |模型论／超滤扩张|[Goranko §8.1](https://arxiv.org/html/2612.30836v1#S8.SS1)／[Saveliev 2013 conjecture](https://people.dm.unipi.it/dinasso/ultracombinatorics/saveliev.pdf#page=29)|5|4|**完整候选原子恒等式刻画，双核**：[有序线性化有限判据](problems/ultrafilter-stable-identities/paper/OrderedLinearizationCriterion.md)，自由代数语法充要、任意结构序列矩形、双canonical关系；全FO未解，同方向计1。|
 |集合论／Katětov理想全序|[Hu–Luo Q7.2](https://arxiv.org/html/2608.02686v1#S7)＝[Kowalczuk Q3.4](https://arxiv.org/pdf/2603.00674v1#page=7)|5|3|**完整候选相对独立性，双核**：[全Katětov序GLB独立性](problems/dense-set-katetov-independence/paper/GreatestLowerBoundIndependence.md)，CH否定；有限色强Q强迫模型肯定；任意下界非仅坐标候选。Q3.7特别dense候选未全答。|
 |大基数／无穷逻辑|[Feller–Holy Q29(4)](https://arxiv.org/html/2608.20883v1#S10)|5|4|**完整候选肯定**：[局部紧致性推出L有不可达基数](problems/compact-cardinal-consistency-strength/paper/InaccessibleInL.md)，外部countable complete M-ultrafilter良基、临界点为L不可达；一致性下界非精确等一致，首问未解。|
@@ -680,3 +681,5 @@
 - 2026-12-28 02:25：ace5014 Hu–Luo Q7.2/Kowalczuk Q3.4 同题完整相对独立性，严格台账295。
 
 - 2026-12-28 02:33：2c19bee Goranko/Saveliev 全部atomic identity direction1，严格台账296。
+
+- 2026-12-28 02:38：8442b86 Chen Q8.3 AC_WO明确子问1，严格台账297。
