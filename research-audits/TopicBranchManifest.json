@@ -50,6 +50,7 @@
         "problems/hartogs-lindenbaum-regular-spectrum",
         "problems/meager-additive-scheme",
         "problems/notaro-ladders",
+        "problems/raisonnier-sparse-slaloms",
         "problems/random-algebra-tukey",
         "problems/rudin-blass-directedness",
         "problems/selective-ultrafilter-rank",
@@ -62,7 +63,7 @@
         "problems/ultrafilter-selecting-number",
         "problems/weak-strong-ad-separation"
       ],
-      "last_synced_main_commit": "263bd5464baccd2c624978b4134ba84d0bde4b05"
+      "last_synced_main_commit": "6f136cc45cd3dc11a6714e9cb1eecf319a9d0294"
     },
     {
       "branch": "topics/logic-model-theory",
