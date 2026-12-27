@@ -105,6 +105,7 @@
         "problems/choiceless-sort-logic",
         "problems/closure-algebra-hkss-completeness",
         "problems/cograph-jump",
+        "problems/continuish-function-characterization",
         "problems/covering-logic-c3-basis",
         "problems/ehrenfeucht-partial-orders",
         "problems/fraisse-rank",
@@ -137,7 +138,7 @@
         "problems/weak-amalgamation-sop",
         "problems/weak-o-minimal-exchange-cuts"
       ],
-      "last_synced_main_commit": "88e399eb6dff1f776cd9e26e2f0e6e9bb05458af"
+      "last_synced_main_commit": "47b8671d16767ebb142837d1e3b04892e3612e7f"
     },
     {
       "branch": "topics/infinite-combinatorics",
