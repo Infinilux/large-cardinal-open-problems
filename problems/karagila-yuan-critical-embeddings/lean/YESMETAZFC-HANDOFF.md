@@ -94,3 +94,24 @@ transport is used. These are theorems on actual prior transitive models,
 not an interpretation in arbitrary models supplied by Con. An application to
 nonstandard models, or a different formal relative-consistency proof, still
 requires the separately assigned syntactic transfer and preparation.
+
+### Single entry point for a proper transitive ground
+
+`KYGroundModel.PriorEastonPresentation.exists_chosen_native_Q41_setup`
+in `KYPriorChosenNativeQ41.lean` is the recommended proper-ground
+interface. Supply actual prior ZF with internal well-ordering, its
+literal ordinal κ and ω<κ, its actual normal measure, and its local
+GCH witnesses (its κ⁺, its P(κ), and the internal bijection). The result
+chooses the actual forcing system and its exact condition pool, including
+the empty top. For every filter on that chosen pool satisfying
+`NativeQ41HeadGeneric` (exactly `ExternalF` relative to the coded
+prior dense sets), `realizeFromHead` produces the two whole-model
+semantic conclusions and a single pure `PhiKY false` witness on
+literally the same W. No inaccessible, high filter, coding, or
+embedding data are additional inputs.
+
+For an actually countable transitive **set** model, the existing Rasiowa–
+Sikorski construction `KYHeadGeneric.head_generic_over_countable_transitive_carrier`
+and `KYPriorNativeGeneric.externalF_of_literal_head` can be used at the head
+interface. That is a stronger model input than ordinary `Con` and is
+not a substitute for the syntactic Q4.2 transfer.
