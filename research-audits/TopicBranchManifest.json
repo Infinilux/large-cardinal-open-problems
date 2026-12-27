@@ -162,6 +162,7 @@
         "problems/rado-bilinear-bases",
         "problems/rainbow-block-arity-thresholds",
         "problems/ramsey-algebra-proper-subalgebras",
+        "problems/ramsey-algebra-reduced-products",
         "problems/ramsey-projections",
         "problems/splitting-tree-null-sums",
         "problems/thin-group-partitions",
@@ -170,7 +171,7 @@
         "problems/universal-sets-unbounded-ideal-bases",
         "problems/wadge-union-rank"
       ],
-      "last_synced_main_commit": "726adf25b3fee8b5931dcb51b5f21c2c8ff91779"
+      "last_synced_main_commit": "35a1d93f86d4e0599f6718888b3d1c15fea94e71"
     },
     {
       "branch": "topics/graph-combinatorics",
