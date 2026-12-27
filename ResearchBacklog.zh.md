@@ -9,6 +9,8 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|度量几何|[Convergence-Symmetric Metric Spaces Q8.18](https://arxiv.org/html/2606.16402v1#S8)|4|4|**明确等距群子问完整候选解**：[左Hausdorff所有非空紧集等距群=底空间等距群](adjacent-math/left-hausdorff/paper/IsometriesAndDirectedGeodesics.md)，原定义Finsler反例，显式有序测地插值；不声称全部测地分类。|
+|集合论／部分推进|[Osinski Q7.2](https://arxiv.org/html/2609.25291v2#S7)|4|2|**部分，不计完成**：[拟议大小受限关系类型链紧致性在AC下不相容](problems/choiceless-sort-logic/paper/SizeRestrictedChainObstruction.md)，注明原文μ-chain与拟议(μ,λ)-chain区别；choiceless强度未定。|
 |集合论／Berkeley 基数|[Osinski Q7.3](https://arxiv.org/html/2609.25291v2#S7)|5|3|**完整候选肯定解**：[club Berkeley 等价固定有限sort logic链紧致性](problems/choiceless-sort-logic/paper/ClubBerkeleyCompactness.md)，冻结真实外在Sat table，避免目标模型语义误算，ZF。|
 |集合论／I0邻域|[Osinski Q7.4](https://arxiv.org/html/2609.25291v2#S7)|5|3|**完整候选紧致性刻画**：[ultraexacting等价OD理论固定关系类型FO链紧致性](problems/choiceless-sort-logic/paper/UltraexactingCompactness.md)，ZFC以及ZF的OD-predicate定义；原ABGL谓词刻画和已知I0等一致性，非新一致性强度论断。|
 |集合论／部分推进|[Duncan–Karagila–Osinski Q3.3(1)/(3)](https://arxiv.org/html/2612.26418v1#S3)|5|2|**部分，不计完成**：[无选择的链紧致性必要条件与线性序选择假设](problems/choiceless-sort-logic/paper/RemainingChainCompactnessObstructions.md)，κ完备超滤/正则性/no surjection，仍未全解。|
@@ -412,3 +414,5 @@
 - 2026-12-27 08:19：Eydelzon §12.1 唯一转折明确子问全证明 c7410ab（源ancillary、前文作者GitHub及实际索引核对无同全局证明）；Otto IFIG2501 P3.1(b) 独立非重复确定机反例 bee0929（邻近repetitive正式全文不能访问）。加2，累计128项候选完整纸面答案、25项补充、1旧归档。其他明确子问未全解不计。
 
 - 2026-12-27 08:25：Osinski 2609.25291v2 Q7.3 2f16f4c（ZF club Berkeley固定有限sort层级刻画）及 Q7.4 f3d09c0（ZFC及ZF的OD谓词定义下，ultraexacting 的OD理论关系类型链紧致性刻画）经源文献、作者页和证明核验上传。加2，累计130项候选完整纸面答案、25项补充、1旧归档。Duncan–Karagila–Osinski Q3.3(1)/(3) 部分障碍53126d9单列，不计完成。Osinski Q7.2 printed μ-chain版本原Theorem4.7已答、拟议(μ,λ)大小受限版在AC下不相容的部分结论待录，强度仍开，不计。
+
+- 2026-12-27 08:27：Convergence-Symmetric Metric Spaces Q8.18 的等距群明确子问全解（16be61c，底空间等距群同构、原Finsler定义反例、正向测地插值），加1，累计131项候选完整纸面答案、25项补充、1旧归档。Osinski Q7.2 拟议大小受限版AC条件障碍6d3f9f9部分不计；原文μ-chain版已由Thm4.7覆盖。新几何 Petrunin 14 查到WRS P007272及旧MO评论先案，原题不计。
