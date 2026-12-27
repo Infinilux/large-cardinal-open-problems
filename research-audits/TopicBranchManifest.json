@@ -280,9 +280,10 @@
         "problems/generalized-baire-condensation",
         "problems/hattori-power-lindelofness",
         "problems/maximal-hereditary-local-compactness",
-        "problems/sequential-fan-product-zf"
+        "problems/sequential-fan-product-zf",
+        "problems/strongly-nowhere-polish"
       ],
-      "last_synced_main_commit": "0a758924901d18d76046ec0e15d5d1fbf85ad6b4"
+      "last_synced_main_commit": "0c6a40fceb9844c861dd6276b278c3301f3714bc"
     },
     {
       "branch": "topics/analysis-probability",
