@@ -146,3 +146,25 @@ import KY
 #print axioms KY.RealLift.restrictionGraphs
 #print axioms KY.definableGap
 #print axioms KY.noClosedBelow
+
+#print axioms KY.Product.Layout.board
+#print axioms KY.Product.conditions
+#print axioms KY.Product.makeOrder
+#print axioms KY.Product.symComp
+#print axioms KY.Product.group
+#print axioms KY.Product.Group.conjugate
+#print axioms KY.Product.system
+#print axioms KY.Product.System.basis
+#print axioms KY.Product.System.extension
+#print axioms KY.Product.System.support
+#print axioms KY.Product.stages
+#print axioms KY.Product.cuts
+#print axioms KY.Product.widths
+#print axioms KY.Product.layout
+#print axioms KY.Product.approachLarge
+#print axioms KY.Product.seedMahlo
+#print axioms KY.Product.skipSeed
+#print axioms KY.Product.Paper.gap
+#print axioms KY.Product.build
+#print axioms KY.Product.fromCon
+#print axioms KY.Product.upper

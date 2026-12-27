@@ -2,7 +2,7 @@
 
 本目录是独立的 Lean 4.36.0 工程。与 [Mathlib 工程](../lean/) 共享数学问题和证明思路，两个工程没有互相导入。以下结论使用 YesMetaZFC 的一阶集合论语言和推导关系。
 
-**Q4.2 的预备模型、相对泛型存在性以及一般对称系统的 ZF 保持定理已经证明。完整上界仍未形式化。** 最适合从 [Ready.lean](KY/Ready.lean) 的 `KY.ready` 开始读。它只有一个前提，即 `Consistent Source`。这里没有要求外部良基性、标准自然数、可数传递模型、初始正规测度、局部 GCH 或给定泛型滤子。
+**Q4.2 的预备模型、相对泛型存在性以及具体 Easton 对称系统的构造和 ZF 保持定理已经证明。完整上界仍未形式化。** 最适合从 [Ready.lean](KY/Ready.lean) 的 `KY.ready` 开始读。它只有一个前提，即 `Consistent Source`。这里没有要求外部良基性、标准自然数、可数传递模型、初始正规测度、局部 GCH 或给定泛型滤子。
 
 ## 已证明的相对一致性结论
 
@@ -44,11 +44,20 @@
 
 [`Basis.pair`](KY/SymmetricTransfer.lean) 把这套证明用于正规超幂和内部 κ-cc 偏序，得到一对满足 ZF 的对称商模型及其初等提升。[`conditionAfterTail`](KY/FromLift.lean) 在有积序分解、指定尾部和提升的几何数据时，给出加强条件，强迫全部 ZF 及构造闭句。
 
-目前最短的转移入口是 [`symmetricUpper`](KY/SymmetricTransfer.lean)。在每个外部可数预备模型中证明 `ForcesOnBasis M constructionSentence` 即可。它把尚待证明的部分写成一个偏序、一个可定义支撑基和一个强迫构造闭句的正条件。构造闭句要求内部临界秩图、在 κ 的子集上一致的任意高秩限制、可数分层和轨道列数据。导出超幂及不闭合结论的步骤见 [Construction.lean](KY/Construction.lean)。
+一般转移入口是 [`symmetricUpper`](KY/SymmetricTransfer.lean)。在每个外部可数预备模型中证明 `ForcesOnBasis M constructionSentence` 即可。它把尚待证明的部分写成一个偏序、一个可定义支撑基和一个强迫构造闭句的正条件。构造闭句要求内部临界秩图、在 κ 的子集上一致的任意高秩限制、可数分层和轨道列数据。导出超幂及不闭合结论的步骤见 [Construction.lean](KY/Construction.lean)。
+
+## 具体的 Easton 对称系统
+
+[`Product.fromCon`](KY/EastonGround.lean) 只假设 `Consistent Source`。它构造外部可数的预备模型，给出同一 κ 上的正规测度、局部 GCH，以及下述偏序和支撑基。每个正条件都属于某个相对泛型滤子，相应的遗传对称名字商满足 ZF。[`Product.upper`](KY/EastonGround.lean) 把构造偏序和支撑基的工作从 `symmetricUpper` 的调用方移去，余下的命题是对这个具体系统找到一个强迫 `constructionSentence` 的正条件。
+
+* [EastonStages](KY/EastonStages.lean) 从 κ 以下的不可达点集 T 中分离出 A，即存在与 T 不交的闭无界集的不可达点。给定 β < κ，取 β 以上最小的不可达点 α，区间 (β,α) 见证 α ∈ A。内部宽度由 Hartogs 数 α⁺ 给出，已证明正则且严格小于 κ。截点为 κ 以下的正则基数和 κ 本身。
+* [EastonSeed](KY/EastonSeed.lean) 和 [Paper.gap](KY/EastonGround.lean) 证明正规超幂的恒等种子 k 不属于 j(A)。对 k 上的任意内部 club 取地面迹，把其极限点公式沿正规测度反射，在 T 中得到一个这样的极限点。其像属于该 club，也属于 j(T)。这里 k 的成员恰为 j 作用在 κ 的成员上的像。
+* [EastonCells](KY/EastonCells.lean) 和 [EastonOrder](KY/EastonOrder.lean) 在地面中编码 (α,n,ξ,δ,b) 的集合，b 用空集和 ω 标记。偏序是逆包含序，空条件为最大元。每个活跃 α 的所有行、位指标有一个公共的 α⁺ 以下界，对每个正则截点另有支撑界。
+* [EastonGroup](KY/EastonGroup.lean) 在条件集的平方的幂集中分离出保块的行作用自同构图，要求正反向的行传送、逐坐标有界移动和 Easton 支撑。[EastonTower](KY/EastonTower.lean) 用一个地面关系编码统一的 Hₙ，并证明共轭保持同一层。关系加上空集作为被排除标签，标签不属于条件集，也不会增加关系条目。[EastonBasis](KY/EastonBasis.lean) 用固定的一阶公式读取这条链，构造 `Guarded.Basis` 并证明每个遗传对称名字都有一个内部自然数支撑。
 
 ## 还缺什么
 
-1. 在任意外部可数的预备模型中实现论文的 Easton 偏序、统一有限块支撑和群的内部编码，验证它们给出上述可定义支撑基。现有 [Easton.lean](KY/Easton.lean) 和 [Closure.lean](KY/Closure.lean) 中的外部条件运算与闭性计算不能直接当作模型内的编码定理。
+1. 将超幂中种子处的空缺推进为整个偏序和群的头尾分解，落实尾部泛型的地面编码或给出满足同一提升要求的替代证明。外部尾部滤子存在本身不足以保证这种编码。
 2. 在同一个对称模型中验证提升的目标包含、集合限制图、临界点、支撑作用和 Cohen 族。具体输入见 [`Geometry`](KY/FromLift.lean) 和 [`Realization`](KY/Assembly.lean)。[InternalTruth.lean](KY/InternalTruth.lean) 已处理模型内部认作公式的非标准编码，无须把它们译成外部有限语法。
 3. [Sentence.lean](KY/Sentence.lean) 的 `Target` 是单独给出的充分条件。它要求同一 κ 上的临界秩图、正规测度、可数分层、代表族的极小元条件及对所有内部临界秩图的遗漏性质。[globalMeaning](KY/Global.lean) 对任意具有源模型内集合限制图的临界初等映射和成员封闭的传递内目标，构造在整个目标外的 ω 序列。[`noClosedBelow`](KY/Definable.lean) 进一步证明，对可由源模型的一阶公式和任意有限个集合参数定义的坍塌后映射，限制图由 ZF 自动给出。它排除了所有这类临界初等映射的目标在 κ 的内部 Hartogs 数以下的相对闭性。这里测试的是源模型拥有的函数图，只要求各值分别落在目标里。仍需把具体超幂的坍塌表示与这个可定义性条件对接。不能把这里的 `Target` 与另一个工程的 `PhiKY false` 直接视为定义相等。
 4. [FiniteTransfer.lean](KY/FiniteTransfer.lean) 从 Hilbert 证明中抽取实际有限支持。[DenseTransfer.lean](KY/DenseTransfer.lean) 的 `requestIff` 给出源理论上逐片段推导与可数模型中稠密实现的等价。[Ready.lean](KY/Ready.lean) 中的 `PreparedRequests` 和 `semanticUpper` 分别给出预备理论之后的语法与语义证明任务。两条路线都还需要具体构造。

@@ -21,9 +21,15 @@ For the product, [liftAfterTail](KY/SplitLift.lean) accepts any fixed high filte
 
 ## Symmetric ZF and the remaining forcing task
 
-[Guarded.Basis.zf](KY/Basis.lean) constructs the hereditary guard and proves ZF for the restricted quotient. Supply an internal set of condition automorphisms with identity, inverse, composition and a fixed top. Give a nonempty basis with common refinements and refinements under conjugation. Its support test on individual names must be readable by a formula in the name, zero, order relation and condition set. One must still encode or define the concrete Easton system with these parameters. The hereditary quantifier, symmetry of forcing, orbit hulls, bounded normalization for power sets and witness bounds for collection are proved here. No external well-foundedness of the ground is used.
+[Guarded.Basis.zf](KY/Basis.lean) constructs the hereditary guard and proves ZF for the restricted quotient. Supply an internal set of condition automorphisms with identity, inverse, composition and a fixed top. Give a nonempty basis with common refinements and refinements under conjugation. Its support test on individual names must be readable by a formula in the name, zero, order relation and condition set. [EastonBasis](KY/EastonBasis.lean) now instantiates these data. The hereditary quantifier, symmetry of forcing, orbit hulls, bounded normalization for power sets and witness bounds for collection are proved here. No external well-foundedness of the ground is used.
 
 [Guarded.symmetricUpper](KY/SymmetricTransfer.lean) now reduces the task to one instance of `ForcesOnBasis M constructionSentence` in each countable prepared ground. [Guarded.conditionAfterTail](KY/FromLift.lean) produces a condition below any starting point if the order splits and a tail meeting the section tests admits the lift geometry for compatible heads. The remaining `Geometry` input supplies a membership-full inclusion and the data listed in [Realization](KY/Assembly.lean). Both ZF proofs and elementarity are provided to that construction.
+
+## Easton instance
+
+[Product.build](KY/EastonGround.lean) constructs the ground system from any model of Prepared. Its stage set consists of all inaccessibles below κ admitting a club disjoint from the inaccessibles. The cuts are all regular cardinals up to κ. The local widths are the internal Hartogs numbers of the stages. The actual ground objects are a reverse-inclusion order, a set of automorphism graphs and a single tower relation for uniform block stabilizers. [Product.fromCon](KY/EastonGround.lean) supplies the resulting symmetric ZF models through any prescribed condition.
+
+[Paper.gap](KY/EastonGround.lean) proves the identity seed is missing from the image stage set. The proof in [EastonSeed](KY/EastonSeed.lean) takes a ground trace of each internal club on the seed, then reflects the limit-point formula using the normal measure. [Product.upper](KY/EastonGround.lean) leaves one condition forcing the construction sentence on this particular system. The factorization, ground ownership of the tail and the realization data in the same extension still need proof.
 
 ## Alternative finite-fragment route
 
