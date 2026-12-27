@@ -1,6 +1,6 @@
 # The sharp Lubell bound for induced-$(2+1)$-free families
 
-**Question.** This is the strong conjecture, numbered **Conjecture 1.5**, of Yuan Si, [*Lubell Bounds and the Poset Ramsey Number of $(A\subsetneq B)\parallel C$*, arXiv:2612.37543v1, p. 5](https://arxiv.org/pdf/2612.37543v1#page=5) (22 December 2026). The source proves the weaker upper bound $1+1/(n+2)$. We prove the asserted sharp value for every $n\ge4$.
+**Question.** This is the strong conjecture, numbered **Conjecture 1.5**, of Yuan Si, [*Lubell Bounds and the Poset Ramsey Number of $(A\subsetneq B)\parallel C$*, arXiv:2612.37543v1, p. 5](https://arxiv.org/pdf/2612.37543v1#page=5) (22 December 2026). The source proves the weaker general upper bound $1+1/(n+2)$ and already establishes the exact values for $n=4,5,6$ in [Appendix A, Lemma A.1](https://arxiv.org/html/2612.37543v1#A1). The unresolved range is $n\ge7$. We give a uniform paper proof of the sharp value for every $n\ge4$, including an equality classification; the small numerical maxima are credited to the source.
 
 Call $\mathcal F\subseteq 2^{[n]}$ legal if neither $\varnothing$ nor $[n]$ belongs to it and there are no three sets $A,B,C$ in it with $A\subsetneq B$ and $C$ incomparable by inclusion with each of $A,B$. Its Lubell value is
 \[
