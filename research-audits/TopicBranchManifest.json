@@ -68,6 +68,7 @@
         "problems/gamified-katotov-density-summable",
         "problems/gamified-katotov-random-solecki",
         "problems/gamified-katotov-tukey-zf",
+        "problems/ground-filter-hurewicz-product",
         "problems/hajnal-products-without-choice",
         "problems/hartogs-lindenbaum-regular-spectrum",
         "problems/katetov-ef-ideals",
@@ -102,7 +103,7 @@
         "problems/weak-strong-ad-separation",
         "problems/well-splitting-almost-bounding"
       ],
-      "last_synced_main_commit": "0427ab4830b73598aab36147ffb085b33f459651"
+      "last_synced_main_commit": "33b486340d4b8a790846fe4c9b6257ae9da3b8c9"
     },
     {
       "branch": "topics/logic-model-theory",
