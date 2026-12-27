@@ -12,7 +12,7 @@ This directory contains pieces of the paper proof in
 | §3 | `InternalLos.lean` | Łoś's theorem and diagonal elementarity for the quotient of **model-admitted** functions |
 | §3 | `ActualNameBridge.lean`, `RealizationOperations.lean`, `InternalFactorCollapse.lean` | Actual HS graph output, closure operations on realized codes, and the derived-measure transitive collapse under explicit coding/lift inputs |
 | §2 | `KYGroundUltrapowerCoding.lean` | Normal-measure seed and κ-sequence diagonal coding; internal powerset-subset coding in a germ quotient |
-| §2 | `KYMahloStages.lean` | Cofinal inaccessible non-Mahlo stages given cofinal inaccessibles; no active cut coordinate when κ is Mahlo |
+| §2 | `KYMahloStages.lean`, `KYNormalMeasureMahlo.lean`, `KYNormalizeMeasure.lean` | A measured κ has cofinal inaccessible non-Mahlo stages and is Mahlo; a Mahlo cut in the target excludes an active coordinate there |
 | §2 | `KYDerivedSeedSet.lean` | Internal Separation applied to the amenable graph constructs the seed-positive subset of the internal power set |
 | §3 | `KYSeedUltrafilter.lean`, `KYSeedCountable.lean` | Relative complement decisions and internal countable completeness of the seed set from elementarity |
 | §3 | `GroundChoiceAtomic.lean`, `GroundLosChoice.lean` | Ground-coded choice and the resulting Łoś theorem on the exact W |
@@ -25,6 +25,7 @@ This directory contains pieces of the paper proof in
 | §2 | `KYEastonTailClosure.lean`, `KYTailedNames.lean` | Actual Easton directed unions and generic filter; tail interpretation of genuine forcing names; dependent product decomposition in `KYEastonFactorization.lean` |
 | §3 | `SupportLosBridge.lean` | Derive internal Łoś from uniform supported-name choice under the explicit paper interfaces |
 | §4 | `KYCohenNames.lean`, `KYCohenNoChoice.lean` | Actual Cohen row names and W-internal nonexistence of a choice graph, under ground name admission and the ordinary forcing genericity obligations |
+| §5 | `KYNestedImageNames.lean`, `KYConcreteGuardedGraph.lean`, `KYHighRow.lean`, `KYOrdinalAdmission.lean`, `KYConcreteCriticalObstruction.lean` | Actual graph computation discharges the translated branch; critical movement yields a high row; the check name follows from ground rank closure |
 | §5 | `KYConcreteRankNoClosure.lean`, `KYConcreteFinalAssembly.lean`, `KYConcreteHighCoordinate.lean`, `KYImageValueNames.lean` | Same-model assembly of concrete Cohen nonclosure, high-coordinate extraction, and exact forcing comprehension of a witness name, with stated graph semantics and ground-admission hypotheses |
 | §5 | `KYCanonicalGraphs.lean`, `KYCanonicalRankInputs.lean` | Actual global Cohen family and canonical selectors, rank bounds and translated tail agreement |
 | §5 | `KYFinalRankSemantics.lean`, `KYFinalRankFormulas.lean`, `KYFinalRankNoClosure.lean`, `KYFinalRankTail.lean`, `KYFinalRankOrbit.lean` | Actual rank and graph language, high-coordinate elementarity, and nonclosure from the supported orbit sequence |
