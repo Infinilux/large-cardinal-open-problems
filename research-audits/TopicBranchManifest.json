@@ -92,6 +92,7 @@
         "problems/cograph-jump",
         "problems/covering-logic-c3-basis",
         "problems/fraisse-rank",
+        "problems/gappy-varieties",
         "problems/global-field-definability",
         "problems/grassmann-graph-limit-theory",
         "problems/hamming-graph-limit-theory",
@@ -105,6 +106,7 @@
         "problems/parafinite-congruence-complexity",
         "problems/polyhedral-modal-definability",
         "problems/pseudo-nilpotent-groups",
+        "problems/random-intersection-families",
         "problems/semilattice-leibniz-congruences",
         "problems/stemless-laver-homogeneity",
         "problems/ultrafilter-stable-identities",
@@ -113,7 +115,7 @@
         "problems/weak-amalgamation-sop",
         "problems/weak-o-minimal-exchange-cuts"
       ],
-      "last_synced_main_commit": "85b597f66175254207c7b57d4c0e216f321127d4"
+      "last_synced_main_commit": "59a34a42d67a2bb0b99c55a3bef86519df58634a"
     },
     {
       "branch": "topics/infinite-combinatorics",
