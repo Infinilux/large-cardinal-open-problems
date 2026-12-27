@@ -15,13 +15,15 @@ This directory contains pieces of the paper proof in
 | §2 | `KYDerivedSeedSet.lean` | Internal Separation applied to the amenable graph constructs the seed-positive subset of the internal power set |
 | §3 | `KYSeedUltrafilter.lean`, `KYSeedCountable.lean` | Relative complement decisions and internal countable completeness of the seed set from elementarity |
 | §3 | `GroundChoiceAtomic.lean`, `GroundLosChoice.lean` | Ground-coded choice and the resulting Łoś theorem on the exact W |
+| §3 | `KYFactorZFSetBridge.lean`, `KYSetRestriction.lean` | Internal ultrapower’s transitive elementary target in the actual ZF-set universe and elementary restriction to a domain set |
 | §3 | `RankBuckets.lean` | Smallness of bounded rank pools and extraction of a uniform rank bound from the actual family graph name |
 | §3 | `ChoiceFormulas.lean`, `ChoicePool.lean` | Choice code predicates from atomic forcing, with a small child-closed pool constructed explicitly |
 | §3 | `GroundChoiceSequences.lean`, `GroundActualChoice.lean`, `ActualLosBridge.lean` | Countable sequence as an actual W object, ground-admitted choice witnesses, and conversion to model-internal Łoś |
 | §4 | `KYLocalCohen.lean`, `KYEastonCohen.lean`, `KYRankGraph.lean` | Cardinal-bounded partial bits, Easton support, and transposition contradiction with explicit forcing-semantics inputs; choice graph rank bound |
 | §2 | `KYEastonTailClosure.lean`, `KYTailedNames.lean` | Actual Easton directed unions and generic filter; tail interpretation of genuine forcing names; dependent product decomposition in `KYEastonFactorization.lean` |
 | §3 | `SupportLosBridge.lean` | Derive internal Łoś from uniform supported-name choice under the explicit paper interfaces |
-| §4 | `KYCohenNames.lean` | Genuine Cohen row names and transposition contradiction under the specified forcing decisions |
+| §4 | `KYCohenNames.lean`, `KYCohenNoChoice.lean` | Actual Cohen row names and W-internal nonexistence of a choice graph, under ground name admission and the ordinary forcing genericity obligations |
+| §5 | `KYCanonicalGraphs.lean`, `KYCanonicalRankInputs.lean` | Actual global Cohen family and canonical selectors, rank bounds and translated tail agreement |
 | §5 | `KYFinalRankSemantics.lean`, `KYFinalRankFormulas.lean`, `KYFinalRankNoClosure.lean`, `KYFinalRankTail.lean`, `KYFinalRankOrbit.lean` | Actual rank and graph language, high-coordinate elementarity, and nonclosure from the supported orbit sequence |
 | §5 | `UniformNameGluing.lean`, `HighCoordinateObstruction.lean`, `TailElementaryTransfer.lean` | Name restriction and orbit union, high-coordinate obstruction, and first-order transfer, with the tail formula supplied by `MembershipTailFormula.lean` |
 | §5 | `KYForcingNames.lean`, `KYActualNameGluing.lean` | Recursive valuation of extensional forcing names, transitivity of HS evaluations, and actual-name gluing |
