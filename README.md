@@ -2,12 +2,13 @@
 
 本分支是 `main` 的按领域筛选副本，保留完整的原始题目目录、证明、脚本和 Lean 代码（如有）。仅用于分类阅读，**不要将过滤后的分类分支反向合并到 main**；main 是全量研究记录和统一发布入口。
 
-来源快照：[`c48b90077ce9`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/c48b90077ce95f50d03f8f0af924f956a2353744)。此分支当前收录 35 个主题条目；类别不等于研究完成状态。请以每个证明的精确范围和核验状态为准。完全候选解、部分结果和已有结果的独立复证均明确区分，未同行评审的候选证明不声称已获学界确认。
+来源快照：[`c48b90077ce9`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/c48b90077ce95f50d03f8f0af924f956a2353744)。此分支当前收录 36 个主题条目；类别不等于研究完成状态。请以每个证明的精确范围和核验状态为准。完全候选解、部分结果和已有结果的独立复证均明确区分，未同行评审的候选证明不声称已获学界确认。
 
 ## 本领域目录
 
 ### problems
 
+- [katetov-ef-ideals](problems/katetov-ef-ideals)
 - [hajnal-products-without-choice](problems/hajnal-products-without-choice)
 - [bounded-borel-partition-independence](problems/bounded-borel-partition-independence)
 - [choice-free-infinite-tensor-basis](problems/choice-free-infinite-tensor-basis)
@@ -47,7 +48,7 @@
 
 - [real-tree-weak-choice](adjacent-math/real-tree-weak-choice)
 
-最近同步自 main：[7b53e19](https://github.com/Infinilux/xiaoti-kuangzuo/commit/7b53e19669acc4c4bc486a93edb7cc8790bd32bb)
+最近同步自 main：[b547acf](https://github.com/Infinilux/xiaoti-kuangzuo/commit/b547acff0798e87a767acd2989c789f0646942d3)
 
 ## 全仓库及其他分类
 
