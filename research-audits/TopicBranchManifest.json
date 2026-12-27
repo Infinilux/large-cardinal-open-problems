@@ -77,9 +77,11 @@
       "initial_commit": "b0df706efc2a07edda4ea43c8474993f743c4bfe",
       "entries": [
         "adjacent-math/graph-eppa",
+        "adjacent-math/random-graph-commutative-width",
         "problems/abdul-quader-pa-lattices",
         "problems/abelian-group-automorphisms",
         "problems/back-and-forth-types",
+        "problems/bounded-graph-theory-unbounded-types",
         "problems/choiceless-sort-logic",
         "problems/cograph-jump",
         "problems/covering-logic-c3-basis",
@@ -160,6 +162,7 @@
         "adjacent-math/linkstones",
         "adjacent-math/list-rainbow-connection",
         "adjacent-math/map-spanning-trees",
+        "adjacent-math/maximal-planar-ramsey",
         "adjacent-math/open-orthogonality-coloring",
         "adjacent-math/ore-subcubic-spanning",
         "adjacent-math/outerplanar-screewidth",
@@ -181,7 +184,7 @@
         "adjacent-math/wild-number",
         "problems/uniform-cross-intersection-three"
       ],
-      "last_synced_main_commit": "60f31cb5f2dc673e173c7297db607cea172be2f0"
+      "last_synced_main_commit": "19222ac0321c0145f99f02ede043a24beea7bf54"
     },
     {
       "branch": "topics/algebra-number-theory",
