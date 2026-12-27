@@ -82,8 +82,8 @@
 ## 二、模型论与计算模型论（22 项）
 
 |重要性|论文原问|结论及准确范围|证明|
-|---|---|---|--
-|★★★★★|[Hongyu Zhu Q8.4/Q8.5（JSL 2026）](https://doi.org/10.1017/jsl.2026.10208)|纯边关系∃₂完备理论具有无界型；真正含三角块的图构造，两原编号（2项），ω稳定及模型数未解。|[证明](../problems/bounded-graph-theory-unbounded-types/paper/PureGraphExistentialUniversalTheory.md)|-|
+|---|---|---|---|
+|★★★★★|[Hongyu Zhu Q8.4/Q8.5（JSL 2026）](https://doi.org/10.1017/jsl.2026.10208)|纯边关系∃₂完备理论具有无界型；真正含三角块的图构造，两原编号（2项），ω稳定及模型数未解。|[证明](../problems/bounded-graph-theory-unbounded-types/paper/PureGraphExistentialUniversalTheory.md)|
 |★★★★★|[Ivanov–Jaffrennou B/C/D](https://arxiv.org/pdf/2503.08312v1#page=5)|三个明确问，全秩交错空间Ramsey iff 全投影；onto子空间族及n-space-tuple均Ramsey。|[证明](../problems/classical-form-ramsey-degrees/paper/ProjectionRamseyTheorem.md)|
 |★★★★★|Iovino–Tall [§10(2)](https://arxiv.org/html/2612.14132v2#S10)|§10(2)（实现类型与泛双极限不蕴含有限实例统一逼近）（1项）|[证明](../problems/local-stability-finite-definitions/paper/OrdinalStableFiniteDefinitions.md)|
 |★★★★★|Iovino–Tall [§10(1)](https://arxiv.org/html/2612.14132v2#S10)|§10(1)（单实例连续定义不蕴含泛双极限）（1项）|[证明](../problems/local-stability-finite-definitions/paper/OrdinalContinuousDefinitionsUnstable.md)|
