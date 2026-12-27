@@ -9,6 +9,9 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|集合论／拓扑游戏|[Chiozini–Csernák–Soukup P7.4](https://arxiv.org/pdf/2510.05754v3#page=16)|5|3|**完整ZFC候选**：[任意Baire空间sm=max(ω,logκ)](problems/suslin-line-cut-choose/paper/StationaryBranchMembershipBaireSpaces.md)，平稳叶与闭树Fodor/club反射，不需GCH。|
+|集合论／拓扑游戏|[Chiozini–Csernák–Soukup P7.2](https://arxiv.org/pdf/2510.05754v3#page=16)|5|3|**完整候选**：[ω*的ps=sm=𝔠](problems/suslin-line-cut-choose/paper/CubeQuotientsAndStoneCechRemainder.md)，满射立方体不可约递归、奇偶染色。|
+|泛函分析／局部凸空间|[Gheysens 2017 P13](https://egg.epfl.ch/~gheysens/articles/gheysens_thesis_version_finale.pdf#page=165)|4|3|**完整候选肯定**：[原拓扑Krein而弱拓扑非Krein](problems/krein-property-weak-topology/paper/AtomicMackeyKreinCounterexample.md)，已知弱半明确归因，新增property(V)与Schur保证强紧集范数紧。|
 |集合论／拓扑游戏|[Chiozini–Csernák–Soukup P7.1](https://arxiv.org/pdf/2510.05754v3#page=16)|5|4|**完整候选**：[任Suslin line的ps=sm=ω₁](problems/suslin-line-cut-choose/paper/CountableDistributivityGameBounds.md)，可数分配性与超限适应策略，两个不变量整体计1；C7.6等有WRS先案不计。|
 |集合论／超滤子与组合|[Ashtab–Fernández-Bretón Q5.2(1)](https://arxiv.org/pdf/2607.26522v1#page=17)|4|4|**完整候选肯定**：[右零带凸组合ATI但非TI且非超滤](problems/finitely-additive-almost-translation-invariance/paper/RectangularBandMeasures.md)；(3)原例直接推论不另计，(2)正性版非signed全解。|
 |泛函分析／Lipschitz空间|[Langemets–Mõttus–Saealle Q5.5](https://arxiv.org/pdf/2607.10409v1#page=25)|4|3|**完整候选肯定**：[单位圆强球覆盖](problems/lipschitz-circle-strong-ball-covering/paper/UniformRadiusCircleCover.md)，统一半径、唯一取范点和线性斜率缺口；Q3.14几何充分条件补充不另计。|
