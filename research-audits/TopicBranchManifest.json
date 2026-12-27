@@ -36,6 +36,7 @@
         "problems/basic-cohen-martin-axiom",
         "problems/bristol-free-ultrafilter",
         "problems/bristol-x-amorphous",
+        "problems/choice-free-infinite-tensor-basis",
         "problems/choice-free-integration",
         "problems/cofinitary-symmetric-group",
         "problems/conditional-subseries-ideal",
@@ -64,7 +65,7 @@
         "problems/ultrafilter-selecting-number",
         "problems/weak-strong-ad-separation"
       ],
-      "last_synced_main_commit": "c954d985adfd5f0cd2fe0ae512dc968134bfb254"
+      "last_synced_main_commit": "8267fda4c25d0737b3f8b41ed792ff06c05a88ce"
     },
     {
       "branch": "topics/logic-model-theory",
