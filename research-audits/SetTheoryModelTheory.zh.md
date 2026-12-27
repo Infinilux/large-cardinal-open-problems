@@ -1,13 +1,28 @@
 # 集合论与模型论：完整候选答案清单
 
-更新：2026-12-28 00:49（UTC+8）。依据[逐题计数台账](2026-12-27-count-ledger.md)和[研究榜单](../ResearchBacklog.zh.md)。本次已合并核心范围 **43 项**（集合论、大基数、描述集合论及相关逻辑 31 项；模型论与计算模型论 12 项），另列紧密相邻的 4 项，不重复计入。这里“完整”指原论文全部问题或明文独立子问已取得完整候选纸面答案，未经过外部同行审阅；对全球优先权仍保留，已知先案、部分证明和条件归约不混入。
+更新：2026-12-28 00:54（UTC+8）。依据[逐题计数台账](2026-12-27-count-ledger.md)和[研究榜单](../ResearchBacklog.zh.md)。本次已合并核心范围 **61 项**（集合论、大基数、描述集合论及相关逻辑 47 项；模型论与计算模型论 14 项），另列紧密相邻的 4 项，不重复计入。这里“完整”指原论文全部问题或明文独立子问已取得完整候选纸面答案，未经过外部同行审阅；对全球优先权仍保留，已知先案、部分证明和条件归约不混入。
 
 另有[独立研究台账](Dot-2026-12-27.md)中未逐项合并的成果，以下非全仓库最终计数。
 
-## 一、集合论、大基数、描述集合论及交叉逻辑（31 项）
+## 一、集合论、大基数、描述集合论及交叉逻辑（47 项）
 
 |重要性|论文原问|结论及准确范围|证明|
 |---|---|---|---|
+|★★★★★|Schneider [Q3.3](https://arxiv.org/html/2611.20267v1#S3) ([作者稿](https://websites.umich.edu/sschnei/N2hypersmooth.pdf#page=14))|Q3.3（有限指数Borel扩张保持hypersmooth）（1项）|[证明](../problems/hypersmooth-finite-index/paper/FiniteIndexHypersmoothness.md)|
+|★★★★☆|Bezhanishvili–Holliday [Remark 8.26](https://arxiv.org/html/2112.06859v1#S8.SS6)|Remark8.26（ZF中UV空间范畴积的直接构造）（1项）|[证明](../problems/uv-space-products/paper/UVFiniteGridProducts.md)|
+|★★★★★|Tachtsis [Remark 5.27(3)，JSL](https://doi.org/10.1017/jsl.2024.71) 及 2021 Problem 3.17(3)|Remark5.27(3)／2021 P3.17(3)（同一Basic Cohen MA(ℵ₀)问题）（1项）|[证明](../problems/basic-cohen-martin-axiom/paper/BasicCohenMartinAxiom.md)|
+|★★★★☆|Luperi Baglini–Šobot [Problems 6.1、6.2](https://arxiv.org/html/2610.16475v1#S6)|P6.1、P6.2 两独立问（超滤指数必要条件与双边纤维反例）（2项）|[证明](../problems/ultrafilter-exponentiation/paper/UltrafilterExponentiationCounterexamples.md)|
+|★★★★☆|Cieślak [Q5.5](https://arxiv.org/html/2609.28669v1#S5)|Q5.5（CH下E-Luzin集合连续支配像）（1项）|[证明](../problems/e-luzin-dominating-image/paper/ELuzinDominatingContinuousImage.md)|
+|★★★★☆|Elekes–Pálfy [Q14.9](https://arxiv.org/pdf/2610.36265v2#page=49)|Q14.9（Cantor立方体uB测试与CH反例；Q14.3无条件不计）（1项）|[证明](../problems/cantor-cube-universal-baire/paper/CantorCubeUniversalBaireness.md)|
+|★★★☆☆|Alam–Chandra [Problem 4.25](https://arxiv.org/pdf/2611.40859v1#page=26)|P4.25（GCH Luzin广义Psi空间反例）（1项）|[证明](../problems/star-rothberger-generalized-psi/paper/StarRothbergerLuzin.md)|
+|★★★★★|Karagila [Q10.16](https://doi.org/10.1017/bsl.2025.10126)|Q10.16（Bristol model 无自由超滤）（1项）|[证明](../problems/bristol-free-ultrafilter/paper/BristolNoFreeUltrafilter.md)|
+|★★★★☆|Klinga–Nowik [Question 8.13（Uzcátegui survey 2019）](https://arxiv.org/pdf/1902.08677#page=16)|Q8.13（R性质理想中条件收敛及发散正权子级数）（1项）|[证明](../problems/conditional-subseries-ideal/paper/ConditionalSubseriesAndDivergentWeight.md)|
+|★★★★★|Ikegami–Viale [Question 1 第一问（2024）](https://arxiv.org/pdf/2412.16546v1#page=15)，同 Khomskii 等 Q3.53|Q1第一问（不可数Cantor乘积拓扑Wadge半线性失败；2016同题不重复）（1项）|[证明](../problems/uncountable-wadge-semilinearity/paper/UniversalBaireWadgeSemilinearity.md)|
+|★★★★☆|Kihara–Ng [Problem 6（2026 v2）](https://arxiv.org/pdf/2602.08138v2#page=49)，[后续 Discussion 2.9](https://arxiv.org/pdf/2605.21473v1#page=11)|P6明确concrete test（零密度/调和可和理想游戏化严格分离）（1项）|[证明](../problems/gamified-katotov-density-summable/paper/GamifiedKatetovDensitySummable.md)|
+|★★★★☆|Kihara–Ng [Discussion 2.9（2026）](https://arxiv.org/pdf/2605.21473v1#page=11) 及 Problem 6 推广|Discussion2.9独立中间可和理想比较（P6具体题不重复）（1项）|[证明](../problems/gamified-katotov-density-summable/paper/GamifiedKatetovPIdealCollapse.md)|
+|★★★★☆|Kihara–Ng [Problem 4（2026）](https://arxiv.org/pdf/2602.08138v2#page=49)，Discussion 4.10|P4（ZF游戏化Katětov与Tukey两个方向不可比，同题合计1）（1项）|[证明](../problems/gamified-katotov-tukey-zf/paper/GamifiedKatetovTukeyInZF.md)|
+|★★★★★|Friedman–Gitman–Müller [Q2、Q3（JSL 2023）](https://doi.org/10.1017/jsl.2023.10)|Q2（稳定核心非幂等；Q3部分不计）（1项）|[证明](../problems/stable-core-non-idempotence/paper/StableCoreNonIdempotence.md)|
+|★★★★★|Väänänen–Ya’ar [Q35 provable-idempotence 部分（2026）](https://arxiv.org/pdf/2508.07892v3#page=15)|Q35 provable-idempotence明确子问（两Delta内模型同证）（1项）|[证明](../problems/delta-logic-missing-reals/paper/DeltaLogicNonIdempotence.md)|
 |★★★★★|[HRRSU §3末第一性质问](https://arxiv.org/pdf/2607.25095v2#page=17)|有限染色图理想具有Nikodym性质；两次有界性定理与随机割。|[证明](../problems/finite-chromatic-ideal/paper/NikodymNotGrothendieck.md)|
 |★★★★★|[HRRSU §3末第二性质问](https://arxiv.org/pdf/2607.25095v2#page=17)|有限染色图理想不具有Grothendieck性质；Sikorski延拓与首异位概率。|[证明](../problems/finite-chromatic-ideal/paper/NikodymNotGrothendieck.md)|
 |★★★★|[Sobota–Żuchowski Q8.4](https://arxiv.org/pdf/2510.19744v2#page=47)|Fin⊗Fin满足LGBPl但不满足LGBPs。|[证明](../problems/finite-chromatic-ideal/paper/LocalToGlobalSubmeasureSeparation.md)|
@@ -40,10 +55,12 @@
 |★★★★|[Unger–Yung Q5.23 (PDF)](https://arxiv.org/pdf/2611.12505#page=111)|普通 Ellentuck 空间的有限置换给出自然、连续的弱投影但非强投影。|[证明](../problems/ramsey-projections/paper/WeakNotStrong.md)|
 |★★★★|[Unger–Yung Q5.24 (PDF)](https://arxiv.org/pdf/2611.12505#page=111)|存在两个 A2 空间，弱投影存在而任何强投影均不存在；还给出更强的两边均有最大元且有普通投影的例子。|[证明](../problems/ramsey-projections/paper/WeakNotStrong.md)|
 
-## 二、模型论与计算模型论（12 项）
+## 二、模型论与计算模型论（14 项）
 
 |重要性|论文原问|结论及准确范围|证明|
 |---|---|---|---|
+|★★★★★|Krawczyk–Kruckman–Kubiś–Panagiotopoulos [Q4.6](https://arxiv.org/pdf/1907.09577#page=15)|Q4.6（有限关系语言的可数范畴弱齐性，无SOP且无CAP）（1项）|[证明](../problems/weak-amalgamation-sop/paper/HiddenCliqueColours.md)|
+|★★★★★|Ivanov–Jaffrennou [Question A](https://arxiv.org/pdf/2503.08312v1#page=5)|Question A（symplectic/orthogonal/unitary同一明确问题，合计1；F₂辛已有先案）（1项）|[证明](../problems/classical-form-ramsey-degrees/paper/ClassicalSpaceRamseyDegrees.md)|
 |★★★★★|[García §3](https://arxiv.org/html/2612.15720v1#S3)|所有有限r≥3存在连通r正则图对应幺模但非伪有限，形式多项式及群作用解释。|[证明](../problems/regular-graph-pseudofiniteness/paper/UnimodularNonpseudofiniteGraphs.md)|
 |★★★★★|[Fuchs–Gitman–Hamkins Q4.12](https://arxiv.org/pdf/1501.01918#page=14)|V=HOD的ω非标准模型内部有限代数性不保证参数自由可区分性。|[证明](../problems/internal-algebraic-ehrenfeucht/paper/EhrenfeuchtInternalAlgebraicCounterexample.md)|
 |★★★★★|[Daans Q8.6](https://ems.press/content/serial-article-files/26638#page=18)|任意全局分式域的有限生成子环在原带参数环语言中统一10个全称量词足够。|[证明](../problems/global-field-definability/paper/UniformSubringQuantifierBound.md)|
@@ -57,7 +74,7 @@
 |★★★★|[López-Callejas–Navarro-Castillo Q7.4](https://arxiv.org/html/2604.14461v3#S7)|有限图 Fraïssé 秩增长 N(n)∼2ⁿ，且 2ⁿ−2≤N(n)≤2ⁿ−1，精确到一。|[证明](../problems/fraisse-rank/paper/GraphRankGrowth.md)|
 |★★★★|[López-Callejas–Navarro-Castillo Q7.2 后半子问](https://arxiv.org/html/2604.14461v3#S7)|强 amalgamation+FEP 不足以替代 free amalgamation；给出完全图和完全多部图的反例。前半“最弱条件”未解。|[证明](../problems/fraisse-rank/paper/StrongAmalgamationIsNotEnough.md)|
 
-## 三、相关的 4 项，不混入上面 43 项
+## 三、相关的 4 项，不混入上面 61 项
 
 - ★★★★★ [Nies，Tianyuan Workshop Problem 2.3](https://arxiv.org/pdf/2608.26628v2#page=4)（有效描述集合论/可计算性）：有效闭类的可计算成员构成要求的极大几乎不交族。[证明](../problems/tianyuan-recursive-mad/paper/EffectivelyClosedMAD.md)。
 - ★★★★★ [Bradley-Williams 等 Q4.7](https://arxiv.org/pdf/2311.07995#page=10)（模型论相邻的结构扩张/EPPA）：任意 n≥2 顶点图的 EPPA/coherent EPPA 见证规模上界 n·2^{n−2}，原上界减半，回答明确要求改进上界的问句；精确 EPPA 数未解。[证明](../adjacent-math/graph-eppa/paper/ParityValuationWitness.md)。
