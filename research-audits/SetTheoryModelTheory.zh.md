@@ -1,11 +1,12 @@
 # 集合论与模型论：完整候选答案清单
 
-更新：2026-12-27 09:39（UTC+8）。依据[逐题计数台账](2026-12-27-count-ledger.md)和[研究榜单](../ResearchBacklog.zh.md)。核心范围 **27 项**（集合论、大基数、描述集合论及相关逻辑 17 项；模型论与计算模型论 10 项），另列紧密相邻的 4 项，不重复计入。这里“完整”指原论文全部问题或明文独立子问已取得完整候选纸面答案，未经过外部同行审阅；对全球优先权仍保留，已知先案、部分证明和条件归约不混入。
+更新：2026-12-27 09:56（UTC+8）。依据[逐题计数台账](2026-12-27-count-ledger.md)和[研究榜单](../ResearchBacklog.zh.md)。核心范围 **28 项**（集合论、大基数、描述集合论及相关逻辑 18 项；模型论与计算模型论 10 项），另列紧密相邻的 4 项，不重复计入。这里“完整”指原论文全部问题或明文独立子问已取得完整候选纸面答案，未经过外部同行审阅；对全球优先权仍保留，已知先案、部分证明和条件归约不混入。
 
-## 一、集合论、大基数、描述集合论及交叉逻辑（17 项）
+## 一、集合论、大基数、描述集合论及交叉逻辑（18 项）
 
 |重要性|论文原问|结论及准确范围|证明|
 |---|---|---|---|
+|★★★★★|[Wang Q7.8](https://arxiv.org/pdf/2610.09707v3#page=28)|V=L 下对任意整数 n≥1、可数实子域 K 与 0<s<n，存在 coanalytic Hamel 基，Hausdorff 维数 s 且 s 维测度正而有限。|[证明](../problems/coanalytic-hamel-measure/paper/PositiveFiniteMeasure.md)|
 |★★★★★|[Osinski, Compactness beyond choice and HOD Q7.3](https://arxiv.org/html/2609.25291v2#S7)|在 ZF 中以固定有限层级 sort logic 的链紧致性刻画 club Berkeley 基数。|[证明](../problems/choiceless-sort-logic/paper/ClubBerkeleyCompactness.md)|
 |★★★★★|[Osinski Q7.4](https://arxiv.org/html/2609.25291v2#S7)|以 OD 理论的固定关系类型一阶链紧致性刻画 ultraexacting 基数（ZFC 及所注明的 ZF OD 谓词定义）。它与 I0 等一致属于已有理论，不是新的 I0 一致性证明。|[证明](../problems/choiceless-sort-logic/paper/UltraexactingCompactness.md)|
 |★★★★★|[Boney–Osinski Q4.7](https://arxiv.org/html/2505.15574v2#S4)|一阶逻辑单类型省略紧致性已足以刻画具有指定目标 λ 的 huge 基数。|[证明](../problems/huge-type-omission/paper/FirstOrderHugeCompactness.md)|
