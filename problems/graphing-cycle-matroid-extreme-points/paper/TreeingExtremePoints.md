@@ -1,6 +1,6 @@
-# Extreme cycle-matroid measures of treeings are integral
+# Extreme cycle-matroid measures of treeings and finite-block graphings are integral
 
-**Partial answer to Bérczi–Borbényi–Lovász–Tóth, Question 1.4: the entire treeing case.** We prove that all extreme points of the nonnegative minorizing-measure polytope, and hence of its base polytope, are exposed when the graphing is a treeing. There is no assumption of hyperfiniteness, amenability, or finite components on the input treeing. We do not resolve the remaining case of graphings containing cycles.
+**Partial answer to Bérczi–Borbényi–Lovász–Tóth, Question 1.4: treeings and trees of finite cyclic blocks.** We prove that all extreme points of the nonnegative minorizing-measure polytope, and hence of its base polytope, are exposed when the graphing is a treeing. There is no assumption of hyperfiniteness, amenability, or finite components on the input treeing. Section 6 extends the theorem to graphings whose components after deleting bridges are finite almost everywhere, with no uniform block-size bound. The general problem is still open.
 
 Source: Kristóf Bérczi, Márton Borbényi, László Lovász, and László Márton Tóth, *Cycle Matroids of Graphings: From Convergence to Duality*, [arXiv:2406.08945v3](https://arxiv.org/html/2406.08945v3), Question 1.4; J. Combin. Theory Ser. B **178** (2026), 118–144, [DOI 10.1016/j.jctb.2025.12.003](https://doi.org/10.1016/j.jctb.2025.12.003). This question asks whether the extreme basic minorizing measures of a graphing's cycle rank are all exposed. Its general case is also explicitly identified as open in Bérczi–Imolay–Schweitzer, *Measurable Matroids: Foundations and Min–Max Theorems*, [arXiv:2608.16464v1, §1.1](https://arxiv.org/html/2608.16464v1#S1.SS1).
 
@@ -241,10 +241,123 @@ In particular the maximum is unique, and convergence of objective values to the 
 
 The known Lemma 4.1 identifies the feasible indicator functions of \(\operatorname{mm}_{+}(\rho_G)\) with hyperfinite forests, and the feasible indicators of \(\operatorname{bmm}_{+}(\rho_G)\) with hyperfinite essential spanning forests. Applying the preceding characterization proves the theorem. ∎
 
+## 6. Substantial extension: graphings assembled from finite cyclic blocks along bridges
+
+The same conclusion extends to graphings with cycles, provided all the pieces left by deleting the bridges are finite almost everywhere. We give the additional argument, including the measurable selection needed for local exchanges. There is no uniform bound on the size of these pieces.
+
+A bridge is an edge not lying on any finite cycle (equivalently, deleting it separates its two endpoints). The set of bridges in a bounded-degree Borel graph is Borel, since existence of a finite cycle containing a given edge is a countable union of finite-radius Borel tests. Call the connected components of the graph left after deleting all bridges **blocks** in this section; these include singleton isolated vertices. Contracting all these blocks gives, within each original graph component, a tree: a bridge cannot connect vertices of the same block, and a cycle or parallel edges in the contracted graph would give a finite alternate walk avoiding one of its bridges. The hypothesis is that these blocks are finite almost everywhere. Their sizes are Borel by finite-radius reachability, and we discard the full graphing saturation of the null exceptional vertex set.
+
+**Extension theorem.** Let \(G\) be a bounded-degree graphing in which the nonbridge components just defined are finite almost everywhere. Then every extreme point of \(\operatorname{mm}_{+}(\rho_G)\) and of \(\operatorname{bmm}_{+}(\rho_G)\) is an indicator almost everywhere, and hence strongly exposed. This includes every treeing, but also nonhyperfinite graphings with cycles obtained by replacing the vertices of a treeing by finite connected cyclic blocks linked along bridges.
+
+### 6.1 A finite local base description
+
+For a minorizing density \(f\), use the necessary direction of Lemma 1, valid for arbitrary graphings, to obtain an endpoint allocation \(g\), and put \(h=1-L(g)\) as before. These admit Borel representatives after discarding invariant null exceptions.
+
+Fix a finite block \(B\). Make a finite multigraph \(H_B\) from \(G[B]\) by adjoining a new auxiliary vertex \(o_B\). For each bridge \(e=\{x,y\}\) leaving \(B\) with \(x\in B\), include one separate edge \(x o_B\), corresponding to the share of \(e\) assigned to \(x\). Also include one separate edge \(x o_B\) for every \(x\in B\), corresponding to unused capacity at \(x\). Thus parallel edges are allowed. Denote its edge set by \(L_B\), and give its edges these real coordinates:
+
+* on an original internal edge \(e\), the coordinate is \(f(e)\);
+* on the auxiliary edge representing a bridge share, the coordinate is \(g(x,y)\);
+* on the auxiliary edge representing slack, the coordinate is \(h(x)\).
+
+Write \(z_B\) for the vector of these coordinates and \(r_B\) for the ordinary integral graphic rank of \(H_B\). We claim that, almost everywhere,
+
+\[
+z_B\ge0,\qquad
+\sum_{\ell\in L}z_B(\ell)\le r_B(L)\quad(L\subseteq L_B),
+\qquad
+z_B(L_B)=|B|=r_B(L_B).
+\tag{9}
+\]
+
+We also claim that the converse holds in the following precise form: a Borel family of such local vectors, with the two shares on each actual bridge summing to at most one, produces a global minorizing density by using the internal coordinates and the sum of the shares on each bridge.
+
+To prove (9), first, almost everywhere, every nonempty \(U\subseteq B\) satisfies
+
+\[
+\sum_{e\in E(G[U])} f(e)\le |U|-1.\tag{10}
+\]
+
+In fact if a positive-measure union of finite blocks violated (10), choose a nonempty violating \(U_B\) from each such block by a Borel enumeration of its finite subsets. Let \(A\) be the union of the full internal edge sets on those chosen \(U_B\)'s. This is a Borel edge set internal to the finite blocks. By mass transport in a block, the contribution to \(\int_A f\,d\eta\) per vertex, after averaging over its block, is \(\sum_{e\in A\cap E(G[B])}f(e)/|B|\). The corresponding averaged rank contribution per vertex is the finite graphic rank of \(A\cap E(G[B])\), divided by \(|B|\): it is the sum of the sizes of its components minus their number, divided by \(|B|\). The latter rank is at most \(|U_B|-1\), whereas the former sum is strictly larger by choice of \(U_B\). Integration over the positive-measure union of offending blocks contradicts minorization. This proves (10) and we can remove the saturation of its null exceptional set.
+
+Let \(R_B(x)\) denote the sum of the coordinates of all auxiliary edges at \(x\), including slack. Summing the capacity equations at the vertices of any \(U\subseteq B\) yields
+
+\[
+\sum_{e\in E(G[U])} f(e)+\sum_{x\in U} R_B(x)\le |U|.\tag{11}
+\]
+
+Indeed each internal edge of \(G[U]\) contributes its entire \(f\)-mass to the left from the endpoint shares, each auxiliary resource is already counted at its vertex, and shares at \(U\) of the remaining edges internal to \(B\) are nonnegative and may be omitted. For \(U=B\) there are no such omitted shares, and equality holds.
+
+The inequalities for vertex subsets of \(H_B\) not containing \(o_B\) are just (10); those containing \(o_B\) are (11). They imply every edge-subset rank inequality in (9): partition the endpoints of the given edge subset into its nontrivial connected components, apply the appropriate vertex-subset inequality to each, and sum (using nonnegativity). The equality for the whole graph follows from \(U=B\) in (11). The auxiliary slack edges connect \(o_B\) to every vertex, so \(r_B(L_B)=|B|\). This proves (9).
+
+For the converse, all coordinates lie in \([0,1]\) by the singleton rank constraints, and the bridge shares have nonnegative sum at most one by assumption. Set \(c(x)=1-R_B(x)\ge0\), since (11) on a singleton gives \(R_B(x)\le1\). The root-containing inequalities in (9) give (11) for each \(U\). Thus the internal edge masses on \(G[B]\) admit an allocation to their endpoints with capacities \(c(x)\). Explicitly, use a finite flow network with an edge-node for each internal edge \(e\), supply \(z_B(e)\), and arcs from that node to its two endpoints; each vertex has capacity \(c(x)\) to the sink. The necessary and sufficient finite max-flow/min-cut condition is that the total supply of any collection of edge-nodes is at most the sum of capacities of their neighboring vertices. This follows from (11) on that vertex set, because the collection's edge mass is at most the mass of all internal edges on those vertices. Consequently an allocation exists. Moreover the equality in (9) makes total supply equal total capacity, so each capacity is attained.
+
+These finite allocations can be chosen Borel simultaneously. Use a Borel ordering of the vertices and finite edge lists of each block, label the internal incidences accordingly, and write their capacity and edge-total constraints as a finite real linear system with nonnegativity. Its nonempty feasible set is a bounded polytope. It has a vertex, which is determined by some full-rank system of active linear equations. Enumerate the finitely many such systems for the given labeled finite block, solve them by fixed finite matrix inversion, and choose the first solution satisfying all constraints. The coefficient matrices are fixed finite integer matrices for each discrete block type, their right sides vary Borelly in the coordinates, and the feasibility tests are Borel, so the resulting choice is Borel. The case of no internal edges needs no choice. Together with the given bridge shares this supplies a measurable endpoint allocation on the full graph, with slack precisely as specified.
+
+We now prove minorization, not just the endpoint-capacity relation. Let \(A\subseteq E\), and let \(C\) be any finite \(A\)-component. If two vertices of \(C\) belong to the same block, a simple \(A\)-path between them cannot leave and return to that block: in the contracted tree it would have to traverse some bridge twice. Thus each nonempty \(C\cap B\) is connected by edges of \(A\) lying within \(B\), and the blocks met by \(C\), connected by its actual \(A\)-bridges, form a finite tree. If there are \(q\) such blocks then precisely \(q-1\) \(A\)-bridges connect them. By the internal vertex-subset constraints of (9), and the bound one on the mass of a bridge,
+
+\[
+\sum_{e\in E_A(C)}f(e)
+\le \sum_{B:C\cap B\ne\varnothing}(|C\cap B|-1)+(q-1)=|C|-1.
+\]
+
+Mass transport gives the finite-component part of the rank inequality exactly as in (3). The infinite-component part follows from the endpoint allocation as in (4). Hence the globally induced density is minorizing, proving the converse.
+
+### 6.2 Exchange groups inside a finite local base
+
+For a finite graphic rank \(r_B\) and vector \(z_B\) satisfying (9), say that \(L\subseteq L_B\) is tight if \(z_B(L)=r_B(L)\). Tight sets are closed under intersection and union, because \(z_B\) is additive while \(r_B\) is submodular, and all rank inequalities hold. Choose a maximal chain
+
+\[
+\varnothing=L_0\subset L_1\subset\cdots\subset L_k=L_B
+\]
+
+of tight sets. Each tight set \(X\) is a union of difference sets \(L_i\setminus L_{i-1}\). Otherwise \(X\) would split such a difference, and the tight set \(L_{i-1}\cup(X\cap L_i)\) would strictly refine the chain, a contradiction. Conversely the chain distinguishes any two different difference sets.
+
+Two fractional coordinates (strictly between zero and one) in the same difference set therefore admit both small opposite transfers \(+\epsilon,-\epsilon\): every tight set contains either both coordinates or neither, and the finitely many affected nontight rank inequalities have strictly positive slack. Nonnegativity and upper bounds also have positive slack for the selected coordinates. Their difference set has an integral total coordinate mass, namely \(r_B(L_i)-r_B(L_{i-1})\), so a difference set containing any fractional coordinate contains at least two such coordinates.
+
+For each difference set with fractional coordinates call the list of those fractional coordinates an **exchange group**. It has at least two members, and any two can be perturbed with opposite signs and a sufficiently small common magnitude while remaining in the finite local base (9) in both directions. The maximal chains, exchange groups, and the available positive slack for any proposed pair of coordinates are Borel data, obtained from a deterministic enumeration of finite subsets and ranks of each block.
+
+### 6.3 The forest of exchanges
+
+Construct a graph \(\mathcal H\) whose vertices are the exchange groups of all the blocks. Each actual bridge with total density one whose two shares lie strictly between zero and one connects their respective exchange groups by an edge of \(\mathcal H\). These are precisely the bridges whose saturated density must have its two fractional shares changed oppositely if either share is changed. Since the original contracted graph of blocks is a tree in each component, \(\mathcal H\) is a forest: splitting one block vertex into its several exchange groups and retaining some of the original bridge edges cannot create a cycle.
+
+Every fractional coordinate in an exchange group not used for an edge of \(\mathcal H\) is a terminal of that group. A terminal can be:
+
+* an actual internal edge coordinate with density strictly between zero and one;
+* a fractional exterior-edge share of a bridge with \(f(e)<1\);
+* unused vertex capacity strictly between zero and one.
+
+The first two kinds are real terminals: their modification can directly change the global edge density. Distinct terminals in the same group are counted separately. Every group has degree plus number of terminals at least two, by the preceding finite exchange result.
+
+We next justify using measure on this countable-component auxiliary graph. Fix a common original degree bound \(D\). Anchor each internal edge variable at its lesser endpoint in a Borel ordering of vertices, each bridge-share variable at its indicated endpoint, and each unused-capacity variable at its vertex. At most \(D+1\) distinct variables are anchored at any vertex; give them different tags in \(\{1,\ldots,D+1\}\) by finite Borel enumeration. Anchor an exchange group at the tagged anchor of its least variable. Because exchange groups are disjoint lists, this is an injection of their vertex set into \(V\times\{1,\ldots,D+1\}\). Choosing finite roots, variables and groups using their Borel enumerations makes the vertex set and the graph \(\mathcal H\) Borel. Its degree is finite, though not necessarily uniformly bounded.
+
+Equip this auxiliary vertex set with the restriction of \(\mu\) times counting measure on the finite tag set. It has finite measure. The mass-transport identity holds for Borel transports along the \(\mathcal H\)-components, because these pairs of original anchors belong to the original graphing equivalence relation: extend the transport by zero to the finite-copy space, sum over both tag indices, and apply the original mass-transport identity for each pair of indices.
+
+Every nonempty finite component of \(\mathcal H\) has at least two terminals. Indeed, in a finite tree with \(n\) nodes the sum of its degrees is \(2(n-1)\), whereas the sum of degrees plus numbers of terminals is at least \(2n\).
+
+For the infinite components, the set of nodes carrying the unique terminal of an infinite component with exactly one terminal has measure zero. This follows from mass transport: each node of such a component sends one unit to the node of the unique terminal. The outgoing integral is finite (at most the finite measure of the node space), but each receiving node gets infinitely many units. The receiver set must therefore be null. The transport is Borel because connectedness in the locally finite Borel graph is a countable union of finite-distance relations, the finite terminal lists are Borel, and the designated receiver is unique.
+
+If \(\eta(\{0<f<1\})>0\), the set of exchange-group nodes carrying real terminals has positive measure. To see this, positive-measure fractional internal edges give fractional internal coordinates and hence real terminals, and a positive-measure set of fractional bridge edges gives positive endpoint shares strictly below one on a positive-measure vertex set (integrate the shares to obtain the edge mass). Either case gives real terminal variable anchors on a positive-measure set of tagged vertices. If their exchange-group node anchors had measure zero, their original \(G\)-saturation would also be null, including those terminal anchors, a contradiction.
+
+Discard the null receiver set just described. It follows that on a positive-measure node set one has a real terminal and at least one other distinct terminal in the same \(\mathcal H\)-component.
+
+### 6.4 Perturbing along finite exchange paths
+
+For each such node choose a first real terminal and a distinct terminal in its component. This can be done Borelly by finite lists and a shortest-distance search in the locally finite graph \(\mathcal H\) (a distinct terminal may be at the same node). The unique finite path between their nodes will be used for an exchange. Its group nodes belong to distinct original finite blocks: a simple path of bridge edges cannot repeat a block in the original contracted forest, since it would then have to traverse some bridge twice.
+
+If the path has positive length, increase the first real terminal by \(\epsilon\) and decrease the outgoing path-bridge share at its group by \(\epsilon\). At the other end of that bridge increase its share by \(\epsilon\), keeping the bridge's global density one; at the newly reached group decrease the next outgoing path-bridge share by \(\epsilon\). Continue this rule until the last group, where the incoming share increases by \(\epsilon\) and the second terminal decreases by \(\epsilon\). If the path has length zero, simply exchange the two distinct terminal coordinates in their one group. Also make the opposite variation with every sign reversed.
+
+Every visited group modifies two fractional coordinates by opposite amounts; Section 6.2 gives a strictly positive permissible magnitude for both local signs. There are finitely many groups along a path, so a common positive bound is available for all of them. If either terminal is an unsaturated bridge share, further bound \(\epsilon\) by the original gap \(1-f(e)>0\), which keeps its bridge density at most one. All saturated path-bridge totals stay one. All other edge shares and coordinates are unchanged. The two terminals cannot be opposite shares of the same unsaturated actual bridge: a positive-length path between their respective blocks would already join those blocks by saturated bridge edges, making a cycle with the unsaturated bridge in the original contracted forest. A path of length zero cannot have those two shares either, since they belong to different blocks. Hence the change to the first terminal, which is real, cannot cancel in the induced edge density.
+
+To carry out all perturbations simultaneously and measurably, choose a positive-measure subset of seeds having a common finite bound \(M\) on the original graph distance from their original anchor to every vertex of every visited block and to the exterior endpoints of the terminal bridge edges involved. Every path has finitely many finite blocks, so the bound exists separately for every seed; the choice by a countable union is valid. Also restrict to a positive-measure subset on which all the finitely many needed positive slacks (the exchange-coordinate bounds, the nontight rank slacks of separating subsets, and terminal bridge gaps) are at least \(1/M\), increasing \(M\) if needed. These quantities and restrictions are Borel by finite enumeration. The seeds are tagged anchors, so conflicts when different tags have the same anchor are included as well.
+
+Join two distinct seeds in a conflict graph if the distance of their original anchors is at most \(2M+2\). This graph is bounded-degree Borel (bounded original degree and finitely many tags). The countable proper coloring argument of Section 4 gives an independent positive-measure Borel set of seeds. Their enlarged affected vertex sets in the original graph are disjoint. Thus execute all those exchanges, with the single magnitude \(\epsilon=1/(2M)\), in both sign directions. The resulting Borel local vectors remain in the local bases; all bridge totals are in \([0,1]\). The converse of Section 6.1 gives minorizing global densities \(f_\pm\), averaging to \(f\).
+
+The first real terminal of every selected seed changes its actual edge density by \(2\epsilon\) between the two variations. If the changed-edge set were null then its vertex saturation would be null and would contain every selected seed's original anchor, contradicting the positive measure of the selected tagged seeds. Thus \(f_\pm\) are distinct. We conclude that \(f\) cannot be extreme when it has a positive-measure fractional edge set. The base face argument and strong exposure of indicators from Section 5 apply unchanged, completing the extension theorem. ∎
+
 ## Scope, references, and status
 
-The proof applies to every bounded-degree probability-measure-preserving treeing, including nonhyperfinite examples such as free-group treeings. It also proves the independence-polytope version, which is stronger than just the base-polytope assertion in Question 1.4 **restricted to treeings**. There is also an immediate extension to an individual density on a general graphing: if the positive support \(P=\{f>0\}\) itself induces a treeing, then a non-indicator \(f\) is not extreme. Indeed, apply the construction to the graphing \((V,\mu,P)\), on which the rank of every subset of \(P\) is unchanged. Extend both perturbations by zero outside \(P\); for an arbitrary edge set \(A\subseteq E\), monotonicity of rank gives \(\int_A f_\pm\,d\eta=\int_{A\cap P} f_\pm\,d\eta\le\rho(A\cap P)\le\rho(A)\). The base face argument is unchanged. The general problem for graphings containing cycles in the positive support is deliberately left open. The endpoint condition is still necessary there, but Lemma 1's converse is no longer justified, and our local perturbation need not preserve the extra finite-cycle constraints.
+The proof applies to every bounded-degree probability-measure-preserving treeing, including nonhyperfinite examples such as free-group treeings. It also proves the independence-polytope version, which is stronger than the base-polytope assertion in Question 1.4 **restricted to treeings and graphings having only finite nonbridge components almost everywhere**. There is also an immediate extension to an individual density on a general graphing: if the positive support \(P=\{f>0\}\) itself induces a treeing or has finite nonbridge components almost everywhere, then a non-indicator \(f\) is not extreme. Indeed, apply the construction to the graphing \((V,\mu,P)\), on which the rank of every subset of \(P\) is unchanged. Extend both perturbations by zero outside \(P\); for an arbitrary edge set \(A\subseteq E\), monotonicity of rank gives \(\int_A f_\pm\,d\eta=\int_{A\cap P} f_\pm\,d\eta\le\rho(A\cap P)\le\rho(A)\). The base face argument is unchanged. The general problem for graphings with infinite nonbridge components of positive measure in the support is deliberately left open. Lemma 1's endpoint-only condition is still necessary there, but its converse is not justified, and our finite-block argument does not address infinite blocks.
 
-We use the original paper's rank normalization, \(\rho\le\eta\), and its identification of feasible indicators with hyperfinite forests (Lemma 4.1 and Theorems 1.2–1.3). The fractional endpoint criterion and resource exchange are proved above using ordinary separation, Radon–Nikodym, mass transport, and finite-component Borel choices. Bérczi–Imolay–Schweitzer (2026) explicitly retain the general extreme-point question (§1.1) and prove weak-star density of measures induced by bases in §5.2; that density by itself does not prove extreme-point integrality. Our argument supplies integrality in the treeing case without inferring it from weak-star density.
+We use the original paper's rank normalization, \(\rho\le\eta\), and its identification of feasible indicators with hyperfinite forests (Lemma 4.1 and Theorems 1.2–1.3). The fractional endpoint criterion and resource exchange are proved above using ordinary separation, Radon–Nikodym, mass transport, and finite-component Borel choices. Bérczi–Imolay–Schweitzer (2026) explicitly retain the general extreme-point question (§1.1) and prove weak-star density of measures induced by bases in §5.2; that density by itself does not prove extreme-point integrality. Our argument supplies integrality in the treeing and finite-block cases without inferring it from weak-star density.
 
-Searches on 2026-12-27 included both arXiv identifiers, the authors and problem name, treeings combined with extreme minorizing measures, WRS paper/answer indexes, and public indexed Hexagon/Transoperability/aixiv results; no matching treeing-case proof was located. This is an independently developed candidate partial answer, not a certified priority claim or a reviewed publication.
+Searches on 2026-12-27 included both arXiv identifiers, the authors and problem name, treeings or bridge-decomposed finite blocks combined with extreme minorizing measures, WRS paper/answer indexes, and public indexed Hexagon/Transoperability/aixiv results; no matching treeing or finite-block proof was located. This is an independently developed candidate partial answer, not a certified priority claim or a reviewed publication.
