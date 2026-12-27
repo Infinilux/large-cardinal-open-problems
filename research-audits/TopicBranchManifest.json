@@ -223,8 +223,10 @@
         "adjacent-math/popoviciu-pentagons",
         "adjacent-math/tverberg-nerve-probability",
         "adjacent-math/unit-square-surfaces",
-        "adjacent-math/wilker-properties"
-      ]
+        "adjacent-math/wilker-properties",
+        "problems/affine-covering-number"
+      ],
+      "last_synced_main_commit": "de2a477e3714a8509de1403b47f991ec45fee332"
     },
     {
       "branch": "topics/analysis-probability",
