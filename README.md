@@ -2,12 +2,13 @@
 
 本分支是 `main` 的按领域筛选副本，保留完整的原始题目目录、证明、脚本和 Lean 代码（如有）。仅用于分类阅读，**不要将过滤后的分类分支反向合并到 main**；main 是全量研究记录和统一发布入口。
 
-来源快照：[`c48b90077ce9`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/c48b90077ce95f50d03f8f0af924f956a2353744)。此分支当前收录 63 个主题条目；类别不等于研究完成状态。请以每个证明的精确范围和核验状态为准。完全候选解、部分结果和已有结果的独立复证均明确区分，未同行评审的候选证明不声称已获学界确认。
+来源快照：[`c48b90077ce9`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/c48b90077ce95f50d03f8f0af924f956a2353744)。此分支当前收录 64 个主题条目；类别不等于研究完成状态。请以每个证明的精确范围和核验状态为准。完全候选解、部分结果和已有结果的独立复证均明确区分，未同行评审的候选证明不声称已获学界确认。
 
 ## 本领域目录
 
 ### problems
 
+- [well-splitting-almost-bounding](problems/well-splitting-almost-bounding)
 - [canjar-ultrafilter-quotient](problems/canjar-ultrafilter-quotient)
 - [tree-prikry-mathias-classification](problems/tree-prikry-mathias-classification)
 - [laver-ultrafilters-random-model](problems/laver-ultrafilters-random-model)
@@ -75,7 +76,7 @@
 
 - [real-tree-weak-choice](adjacent-math/real-tree-weak-choice)
 
-最近同步自 main：[`dd73dafefe7a`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/dd73dafefe7a8c3f4690b152834f820c760c34d9)
+最近同步自 main：[`0427ab4830b7`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/0427ab4830b73598aab36147ffb085b33f459651)
 
 ## 全仓库及其他分类
 
