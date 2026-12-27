@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|代数／模型论邻接|[Elliott–Levine Q5.2](https://arxiv.org/html/2605.14862v1#S5)|5|4|**完整候选存在问肯定**：[Rado End交换宽度≤3](adjacent-math/random-graph-commutative-width/paper/RadoEndomorphismWidth.md)，固定三交换子幺半群；其余三个对象与精确下界不计。|
 |图论／Ramsey|[Baldacchino–Caro–Mifsud P2](https://arxiv.org/html/2609.05268v1#S5)|4|4|**完整候选分类**：[断开对角Ramsey对](adjacent-math/maximal-planar-ramsey/paper/DisconnectedDiagonalClassification.md)，原连通与线性森林归因；新增claw+K2及双锥障碍。|
 |图论／有向图|[Bonato等 §5](https://arxiv.org/html/2611.03843v1#S5)|4|4|**完整候选渐近增长解**：[任意序列定理](adjacent-math/ilto-dichromatic-growth/paper/GeneralSequenceGrowth.md)，零步数量为z时Θ(2^{z/2})，归一化极限另问未解。|
 |模型论／无限组合|[Ivanov–Jaffrennou B/C/D](https://arxiv.org/pdf/2503.08312v1#page=5)|5|4|**三个明确问题完整候选解，独立复核**：[全投影与仿射元组 Ramsey](problems/classical-form-ramsey-degrees/paper/ProjectionRamseyTheorem.md)，GLR+RREF限制相容；B原proper反例归因，C/D任有限域。|
@@ -631,3 +632,5 @@
 - 2026-12-28 01:13：60f31cb ILTO 任意序列增长阶完整原问1，严格台账278；Q33不可达一致强度存在WRS-P008729直接先案，不计。
 
 - 2026-12-28 01:17：c2c1103 最大平面图断开对角P2完整结构分类，严格台账279。
+
+- 2026-12-28 01:21：b8e18d7 Elliott–Levine Q5.2，随机图自同态幺半群交换宽度≤3；严格台账280。
