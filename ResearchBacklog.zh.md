@@ -9,6 +9,9 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|非交换算法／代数|[Tu §7](https://arxiv.org/html/2612.40248v1#S7)|4|3|**完整系数类补充**：[任意有限生成交换函数域矩阵作用的右坐标及系数像算法](adjacent-math/ore-coefficients/paper/FunctionFieldCoefficientBackend.md)，Gröbner基、定位及维数，不宣称任意division rings。|
+|代数|[Kaygorodov等 Q8 ε=0](https://arxiv.org/pdf/2612.38449v1#page=35)|3|5|**完整子类补充**：[任意零乘法直和因子消去](adjacent-math/multiplicative-bases/paper/ZeroSummandCancellation.md)，非零幂等因子一般情形仍开；其他题已知MBMath issues。|
+|组合数学／编码|[Sun–Zhao–Ge §6](https://arxiv.org/html/2612.40620v1#S6)|3|4|**完整直径子类补充**：[Ulam d=1 与 d=n−2 的非lifted极值族](adjacent-math/ulam-anticodes/paper/ExtremeDiameters.md)，已有普通最大值不重计；相邻先案全文访问受限。|
 |集合论／无穷逻辑|[Duncan–Karagila–Osinski Q3.3(2)](https://arxiv.org/html/2612.26418v1#S3)|5|3|**明确第二子问完整候选解**：[ZF中DC等价于Lω₁ω₁可定义良基性](problems/choiceless-sort-logic/paper/WellFoundednessAndDC.md)，可数元组rank-tree back-and-forth、确定删除ord ranks，无FM transfer或ω₁正则需求；第一、三子问仍开。|
 |复几何／凸分析|[Li–Pelejo–Poon–Wang 2016 P4凸性](https://arxiv.org/pdf/1505.05382#page=18)|4|4|**明确凸性分支完整候选解**：[普适凸集乘积因子为0中心盘或径向线段](adjacent-math/product-numerical-range/paper/UniversalConvexProducts.md)，支撑函数ODE；星形分支仍开。|
 |理论计算机科学|[Amarilli–Monet–Raphaël–Salvati STACS2026扩展v2 §8](https://arxiv.org/html/2510.08127v2#S8)|4|4|**两明确题完整候选解**：[L_eq reversal与Shamir factor概率成员精确计数#P-hard](adjacent-math/probabilistic-words/paper/ReversalAndShamirHardness.md)，共享随机赋值/独立候选复制和有理插值；有界歧义NFA v2已有先案不计。|
@@ -398,3 +401,5 @@
 - 2026-12-27 08:09：Puchała 等2011 Q4 三纯张量固定两个2×2因子产生任意多孔，另全一般双分部无孔精确最佳界 aa930ee；Yankovskiy §12.4 d_min=3 完整上下界、两代理独立核验 fb8b79f。加2，累计122项候选完整答案、22项补充、1旧归档。该文Q12.5有2020 Jaber–Wagner Cor6.7确切先案未计。Q3.3(2)、概率词与其他研究待进一步复核。
 
 - 2026-12-27 08:13：Duncan–Karagila–Osinski Q3.3第二子问 ZF iff DC（0657bb5），Li等2016 P4凸性明确分支 dbbe662，Amarilli等STACS2026扩展最新v2 §8 两个固定语言精确概率复杂度题020efa2，新增4项。累计126项候选完整纸面答案、22项补充、1旧归档。Kaygorodov–Khudoyberdiyev–Yusupov 2612.38449 Q2/Q3/Q7/Q9/Q10 在实际作者仓库 MBMath issues #1–3 及 Trans1372 有公开先案，独立复证不计；Mráz–Otto NCMA2025 RDFAwtw 次平方成员算法已有作者更强 nrDFAwtw 会议报告，不计。Q3.3其他子问依然未全解。
+
+- 2026-12-27 08:16：上传 Tu §7 commutative coefficient backend ea4db4f、Kaygorodov Q8任意零乘法直和因子取消1bf813b（ε1一般未解）、Sun–Zhao–Ge Ulam端点d=1及d=n−2非lifted极值族e367dc7，均为完整子类补充。累计126项候选完整纸面答案、25项完整补充、1条旧归档。新增来源注意查作者GitHub公开issues和近期会议手稿，不能仅依赖研究索引。
