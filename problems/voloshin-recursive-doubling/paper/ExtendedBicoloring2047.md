@@ -133,6 +133,13 @@ The construction is not the geometric system of order 2047: it uses a new 1-fact
 
 Further ordinary doublings preserve this strict separation: at each one use one fresh color on all new points to obtain each of the two indicated color counts incremented by one; at most one fresh color can occur in any coloring, as above. Theorem 7 of Gionfriddo–Voloshin (2026), applied to the counterexample, more strongly supplies recursively doubled systems with arbitrarily large chromatic-number differences and entirely gap-free feasible sets. This latter amplification is their theorem, not a separate new result.
 
+**Corollary (exact spectra of a product family).** Let \(S^{\star m}\) be the \(m\)-fold Steiner-loop product system of the specific system \(S\) above, in the sense of Gionfriddo–Voloshin (2026), §8. Then
+\[
+|V(S^{\star m})|=2^{11m}-1,\qquad
+\Omega(S^{\star m})=\{10m,10m+1,\ldots,11m\}.
+\]
+Indeed the geometric subsystem \(X\) of \(S\), after adjoining the loop identity, is a subloop isomorphic to the additive group \(\mathbb F_2^{10}\): multiplication of distinct nonzero elements is their vector sum by the original geometric blocks, multiplication of a nonzero element with itself is the identity, and the loop identity has the usual action. Thus the loop of \(S^{\star m}\) contains \((\mathbb F_2^{10})^m\cong\mathbb F_2^{10m}\); after removing the identity, this gives its geometric Steiner subsystem of order \(2^{10m}-1\). Any strict bicoloring of the whole system restricts to a bicoloring of that subsystem, which has exactly \(10m\) colors by Bujtás et al. (2017), Theorem 3.1. Hence the lower chromatic number is at least \(10m\). Corollary 5 of the 2026 source gives every color count between \(10m\) and \(11m\) by taking products of the ten- and eleven-colorings of \(S\). Its Lemma 5 preserves the recursively doubled property under such products, and Theorem 4 gives upper chromatic number \(11m\). Therefore no other count is possible, proving the displayed equality. This determines the exact chromatic numbers and feasible sets in the particular product family (a special family of their Problem 5, not a solution to that problem in general), with exact gap \(m\).
+
 ## 4. Optional exact least-order verification
 
 The main counterexample is independent of this finite enumeration. This section identifies the least order in the recursively doubled class. It is a computer-assisted finite proof, with complete small integer enumeration and a replayable checker; the existence theorem in §3 is a paper proof.
