@@ -4,7 +4,7 @@
 
 ## The theorem
 
-If κ is (ω₁,κ)-compact in the paper's Definition 1, there is an uncountable regular cardinal λ≤κ of V which is strongly inaccessible in L. In particular the existence principle implies Con(ZFC + an inaccessible cardinal).
+If κ is (ω₁,κ)-compact in the paper's Definition 1, there is an uncountable regular cardinal λ≤κ of V which is strongly inaccessible in L. In particular it provides a relative consistency lower bound of ZFC plus an inaccessible cardinal, and implies Con(ZFC) internally.
 
 ### 1. A genuinely well-founded local embedding
 
@@ -38,7 +38,7 @@ By elementarity, N sees j(S) as the subsets of α belonging to j(L_κ), because 
 $$j(f)(x)=j(f)(j(x))=j(f(x))=f(x)<\lambda,$$
 contradiction. This proves λ is strong limit in L.
 
-The uncountable regular strong limit λ is inaccessible in L, and L_λ (in L) models ZFC. Moreover L itself models ZFC plus an inaccessible, giving the stated consistency lower bound. By Gödel's second incompleteness theorem, assuming consistency, the compactness existence assertion is of nontrivial strength beyond ZFC. ∎
+The uncountable regular strong limit λ is inaccessible in L, and L_λ is a transitive set model of ZFC, giving Con(ZFC) internally. Also L is an interpreted inner model of ZFC plus an inaccessible, giving the relative consistency lower bound: consistency of ZFC with the compactness assertion implies consistency of ZFC plus an inaccessible. We do not infer the stronger internal assertion Con(ZFC + an inaccessible) merely from this proper-class interpretation. By Gödel's second incompleteness theorem, assuming consistency, the compactness existence assertion is of nontrivial strength beyond ZFC. ∎
 
 ## Other bullets and attribution
 
