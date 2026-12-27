@@ -1,13 +1,14 @@
 # 集合论与模型论：完整候选答案清单
 
-更新：2026-12-28 02:07（UTC+8）。依据[逐题计数台账](2026-12-27-count-ledger.md)和[研究榜单](../ResearchBacklog.zh.md)。本次已合并核心范围 **112 项**（集合论、大基数、描述集合论及相关逻辑 85 项；模型论与计算模型论 27 项），另列紧密相邻的 7 项，不重复计入。这里“完整”指原论文全部问题或明文独立子问已取得完整候选纸面答案，未经过外部同行审阅；对全球优先权仍保留，已知先案、部分证明和条件归约不混入。
+更新：2026-12-28 02:08（UTC+8）。依据[逐题计数台账](2026-12-27-count-ledger.md)和[研究榜单](../ResearchBacklog.zh.md)。本次已合并核心范围 **113 项**（集合论、大基数、描述集合论及相关逻辑 86 项；模型论与计算模型论 27 项），另列紧密相邻的 7 项，不重复计入。这里“完整”指原论文全部问题或明文独立子问已取得完整候选纸面答案，未经过外部同行审阅；对全球优先权仍保留，已知先案、部分证明和条件归约不混入。
 
 已对[独立研究台账](Dot-2026-12-27.md)首轮逐题协调，仍待优先权或定义澄清的问题保留未计。
 
-## 一、集合论、大基数、描述集合论及交叉逻辑（85 项）
+## 一、集合论、大基数、描述集合论及交叉逻辑（86 项）
 
 |重要性|论文原问|结论及准确范围|证明|
 |---|---|---|---|
+|★★★★★|[Hu–Luo Q7.1](https://arxiv.org/html/2608.02686v1#S7)|坐标理想依赖稠密集的原CH结论与ZFC相对独立：MA_ω1(σ-centered)下全部等价；Q7.2 GLB未证。|[证明](../problems/dense-set-katetov-independence/paper/MartinAxiomCollapse.md)|
 |★★★★★|[Michalski–Rałowski–Żeberski P3（APAL 2026）](https://arxiv.org/pdf/2405.13775v1#page=9)|对闭零测生成理想E保持所有有限和，conull-meager桥接P1；同文三明确问完整答。|[证明](../problems/splitting-tree-null-sums/paper/ClosedNullGeneratedSumsPreserved.md)|
 |★★★★★|[Michalski–Rałowski–Żeberski P1（APAL 2026）](https://arxiv.org/pdf/2405.13775v1#page=4)|任意meager F、splitting T均存在单一splitting子树使所有有限和仍meager；Schilhan既有互generic性归因，与P2独立。|[证明](../problems/splitting-tree-null-sums/paper/MeagerSumsPreserved.md)|
 |★★★★★|[Michalski–Rałowski–Żeberski P2（APAL 2026）](https://arxiv.org/pdf/2405.13775v1#page=7)|存在Gδ零测集与splitting树，和任意splitting子树体为全Cantor空间，P1/P3另行完成。|[证明](../problems/splitting-tree-null-sums/paper/NullSetAllSplittingSubtrees.md)|
@@ -111,7 +112,7 @@
 |★★★★|[López-Callejas–Navarro-Castillo Q7.4](https://arxiv.org/html/2604.14461v3#S7)|有限图 Fraïssé 秩增长 N(n)∼2ⁿ，且 2ⁿ−2≤N(n)≤2ⁿ−1，精确到一。|[证明](../problems/fraisse-rank/paper/GraphRankGrowth.md)|
 |★★★★|[López-Callejas–Navarro-Castillo Q7.2 后半子问](https://arxiv.org/html/2604.14461v3#S7)|强 amalgamation+FEP 不足以替代 free amalgamation；给出完全图和完全多部图的反例。前半“最弱条件”未解。|[证明](../problems/fraisse-rank/paper/StrongAmalgamationIsNotEnough.md)|
 
-## 三、相关的 7 项，不混入上面 112 项
+## 三、相关的 7 项，不混入上面 113 项
 
 - ★★★★★ [Nies，Tianyuan Workshop Problem 2.3](https://arxiv.org/pdf/2608.26628v2#page=4)（有效描述集合论/可计算性）：有效闭类的可计算成员构成要求的极大几乎不交族。[证明](../problems/tianyuan-recursive-mad/paper/EffectivelyClosedMAD.md)。
 - ★★★★★ [Bradley-Williams 等 Q4.7](https://arxiv.org/pdf/2311.07995#page=10)（模型论相邻的结构扩张/EPPA）：任意 n≥2 顶点图的 EPPA/coherent EPPA 见证规模上界 n·2^{n−2}，原上界减半，回答明确要求改进上界的问句；精确 EPPA 数未解。[证明](../adjacent-math/graph-eppa/paper/ParityValuationWitness.md)。
