@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|集合论／无选择P空间|[Tachtsis–Wajch §11](https://arxiv.org/html/2510.11935v1#S11)|5|4|**核心完整候选：CUC⇔PS₀⇔PS₁**，[规范可数横截集](problems/choice-free-pspace-models/paper/CanonicalCountableTransversals.md)，局部精确充要，回答Q11.1/11.12/11.3(1)/11.4；[三置换模型](problems/choice-free-pspace-models/paper/ThreePermutationModelAnswers.md) 解Q11.11、11.2(2)(3)(4)，仅主定理+独立N53计2。|
 |集合论／集合论拓扑|[Hu Q25](https://arxiv.org/html/2610.00853v1#S8)|5|3|**完整候选结构刻画**：[单调Cantor覆盖数](problems/hattori-power-lindelofness/paper/MonotoneCantorCoverInvariant.md)，n次幂Lindelöf iff n<2k(B)，ω次幂 iff k(B)=∞；Kulesza已宣布偶到奇不另计。|
 |集合论／布尔代数|[Avilés–Rossetto Q4.2](https://arxiv.org/html/2610.16672v1#S4)|5|4|**完整候选否定**：[任意完备布尔代数为CSP紧σ过滤代数的P-理想商](problems/boolean-tightly-filtered-quotients/paper/CompleteQuotientsNeedNotRetract.md)，取P(ω₂)排除retract。|
 |集合论／Banach理想与描述复杂性|[López-Abad–Olmos-Prieto–Uzcátegui](https://arxiv.org/html/2501.15643v1)|5|4|**六个完整候选原问**：[分数覆盖与良基树归约](problems/banach-ideal-complexity/paper/FractionalCoversAndTreeReductions.md)，Q3.9同cotype表示、Q4.7非Borel、Q5.20/21 coanalytic-complete、Q5.27平方和闭合、Q6.8收敛染色；Q5.32直接推论不重复。|
