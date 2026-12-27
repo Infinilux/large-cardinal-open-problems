@@ -24,7 +24,7 @@
         "problems/side-by-side-sacks-mansfield-solovay",
         "problems/stable-core-non-idempotence"
       ],
-      "last_synced_main_commit": "3a1816e4c453f6b2208d5eff94e0d3c18e472e67"
+      "last_synced_main_commit": "819efa576a9951b4cbf163a414b55a0e3bc294bf"
     },
     {
       "branch": "topics/set-theory",
@@ -299,7 +299,7 @@
         "adjacent-math/ufa-disambiguation",
         "adjacent-math/upper-clique-transversal"
       ],
-      "last_synced_main_commit": "2fe165cc98dde38f85934328e76a0488a14bafc0"
+      "last_synced_main_commit": "363c1ad53bce3bb47137e7bfc0af2e4780e05691"
     }
   ]
 }
