@@ -4,6 +4,28 @@ This directory contains pieces of the paper proof in
 [UniformSupportConstruction.md](../paper/UniformSupportConstruction.md).
 **A conditional whole-model theorem answering the mathematical construction in Q4.1 is checked. The nonvacuous forcing interpretation and Q4.2 relative-consistency statement are not complete.**
 
+### Q4.2: checked arbitrary-model components
+
+`KYQ42Theory`, `KYQ42Deduction`, and `KYQ42Composition` define the
+source, prepared, and target theories, verify the standard-formula
+translation and deduction soundness, and compose the relative
+consistency reduction under explicit completeness, preparation, and
+concrete forcing hypotheses.
+
+`KYStandardGroundForcing`, `KYEastonStandardForcing`,
+`KYStandardGroundDense`, and `KYStandardForcingReflection` handle fixed
+standard formulas over arbitrary membership structures, without assuming
+external well-foundedness. The finite-row modules give the exact
+negative closure contradiction once the internally coded orbit is supplied.
+`KYPriorNormalizeMeasure` and `KYQ42NativeMeasureBridge` normalize the
+ordinary measurable-cardinal input for the proper transitive prior-ground
+result. The collapse modules build the owned poset and prove its dense
+domain, dense range, closure, and same-powerset measure transfer.
+
+These components do not yet show that the preparatory forcing or the
+concrete symmetric forcing produces the required models from bare
+syntactic consistency.
+
 | Paper step | Lean entry point | Scope |
 | --- | --- | --- |
 | Conditional rank endpoint | `KYActualQ41EndpointLineage.lean` (`actual_Q41_from_single_head`) | Same W and κ, actual internal ultrapower and its critical diagonal restriction, and no relatively countably closed target for any W-coded rank-critical map. Requires an external ordinary head generic and the stated measure/GCH context. Does not equate rank-segment nonclosure with global target nonclosure. |
