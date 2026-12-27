@@ -306,6 +306,7 @@
         "adjacent-math/wilker-properties",
         "problems/affine-covering-number",
         "problems/dense-menger-versus-scheepers",
+        "problems/density-zero-remainder-open-map",
         "problems/generalized-baire-condensation",
         "problems/hattori-power-lindelofness",
         "problems/lipschitz-circle-strong-ball-covering",
@@ -314,7 +315,7 @@
         "problems/sequential-fan-product-zf",
         "problems/strongly-nowhere-polish"
       ],
-      "last_synced_main_commit": "e3540d16e0681504e8b2385da9e36409fffd0399"
+      "last_synced_main_commit": "8edd3976cf9a030ee14eeccfd40f776d9a8d8e9a"
     },
     {
       "branch": "topics/analysis-probability",
