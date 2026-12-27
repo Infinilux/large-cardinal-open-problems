@@ -17,6 +17,8 @@ This directory contains pieces of the paper proof in
 | §2 | `KYGroundTailDense.lean`, `KYGroundDirectTail.lean` | Ground ultrapower tail projection and exact dense-set enumeration under the stated cardinal bound; direct normal-diagonal closure for the reduced coordinate order |
 | §2 | `KYActualGroundConditionCodes.lean`, `KYGroundConditionCut.lean`, `KYActualLiftedFactorization.lean`, `KYGroundMatchedTail.lean` | Literal ground and lifted condition codes, exact product splitting at the critical point, and actual tail order and genericity under the listed projection/coding hypotheses |
 | §2 | `KYForcingContextTransport.lean`, `KYForcingContextReindex.lean` | Pure one-formula forcing transfer along an elementary ground map follows from matching exact context codes |
+| §2 | `KYActualGroundRows.lean`, `KYActualRowActionTables.lean`, `KYActualRowActionFactor.lean`, `KYActualActionPresentation.lean` | Genuine Easton row permutations, literal transported action/support tables, and action equivariance for the exact head/tail factorization |
+| §2 | `KYActualPosetCodes.lean`, `KYActualGroundModels.lean`, `KYActualAtomicParameters.lean`, `KYActualTopCodes.lean`, `KYActualGroundSize.lean`, `KYActualTypedFactor.lean` | Actual rank-coded source and target posets, pure ZF in the transitive collapse, exact transport of atomic parameters and top, and the ground cardinal bound |
 | §2 | `KYDerivedSeedSet.lean` | Internal Separation applied to the amenable graph constructs the seed-positive subset of the internal power set |
 | §3 | `KYSeedUltrafilter.lean`, `KYSeedCountable.lean` | Relative complement decisions and internal countable completeness of the seed set from elementarity |
 | §3 | `GroundChoiceAtomic.lean`, `GroundLosChoice.lean` | Ground-coded choice and the resulting Łoś theorem on the exact W |
@@ -62,6 +64,8 @@ This directory contains pieces of the paper proof in
 | Foundation | `KYGroundGenericity.lean`, `KYGroundBasicCodes.lean`, `KYGroundPowerCandidates.lean`, `KYConcreteGroundZF.lean`, `KYConcreteGroundOmega.lean` | Ground genericity implies the forcing truth obligations; ZF derives the Check, Pairing, Union, Power Set and Separation inputs |
 | Foundation | `KYGroundRankedCollection.lean`, `KYGroundReplacementInput.lean`, `KYConcreteGroundModelComplete.lean` | Actual ground rank bounds and image-name construction for Replacement; the symmetric model satisfies ZF from exact ground data and ordinary ground genericity |
 | §5 | `KYConcreteGroundAtomicIncidence.lean`, `KYGroundConcreteGuardAction.lean` | Obstruction from ordinary bit incidence; group guard-action tables built from exact coded context |
+| §5 | `KYConcreteNegativeFromGround.lean`, `KYLiteralSelectedBits.lean`, `KYGroundPartialImages.lean` | Actual negative endpoint helper and selected true-bit incidence from literal Easton condition codes |
+| Q4.2 | `KYTarskiCertificate.lean`, `KYCriticalSentenceParts.lean` | A pure certificate checking all formulas at once, and pure rank-critical/countable-closure clauses; not the full consistency reduction |
 | §6 | `KYMeasurePreservation.lean`, `KYClosedDecision.lean`, `KYCollapsePoset.lean` | κ-completeness preservation criteria, closure and short-sequence decisions, and concrete Lévy collapse forcing |
 
 In particular, a quotient over all ambient Lean functions would not
