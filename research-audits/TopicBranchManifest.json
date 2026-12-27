@@ -250,9 +250,10 @@
         "adjacent-math/wild-number",
         "problems/condorcet-spin-prefactor",
         "problems/uniform-cross-intersection-three",
+        "problems/voloshin-recursive-doubling",
         "problems/wild-matching-ramsey-stability"
       ],
-      "last_synced_main_commit": "b225b9209ffe3d160edafec79f249fb38246f517"
+      "last_synced_main_commit": "fea634ad15f0a2ae4a1f8aec862016c7fa451cb3"
     },
     {
       "branch": "topics/algebra-number-theory",
