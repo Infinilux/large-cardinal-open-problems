@@ -2,12 +2,13 @@
 
 本分支是 `main` 的按领域筛选副本，保留完整的原始题目目录、证明、脚本和 Lean 代码（如有）。仅用于分类阅读，**不要将过滤后的分类分支反向合并到 main**；main 是全量研究记录和统一发布入口。
 
-来源快照：[`c48b90077ce9`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/c48b90077ce95f50d03f8f0af924f956a2353744)。此分支当前收录 25 个主题条目；类别不等于研究完成状态。请以每个证明的精确范围和核验状态为准。完全候选解、部分结果和已有结果的独立复证均明确区分，未同行评审的候选证明不声称已获学界确认。
+来源快照：[`c48b90077ce9`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/c48b90077ce95f50d03f8f0af924f956a2353744)。此分支当前收录 26 个主题条目；类别不等于研究完成状态。请以每个证明的精确范围和核验状态为准。完全候选解、部分结果和已有结果的独立复证均明确区分，未同行评审的候选证明不声称已获学界确认。
 
 ## 本领域目录
 
 ### problems
 
+- [dual-ideal-descriptive-complexity](problems/dual-ideal-descriptive-complexity)
 - [minkowski-sigma-projective](problems/minkowski-sigma-projective)
 - [thin-group-partitions](problems/thin-group-partitions)
 - [universal-sets-unbounded-ideal-bases](problems/universal-sets-unbounded-ideal-bases)
@@ -34,7 +35,7 @@
 - [ramsey-projections](problems/ramsey-projections)
 - [tianyuan-borel-fields](problems/tianyuan-borel-fields)
 
-最近同步自 main：[2f9ed89](https://github.com/Infinilux/xiaoti-kuangzuo/commit/2f9ed89100dd1fadfdd17de19e05fd9687ca6abc)
+最近同步自 main：[00ac165](https://github.com/Infinilux/xiaoti-kuangzuo/commit/00ac1653e0bb3dc36e03d436e790447d164a1136)
 
 ## 全仓库及其他分类
 
