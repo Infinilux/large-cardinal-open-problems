@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|模型论／测度强迫|[Ackerman–Freer–Golshani–Mirabi–Patel C8.1、8.6、8.7](https://arxiv.org/html/2606.14675v1#S8)|5|4|**三个完整候选、双核**：[Fraïssé塌缩／刚性反例、一般Borel分离](problems/invariant-measure-forcing-conjectures/paper/UnaryCounterexamplesAndExchangeableAverages.md)，有序互不交块交换性与强合并，正式发表2025原问。C8.2/8.3限制歧义不计。|
 |模型论／Ehrenfeucht理论|[Kurilić Q4.2](https://arxiv.org/pdf/2609.28606v1#page=11)|5|4|**完整候选肯定**：[纯有限高偏序恰n个可数模型](problems/ehrenfeucht-partial-orders/paper/FiniteHeightPosetCoding.md)，每n≥3，Peretyat'kin有限语言原定理与有限脊链双解释。|
 |计算模型论／模态代数|[Bazhenov 2021 §4](https://doi.org/10.33048/semi.2021.18.070)|5|5|**完整候选肯定，双核**：[closure algebras HKSS-complete](problems/closure-algebra-hkss-completeness/paper/ComputableBooleanEnvelope.md)，有效Boolean envelope保精确度谱、关系谱及全部维数，2026 Heyting theorem桥接。|
 |数理逻辑／可计算性|[Pallen Open Q3](https://arxiv.org/html/2610.32522v1#S4)|5|3|**完整候选肯定**：[最大Medvedev度指数Σ⁰₃完备](problems/medvedev-top-index-completeness/paper/RelaxedDNRPriorityReduction.md)，COF到DNR松弛类有限伤害归约。Q2全一般度未解。|
