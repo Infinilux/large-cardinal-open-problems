@@ -1,6 +1,6 @@
 # 集合论与模型论：完整候选答案清单
 
-更新：2026-12-28 01:07（UTC+8）。依据[逐题计数台账](2026-12-27-count-ledger.md)和[研究榜单](../ResearchBacklog.zh.md)。本次已合并核心范围 **101 项**（集合论、大基数、描述集合论及相关逻辑 81 项；模型论与计算模型论 20 项），另列紧密相邻的 5 项，不重复计入。这里“完整”指原论文全部问题或明文独立子问已取得完整候选纸面答案，未经过外部同行审阅；对全球优先权仍保留，已知先案、部分证明和条件归约不混入。
+更新：2026-12-28 01:21（UTC+8）。依据[逐题计数台账](2026-12-27-count-ledger.md)和[研究榜单](../ResearchBacklog.zh.md)。本次已合并核心范围 **101 项**（集合论、大基数、描述集合论及相关逻辑 81 项；模型论与计算模型论 20 项），另列紧密相邻的 6 项，不重复计入。这里“完整”指原论文全部问题或明文独立子问已取得完整候选纸面答案，未经过外部同行审阅；对全球优先权仍保留，已知先案、部分证明和条件归约不混入。
 
 已对[独立研究台账](Dot-2026-12-27.md)首轮逐题协调，仍待优先权或定义澄清的问题保留未计。
 
@@ -111,6 +111,8 @@
 - ★★★★★ [Gabelaia–Tognetti §5.3](https://arxiv.org/html/2612.34321v1#S5.SS3)（模态逻辑/拓扑）：加入 universal modality 后，紧多面体类可定义恰等价于对全域面序满 p-morphism 闭合。[证明](../problems/polyhedral-modal-definability/paper/UniversalModality.md)。
 
 - ★★★★ [Khan §8(c)](https://arxiv.org/html/2612.32970v1#S8)（模态逻辑）：Box-T冗余与严格更小等价公理基。[证明](../problems/covering-logic-c3-basis/paper/C3RedundantBoxT.md)。
+
+- ★★★★★ [Elliott–Levine Q5.2](https://arxiv.org/html/2605.14862v1#S5)（代数／模型论邻接）：随机图的自同态幺半群为三个固定交换子幺半群的乘积，原存在问肯定；其余三对象未判定。[证明](../adjacent-math/random-graph-commutative-width/paper/RadoEndomorphismWidth.md)。
 
 ## 尚未完全解决（不计）
 
