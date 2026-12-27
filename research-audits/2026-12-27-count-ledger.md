@@ -1,8 +1,8 @@
-# 候选完整解的逐题计数台账（2026-12-28 00:54）
+# 候选完整解的逐题计数台账（2026-12-28 00:57）
 
 本表只统计目前有**原论文明确问题、猜想或独立明确子问**，有完整候选纸面答案，且在截至本次审计的检索中尚未找到直接既有答案的条目。不是证明全球第一次解决；也不宣称每篇预印本已同行评审。原文未编号但明确提出的问题可以计入，单纯自然推广、已有结果的再证、部分情形、条件归约均不纳入本表；原文中的明确子问按其确切范围计，不能把同一问的多篇证明重复计算。含原文笔误或自然范围解释的项目须保留注释。候选证明的数学正确性仍待外部审阅。
 
-本汇总台账已经逐项合并 **227 项**，按条目逐项加总，不再沿用每一轮历史增量累加得出的旧数字。下列不同子问共用同一论文时才会使数目大于论文的数量。**范围校正：** 另有协作者独立维护的 [新研究记录](Dot-2026-12-27.md) 含未全部纳入本表的成果。227 是已进入本严格台账的数量，不能称作全仓库总数；正在逐题审计合并，保留独立记录和归属。来源文件均可通过原文链接或 [研究榜单](../ResearchBacklog.zh.md) 对应的证明文件进一步检查。
+本汇总台账已经逐项合并 **271 项**，按条目逐项加总，不再沿用每一轮历史增量累加得出的旧数字。下列不同子问共用同一论文时才会使数目大于论文的数量。**范围校正：** 另有协作者独立维护的 [新研究记录](Dot-2026-12-27.md) 含独立成果。本次已逐项过目全部81行，按严格原论文独立问口径协调合并；暂缓优先权或原文歧义的题目、MO独立题和补充仍另列，保留原记录及归属。271 是当前已核合并的完整候选数，不是历史上传篇数或世界首解数。来源文件均可通过原文链接或 [研究榜单](../ResearchBacklog.zh.md) 对应的证明文件进一步检查。
 
 |原论文/预印本/正式版|计数的确切问题或明确子问|项数|
 |---|---|---:|
@@ -167,7 +167,39 @@
 |Kihara–Ng [Problem 4（2026）](https://arxiv.org/pdf/2602.08138v2#page=49)，Discussion 4.10|P4（ZF游戏化Katětov与Tukey两个方向不可比，同题合计1）|1|
 |Friedman–Gitman–Müller [Q2、Q3（JSL 2023）](https://doi.org/10.1017/jsl.2023.10)|Q2（稳定核心非幂等；Q3部分不计）|1|
 |Väänänen–Ya’ar [Q35 provable-idempotence 部分（2026）](https://arxiv.org/pdf/2508.07892v3#page=15)|Q35 provable-idempotence明确子问（两Delta内模型同证）|1|
-|**合计**||**227**|
+|Lyudogovskiy [Conj. 6.1](https://arxiv.org/pdf/2612.35794v1#page=6)|Conj6.1（四公式及稳定性同一个猜想）|1|
+|Khan–Hayat–Haidar [Remark 7.4](https://arxiv.org/pdf/2612.29991v1#page=26)|R7.4 十一点反例存在问（斜率和精确E4另有TR先案）|1|
+|Iovino–Tall [§10(2)](https://arxiv.org/html/2612.14132v2#S10)|§10(2)（实现类型与泛双极限不蕴含有限实例统一逼近）|1|
+|Khan [§8(c)](https://arxiv.org/html/2612.32970v1#S8)|§8(c)（Box-T冗余及严格更小等价公理基，合计1）|1|
+|Iovino–Tall [§10(1)](https://arxiv.org/html/2612.14132v2#S10)|§10(1)（单实例连续定义不蕴含泛双极限）|1|
+|Brendle–Lacaze-Masmonteil–Ueckerdt [Q7.3](https://arxiv.org/html/2612.35905v1#S7)|Q7.3（连通图攻击型/普通cop数比稠密）|1|
+|Krupiński–Lee–Moconja [Q3.37](https://arxiv.org/html/2609.25132v1#S3)|Q3.37（无限群Stone–Čech ambit非separately finite DRdeg）|1|
+|Venkataramani [Q10.2](https://arxiv.org/html/2610.29752v1#S10)、Banerjee [Q7.2](https://arxiv.org/abs/2109.05914)|Q10.2／Banerjee Q7.2 同问（良序族的良序集合并仍可良序）|1|
+|Venkataramani [Q10.3 第一问](https://arxiv.org/html/2610.29752v1#S10)|Q10.3第一问（AC_WO的κ阈值，DC不计）|1|
+|Venkataramani [Q8.3](https://arxiv.org/html/2607.22196v1#S8)|Q8.3（2r块FM模型的rainbow arity阈值）|1|
+|Venkataramani [Q7.15](https://arxiv.org/html/2607.22196v1#S7)|Q7.15（每固定m，所有颜色重数层级严格）|1|
+|Liwski [Q2](https://arxiv.org/html/2610.18213v1#S4)|Q2（两个cutset-v数界共同一问）|1|
+|Banerjee [Q7.1 三个明确子问](https://arxiv.org/html/2109.05914v4#S7.SS2)|Q7.1三个明列原则 CAC、RT、Form233 的判定|3|
+|Agarwal–Chbili–Gupta [Q6.4 无界性子问](https://arxiv.org/html/2612.37195v1#S6)|Q6.4（固定PL流形稳定子阶无界性子问）|1|
+|Gomez Solis [Problem 6.1 四问](https://arxiv.org/html/2612.35895v1#S6)|P6.1 四明确问（兼容基空间、闭值域、核维数、独立本征空间）|4|
+|Karagila [Q10.20](https://doi.org/10.1017/bsl.2025.10126)|Q10.20（Bristol model 存在x-amorphous集）|1|
+|Schneider [Q7.4](https://arxiv.org/pdf/2611.20267v1#page=39)|Q7.4（非最终常值横行域的最优连续3色）|1|
+|Schneider [Q8.27](https://arxiv.org/pdf/2611.20267v1#page=52)|Q8.27（对角移位Borel、连续色数同为3）|1|
+|Brendle–Parente [Q5.3](https://arxiv.org/pdf/2009.11530v2#page=15)|Q5.3（CH下随机代数非Tukey极大超滤）|1|
+|Balderas–Chodounský–Guzmán [Q73](https://arxiv.org/pdf/2512.08081v1#page=19)|Q73（对偶迭代Fin滤扩张σ-closed）|1|
+|Schneider [Def4.1 后未证期待](https://arxiv.org/pdf/2611.20267v1#page=17)|Def4.1后明确未证期待（正Bernoulli测度上无regular Borel marker）|1|
+|Ryan-Smith [Q5.5 两问（2024）](https://doi.org/10.1002/malq.202300047)|Q5.5（一般κ分类涵盖ω首问，合计1）|1|
+|Chen–Dai [Q5.4](https://arxiv.org/pdf/2611.03320v1#page=20)|Q5.4（Borel vertex-coloring 2-edge weighting的Σ¹₂完全性）|1|
+|Tachtsis [Q3（2019）](https://www.impan.pl/shop/en/publication/transaction/download/product/113031#page=23)|Q3（强几乎不交族不排除线序Dedekind有限）|1|
+|Kechris–Marks [Problem 8.6（2020）](https://pma.caltech.edu/documents/5616/combinatorics20book.pdf#page=89)|P8.6（概率测度/Baire两个独立列表边染色问）|2|
+|Tachtsis [Q2（2019）](https://www.impan.pl/shop/en/publication/transaction/download/product/113031#page=23)|Q2（弱不可数几乎不交族与幂集Dedekind有限的分离）|1|
+|Kwela–Leonetti [Question 5 (JSL 2022)](https://doi.org/10.1017/jsl.2021.95)|Q5（任density-like ideal存在强density-like定义子测度）|1|
+|Hu–Mao–Shen [Q6.1–6.2（2026）](https://arxiv.org/pdf/2510.13508v1#page=9)|Q6.1、Q6.2两编号（射影型与幂集各有限幂的对偶Dedekind无限）|2|
+|Schilhan [Q7.1 / 出版 Q43（2026）](https://arxiv.org/pdf/2506.15308v1#page=15)|Q7.1／出版Q43（side-by-side Sacks模型MS精确层级）|1|
+|Dialiatsis–Khomskii [Q8.2(a)/(b) 两模型子问（2026）](https://arxiv.org/pdf/2602.23340v2#page=18)|Q8.2(a) NA分离；(b) Cohen、Miller 两列举模型；MA/Hechler未解|3|
+|Carroy–Levine–Notaro [Q4.6（JSL 2026）](https://home.mathematik.uni-freiburg.de/maxwell/onentangledsets-website.pdf#page=16)|Q4.6（CH下拓扑齐性entangled set）|1|
+|Cieślak [Q5.9 四明确子问（2026）](https://arxiv.org/pdf/2609.28669v1#page=32)|Q5.9 四明确方向 Kσ、Dω、Iioe、自然σ理想例；porosity与非强支配未解|4|
+|**合计**||**271**|
 
 说明：原 Chen Q1.4、Alvir 普通 Π₂ 指数、Kaygorodov Q2/Q3/Q7/C9/C10、复ℓ¹₂ DWC、Rand h5 及其他已知先案均未计入；Leonetti 同题两证明只计一次。Chen C3.3 只计低阶两项合为一个剩余猜想贡献，(1)(4) 不重复；原(2)的 Π/Π 笔误需按预期含义理解。Marcilon 最优指数属于开放定量改进方向，而非作者单列的明文编号问题；为更严格回应用户对正式问题的要求，保守放入补充。所有余下未解部分和子族补充不加入本表。
 
@@ -249,3 +281,5 @@ Nguyen–Doan 原文 §8 明确其九问来自作者研究过程，**并未宣�
 2026-12-28 00:49：1ef5df3 Sobota–Żuchowski Q8.4 原明确题肯定，Fin⊗Fin的对角有限集合与非lsc行计数，源Def6.1/6.2确核；旧定理直接推论Q8.3不重复计。已核合并204（未合并另一台账另列）。
 
 2026-12-28 00:54：独立 Dot 台账第一批复核合并（第2、4、5、7、8、9、10、28、29、30、31、33、35、36、38、55、56、57、58、59、61、64行，共23道）。均为已有研究文件，非本轮新做；原论文明确问按保守范围计，Ivanov–Jaffrennou Question A 三类合1，已知F₂辛结果归因；Luperi Baglini–Šobot两编号计2；Kihara–Ng P6和后续独立中间理想比较分开而不重复。单独排除行1、3（子类）6（已知原题、复数补充）32（MO）34、37（Hamkins已计）60（原正向已有）62（MO）63（原字面直接先案、强化补充）。WRS两公开JSON实际查本批源，命中 Geneson 的另两问题、Yaqubi 的另两题，不覆盖此处原问；TR实际详细索引仅匹配另有后续需核的Khan以及既有Araújo问题。已合并227项，仍不是全仓库最终数。
+
+2026-12-28 00:57：第二批合并独立台账44项（第11、12、13、15、16、17、18、19、20、22、23、24、25、26、27、39、40、41、42、45、46、48、49、51、52、53、54、68、70、75、78、80行），已核精确范围/证明和公开索引。Khan–Hayat–Haidar R7.4的斜率及精确E4已有直接TR [斜率](https://the-omega-institute.github.io/trureturing-mdbook/Problems/khan-hayat-haidar-2026-remark-7-4-join-slopes.html)、[E4](https://the-omega-institute.github.io/trureturing-mdbook/Problems/khan-hayat-haidar-2026-remark-7-4-exact-four-excess.html) 先案，剔除但原十一点超额>3明确问恰t=8,u=12之前TR未决，保留1。Geneson Q8.6只是部分极值猜测反例不计；MO各行单列；Fuchs行50后续全文不可访问暂缓；Cieślak Q3.33 行66原印刷与操作定义歧义，暂缓全题计；行73 uniformity属未具体明列的基数不变量，保留补充；行72已有直接推论，行76/77/79是固定参数补充。完整候选原题或明确子问累计271（本轮新数学4，原独立台账合并67+Hamkins4；其他成果不假充新完成）。仍待外部同行核查。
