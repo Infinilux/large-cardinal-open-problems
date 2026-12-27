@@ -70,6 +70,7 @@
         "problems/hajnal-products-without-choice",
         "problems/hartogs-lindenbaum-regular-spectrum",
         "problems/katetov-ef-ideals",
+        "problems/laver-ultrafilters-random-model",
         "problems/luzin-shiftability-nonlocally-compact",
         "problems/maharam-broad-families",
         "problems/mammen-reaping-bound",
@@ -98,7 +99,7 @@
         "problems/vector-space-mad-choice",
         "problems/weak-strong-ad-separation"
       ],
-      "last_synced_main_commit": "d4447e95b6c99e04880d9d128a0fd61c076f7f0f"
+      "last_synced_main_commit": "c18458b4547cbf27ebd50cb8675ea1e566176ee7"
     },
     {
       "branch": "topics/logic-model-theory",
@@ -404,9 +405,10 @@
         "adjacent-math/translucent-automata",
         "adjacent-math/translucent-word-automata",
         "adjacent-math/ufa-disambiguation",
-        "adjacent-math/upper-clique-transversal"
+        "adjacent-math/upper-clique-transversal",
+        "problems/tree-admissible-matchings"
       ],
-      "last_synced_main_commit": "363c1ad53bce3bb47137e7bfc0af2e4780e05691"
+      "last_synced_main_commit": "ec789f3887d67b7769e95b99db944e58dcf5a38e"
     }
   ]
 }
