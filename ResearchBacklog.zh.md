@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|模型论／弱o-minimal理论|[Acosta等 Q4.5/Q4.16](https://arxiv.org/html/2610.03628v1#S4)|5|3|**两原编号完整候选否定，独立双核**：[exchange不足以控制割映射](problems/weak-o-minimal-exchange-cuts/paper/ExchangeDoesNotControlDefinableCuts.md)，QE的三排序有序Q向量构造单排序reduct交换；两类割反例、非field。|
 |集合论／树理想|[Michalski–Rałowski–Żeberski P2 (APAL 2026)](https://arxiv.org/pdf/2405.13775v1#page=7)|5|4|**完整候选否定解**：[null集与每splitting子树求和得全空间](problems/splitting-tree-null-sums/paper/NullSetAllSplittingSubtrees.md)，模2校验码构造，P1/P3未解。|
 |集合论／描述集合论|[Cieślak–Michalski P1 (2018)](https://arxiv.org/pdf/1907.08323v1#page=9)|4|4|**完整候选否定解**：[无projective universal set的无界Borel基理想](problems/universal-sets-unbounded-ideal-bases/paper/NoProjectiveUniversalSet.md)，字面无定义性限制；定义性强化版未证。|
 |拓扑代数／模型论邻接|[Bardyla–Elliott Q6.6](https://arxiv.org/html/2605.26906v1#S6)|5|3|**完整候选肯定解，独立双核**：[随机图property XX不扩展到顶J类](adjacent-math/random-graph-property-xx/paper/PropertyXXNotTopJ.md)，稠密Gδ泛型纤维+FIN连续归约。|
@@ -648,3 +649,5 @@
 - 2026-12-28 01:38：bd2865f Cieślak–Michalski P1完整候选；严格台账284。
 
 - 2026-12-28 01:45：89a75cb splitting-tree P2完整反例，严格台账285。
+
+- 2026-12-28 01:48：c811334 Q4.5/Q4.16 完整反例双问，严格台账287。
