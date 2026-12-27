@@ -2,12 +2,13 @@
 
 本分支是 `main` 的按领域筛选副本，保留完整的原始题目目录、证明、脚本和 Lean 代码（如有）。仅用于分类阅读，**不要将过滤后的分类分支反向合并到 main**；main 是全量研究记录和统一发布入口。
 
-来源快照：[`c48b90077ce9`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/c48b90077ce95f50d03f8f0af924f956a2353744)。此分支当前收录 25 个主题条目；类别不等于研究完成状态。请以每个证明的精确范围和核验状态为准。完全候选解、部分结果和已有结果的独立复证均明确区分，未同行评审的候选证明不声称已获学界确认。
+来源快照：[`c48b90077ce9`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/c48b90077ce95f50d03f8f0af924f956a2353744)。此分支当前收录 26 个主题条目；类别不等于研究完成状态。请以每个证明的精确范围和核验状态为准。完全候选解、部分结果和已有结果的独立复证均明确区分，未同行评审的候选证明不声称已获学界确认。
 
 ## 本领域目录
 
 ### problems
 
+- [density-zero-remainder-open-map](problems/density-zero-remainder-open-map)
 - [dense-menger-versus-scheepers](problems/dense-menger-versus-scheepers)
 - [mutually-continuous-image-ultrafilters](problems/mutually-continuous-image-ultrafilters)
 - [lipschitz-circle-strong-ball-covering](problems/lipschitz-circle-strong-ball-covering)
@@ -37,7 +38,7 @@
 - [unit-square-surfaces](adjacent-math/unit-square-surfaces)
 - [wilker-properties](adjacent-math/wilker-properties)
 
-最近同步自 main：[e3540d1](https://github.com/Infinilux/xiaoti-kuangzuo/commit/e3540d16e0681504e8b2385da9e36409fffd0399)
+最近同步自 main：[8edd397](https://github.com/Infinilux/xiaoti-kuangzuo/commit/8edd3976cf9a030ee14eeccfd40f776d9a8d8e9a)
 
 ## 全仓库及其他分类
 
