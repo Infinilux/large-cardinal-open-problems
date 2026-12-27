@@ -250,8 +250,10 @@
         "adjacent-math/taeuber-arp",
         "adjacent-math/vector-metric-completions",
         "adjacent-math/vector-metric-contractions",
-        "adjacent-math/weighted-tree-decoration"
-      ]
+        "adjacent-math/weighted-tree-decoration",
+        "problems/invariant-sigma-algebra-periodicity"
+      ],
+      "last_synced_main_commit": "f086aa2a4683e28895a52a35c3eee3a23213aca4"
     },
     {
       "branch": "topics/algorithms-complexity",
