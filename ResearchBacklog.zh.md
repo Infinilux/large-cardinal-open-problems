@@ -9,6 +9,10 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|半群论／无限代数|[Bergman Q5.1](https://math.berkeley.edu/~gbergman/papers/prime_semigps.pdf#page=9)|5|4|**完整候选肯定解**：[二元素meet band在所有bands（允许无限）中Tarski-prime](adjacent-math/prime-semigroups/paper/PrimeBand.md)。Q2.9 [有限循环素幂群独立复证](adjacent-math/prime-semigroups/paper/CyclicPrimePowerFactors.md) 已有McKenzie 1968先案，不计。|
+|离散几何／拓扑|[Dagstuhl26122 §4.3 genus-zero](https://drops.dagstuhl.de/storage/04dagstuhl-reports/volume16/issue03/26122/DagRep.16.3.98/DagRep.16.3.98.pdf#page=13)|4|4|**明确球面变体完整候选否定解**：[闭球面单位方格面数必偶](adjacent-math/unit-square-surfaces/paper/SphericalParity.md)，中线交数与quaternion独立论证；高genus未全解。|
+|模型论／Fraïssé|[López-Callejas–Navarro-Castillo Q7.2](https://arxiv.org/html/2604.14461v3#S7)|4|5|**后半明确yes/no完整否定**：[SAP+FEP不能替代FAP，complete/multipartite反例](problems/fraisse-rank/paper/StrongAmalgamationIsNotEnough.md)，最弱充要条件未全解。|
+|概率论／谱理论|[Andrew Lin §5.2](https://arxiv.org/html/2612.39704v1#S5.SS2)|5|4|**明确谱分支完整候选解**：[任意字母数super-lumping谱分解和二阶支配，count-chain完整特征基](adjacent-math/super-lumping/paper/HigherAlphabetSpectrum.md)，普通/绝对谱隙两阶确定；可逆混合法则全分类尚未完成。|
 |模型论／Fraïssé秩|[López-Callejas–Navarro-Castillo Q7.4](https://arxiv.org/html/2604.14461v3#S7)|4|5|**完整增长率候选解**：[2^n−2≤N(n)≤2^n−1，故N(n)∼2^n](problems/fraisse-rank/paper/GraphRankGrowth.md)，无向层结构与局部型单元计数。|
 |计算机科学／流算法|[Amarilli–Labbé–Paperman ICALP2026 §5及§6](https://arxiv.org/html/2602.13100v2#S5)|5|4|**两明确问题完整候选解**：[任意固定交替块语言乱序成员Θ(log n)](adjacent-math/out-of-order-membership/paper/BoundedRunsMomentSketch.md)；[最早判答可把Θ(log n)提升至Θ(n)](adjacent-math/out-of-order-membership/paper/EarliestAnswerSeparation.md)，非monoid evaluation。|
 |集合论／确定性|[Bahrke–Trang Q1](https://arxiv.org/html/2611.14366v1#S2)|5|4|**完整候选否定解**：[ZF+AD下任意可数共尾κ不存在可良序化的reaping族](problems/determinacy-reaping/paper/CountableCofinalitySplitting.md)，序型编码对奇异后继基数也成立；Q2/3仍开。|
@@ -442,3 +446,5 @@
 - 2026-12-27 08:51：Aubone–Dueñez–Iovino Q31 fa60699 完整一般原语法表示，定量解析集分离和严格统一的先验语法界；v5/作者12-25版原题、定量分析和Vaught转译经独立核查，计1。累计139项候选完整纸面答案、27项补充、1旧归档。
 
 - 2026-12-27 08:56：上传 López等Q7.4 a7360a8、Amarilli等§5 1f1c23c及§6 earliest c8d49a1、Bahrke–Trang Q1 714b552，4项完整明确问题；Kanellopoulos finite horizon 11738e4作为完整补充，不计原exact-visits题。当前143项候选完整纸面答案、28项完整补充、1旧归档。排除FWCG Flex Partition WRS-P008341 12/12已先案，不计。
+
+- 2026-12-27 09:03：Bergman Q5.1 2a42970（所有bands Tarski-prime）；Dagstuhl26122 §4.3 genus0 04d10af（两个独立证明）；Fraïssé Q7.2 后半明确反例 8ecbd9f；Lin§5.2谱分支7b886e9，共加4。严格计数147项候选完整纸面答案、28项完整补充、1旧归档。历史查重Bergman Q2.9已有McKenzie 1968，独立证明a40c170醒目标注先案、不计。没有宣称全部原大问题或全领域分类解决。
