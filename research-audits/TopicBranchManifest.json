@@ -309,10 +309,11 @@
         "problems/hattori-power-lindelofness",
         "problems/lipschitz-circle-strong-ball-covering",
         "problems/maximal-hereditary-local-compactness",
+        "problems/mutually-continuous-image-ultrafilters",
         "problems/sequential-fan-product-zf",
         "problems/strongly-nowhere-polish"
       ],
-      "last_synced_main_commit": "82f6cdce0620ecbd095d83f22e778e8ee65a11ae"
+      "last_synced_main_commit": "0d65445cb2f709d0d0812213a2696304c5e9ef97"
     },
     {
       "branch": "topics/analysis-probability",
