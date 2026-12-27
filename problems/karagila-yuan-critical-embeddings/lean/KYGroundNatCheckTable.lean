@@ -323,6 +323,27 @@ private theorem extend_skipThird {T : Type u} {n : ℕ} (x i t : T) (ρ : Fin n 
 /-- Final ground sequence admission without any ready-made ground
 ω-indexed table. The only formula-definability assumption describes
 the actual local forcing test on the bounded candidate root pairs. -/
+theorem orbitSeq_ground_from_uniform_guardBy {G : Type u} [Preorder P] [Group G] [MulAction G P]
+    (C : CodedGround P) (M : GroundModelZF C) (D : RootCoding C)
+    (nojunk : PowerNames.NoJunk C) (K : Subgroup G) (decides : ℕ → P → Name P → Prop)
+    (top p : P) (hω : ωSet ∈ C.ground)
+    {rootCode B : ZFSet.{u}} {E : Name P}
+    (hroot : C.decode rootCode=some E) (hB : B.IsTransitive) (hrootB : rootCode∈B)
+    (fixE : ∀ g : K, (g : G) • E=E) 
+    {k : ℕ} (ρ : Fin k → GroundType C) (q bound : Fin k)
+    (hq : (ρ q).val=C.condCode top)
+    (hbound : (ρ bound).val=ZFSet.prod D.conditionSet B) (test : Formula (k+2))
+    (hTest : ∀ (n : ℕ) (i x : GroundType C), i.val=natSet n → x.val ∈ (ρ bound).val →
+      (realize GroundMem test (extend x (extend i ρ)) ↔ GuardedRootBy C K (decides n) rootCode p x.val)) :
+    C.arena.admits (actualSeqName top natSet
+      (fun n => Name.glue K (descendantName E (decides n)) p)) := by
+  obtain ⟨T⟩ := derive_natCheckTable C M D top hω
+  apply orbitSeq_ground_of_guardFormulaBy C M D nojunk K decides top p T hω hroot hB hrootB fixE
+    (extend T.table ρ) q.succ 0 bound.succ hq rfl hbound (relabel (skipThird k) test)
+  intro n i x hi hx
+  rw [realize_relabel,extend_skipThird]
+  exact hTest n i x hi hx
+
 theorem orbitSeq_ground_from_uniform_guard {G : Type u} [Preorder P] [Group G] [MulAction G P]
     (C : CodedGround P) (M : GroundModelZF C) (D : RootCoding C)
     (nojunk : PowerNames.NoJunk C) (K : Subgroup G) (pool : Set (Name P))
@@ -336,15 +357,13 @@ theorem orbitSeq_ground_from_uniform_guard {G : Type u} [Preorder P] [Group G] [
     (hTest : ∀ (n : ℕ) (i x : GroundType C), i.val=natSet n → x.val ∈ (ρ bound).val →
       (realize GroundMem test (extend x (extend i ρ)) ↔ GuardedRoot C K pool rootCode p E (f n) η x.val)) :
     C.arena.admits (actualSeqName top natSet
-      (fun n => Name.glue K (nestedValueName pool E (f n) η) p)) := by
-  obtain ⟨T⟩ := derive_natCheckTable C M D top hω
-  apply orbitSeq_ground_of_guardFormula C M D nojunk K pool top p T hω hroot hB hrootB fixE f η
-    (extend T.table ρ) q.succ 0 bound.succ hq rfl hbound (relabel (skipThird k) test)
-  intro n i x hi hx
-  rw [realize_relabel,extend_skipThird]
-  exact hTest n i x hi hx
+      (fun n => Name.glue K (nestedValueName pool E (f n) η) p)) :=
+  orbitSeq_ground_from_uniform_guardBy C M D nojunk K
+    (fun n r y => FirstOrder.Forces pool imageMemberF r (Fin.cons y (KYCohenNames.ChoiceTruth.tripleEnv E (f n) η))) top p hω hroot hB hrootB fixE
+    ρ q bound hq hbound test hTest
 
 #print axioms KYGroundModel.GroundOrbit.derive_natCheckTable
+#print axioms KYGroundModel.GroundOrbit.orbitSeq_ground_from_uniform_guardBy
 #print axioms KYGroundModel.GroundOrbit.orbitSeq_ground_from_uniform_guard
 end KYGroundModel.GroundOrbit
 

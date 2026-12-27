@@ -20,7 +20,7 @@ This directory contains pieces of the paper proof in
 | §3 | `RankBuckets.lean` | Smallness of bounded rank pools and extraction of a uniform rank bound from the actual family graph name |
 | §3 | `ChoiceFormulas.lean`, `ChoicePool.lean` | Choice code predicates from atomic forcing, with a small child-closed pool constructed explicitly |
 | §3 | `KYBoundedUltrapower.lean`, `KYCodedPositive.lean`, `KYSetRecursion.lean`, `KYCodedPositiveZF.lean` | Actual W-coded quotient and diagonal restriction graph, with local Mostowski recursion derived from W’s ZF |
-| §3 | `KYWCodeOperations.lean` | Actual internal graph and subset closure derived from W satisfying ZF |
+| §3 | `KYWCodeOperations.lean`, `KYWFamilyFormation.lean` | Internal graph, subset and fiber-graph formation derived from W satisfying ZF |
 | §3 | `KYActualPositive.lean`, `KYPositiveMathlibEmbedding.lean` | Positive elementary ultrapower and critical rank restriction for the actual W from the normalized internal seed and coded-witness inputs, in the same Mathlib embedding language and rank domain as the obstruction |
 | §3 | `KYInternalCriticalPoint.lean` | Critical point of internal ultrapower under the explicitly coded κ-completeness, normality and admitted-graph conditions |
 | §3 | `GroundChoiceSequences.lean`, `GroundActualChoice.lean`, `ActualLosBridge.lean` | Countable sequence as an actual W object, ground-admitted choice witnesses, and conversion to model-internal Łoś |
@@ -32,6 +32,8 @@ This directory contains pieces of the paper proof in
 | §5 | `KYConcreteRankNoClosure.lean`, `KYConcreteFinalAssembly.lean`, `KYConcreteHighCoordinate.lean`, `KYImageValueNames.lean` | Same-model assembly of concrete Cohen nonclosure, high-coordinate extraction, and exact forcing comprehension of a witness name, with stated graph semantics and ground-admission hypotheses |
 | §5 | `KYAtomicNestedImage.lean`, `KYConcreteAtomicGraph.lean` | Bounded atomic construction of high-value names |
 | §5 | `KYGroundOrbitReplacement.lean`, `KYGroundOrbitAdmission.lean`, `KYGroundNatCheckTable.lean` | Ground Separation and Replacement collect the exact orbit-sequence code from one uniform defining formula |
+| §5 | `KYGroundGuardTables.lean`, `KYGroundAtomicOrbit.lean`, `KYGroundAtomicBounds.lean` | One common transitive ground bound and exact ground orbit-sequence construction from bounded membership tables |
+| Foundation | `KYGroundAtomicTable.lean` | Ground construction of bounded forcing tables from first-order local rule presentations, with exactness for ordinary atomic forcing |
 | §5 | `KYCanonicalGraphs.lean`, `KYCanonicalRankInputs.lean` | Actual global Cohen family and canonical selectors, rank bounds and translated tail agreement |
 | §5 | `KYFinalRankSemantics.lean`, `KYFinalRankFormulas.lean`, `KYFinalRankNoClosure.lean`, `KYFinalRankTail.lean`, `KYFinalRankOrbit.lean` | Actual rank and graph language, high-coordinate elementarity, and nonclosure from the supported orbit sequence |
 | §5 | `UniformNameGluing.lean`, `HighCoordinateObstruction.lean`, `TailElementaryTransfer.lean` | Name restriction and orbit union, high-coordinate obstruction, and first-order transfer, with the tail formula supplied by `MembershipTailFormula.lean` |
@@ -54,7 +56,7 @@ In particular, a quotient over all ambient Lean functions would not
 establish the internal ultrapower in §3. The remaining model-level
 work includes instantiating both forcing and lifting on the particular
 measurable-ultrapower ground models, admitting the needed dense sets
-and name codes, proving the remaining ZF axioms, and connecting the
+and name codes, discharging the hypotheses of the model-of-ZF theorem, and connecting the
 choice and obstruction conclusions in the same symmetric extension.
 
 Use Lean 4.36.0 and Mathlib v4.36.0

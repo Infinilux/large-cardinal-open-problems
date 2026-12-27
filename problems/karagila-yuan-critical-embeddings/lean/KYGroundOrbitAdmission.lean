@@ -28,13 +28,18 @@ structure NatCheckTable (C : CodedGround P) (top : P) where
 /-- Literal membership in the shifted-and-guarded root code. Notice
 that the forcing clause uses r before translation; q≤p is imposed before
 moving q and y by the same group element. -/
-def GuardedRoot (C : CodedGround P) (K : Subgroup G) (pool : Set (Name P))
-    (rootCode : ZFSet.{u}) (p : P) (E f η : Name P) (t : ZFSet.{u}) : Prop :=
+def GuardedRootBy (C : CodedGround P) (K : Subgroup G) (decides : P → Name P → Prop)
+    (rootCode : ZFSet.{u}) (p : P) (t : ZFSet.{u}) : Prop :=
   ∃ (g : K) (q r : P) (a b : ZFSet.{u}) (y : Name P),
     t=ZFSet.pair (C.condCode ((g : G) • q)) b ∧
     CodeReach C rootCode a ∧ CodeReach C rootCode b ∧
     C.decode a=some y ∧ C.decode b=some ((g : G) • y) ∧ q≤r ∧ q≤p ∧
-    FirstOrder.Forces pool imageMemberF r (Fin.cons y (tripleEnv E f η))
+    decides r y
+
+def GuardedRoot (C : CodedGround P) (K : Subgroup G) (pool : Set (Name P))
+    (rootCode : ZFSet.{u}) (p : P) (E f η : Name P) (t : ZFSet.{u}) : Prop :=
+  GuardedRootBy C K (fun r y => FirstOrder.Forces pool imageMemberF r (Fin.cons y (tripleEnv E f η)))
+    rootCode p t
 
 omit [Preorder P] in
 theorem reach_mem_transitive_bound (C : CodedGround P)
@@ -53,13 +58,13 @@ theorem reach_mem_transitive_bound (C : CodedGround P)
 transitive ground bound around the embedding graph suffices: the
 support subgroup fixes that root, so translated descendants stay
 within the same bound. -/
-theorem orbitEntries_iff_guardedRoot (C : CodedGround P) (D : RootCoding C)
-    (nojunk : PowerNames.NoJunk C) (K : Subgroup G) (pool : Set (Name P))
+theorem orbitEntries_iff_guardedRootBy (C : CodedGround P) (D : RootCoding C)
+    (nojunk : PowerNames.NoJunk C) (K : Subgroup G) (decides : P → Name P → Prop)
     {rootCode B : ZFSet.{u}} (hB : B.IsTransitive) (hrootB : rootCode∈B)
     (p : P) {E : Name P} (hroot : C.decode rootCode=some E)
-    (fixE : ∀ g : K, (g : G) • E=E) (f η : Name P) (s : P) (v : Name P) :
-    (s,v) ∈ (Name.glue K (nestedValueName pool E f η) p).entries ↔
-      ∃ b∈B, C.decode b=some v ∧ GuardedRoot C K pool rootCode p E f η
+    (fixE : ∀ g : K, (g : G) • E=E) (s : P) (v : Name P) :
+    (s,v) ∈ (Name.glue K (descendantName E decides) p).entries ↔
+      ∃ b∈B, C.decode b=some v ∧ GuardedRootBy C K decides rootCode p
         (ZFSet.pair (C.condCode s) b) := by
   rw [entries_glue]
   constructor
@@ -68,7 +73,6 @@ theorem orbitEntries_iff_guardedRoot (C : CodedGround P) (D : RootCoding C)
     rw [entries_smul] at hg
     obtain ⟨⟨q,y⟩,hq,he⟩ := hg
     obtain ⟨r,hr,hqr,hqp⟩ := mem_entries_restrict.mp hq
-    change (r,y) ∈ (witnessValueName pool E imageMemberF (tripleEnv E f η)).entries at hr
     have ⟨hdesc,hForced⟩ := (mem_entries_descendantName _ _ _ _).mp hr
     have hgDesc : (g : G) • y ∈ descendants E := (fixed_descendants (g : G) (fixE g)).mpr hdesc
     obtain ⟨a,ha,hReachA⟩ := reach_code C hroot (Relation.reflTransGen_swap.mpr hdesc)
@@ -88,13 +92,24 @@ theorem orbitEntries_iff_guardedRoot (C : CodedGround P) (D : RootCoding C)
       have heq : w=y := Option.some.inj (hw.symm.trans ha)
       change ReflTransGen Child y E
       exact heq ▸ Relation.reflTransGen_swap.mpr hd
-    have hr : (r,y) ∈ (nestedValueName pool E f η).entries := by
-      unfold nestedValueName witnessValueName
+    have hr : (r,y) ∈ (descendantName E decides).entries := by
       exact (mem_entries_descendantName _ _ _ _).mpr ⟨hdesc,hForced⟩
     apply Set.mem_iUnion.mpr
     refine ⟨g,?_⟩
     rw [entries_smul]
     exact ⟨(q,y),mem_entries_restrict.mpr ⟨r,hr,hqr,hqp⟩,Prod.ext hs.symm hv⟩
+
+set_option maxHeartbeats 1600000 in
+theorem orbitEntries_iff_guardedRoot (C : CodedGround P) (D : RootCoding C)
+    (nojunk : PowerNames.NoJunk C) (K : Subgroup G) (pool : Set (Name P))
+    {rootCode B : ZFSet.{u}} (hB : B.IsTransitive) (hrootB : rootCode∈B)
+    (p : P) {E : Name P} (hroot : C.decode rootCode=some E)
+    (fixE : ∀ g : K, (g : G) • E=E) (f η : Name P) (s : P) (v : Name P) :
+    (s,v) ∈ (Name.glue K (nestedValueName pool E f η) p).entries ↔
+      ∃ b∈B, C.decode b=some v ∧ GuardedRoot C K pool rootCode p E f η
+        (ZFSet.pair (C.condCode s) b) :=
+  orbitEntries_iff_guardedRootBy C D nojunk K
+    (fun r y => FirstOrder.Forces pool imageMemberF r (Fin.cons y (tripleEnv E f η))) hB hrootB p hroot fixE s v
 
 omit [Preorder P] in
 theorem literalSeq_entries (p₀ : P) (z : ℕ → Name P) (p : P) (x : Name P) :
@@ -111,28 +126,28 @@ theorem literalSeq_entries (p₀ : P) (z : ℕ → Name P) (p : P) (x : Name P) 
 formula on the product of condition codes with a ground transitive
 bound. Ground Replacement, not external ω-closure, builds the single
 root code of the final orbit sequence. -/
-theorem orbitSeq_ground_of_guardFormula
+theorem orbitSeq_ground_of_guardFormulaBy
     (C : CodedGround P) (M : GroundModelZF C) (D : RootCoding C)
-    (nojunk : PowerNames.NoJunk C) (K : Subgroup G) (pool : Set (Name P))
+    (nojunk : PowerNames.NoJunk C) (K : Subgroup G) (decides : ℕ → P → Name P → Prop)
     (top p : P) (T : NatCheckTable C top) (hω : ωSet ∈ C.ground)
     {rootCode B : ZFSet.{u}} {E : Name P}
     (hroot : C.decode rootCode=some E) (hB : B.IsTransitive) (hrootB : rootCode∈B)
-    (fixE : ∀ g : K, (g : G) • E=E) (f : ℕ → Name P) (η : Name P)
+    (fixE : ∀ g : K, (g : G) • E=E) 
     {k : ℕ} (ρ : Fin k → GroundType C) (q tab bound : Fin k)
     (hq : (ρ q).val=C.condCode top) (htab : (ρ tab).val=T.table.val)
     (hbound : (ρ bound).val=ZFSet.prod D.conditionSet B) (test : Formula (k+2))
     (hTest : ∀ (n : ℕ) (i x : GroundType C), i.val=natSet n → x.val ∈ (ρ bound).val →
-      (realize GroundMem test (extend x (extend i ρ)) ↔ GuardedRoot C K pool rootCode p E (f n) η x.val)) :
+      (realize GroundMem test (extend x (extend i ρ)) ↔ GuardedRootBy C K (decides n) rootCode p x.val)) :
     C.arena.admits (actualSeqName top natSet
-      (fun n => Name.glue K (nestedValueName pool E (f n) η) p)) := by
-  let z (n : ℕ) := Name.glue K (nestedValueName pool E (f n) η) p
+      (fun n => Name.glue K (descendantName E (decides n)) p)) := by
+  let z (n : ℕ) := Name.glue K (descendantName E (decides n)) p
   have idxG (n : ℕ) : natSet n∈C.ground :=
     C.transitive ((mem_ωSet _).mpr ⟨n,rfl⟩) hω
   let j (n : ℕ) : GroundType C := ⟨natSet n,idxG n⟩
   let row (n : ℕ) := cutValue C ρ bound test (j n)
   have hrow (n : ℕ) : row n∈C.ground := cutValue_ground C M ρ bound test _
   have hEq n u : u∈row n ↔
-      u∈ZFSet.prod D.conditionSet B ∧ GuardedRoot C K pool rootCode p E (f n) η u := by
+      u∈ZFSet.prod D.conditionSet B ∧ GuardedRootBy C K (decides n) rootCode p u := by
     rw [show row n=cutValue C ρ bound test (j n) from rfl,cutValue,ZFSet.mem_sep]
     constructor
     · rintro ⟨hb,hg,hs⟩
@@ -147,7 +162,7 @@ theorem orbitSeq_ground_of_guardFormula
       obtain ⟨g,s,r,a,b,y,hex,_,_,_,hy,_,_,_⟩ := ((hEq n x).mp hx).2
       exact ⟨g.val • s,b,g.val • y,hex,hy⟩
     · intro s v
-      refine (orbitEntries_iff_guardedRoot C D nojunk K pool hB hrootB p hroot fixE (f n) η s v).trans ?_
+      refine (orbitEntries_iff_guardedRootBy C D nojunk K (decides n) hB hrootB p hroot fixE s v).trans ?_
       constructor
       · rintro ⟨b,hb,hdec,hguard⟩
         exact ⟨b,(hEq n _).mpr
@@ -230,6 +245,27 @@ theorem orbitSeq_ground_of_guardFormula
       rw [hbc] at hv
       exact ⟨D.conditionInjective hs,n,Option.some.inj (hv.symm.trans (entryDec n a ha))⟩
 
+set_option maxHeartbeats 1600000 in
+theorem orbitSeq_ground_of_guardFormula
+    (C : CodedGround P) (M : GroundModelZF C) (D : RootCoding C)
+    (nojunk : PowerNames.NoJunk C) (K : Subgroup G) (pool : Set (Name P))
+    (top p : P) (T : NatCheckTable C top) (hω : ωSet ∈ C.ground)
+    {rootCode B : ZFSet.{u}} {E : Name P}
+    (hroot : C.decode rootCode=some E) (hB : B.IsTransitive) (hrootB : rootCode∈B)
+    (fixE : ∀ g : K, (g : G) • E=E) (f : ℕ → Name P) (η : Name P)
+    {k : ℕ} (ρ : Fin k → GroundType C) (q tab bound : Fin k)
+    (hq : (ρ q).val=C.condCode top) (htab : (ρ tab).val=T.table.val)
+    (hbound : (ρ bound).val=ZFSet.prod D.conditionSet B) (test : Formula (k+2))
+    (hTest : ∀ (n : ℕ) (i x : GroundType C), i.val=natSet n → x.val ∈ (ρ bound).val →
+      (realize GroundMem test (extend x (extend i ρ)) ↔ GuardedRoot C K pool rootCode p E (f n) η x.val)) :
+    C.arena.admits (actualSeqName top natSet
+      (fun n => Name.glue K (nestedValueName pool E (f n) η) p)) :=
+  orbitSeq_ground_of_guardFormulaBy C M D nojunk K
+    (fun n r y => FirstOrder.Forces pool imageMemberF r (Fin.cons y (tripleEnv E (f n) η))) top p T hω hroot hB hrootB fixE
+    ρ q tab bound hq htab hbound test hTest
+
+#print axioms KYGroundModel.GroundOrbit.orbitEntries_iff_guardedRootBy
+#print axioms KYGroundModel.GroundOrbit.orbitSeq_ground_of_guardFormulaBy
 #print axioms KYGroundModel.GroundOrbit.orbitEntries_iff_guardedRoot
 #print axioms KYGroundModel.GroundOrbit.orbitSeq_ground_of_guardFormula
 end KYGroundModel.GroundOrbit
