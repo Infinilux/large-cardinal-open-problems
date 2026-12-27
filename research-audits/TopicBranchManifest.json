@@ -104,6 +104,7 @@
         "problems/continuous-hyperfiniteness",
         "problems/generic-equivalence-uniformization",
         "problems/hausdorff-large-edge-hypergraph",
+        "problems/homogeneous-entangled-orders",
         "problems/horizontal-shift-continuous-coloring",
         "problems/hypersmooth-finite-index",
         "problems/infinite-group-definable-ramsey-degree",
@@ -117,7 +118,7 @@
         "problems/uncountable-wadge-semilinearity",
         "problems/wadge-union-rank"
       ],
-      "last_synced_main_commit": "e76c3dcc31dc920c59ae78dd856d251f0564e76a"
+      "last_synced_main_commit": "4b28b5051badf72204a6ba40fca48578c1f5f788"
     },
     {
       "branch": "topics/graph-combinatorics",
