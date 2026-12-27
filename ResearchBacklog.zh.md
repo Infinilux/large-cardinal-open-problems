@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|集合论／理想强迫|[Cieślak Q3.33](https://arxiv.org/pdf/2609.28669v1#page=23)|5|4|**完整否定两明确子问**：[测度与P-point保持在原定义歧义两侧均失败](problems/coordinate-hit-ideal-forcing/paper/LiteralHitPreservationFailures.md)，新字面版缺一位排列块，操作版已有Cohen锥；bounding歧义及top强制性质不计。|
 |其他数学|Lyudogovskiy [Conj. 6.1](https://arxiv.org/pdf/2612.35794v1#page=6)|4|—|**既有独立台账合并，1项明确候选问题**：[证明](adjacent-math/partition-graph-staircase/paper/StaircaseStabilityConjecture.md)。Conj6.1（四公式及稳定性同一个猜想）。|
 |其他数学|Khan–Hayat–Haidar [Remark 7.4](https://arxiv.org/pdf/2612.29991v1#page=26)|4|—|**既有独立台账合并，1项明确候选问题**：[证明](adjacent-math/k-adjacency-single-join/paper/SingleVertexJoinExcess.md)。R7.4 十一点反例存在问（斜率和精确E4另有TR先案）。|
 |模型论／结构|Iovino–Tall [§10(2)](https://arxiv.org/html/2612.14132v2#S10)|5|—|**既有独立台账合并，1项明确候选问题**：[证明](problems/local-stability-finite-definitions/paper/OrdinalStableFiniteDefinitions.md)。§10(2)（实现类型与泛双极限不蕴含有限实例统一逼近）。|
@@ -618,3 +619,5 @@
 - 2026-12-28 00:54：已有独立研究记录第一批核合并23项，当前严格汇总227；不是23项新做或全仓库最终总数，原 Dot 台账及归属保留。
 
 - 2026-12-28 00:57：独立台账81条全部完成首轮逐项合并审核。本轮已有研究合并71项（含Hamkins四项），新增数学4项；严格合并台账累计271。另列MO、部分、已知、歧义待澄清、优先权待核成果，不混主数。完整补充29是此前汇总的原数，独立台账补充另保留而不随意合并加总。
+
+- 2026-12-28 00:59：aae6f4a补齐Cieślak Q3.33两种定义的测度/P-point反例，新增2，严格台账273。
