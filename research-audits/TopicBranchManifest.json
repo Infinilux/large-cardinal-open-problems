@@ -21,9 +21,10 @@
         "problems/karagila-yuan-critical-embeddings",
         "problems/outward-compactness",
         "problems/set-theoretic-inevitability",
+        "problems/side-by-side-sacks-mansfield-solovay",
         "problems/stable-core-non-idempotence"
       ],
-      "last_synced_main_commit": "d51ef8fbb0e0e66711f91e52f33ebc79db686c58"
+      "last_synced_main_commit": "3a1816e4c453f6b2208d5eff94e0d3c18e472e67"
     },
     {
       "branch": "topics/set-theory",
