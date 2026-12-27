@@ -100,3 +100,45 @@ import KY
 #print axioms KY.ready
 #print axioms KY.preparedUpper
 #print axioms KY.semanticUpper
+#check KY.Guarded.Basis.zf
+#check KY.Guarded.Basis.pair
+#check KY.Guarded.symmetricUpper
+#print axioms KY.Guarded.coverValue
+#print axioms KY.Guarded.witnessBound
+#print axioms KY.Guarded.collection
+#print axioms KY.Guarded.cutName
+#print axioms KY.Guarded.cut
+#print axioms KY.Guarded.separation
+#print axioms KY.Guarded.foundation
+#print axioms KY.Guarded.empty
+#print axioms KY.Guarded.pairing
+#print axioms KY.Guarded.unions
+#print axioms KY.Guarded.power
+#print axioms KY.Guarded.infinity
+#print axioms KY.Guarded.modelsZF
+#print axioms KY.Guarded.symmetry
+#print axioms KY.Guarded.System.byRows
+#print axioms KY.Guarded.System.stable
+#print axioms KY.Guarded.System.orbit
+#print axioms KY.Guarded.System.covers
+#print axioms KY.Guarded.System.checks
+#print axioms KY.Guarded.System.zf
+#print axioms KY.Guarded.System.forcesZF
+#print axioms KY.Guarded.symmetricPair
+#print axioms KY.Guarded.hsRead
+#print axioms KY.Guarded.hsChild
+#print axioms KY.Guarded.hsBuild
+#print axioms KY.Guarded.hsMap
+#print axioms KY.Guarded.Basis.transport
+#print axioms KY.Guarded.Basis.common
+#print axioms KY.Guarded.Basis.system
+#print axioms KY.Guarded.Basis.pool
+#print axioms KY.Guarded.Basis.zf
+#print axioms KY.Guarded.Basis.forcesZF
+#print axioms KY.Guarded.Basis.pair
+#print axioms KY.Guarded.Basis.forcedModel
+#print axioms KY.Guarded.transferOnBasis
+#print axioms KY.Guarded.symmetricUpper
+#check KY.Guarded.conditionAfterTail
+#print axioms KY.Guarded.conditionFromLift
+#print axioms KY.Guarded.conditionAfterTail

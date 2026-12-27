@@ -2,7 +2,7 @@ import KY.Code
 import KY.Inner
 import KY.Closure
 import KY.SplitTransfer
-import KY.Ready
+import KY.FromLift
 
 /-! Main results for the paper. Read the inputs, in particular Lift and
 Action.Interpretation, before interpreting the scope of these statements. -/

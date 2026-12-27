@@ -19,7 +19,13 @@ The names `SourcePreparation` and `PreparedForcing` in [relative_Con_of_preparat
 
 For the product, [liftAfterTail](KY/SplitLift.lean) accepts any fixed high filter satisfying the section tests. [splitForcingIff](KY/SplitTransfer.lean) shows that testing just the resulting compatible head generics suffices for the full forcing assertion. The optional externally constructed tail does not imply ground ownership. The proper-transitive-ground realization in [KYPriorChosenNativeQ41](../lean/KYPriorChosenNativeQ41.lean) cannot be applied directly to an arbitrary countable Henkin model.
 
-## Next statement to prove
+## Symmetric ZF and the remaining forcing task
+
+[Guarded.Basis.zf](KY/Basis.lean) constructs the hereditary guard and proves ZF for the restricted quotient. Supply an internal set of condition automorphisms with identity, inverse, composition and a fixed top. Give a nonempty basis with common refinements and refinements under conjugation. Its support test on individual names must be readable by a formula in the name, zero, order relation and condition set. One must still encode or define the concrete Easton system with these parameters. The hereditary quantifier, symmetry of forcing, orbit hulls, bounded normalization for power sets and witness bounds for collection are proved here. No external well-foundedness of the ground is used.
+
+[Guarded.symmetricUpper](KY/SymmetricTransfer.lean) now reduces the task to one instance of `ForcesOnBasis M constructionSentence` in each countable prepared ground. [Guarded.conditionAfterTail](KY/FromLift.lean) produces a condition below any starting point if the order splits and a tail meeting the section tests admits the lift geometry for compatible heads. The remaining `Geometry` input supplies a membership-full inclusion and the data listed in [Realization](KY/Assembly.lean). Both ZF proofs and elementarity are provided to that construction.
+
+## Alternative finite-fragment route
 
 Use [PreparedRequests or semanticUpper](KY/Ready.lean) for the positive and negative conclusions together. For every finite list from ZF plus [constructionSentence](KY/Construction.lean), find a definable hereditary pool and a condition forcing the list. The semantic variant allows the presentation to depend on the countable prepared model. The residual construction needs the concrete symmetric system, the ZF schemes and the coherent restriction and orbit data in the same model. It does not ask for the final nonclosure or a derived ultrapower as inputs.
 
