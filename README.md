@@ -2,12 +2,13 @@
 
 本分支是 `main` 的按领域筛选副本，保留完整的原始题目目录、证明、脚本和 Lean 代码（如有）。仅用于分类阅读，**不要将过滤后的分类分支反向合并到 main**；main 是全量研究记录和统一发布入口。
 
-来源快照：[`c48b90077ce9`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/c48b90077ce95f50d03f8f0af924f956a2353744)。此分支当前收录 60 个主题条目；类别不等于研究完成状态。请以每个证明的精确范围和核验状态为准。完全候选解、部分结果和已有结果的独立复证均明确区分，未同行评审的候选证明不声称已获学界确认。
+来源快照：[`c48b90077ce9`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/c48b90077ce95f50d03f8f0af924f956a2353744)。此分支当前收录 61 个主题条目；类别不等于研究完成状态。请以每个证明的精确范围和核验状态为准。完全候选解、部分结果和已有结果的独立复证均明确区分，未同行评审的候选证明不声称已获学界确认。
 
 ## 本领域目录
 
 ### problems
 
+- [laver-ultrafilters-random-model](problems/laver-ultrafilters-random-model)
 - [arbitrary-vector-mad-nonmeager](problems/arbitrary-vector-mad-nonmeager)
 - [productive-ideal-weak-fubini-cofinality](problems/productive-ideal-weak-fubini-cofinality)
 - [doubly-ordered-dedekind-finite-cardinals](problems/doubly-ordered-dedekind-finite-cardinals)
@@ -72,7 +73,7 @@
 
 - [real-tree-weak-choice](adjacent-math/real-tree-weak-choice)
 
-最近同步自 main：[`d4447e9`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/d4447e95b6c99e04880d9d128a0fd61c076f7f0f)。
+最近同步自 main：[`c18458b`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/c18458b4547cbf27ebd50cb8675ea1e566176ee7)。
 
 ## 全仓库及其他分类
 
