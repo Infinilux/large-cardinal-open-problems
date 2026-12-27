@@ -1,13 +1,14 @@
 # 集合论与模型论：完整候选答案清单
 
-更新：2026-12-28 02:58（UTC+8）。依据[逐题计数台账](2026-12-27-count-ledger.md)和[研究榜单](../ResearchBacklog.zh.md)。本次已合并核心范围 **127 项**（集合论、大基数、描述集合论及相关逻辑 99 项；模型论与计算模型论 28 项），另列紧密相邻的 7 项，不重复计入。这里“完整”指原论文全部问题或明文独立子问已取得完整候选纸面答案，未经过外部同行审阅；对全球优先权仍保留，已知先案、部分证明和条件归约不混入。
+更新：2026-12-28 03:04（UTC+8）。依据[逐题计数台账](2026-12-27-count-ledger.md)和[研究榜单](../ResearchBacklog.zh.md)。本次已合并核心范围 **129 项**（集合论、大基数、描述集合论及相关逻辑 101 项；模型论与计算模型论 28 项），另列紧密相邻的 7 项，不重复计入。这里“完整”指原论文全部问题或明文独立子问已取得完整候选纸面答案，未经过外部同行审阅；对全球优先权仍保留，已知先案、部分证明和条件归约不混入。
 
 已对[独立研究台账](Dot-2026-12-27.md)首轮逐题协调，仍待优先权或定义澄清的问题保留未计。
 
-## 一、集合论、大基数、描述集合论及交叉逻辑（99 项）
+## 一、集合论、大基数、描述集合论及交叉逻辑（101 项）
 
 |重要性|论文原问|结论及准确范围|证明|
-|---|---|---|---|
+|---|---|---|
+|★★★★★|[Tachtsis–Wajch §11](https://arxiv.org/html/2510.11935v1#S11)|ZF主定理：有限集P空间当且仅当可数集构成σ-理想，CUC⇔PS₀⇔PS₁；另独立N53的PS₀(D)为真，N1/N17为主定理直接结果。共计2。|[主定理](../problems/choice-free-pspace-models/paper/CanonicalCountableTransversals.md)；[模型](../problems/choice-free-pspace-models/paper/ThreePermutationModelAnswers.md)|
 |★★★★★|[Hu Q25](https://arxiv.org/html/2610.00853v1#S8)|Hattori全部有限及可数幂Lindelöf性，统一单调Cantor覆盖数充要刻画；原问整体计1。|[证明](../problems/hattori-power-lindelofness/paper/MonotoneCantorCoverInvariant.md)|
 |★★★★★|[Avilés–Rossetto Q4.2](https://arxiv.org/html/2610.16672v1#S4)|ZFC否定，任意完备代数为紧σ过滤且CSP代数的P-理想商，P(ω₂)不为retract；不解BFPP。|[证明](../problems/boolean-tightly-filtered-quotients/paper/CompleteQuotientsNeedNotRetract.md)|
 |★★★★★|[López-Abad–Olmos-Prieto–Uzcátegui Q3.9、4.7、5.20、5.21、5.27、6.8](https://arxiv.org/html/2501.15643v1)|六原问：同cotype保非可和范数幂、可和性非Borel、非pathological理想及图染色Pi¹₁-complete、平方和闭合、收敛染色理想非pathological；Q5.32弱推论不重计。|[证明](../problems/banach-ideal-complexity/paper/FractionalCoversAndTreeReductions.md)|
