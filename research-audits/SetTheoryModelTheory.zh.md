@@ -1,11 +1,13 @@
 # 集合论与模型论：完整候选答案清单
 
-更新：2026-12-27 09:58（UTC+8）。依据[逐题计数台账](2026-12-27-count-ledger.md)和[研究榜单](../ResearchBacklog.zh.md)。核心范围 **29 项**（集合论、大基数、描述集合论及相关逻辑 19 项；模型论与计算模型论 10 项），另列紧密相邻的 4 项，不重复计入。这里“完整”指原论文全部问题或明文独立子问已取得完整候选纸面答案，未经过外部同行审阅；对全球优先权仍保留，已知先案、部分证明和条件归约不混入。
+更新：2026-12-27 10:02（UTC+8）。依据[逐题计数台账](2026-12-27-count-ledger.md)和[研究榜单](../ResearchBacklog.zh.md)。核心范围 **31 项**（集合论、大基数、描述集合论及相关逻辑 21 项；模型论与计算模型论 10 项），另列紧密相邻的 4 项，不重复计入。这里“完整”指原论文全部问题或明文独立子问已取得完整候选纸面答案，未经过外部同行审阅；对全球优先权仍保留，已知先案、部分证明和条件归约不混入。
 
-## 一、集合论、大基数、描述集合论及交叉逻辑（19 项）
+## 一、集合论、大基数、描述集合论及交叉逻辑（21 项）
 
 |重要性|论文原问|结论及准确范围|证明|
 |---|---|---|---|
+|★★★★★|[Wang Q7.9 Hamel 基类别](https://arxiv.org/pdf/2610.09707v3#page=28)|V=L 下联合 Hausdorff／packing 维数组合恰为 0≤s≤t≤1 且 t>0。|[证明](../problems/coanalytic-hamel-measure/paper/JointHausdorffPackingDimensions.md)|
+|★★★★★|[Wang Q7.9 超越基类别](https://arxiv.org/pdf/2610.09707v3#page=28)|V=L 下 C 的超越基联合维数组合恰为 0≤s≤t≤2 且 t>0；第三类真子环未解。|[证明](../problems/coanalytic-hamel-measure/paper/JointHausdorffPackingDimensions.md)|
 |★★★★★|[Wang Q7.5 第一分问](https://arxiv.org/pdf/2610.09707v3#page=27)|V=L 下两类 coanalytic 基（Hamel 与超越基）在全部原定 Hausdorff 维数范围均可包含非空完美子集；subfield 分问尚未解决。|[证明](../problems/coanalytic-hamel-measure/paper/PerfectSubsetsInBases.md)|
 |★★★★★|[Wang Q7.8](https://arxiv.org/pdf/2610.09707v3#page=28)|V=L 下对任意整数 n≥1、可数实子域 K 与 0<s<n，存在 coanalytic Hamel 基，Hausdorff 维数 s 且 s 维测度正而有限。|[证明](../problems/coanalytic-hamel-measure/paper/PositiveFiniteMeasure.md)|
 |★★★★★|[Osinski, Compactness beyond choice and HOD Q7.3](https://arxiv.org/html/2609.25291v2#S7)|在 ZF 中以固定有限层级 sort logic 的链紧致性刻画 club Berkeley 基数。|[证明](../problems/choiceless-sort-logic/paper/ClubBerkeleyCompactness.md)|
