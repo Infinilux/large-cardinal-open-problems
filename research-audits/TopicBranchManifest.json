@@ -9,6 +9,7 @@
       "entries": [
         "problems/blurry-hod-leaps-gch",
         "problems/cody-pre-ramsey",
+        "problems/compact-cardinal-consistency-strength",
         "problems/delta-logic-missing-reals",
         "problems/determinacy-reaping",
         "problems/dimonte-iannella-luecke-perfect-sets",
@@ -24,7 +25,7 @@
         "problems/side-by-side-sacks-mansfield-solovay",
         "problems/stable-core-non-idempotence"
       ],
-      "last_synced_main_commit": "819efa576a9951b4cbf163a414b55a0e3bc294bf"
+      "last_synced_main_commit": "d6079e8d5f41d38173c360af017ddeea29f96c9a"
     },
     {
       "branch": "topics/set-theory",
