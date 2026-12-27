@@ -1,6 +1,6 @@
 # Cyclic prime-power groups are Tarski-prime among finite semigroups
 
-**Candidate complete affirmative answer to Question 2.9** from George M. Bergman, [*On semigroups that are prime in the sense of Tarski, and groups prime in that sense or in the sense of Rhodes*, author's PDF, p.4](https://math.berkeley.edu/~gbergman/papers/prime_semigps.pdf#page=4), [Communications in Algebra 54 (2026), DOI 10.1080/00927872.2025.2578211](https://doi.org/10.1080/00927872.2025.2578211). The question asks whether finite semigroups have any prime objects under direct products. We prove more: every cyclic group of order p^n (p prime, n≥1) is prime in that category. The factors need not have identities or be cancellative.
+**Independent reproof of Question 2.9; earlier theorem takes priority (not counted as new)** from George M. Bergman, [*On semigroups that are prime in the sense of Tarski, and groups prime in that sense or in the sense of Rhodes*, author's PDF, p.4](https://math.berkeley.edu/~gbergman/papers/prime_semigps.pdf#page=4), [Communications in Algebra 54 (2026), DOI 10.1080/00927872.2025.2578211](https://doi.org/10.1080/00927872.2025.2578211). The question asks whether finite semigroups have any prime objects under direct products. We prove more: every cyclic group of order p^n (p prime, n≥1) is prime in that category. The factors need not have identities or be cancellative.
 
 ## Statement
 
@@ -61,3 +61,7 @@ This proves the claimed Tarski-primeness for each cyclic prime-power group, and 
 ## Source and priority
 
 Checked the original author's PDF including Q2.9, Definition 2.1, Corollary 3.3 and the negative result for all semigroups, plus current published journal full text and bibliographic record. Actual live WRS paper index, IIS claims, Transoperability timeline, TruReTuring research, Luminary papers, and targeted title/Q2.9/author-site/aiXiv/Hexagon/GitHub queries revealed no directly corresponding prior answer. This is a bounded priority check, not proof of first discovery. The coordinate group-homomorphism decomposition and the source's action equivalence idea are credited; the finite lifting and class-cycle argument supply the candidate proof. The result was independently checked; external review pending.
+
+## Priority correction (2026-12-27)
+
+An additional historical check located McKenzie–McNulty–Taylor, *Algebras, Lattices, Varieties*, vol. 1, §3.2 p.103, stating McKenzie’s 1968 result that every finite directly indecomposable group is prime among finite groupoids. See [McKenzie 1968](https://doi.org/10.2307/1994934). This directly covers finite semigroups (a factor of an associative product is associative). Therefore Bergman's explicit Q2.9 has a substantially earlier answer even though the later paper poses it; this file is retained solely as an independent elementary proof and is not counted among new candidate answers. No claim of novelty or priority is made. The earlier paragraph records the initial bounded search, not the final priority decision.
