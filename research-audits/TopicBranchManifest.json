@@ -92,6 +92,7 @@
         "problems/strong-density-like-ideal",
         "problems/suslin-line-cut-choose",
         "problems/tianyuan-recursive-mad",
+        "problems/tree-prikry-mathias-classification",
         "problems/truss-choice-fragment-separation",
         "problems/ultrafilter-exponentiation",
         "problems/ultrafilter-selecting-number",
@@ -99,7 +100,7 @@
         "problems/vector-space-mad-choice",
         "problems/weak-strong-ad-separation"
       ],
-      "last_synced_main_commit": "c18458b4547cbf27ebd50cb8675ea1e566176ee7"
+      "last_synced_main_commit": "d53e690684dacef39191fd87fd73f55708e38358"
     },
     {
       "branch": "topics/logic-model-theory",
