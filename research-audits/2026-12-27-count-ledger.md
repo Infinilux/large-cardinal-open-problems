@@ -1,8 +1,8 @@
-# 候选完整解的逐题计数台账（2026-12-27 08:56）
+# 候选完整解的逐题计数台账（2026-12-27 09:03）
 
 本表只统计目前有**原论文明确问题、猜想或独立明确子问**，有完整候选纸面答案，且在截至本次审计的检索中尚未找到直接既有答案的条目。不是证明全球第一次解决；也不宣称每篇预印本已同行评审。原文未编号但明确提出的问题可以计入，单纯自然推广、已有结果的再证、部分情形、条件归约均不纳入本表；原文中的明确子问按其确切范围计，不能把同一问的多篇证明重复计算。含原文笔误或自然范围解释的项目须保留注释。候选证明的数学正确性仍待外部审阅。
 
-表中共 **143 项**，按条目逐项加总，不再沿用每一轮历史增量累加得出的旧数字。下列不同子问共用同一论文时才会使数目大于论文的数量。来源文件均可通过原文链接或 [研究榜单](../ResearchBacklog.zh.md) 对应的证明文件进一步检查。
+表中共 **147 项**，按条目逐项加总，不再沿用每一轮历史增量累加得出的旧数字。下列不同子问共用同一论文时才会使数目大于论文的数量。来源文件均可通过原文链接或 [研究榜单](../ResearchBacklog.zh.md) 对应的证明文件进一步检查。
 
 |原论文/预印本/正式版|计数的确切问题或明确子问|项数|
 |---|---|---:|
@@ -92,7 +92,11 @@
 |[Amarilli–Labbé–Paperman ICALP2026 §5](https://arxiv.org/html/2602.13100v2#S5)|Prop5.3后明确固定交替块语言空间阶问题（合计一个）|1|
 |[Bahrke–Trang Q1](https://arxiv.org/html/2611.14366v1#S2)|Q1 AD+下可数共尾κ无wellorderable reaping family（ZF+AD足够）|1|
 |[Amarilli–Labbé–Paperman ICALP2026 §6](https://arxiv.org/html/2602.13100v2#S6)|earliest answer是否增大空间复杂度，两个分离同计1|1|
-|**合计**||**143**|
+|[Bergman Q5.1](https://math.berkeley.edu/~gbergman/papers/prime_semigps.pdf#page=9)|Q5.1 所有bands存在Tarski prime; Q2.9 McKenzie 1968先案不计|1|
+|[Dagstuhl26122 §4.3](https://drops.dagstuhl.de/storage/04dagstuhl-reports/volume16/issue03/26122/DagRep.16.3.98/DagRep.16.3.98.pdf#page=13)|genus0明确variant单位方格面数偶|1|
+|[López-Callejas–Navarro-Castillo Q7.2](https://arxiv.org/html/2604.14461v3#S7)|Q7.2 最后独立yes/no SAP替代FAP否定|1|
+|[Andrew Lin §5.2](https://arxiv.org/html/2612.39704v1#S5.SS2)|多字母spectral analysis明确分支（reversible law分类未计）|1|
+|**合计**||**147**|
 
 说明：原 Chen Q1.4、Alvir 普通 Π₂ 指数、Kaygorodov Q2/Q3/Q7/C9/C10、复ℓ¹₂ DWC、Rand h5 及其他已知先案均未计入；Leonetti 同题两证明只计一次。Chen C3.3 只计低阶两项合为一个剩余猜想贡献，(1)(4) 不重复；原(2)的 Π/Π 笔误需按预期含义理解。Marcilon 最优指数属于开放定量改进方向，而非作者单列的明文编号问题；为更严格回应用户对正式问题的要求，保守放入补充。所有余下未解部分和子族补充不加入本表。
 
@@ -104,3 +108,4 @@ Nguyen–Doan 原文 §8 明确其九问来自作者研究过程，**并未宣�
 08:34 更正：Kaygorodov Q7/C10 旧台账仍误保留2项，现已按2026-12-24公开 [MBMath #3](https://github.com/khudoyberdiyevabror/MBMath/issues/3) 和 [#1](https://github.com/khudoyberdiyevabror/MBMath/issues/1) 确切先案剔除；保留独立复证文件。Weaver Q5.1/Q5.2 本次独立复核已经是原台账两问，不重复加数。Bonnet新增2与Boney–Osinski新增1，净加1。
 08:39：Cari–Muñoz–Riveros的精确oracle优化NP-hard是完整复杂性补充，不计原开放方案全部解决；Bahturin–Olshanskii P1固定rank精确判据比Bradford 2026变量rank先案强，保守只计补充，P4原文任意skinny亚代数全否计1。
 08:46：Chi–Pozdnyakov 2506.00990 §7 已有 WRS-P007278、Perales–Sormani §5 已有 WRS-P005248，均不计原题；Xu–Xu MSS固定ε方向有 Jung Zenodo 25622440新版及Luminary LO-2026-0749，不计。上述四项主数增加4，Q7.4仅按明文形式自然性；CCCG Q6只在精确实数模型宣称NP-complete，普通bit模型有sqrt-sum障碍。
+09:03历史优先权补查：Bergman Q2.9 已由McKenzie 1968 finite groupoid theorem及MMT 1987教材p263明确覆盖，独立复证 a40c170e 不计新答案，也不加新补充数。Q5.1 所有（包括无限）bands的Tarski-primeness不同于已有有限band refinement，计1。
