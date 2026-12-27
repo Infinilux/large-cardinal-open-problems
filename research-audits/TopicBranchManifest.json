@@ -294,9 +294,10 @@
         "adjacent-math/vector-metric-completions",
         "adjacent-math/vector-metric-contractions",
         "adjacent-math/weighted-tree-decoration",
-        "problems/invariant-sigma-algebra-periodicity"
+        "problems/invariant-sigma-algebra-periodicity",
+        "problems/stone-perfect-measures"
       ],
-      "last_synced_main_commit": "f086aa2a4683e28895a52a35c3eee3a23213aca4"
+      "last_synced_main_commit": "829df1e507b679df9d318015ac5306439bcec57a"
     },
     {
       "branch": "topics/algorithms-complexity",
