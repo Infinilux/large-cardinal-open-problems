@@ -2,12 +2,14 @@
 
 本分支是 `main` 的按领域筛选副本，保留完整的原始题目目录、证明、脚本和 Lean 代码（如有）。仅用于分类阅读，**不要将过滤后的分类分支反向合并到 main**；main 是全量研究记录和统一发布入口。
 
-来源快照：[`c48b90077ce9`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/c48b90077ce95f50d03f8f0af924f956a2353744)。此分支当前收录 30 个主题条目；类别不等于研究完成状态。请以每个证明的精确范围和核验状态为准。完全候选解、部分结果和已有结果的独立复证均明确区分，未同行评审的候选证明不声称已获学界确认。
+来源快照：[`c48b90077ce9`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/c48b90077ce95f50d03f8f0af924f956a2353744)。此分支当前收录 32 个主题条目；类别不等于研究完成状态。请以每个证明的精确范围和核验状态为准。完全候选解、部分结果和已有结果的独立复证均明确区分，未同行评审的候选证明不声称已获学界确认。
 
 ## 本领域目录
 
 ### problems
 
+- [random-intersection-families](problems/random-intersection-families)
+- [gappy-varieties](problems/gappy-varieties)
 - [ultrafilter-stable-identities](problems/ultrafilter-stable-identities)
 - [ultrapower-direct-power-universal-criterion](problems/ultrapower-direct-power-universal-criterion)
 - [stemless-laver-homogeneity](problems/stemless-laver-homogeneity)
@@ -42,7 +44,7 @@
 - [random-graph-commutative-width](adjacent-math/random-graph-commutative-width)
 - [graph-eppa](adjacent-math/graph-eppa)
 
-最近同步自 main：[`85b597f66175`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/85b597f66175254207c7b57d4c0e216f321127d4)
+最近同步自 main：[`59a34a42d67a`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/59a34a42d67a2bb0b99c55a3bef86519df58634a)
 
 ## 全仓库及其他分类
 
