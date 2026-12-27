@@ -100,9 +100,10 @@
         "problems/pseudo-nilpotent-groups",
         "problems/semilattice-leibniz-congruences",
         "problems/uv-space-products",
-        "problems/weak-amalgamation-sop"
+        "problems/weak-amalgamation-sop",
+        "problems/weak-o-minimal-exchange-cuts"
       ],
-      "last_synced_main_commit": "047923f5525340c1af1b384e454638421e8591bf"
+      "last_synced_main_commit": "da7f1f013922255a66b0323bc1d4b2f7a2b4e039"
     },
     {
       "branch": "topics/infinite-combinatorics",
@@ -133,7 +134,7 @@
         "problems/universal-sets-unbounded-ideal-bases",
         "problems/wadge-union-rank"
       ],
-      "last_synced_main_commit": "89a75cbedc671e2cf9eb2a9e075a5f13c3ba0703"
+      "last_synced_main_commit": "d8c1bab14ca9d17582725cc1f47020ebb0f0caf5"
     },
     {
       "branch": "topics/graph-combinatorics",
