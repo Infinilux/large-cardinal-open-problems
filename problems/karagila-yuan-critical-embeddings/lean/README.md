@@ -7,6 +7,7 @@ This directory contains pieces of the paper proof in
 | Paper step | Lean entry point | Scope |
 | --- | --- | --- |
 | Conditional rank endpoint | `KYActualQ41EndpointLineage.lean` (`actual_Q41_from_single_head`) | Same W and κ, actual internal ultrapower and its critical diagonal restriction, and no relatively countably closed target for any W-coded rank-critical map. Requires an external ordinary head generic and the stated measure/GCH context. Does not equate rank-segment nonclosure with global target nonclosure. |
+| Global components | `KYPositiveGlobalOrdinalBuckets.lean`, `KYActualGlobalClosureObstruction.lean` | Whole-model internal ultrapower and its W-coded set restrictions; independently, a genuine global target cannot be closed when its critical restriction is W-coded. The obstruction uses a selected row graph of rank below j(κ). |
 | §2 | `UniformSupportTail.lean` | Uniform block-kernel filter, pullback for the factored product, coding bound, and construction of an ordinal-enumerated generic filter |
 | §2 | `KYElementaryLift.lean`, `KYAmenableLiftGraph.lean` | Elementary lift from ground forcing transfer, and amenable restriction graph given ground code admission |
 | §3 | `UniformSupportChoice.lean` | Construction of a supported choice graph on a measure-large domain, given appropriate name/forcing inputs |
@@ -84,6 +85,8 @@ This directory contains pieces of the paper proof in
 | Relative ground | `KYPriorGroundUltrapower.lean`, `KYGroundRelationRecursion.lean` | Genuine set-coded functions in a supplied prior transitive ZF+Choice model support Łoś and diagonal elementarity; internal rank tables certify external well-foundedness for a bounded ground relation. This does not obtain a transitive model from mere consistency. |
 | §3 | `KYPositiveLineage.lean`, `KYPositiveOrdinalBucketsLineage.lean`, `KYGroundAbsoluteWellOrders.lean`, `KYPositiveGroundChoice.lean` | Keeps the exact constant-diagonal ultrapower lineage and proper ultrafilter laws; derives ordinal labels from the prior ground’s internal well-orders |
 | Relative ground | `KYGroundUltraWF.lean`, `KYGroundOmegaIteration.lean`, `KYActualBoundedGroundUltrapower.lean`, `KYActualPriorGroundCollapse.lean` | For a supplied prior transitive ground, internal completeness rules out admitted descents and certifies a true collapsed relative ultrapower. Does not supply the prior transitive ground or the forcing relative-consistency step. |
+| Relative ground | `KYPriorEastonConditions.lean`, `KYPriorEastonRows.lean`, `KYPriorEastonStages.lean`, `KYPriorEastonTransport.lean` | Internal ordinal/cardinal descriptions and the actual prior/target forcing and sparse-row code pools, with exact code transport along the prior-ground collapse |
+| Q4.2 | `KYCriticalTargetSentence.lean`, `KYTarskiElementarity.lean`, `KYTarskiAssignmentBook.lean`, `KYTarskiCodebook.lean` | Pure rank-segment sentence, with genuine full Tarski elementarity. This is not the paper’s global consistency interpretation. |
 | §6 | `KYMeasurePreservation.lean`, `KYClosedDecision.lean`, `KYCollapsePoset.lean` | κ-completeness preservation criteria, closure and short-sequence decisions, and concrete Lévy collapse forcing |
 
 In particular, a quotient over all ambient Lean functions would not
