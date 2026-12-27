@@ -21,12 +21,13 @@
         "problems/iterated-hod-grounds",
         "problems/karagila-yuan-critical-embeddings",
         "problems/mantle-hod-leapfrogging",
+        "problems/nonamalgamable-exact-pairs",
         "problems/outward-compactness",
         "problems/set-theoretic-inevitability",
         "problems/side-by-side-sacks-mansfield-solovay",
         "problems/stable-core-non-idempotence"
       ],
-      "last_synced_main_commit": "9dcc980fb2766f12a358624cd1290c163d9ce820"
+      "last_synced_main_commit": "c752f98c44338e1c5c422ce65f902cc7b606c8b4"
     },
     {
       "branch": "topics/set-theory",
