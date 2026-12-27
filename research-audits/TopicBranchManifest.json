@@ -19,8 +19,10 @@
         "problems/iterated-hod-grounds",
         "problems/karagila-yuan-critical-embeddings",
         "problems/outward-compactness",
-        "problems/set-theoretic-inevitability"
-      ]
+        "problems/set-theoretic-inevitability",
+        "problems/stable-core-non-idempotence"
+      ],
+      "last_synced_main_commit": "1c71ce7b437c140112a135ba6cbffda0a8c32a0f"
     },
     {
       "branch": "topics/set-theory",
