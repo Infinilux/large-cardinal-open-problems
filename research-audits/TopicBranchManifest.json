@@ -39,6 +39,7 @@
         "problems/e-luzin-dominating-image",
         "problems/finite-partition-choice-principles",
         "problems/gamified-katotov-density-summable",
+        "problems/gamified-katotov-tukey-zf",
         "problems/hartogs-lindenbaum-regular-spectrum",
         "problems/meager-additive-scheme",
         "problems/notaro-ladders",
@@ -53,7 +54,7 @@
         "problems/ultrafilter-selecting-number",
         "problems/weak-strong-ad-separation"
       ],
-      "last_synced_main_commit": "a5e31b47c6a63d0b396fbbfa8efdeb7f0f946d3f"
+      "last_synced_main_commit": "02822236ab4c4749a000bfc512ecc3caa31be471"
     },
     {
       "branch": "topics/logic-model-theory",
