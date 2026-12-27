@@ -1,15 +1,25 @@
-# Exact packing total threshold for finite paths
+# Packing total chromatic numbers of paths
 
-Source: [PathsAndInfiniteFamilies.md](../paper/PathsAndInfiniteFamilies.md), with the period-54 witness from [EightColorCycleSemigroup.md](../paper/EightColorCycleSemigroup.md).
+This formalizes the finite-path computation in [PathsAndInfiniteFamilies.md](../paper/PathsAndInfiniteFamilies.md). The period-54 witness comes from [EightColorCycleSemigroup.md](../paper/EightColorCycleSemigroup.md).
 
-`PathPackingTotal.lean` uses actual vertex/edge adjacency of a path and its total graph. It proves that every finite path admits eight colors, that a path admits seven colors exactly when it has fewer than fourteen vertices, and hence that every path with at least fourteen vertices has packing total chromatic number exactly eight. The low-palette values for shorter paths and the separate infinite-family theorem are not asserted here.
+`PathPackingTotal.colorable_classification` decides packing total colorability for every finite path and every palette size. The exact minima are:
 
-The 7-color lower bound follows from a kernel-checked exhaustive Boolean certificate using seven countdown timers, proved equivalent to the forbidden-gap search. The 8-color upper bound is a cyclic wrap-around check extended to arbitrary path lengths. Neither certificate invokes a native oracle or external computation axiom.
+| Path vertices | Minimum colors |
+| ---: | ---: |
+| 1 | 1 |
+| 2 | 3 |
+| 3 | 4 |
+| 4–5 | 5 |
+| 6–7 | 6 |
+| 8–13 | 7 |
+| ≥14 | 8 |
+
+The graph is modeled with its actual vertices and edges. The proof identifies adjacency in the total graph with index gaps of one or two. A closed periodic word gives the eight-color upper bound. Kernel-checked finite searches and witnesses decide all smaller palettes. There are no admitted results or native computation axioms. The separate statement about infinitely many connected graphs is not formalized in this file.
 
 From the repository root, with Lean 4.36.0 on PATH:
 
 ```sh
-lean -j1 -M2100 --trust=0 -DwarningAsError=true adjacent-math/packing-total-coloring/lean/PathPackingTotal.lean
+lean -j1 -M3000 --trust=0 -DwarningAsError=true adjacent-math/packing-total-coloring/lean/PathPackingTotal.lean
 ```
 
-Only Lean Std is needed. Serial checking controls memory; one verification used `-M2100` and took about 2 minutes 20 seconds.
+Only Lean Std is needed. Serial checking controls memory.

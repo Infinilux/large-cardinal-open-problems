@@ -533,4 +533,218 @@ theorem paths_from_fourteen (n : Nat) (hn : 14 ≤ n+1) :
 #print axioms colorable_iff
 #print axioms paths_from_fourteen
 
+
+def searchSmall (k : Nat) : Nat → List Nat → Bool
+  | 0, _ => true
+  | n+1, h => (List.range' 1 k).any (fun c => !((h.take (2*c)).contains c) && searchSmall k n (c::h))
+
+theorem search_small_complete (k : Nat) (c : Nat → Nat) (m : Nat)
+    (bounds : ∀ i < m, 0 < c i ∧ c i ≤ k)
+    (gaps : ∀ i j, i < j → j < m → c i = c j → 2*c j+1 ≤ j-i)
+    (l n : Nat) (h : n+l ≤ m) : searchSmall k l (history c n) = true := by
+  induction l generalizing n with
+  | zero => rfl
+  | succ l ih =>
+    have hn : n < m := by omega
+    have hb := bounds n hn
+    unfold searchSmall
+    apply List.any_eq_true.mpr
+    refine ⟨c n, ?_, Bool.and_eq_true_iff.mpr ⟨?_,ih (n+1) (by omega)⟩⟩
+    · rw [List.mem_range'_1]
+      omega
+    · rw [Bool.not_eq_true']
+      apply Bool.eq_false_iff.mpr
+      intro he
+      obtain ⟨j,hj,hjv⟩ := List.getElem_of_mem (List.contains_iff_mem.mp he)
+      have hlen := hj
+      rw [List.length_take, history_length] at hlen
+      have hjn : j < (history c n).length := by simp; omega
+      rw [List.getElem_take, history_get c n j hjn] at hjv
+      have := gaps (n-1-j) n (by omega) hn hjv
+      omega
+
+
+
+def smallWord (k : Fin 7) : List Nat :=
+  match k.val with
+  | 1 => [1]
+  | 2 => [1,2]
+  | 3 => [1,2,3,1]
+  | 4 => [2,1,3,4,1,2]
+  | 5 => [1,3,2,1,4,5,1,2,3,1]
+  | 6 => [1,2,3,4,1,5,2,1,6,3,1,2,4,1]
+  | _ => []
+
+def smallColor (k : Fin 7) (i : Fin (smallWord k).length) : Nat := (smallWord k).get i
+
+theorem small_bounds : ∀ k : Fin 7, ∀ i : Fin (smallWord k).length,
+    0 < smallColor k i ∧ smallColor k i ≤ k.val := by decide +kernel
+
+theorem small_gaps : ∀ k : Fin 7, ∀ a b : Fin (smallWord k).length,
+    a.val < b.val → smallColor k a = smallColor k b →
+    2*smallColor k a+1 ≤ b.val-a.val := by decide +kernel
+
+private theorem range6 : List.range' 1 6 = [1,2,3,4,5,6] := rfl
+private theorem empty6_1_2 : searchSmall 6 13 [2,1] = false := by decide +kernel
+private theorem empty6_1_3 : searchSmall 6 13 [3,1] = false := by decide +kernel
+private theorem empty6_1_4 : searchSmall 6 13 [4,1] = false := by decide +kernel
+private theorem empty6_1_5 : searchSmall 6 13 [5,1] = false := by decide +kernel
+private theorem empty6_1_6 : searchSmall 6 13 [6,1] = false := by decide +kernel
+private theorem empty6_2_1 : searchSmall 6 13 [1,2] = false := by decide +kernel
+private theorem empty6_2_3 : searchSmall 6 13 [3,2] = false := by decide +kernel
+private theorem empty6_2_4 : searchSmall 6 13 [4,2] = false := by decide +kernel
+private theorem empty6_2_5 : searchSmall 6 13 [5,2] = false := by decide +kernel
+private theorem empty6_2_6 : searchSmall 6 13 [6,2] = false := by decide +kernel
+private theorem empty6_3_1 : searchSmall 6 13 [1,3] = false := by decide +kernel
+private theorem empty6_3_2 : searchSmall 6 13 [2,3] = false := by decide +kernel
+private theorem empty6_3_4 : searchSmall 6 13 [4,3] = false := by decide +kernel
+private theorem empty6_3_5 : searchSmall 6 13 [5,3] = false := by decide +kernel
+private theorem empty6_3_6 : searchSmall 6 13 [6,3] = false := by decide +kernel
+private theorem empty6_4_1 : searchSmall 6 13 [1,4] = false := by decide +kernel
+private theorem empty6_4_2 : searchSmall 6 13 [2,4] = false := by decide +kernel
+private theorem empty6_4_3 : searchSmall 6 13 [3,4] = false := by decide +kernel
+private theorem empty6_4_5 : searchSmall 6 13 [5,4] = false := by decide +kernel
+private theorem empty6_4_6 : searchSmall 6 13 [6,4] = false := by decide +kernel
+private theorem empty6_5_1 : searchSmall 6 13 [1,5] = false := by decide +kernel
+private theorem empty6_5_2 : searchSmall 6 13 [2,5] = false := by decide +kernel
+private theorem empty6_5_3 : searchSmall 6 13 [3,5] = false := by decide +kernel
+private theorem empty6_5_4 : searchSmall 6 13 [4,5] = false := by decide +kernel
+private theorem empty6_5_6 : searchSmall 6 13 [6,5] = false := by decide +kernel
+private theorem empty6_6_1 : searchSmall 6 13 [1,6] = false := by decide +kernel
+private theorem empty6_6_2 : searchSmall 6 13 [2,6] = false := by decide +kernel
+private theorem empty6_6_3 : searchSmall 6 13 [3,6] = false := by decide +kernel
+private theorem empty6_6_4 : searchSmall 6 13 [4,6] = false := by decide +kernel
+private theorem empty6_6_5 : searchSmall 6 13 [5,6] = false := by decide +kernel
+
+private theorem empty6_1 : searchSmall 6 14 [1] = false := by
+  rw [searchSmall, range6]
+  simp [empty6_1_2, empty6_1_3, empty6_1_4, empty6_1_5, empty6_1_6]
+private theorem empty6_2 : searchSmall 6 14 [2] = false := by
+  rw [searchSmall, range6]
+  simp [empty6_2_1, empty6_2_3, empty6_2_4, empty6_2_5, empty6_2_6]
+private theorem empty6_3 : searchSmall 6 14 [3] = false := by
+  rw [searchSmall, range6]
+  simp [empty6_3_1, empty6_3_2, empty6_3_4, empty6_3_5, empty6_3_6]
+private theorem empty6_4 : searchSmall 6 14 [4] = false := by
+  rw [searchSmall, range6]
+  simp [empty6_4_1, empty6_4_2, empty6_4_3, empty6_4_5, empty6_4_6]
+private theorem empty6_5 : searchSmall 6 14 [5] = false := by
+  rw [searchSmall, range6]
+  simp [empty6_5_1, empty6_5_2, empty6_5_3, empty6_5_4, empty6_5_6]
+private theorem empty6_6 : searchSmall 6 14 [6] = false := by
+  rw [searchSmall, range6]
+  simp [empty6_6_1, empty6_6_2, empty6_6_3, empty6_6_4, empty6_6_5]
+private theorem empty6 : searchSmall 6 15 [] = false := by
+  rw [searchSmall, range6]
+  simp [empty6_1,empty6_2,empty6_3,empty6_4,empty6_5,empty6_6]
+
+theorem small_empty (k : Fin 7) :
+    searchSmall k.val ((smallWord k).length+1) [] = false := by
+  have h : k.val = 0 ∨ k.val = 1 ∨ k.val = 2 ∨ k.val = 3 ∨ k.val = 4 ∨ k.val = 5 ∨ k.val = 6 := by omega
+  rcases h with h|h|h|h|h|h|h
+  · rw [show k = ⟨0, by decide⟩ from Fin.ext h]
+    decide +kernel
+  · rw [show k = ⟨1, by decide⟩ from Fin.ext h]
+    decide +kernel
+  · rw [show k = ⟨2, by decide⟩ from Fin.ext h]
+    decide +kernel
+  · rw [show k = ⟨3, by decide⟩ from Fin.ext h]
+    decide +kernel
+  · rw [show k = ⟨4, by decide⟩ from Fin.ext h]
+    decide +kernel
+  · rw [show k = ⟨5, by decide⟩ from Fin.ext h]
+    decide +kernel
+  · rw [show k = ⟨6, by decide⟩ from Fin.ext h]
+    exact empty6
+
+theorem small_iff {m : Nat} (k : Fin 7) :
+    (∃ c : Fin m → Nat, GapPacking k.val c) ↔ m ≤ (smallWord k).length := by
+  constructor
+  · rintro ⟨c,hb,hg⟩
+    apply Classical.byContradiction
+    intro hm
+    let d (i : Nat) : Nat := if hi : i < m then c ⟨i,hi⟩ else 0
+    have hdb : ∀ i < m, 0 < d i ∧ d i ≤ k.val := by
+      intro i hi
+      simpa only [d, dite_eq_left hi] using hb ⟨i,hi⟩
+    have hdg : ∀ i j, i < j → j < m → d i = d j → 2*d j+1 ≤ j-i := by
+      intro i j hi hj he
+      have him : i < m := by omega
+      simp only [d, dite_eq_left him, dite_eq_left hj] at he ⊢
+      have h₁ := hg ⟨i,him⟩ ⟨j,hj⟩ hi he
+      change 2*c ⟨i,him⟩+1 ≤ j-i at h₁
+      simpa only [he] using h₁
+    have hyes := search_small_complete k.val d m hdb hdg ((smallWord k).length+1) 0 (by omega)
+    change searchSmall k.val ((smallWord k).length+1) [] = true at hyes
+    exact Bool.noConfusion ((small_empty k).symm.trans hyes)
+  · intro h
+    let lift (i : Fin m) : Fin (smallWord k).length := ⟨i.val,Nat.lt_of_lt_of_le i.isLt h⟩
+    exact ⟨smallColor k ∘ lift, fun i => small_bounds k (lift i),
+      fun a b h he => small_gaps k (lift a) (lift b) h he⟩
+
+theorem colorable_small_iff (n : Nat) (k : Fin 7) :
+    Colorable n k.val ↔ 2*n+1 ≤ (smallWord k).length :=
+  (colorable_iff n k.val).trans (small_iff k)
+
+#print axioms colorable_small_iff
+/-- For at most seven colors this is the largest admissible number of total-graph
+positions: 0, 1, 2, 4, 6, 10, 14, 26. Larger palettes color every path. -/
+def wordLimit (k : Nat) : Nat :=
+  if hk : k < 7 then (smallWord ⟨k,hk⟩).length else 26
+
+theorem colorable_mono {n k l : Nat} (hkl : k ≤ l) (hc : Colorable n k) :
+    Colorable n l := by
+  obtain ⟨c,hb,hg⟩ := hc
+  exact ⟨c,fun a => ⟨(hb a).1,Nat.le_trans (hb a).2 hkl⟩,hg⟩
+
+/-- An exact classification of packing total colorability of every finite
+path, for every palette size. The path has n edges and n+1 vertices. -/
+theorem colorable_classification (n k : Nat) :
+    Colorable n k ↔ 8 ≤ k ∨ 2*n+1 ≤ wordLimit k := by
+  by_cases hk : 8 ≤ k
+  · have h := colorable_mono hk (colorable_eight n)
+    simp [h,hk]
+  · by_cases hk' : k < 7
+    · have h := colorable_small_iff n (⟨k,hk'⟩ : Fin 7)
+      simpa only [hk, false_or, wordLimit, dite_eq_left hk'] using h
+    · have h7 : k = 7 := by omega
+      subst k
+      rw [colorable_seven_iff]
+      simp only [hk, false_or, wordLimit, dite_eq_right hk']
+      omega
+
+#print axioms colorable_classification
+
+/-- Packing total chromatic number, as a function of the number of path edges. -/
+def chromaticNumber (n : Nat) : Nat :=
+  if n = 0 then 1
+  else if n = 1 then 3
+  else if n = 2 then 4
+  else if n ≤ 4 then 5
+  else if n ≤ 6 then 6
+  else if n ≤ 12 then 7
+  else 8
+
+theorem colorable_iff_chromaticNumber (n k : Nat) :
+    Colorable n k ↔ chromaticNumber n ≤ k := by
+  rw [colorable_classification]
+  by_cases hk : 8 ≤ k
+  · simp only [hk,true_or,true_iff]
+    unfold chromaticNumber
+    repeat' first | omega | split
+  · have hcases : k = 0 ∨ k = 1 ∨ k = 2 ∨ k = 3 ∨ k = 4 ∨ k = 5 ∨ k = 6 ∨ k = 7 := by omega
+    rcases hcases with h|h|h|h|h|h|h|h <;> subst k <;>
+      simp [wordLimit,smallWord,chromaticNumber] <;>
+      repeat' first | omega | split
+
+/-- Given a path with n edges, this computes its exact smallest palette. -/
+theorem chromaticNumber_exact (n : Nat) :
+    Colorable n (chromaticNumber n) ∧ ∀ k, k < chromaticNumber n → ¬ Colorable n k := by
+  refine ⟨(colorable_iff_chromaticNumber n _).mpr (Nat.le_refl _), ?_⟩
+  intro k hk h
+  have := (colorable_iff_chromaticNumber n k).mp h
+  omega
+
+#print axioms chromaticNumber_exact
+
 end PathPackingTotal
