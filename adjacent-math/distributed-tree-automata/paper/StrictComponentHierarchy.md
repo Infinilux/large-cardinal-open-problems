@@ -1,0 +1,35 @@
+# Strict component hierarchies in both fixed and minimum block-size modes
+
+**Source:** Ramanujan, [arXiv:2612.32231v1 §6, Problem 6.2](https://arxiv.org/html/2612.32231v1#S6), *Blackboards on Trees*. In the paper's present ε-free node-consuming semantics, with successive blocks allowed to select the same component, the authors ask whether the hierarchies in the number of components are strict for modes =k and ≥k for every fixed k≥2. We prove the full strictness statement for both modes and all p≥2: L_M(p)⊊L_M(p+1). The separation technique counts possible component traces of a branch that cannot contain an arbitrarily long same-component segment.
+
+## 1. A language recognized by p+1 components
+
+Fix k≥2, p≥2 and r=p+1. Use ranked symbols z:0, unary a_1,...,a_r, a root symbol f of rank k and unary h_1,...,h_{k−1}. States are q_i (i∈[r]) and R_0,...,R_{k−1}, with final state R_{k−1} only. The r components are numbered i.
+* Component 1 has z→q_1.
+* Component i has a_i(q_j)→q_i for every j≠i.
+* Component r has f(q_1,...,q_1)→R_0 and h_j(R_{j−1})→R_j (1≤j≤k−1).
+
+There are no other rules. Every possibly accepted input has the form h_{k−1}(... h_1(f(T(w_1),...,T(w_k)))...), where T(w) is a unary chain from leaf z with successive letters a_i from bottom upwards. In an individually processable branch, its letter-color sequence starts with a color different from 1, adjacent colors differ, and it ends at q_1 (the empty sequence is allowed). The branch-only phase must end before the f and h steps: f cannot be processed before the branches finish, their last step all has color 1, while the final k nodes have color r≠1. Hence the tail cannot share a homogeneous block with even one branch step. All earlier blocks contain at most one step of each branch: after processing a branch node of a certain color, the next node in that branch requires a different component. There are only k branches. Thus in either mode every branch-only block has exactly k steps and takes one node from each branch, all with the same color. The final k nodes can be processed as one block of component r. It follows the language consists exactly of these trees for which all the words w_1,...,w_k are identical and individually processable. The straightforward synchronous schedule accepts every such tree in both modes.
+
+For every data length m≥1 there are (r−1)^m=p^m distinct words of length m satisfying the first two restrictions. For each, append two letters: choose an intermediate color different from both its last color and 1 (possible since r≥3), then color 1. This gives p^m distinct valid words of length m+2. Each of their branches has M=m+3 nodes, counting the leaf.
+
+## 2. A uniform bound on same-component runs in any smaller automaton
+
+Suppose a CDTA D with p components and finite state set Q recognizes exactly this language in one of the two modes. Consider a successful computation on a diagonal tree (all branches equal). For one branch, its component trace is the sequence of the components that processed its nodes, in bottom-to-top order, omitting steps on all other branches. Claim: this trace never has more than B=|Q| consecutive occurrences of the same component, regardless of how global steps are interleaved.
+
+Indeed if a homogeneous segment of the branch trace has more than |Q| steps, two of their post-step states coincide, say q after steps i and j, i<j. All the intervening steps on this branch consume unary nodes (even if the earlier post-state is from a leaf, the interval excludes that leaf), and they form a nonempty unary loop of the same component, taking q to q. Copy the exact unary input symbols and rules of this loop k additional times, inserting them into the input chain immediately above its original loop endpoint. In the global successful schedule, immediately after the original j-th branch step insert the k repetitions of that loop on this single branch, then continue all original steps unchanged. This is a valid state evolution: the loop returns to q, other branch states are untouched, and all later rules see the same states as before. The insertion is homogeneous and immediately follows a step of that very component, hence lies inside or at the end of that component's original block. Its length is a multiple of k. In =k mode recut the enlarged block into blocks of exactly k steps of the same component; this is valid under the source's non-strict switch convention. In ≥k mode simply enlarge the existing block. All other block lengths and components are unchanged. We obtain an accepting computation for a tree whose first changed branch has a longer word than the other k−1 branches. Since k≥2 that tree does not belong to the specified equality language (whether or not the pumped word satisfies the ancillary color restrictions), a contradiction.
+
+## 3. Counting distinguishable branch traces
+
+For each of the p^m selected words, fix a successful computation on its diagonal tree. Record the component trace of its first branch (length M=m+3) and that branch's final state. These signatures must be distinct for distinct words: if two are equal, take the second global computation and replace the first branch's input and local rule sequence by those of the first. The trace equality preserves the component at every scheduled position and all block boundaries. The final state equality preserves the root rule, and all other branches and the tail can be processed identically to the second computation. Thus D would accept a mixed-word tree, contradiction.
+
+By §2 each component trace has no all-equal run of length B+1. Break its p-ary word into consecutive chunks of length B+1 and a remainder of length at most B. Each complete chunk has at most p^{B+1}−p possibilities (the p constant strings are forbidden), so the number of possible signatures is at most
+```
+|Q| p^B (p^{B+1}−p)^{floor(M/(B+1))} = O(β^M),
+β=(p^{B+1}−p)^{1/(B+1)}<p .
+```
+For fixed D,p,k, this is o(p^m) as m→∞, contradicting the required p^m distinct signatures. Thus no p-component D recognizes the language, while the explicit r-component D does. Adding an empty component always gives inclusion by the source, so the inclusion is strict, in both modes, for every p≥2 and k≥2. Together with the source's one-to-two strictness, this resolves the whole hierarchy question in the stipulated model.
+
+## Scope and novelty audit
+
+The proof uses the exact source semantics with no state-to-state transitions and no strict-switch requirement; it is not a claim about the older strict-switch model nor about t-mode hierarchies. The source's two-component synchronization trick is credited; the pumping obstruction to a long homogeneous *projected branch trace* and the resulting sub-p exponential trace count give the new component-number lower bound. Source/version, author/related older CDTA literature and actual public WRS/TR/Transoperability/IIS/Diderot/distributed/aiXiv searches on 2026-12-27 have not disclosed an answer to Problem 6.2 under the current convention. This is a candidate proof awaiting external review, not an absolute priority claim.
