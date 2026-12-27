@@ -9,6 +9,8 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|模型论／无限组合|[Ivanov–Jaffrennou B/C/D](https://arxiv.org/pdf/2503.08312v1#page=5)|5|4|**三个明确问题完整候选解，独立复核**：[全投影与仿射元组 Ramsey](problems/classical-form-ramsey-degrees/paper/ProjectionRamseyTheorem.md)，GLR+RREF限制相容；B原proper反例归因，C/D任有限域。|
+|集合论／基数不变量|[Das–Filipów–Głąb–Tryba Q2](https://arxiv.org/pdf/2011.03777v3#page=15)|4|4|**完整候选相对独立性答案**：[多项式行宽理想cof*=cof(N)](problems/katetov-ef-ideals/paper/PolynomialRowsCofinality.md)，Sacks反例CH肯定，Bartoszyński定位定理归因；Q1 Fσ Katětov 仍开。|
 |集合论／理想强迫|[Cieślak Q3.33](https://arxiv.org/pdf/2609.28669v1#page=23)|5|4|**完整否定两明确子问**：[测度与P-point保持在原定义歧义两侧均失败](problems/coordinate-hit-ideal-forcing/paper/LiteralHitPreservationFailures.md)，新字面版缺一位排列块，操作版已有Cohen锥；bounding歧义及top强制性质不计。|
 |其他数学|Lyudogovskiy [Conj. 6.1](https://arxiv.org/pdf/2612.35794v1#page=6)|4|—|**既有独立台账合并，1项明确候选问题**：[证明](adjacent-math/partition-graph-staircase/paper/StaircaseStabilityConjecture.md)。Conj6.1（四公式及稳定性同一个猜想）。|
 |其他数学|Khan–Hayat–Haidar [Remark 7.4](https://arxiv.org/pdf/2612.29991v1#page=26)|4|—|**既有独立台账合并，1项明确候选问题**：[证明](adjacent-math/k-adjacency-single-join/paper/SingleVertexJoinExcess.md)。R7.4 十一点反例存在问（斜率和精确E4另有TR先案）。|
@@ -621,3 +623,5 @@
 - 2026-12-28 00:57：独立台账81条全部完成首轮逐项合并审核。本轮已有研究合并71项（含Hamkins四项），新增数学4项；严格合并台账累计271。另列MO、部分、已知、歧义待澄清、优先权待核成果，不混主数。完整补充29是此前汇总的原数，独立台账补充另保留而不随意合并加总。
 
 - 2026-12-28 00:59：aae6f4a补齐Cieślak Q3.33两种定义的测度/P-point反例，新增2，严格台账273。
+
+- 2026-12-28 01:07：89349f6 B/C/D 三题，b547acf Q2定位计算，4新增，严格台账277。
