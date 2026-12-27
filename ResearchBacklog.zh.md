@@ -9,6 +9,9 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|自动机／形式语言|[Ramanujan P6.1/P6.2](https://arxiv.org/html/2612.32231v1#S6)|5|4|**两个完整候选答案**：[two-component t-mode strict REC](adjacent-math/distributed-tree-automata/paper/TwoComponentTMode.md)；[任意k、p之严格组件层级](adjacent-math/distributed-tree-automata/paper/StrictComponentHierarchy.md) 两种block模式，projected-trace pumping。|
+|图论／布局|[Di Giacomo等 WADS2025 §7](https://arxiv.org/pdf/2506.23943#page=15)|5|4|**三明确方向完整候选解**：[pqn≤k⇒12k-degenerate、grounded L χ bound、最长下降子序列最大团算法](adjacent-math/priority-queue-layouts/paper/DensityAndConflictGraphs.md)，源(iv)及(v)两问。|
+|图论／参数复杂性|[Bojikian等 IPEC2026 §7](https://arxiv.org/html/2608.25530v1#S7)|5|4|**完整候选复杂性解**：[weighted degree-set MST 按vertex-cover W[1]-hard](adjacent-math/degree-set-mst/paper/WeightedVertexCoverHardness.md)，Sidon标签、凸罚和强制根星；不影响unweighted FPT。|
 |描述集合论／基数不变量|[Cardona–Mejía–Rivera-Madrid Q3.10](https://arxiv.org/html/2512.00235v3#S3)|5|5|**完整候选加强解**：[全部M_I与meager ideal Tukey等价](problems/meager-additive-scheme/paper/TukeyEquivalence.md)，共同粗化共尾偏序，非covering system等价。|
 |图论／参数复杂性|[Khargeliia–Sagunov ESA2026 Q4](https://drops.dagstuhl.de/storage/00lipics/lipics-vol388-esa2026/html/LIPIcs.ESA.2026.118/LIPIcs.ESA.2026.118.html#sec-6)|5|5|**完整候选复杂性解**：[weighted MaxCut above MaxST W[1]-hard](adjacent-math/maxcut-maxst/paper/WeightedHardness.md)；星树构造最大收益恰α(H)。|
 |图论／代数组合|[Souop–Bitjoka P3/P7](https://arxiv.org/html/2609.01486v3#S12)|5|4|**两明确方向完整候选解**：[Cartesian host比例趋0](adjacent-math/abelian-cayley-hosts/paper/CartesianProductSavings.md)；[cyclic/Abelian host比无界](adjacent-math/abelian-cayley-hosts/paper/UnboundedCyclicGap.md)，随机刚性和Roth；不宣称精确分类。|
