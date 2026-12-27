@@ -1,6 +1,6 @@
 # 集合论与模型论：完整候选答案清单
 
-更新：2026-12-28 02:03（UTC+8）。依据[逐题计数台账](2026-12-27-count-ledger.md)和[研究榜单](../ResearchBacklog.zh.md)。本次已合并核心范围 **111 项**（集合论、大基数、描述集合论及相关逻辑 85 项；模型论与计算模型论 26 项），另列紧密相邻的 7 项，不重复计入。这里“完整”指原论文全部问题或明文独立子问已取得完整候选纸面答案，未经过外部同行审阅；对全球优先权仍保留，已知先案、部分证明和条件归约不混入。
+更新：2026-12-28 02:07（UTC+8）。依据[逐题计数台账](2026-12-27-count-ledger.md)和[研究榜单](../ResearchBacklog.zh.md)。本次已合并核心范围 **112 项**（集合论、大基数、描述集合论及相关逻辑 85 项；模型论与计算模型论 27 项），另列紧密相邻的 7 项，不重复计入。这里“完整”指原论文全部问题或明文独立子问已取得完整候选纸面答案，未经过外部同行审阅；对全球优先权仍保留，已知先案、部分证明和条件归约不混入。
 
 已对[独立研究台账](Dot-2026-12-27.md)首轮逐题协调，仍待优先权或定义澄清的问题保留未计。
 
@@ -83,10 +83,11 @@
 |★★★★|[Unger–Yung Q5.23 (PDF)](https://arxiv.org/pdf/2611.12505#page=111)|普通 Ellentuck 空间的有限置换给出自然、连续的弱投影但非强投影。|[证明](../problems/ramsey-projections/paper/WeakNotStrong.md)|
 |★★★★|[Unger–Yung Q5.24 (PDF)](https://arxiv.org/pdf/2611.12505#page=111)|存在两个 A2 空间，弱投影存在而任何强投影均不存在；还给出更强的两边均有最大元且有普通投影的例子。|[证明](../problems/ramsey-projections/paper/WeakNotStrong.md)|
 
-## 二、模型论与计算模型论（26 项）
+## 二、模型论与计算模型论（27 项）
 
 |重要性|论文原问|结论及准确范围|证明|
 |---|---|---|---|
+|★★★★★|[Yago Open Problem 2](https://arxiv.org/html/2608.07780v3#S3)|超积嵌入直积的所有结构普适判据恰主超滤；大小≤κ时恰κ⁺完备，单序语言反例，P1部分不计。|[证明](../problems/ultrapower-direct-power-universal-criterion/paper/SharpUltrafilterCriterion.md)|
 |★★★★★|[Benediktsson–Macpherson–Adler §6 Grassmann（2026）](https://arxiv.org/html/2610.40054v1#S6)|固定域双大维Grassmann图完整极限、任意模型组件分类、ω稳定、MR ω、非monadic NIP；固定小维补充。独立方向1项。|[证明](../problems/grassmann-graph-limit-theory/paper/LimitModelsAndMorleyRank.md)|
 |★★★★★|[Benediktsson–Macpherson–Adler §6（2026）](https://arxiv.org/html/2610.40054v1#S6)|Hamming同时无界及两固定参极限完备，有限支持乘积模型分类、ω稳定，MR ω/ω/d、monadic性质；方向1项。|[证明](../problems/hamming-graph-limit-theory/paper/LimitModelsAndMorleyRank.md)|
 |★★★★★|[Acosta–Halevi–Hasson–Johnson–Peterzil Q4.5/Q4.16（2026）](https://arxiv.org/html/2610.03628v1#S4)|弱o-minimal有序群满足exchange，但非估值割局部常映射无限像且估值割映射严格单调；两独立编号否定，field Q4.15未解。|[证明](../problems/weak-o-minimal-exchange-cuts/paper/ExchangeDoesNotControlDefinableCuts.md)|
@@ -110,7 +111,7 @@
 |★★★★|[López-Callejas–Navarro-Castillo Q7.4](https://arxiv.org/html/2604.14461v3#S7)|有限图 Fraïssé 秩增长 N(n)∼2ⁿ，且 2ⁿ−2≤N(n)≤2ⁿ−1，精确到一。|[证明](../problems/fraisse-rank/paper/GraphRankGrowth.md)|
 |★★★★|[López-Callejas–Navarro-Castillo Q7.2 后半子问](https://arxiv.org/html/2604.14461v3#S7)|强 amalgamation+FEP 不足以替代 free amalgamation；给出完全图和完全多部图的反例。前半“最弱条件”未解。|[证明](../problems/fraisse-rank/paper/StrongAmalgamationIsNotEnough.md)|
 
-## 三、相关的 7 项，不混入上面 111 项
+## 三、相关的 7 项，不混入上面 112 项
 
 - ★★★★★ [Nies，Tianyuan Workshop Problem 2.3](https://arxiv.org/pdf/2608.26628v2#page=4)（有效描述集合论/可计算性）：有效闭类的可计算成员构成要求的极大几乎不交族。[证明](../problems/tianyuan-recursive-mad/paper/EffectivelyClosedMAD.md)。
 - ★★★★★ [Bradley-Williams 等 Q4.7](https://arxiv.org/pdf/2311.07995#page=10)（模型论相邻的结构扩张/EPPA）：任意 n≥2 顶点图的 EPPA/coherent EPPA 见证规模上界 n·2^{n−2}，原上界减半，回答明确要求改进上界的问句；精确 EPPA 数未解。[证明](../adjacent-math/graph-eppa/paper/ParityValuationWitness.md)。
