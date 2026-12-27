@@ -263,7 +263,6 @@
       "title": "代数、群论、交换代数与数论",
       "initial_commit": "3863de907d51fbf22df91585fb4419e0191ffc8e",
       "entries": [
-        "problems/evasive-fields",
         "adjacent-math/abelian-cayley-hosts",
         "adjacent-math/binomial-edge-ideal-v-numbers",
         "adjacent-math/binomial-edge-ideals",
@@ -293,8 +292,11 @@
         "adjacent-math/statistically-characterized-subgroups",
         "adjacent-math/symmetric-product-spin",
         "adjacent-math/weak-split-extensions",
-        "adjacent-math/whisker-matching-complex"
-      ]
+        "adjacent-math/whisker-matching-complex",
+        "problems/evasive-fields",
+        "problems/hooshmand-subfactor-spectra"
+      ],
+      "last_synced_main_commit": "0d550f9ea85ee964bd345f16dc41ee925864a3da"
     },
     {
       "branch": "topics/geometry-topology",
