@@ -54,6 +54,7 @@
         "problems/dense-set-katetov-independence",
         "problems/e-luzin-dominating-image",
         "problems/feferman-levy-poset-dichotomies",
+        "problems/finitary-partition-no-finite-to-one",
         "problems/finite-partition-choice-principles",
         "problems/finitely-additive-almost-translation-invariance",
         "problems/free-ultrafilter-wellorderable-bases",
@@ -89,7 +90,7 @@
         "problems/vector-space-mad-choice",
         "problems/weak-strong-ad-separation"
       ],
-      "last_synced_main_commit": "19752e6cd9e695d6f689f9637b0bd7eb1d04cfd0"
+      "last_synced_main_commit": "538c1bca567a93bc19260ebe7c5c5b1d9b798aff"
     },
     {
       "branch": "topics/logic-model-theory",
