@@ -9,6 +9,8 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|模型论／图论|[García §3](https://arxiv.org/html/2612.15720v1#S3)|5|4|**完整候选否定，独立双核**：[BS(2,3)连通纯图反例](problems/regular-graph-pseudofiniteness/paper/UnimodularNonpseudofiniteGraphs.md)，所有正则度r≥3对应幺模但非伪有限；局部邻域全分类未解。|
+|集合论／泛函分析|[Hrušák–Rincón-Villamizar–Sáenz–Uzcátegui §3末](https://arxiv.org/pdf/2607.25095v2#page=17)|5|4|**两个明确性质完整候选解，独立双核**：[有限染色图理想是Nikodym但非Grothendieck](problems/finite-chromatic-ideal/paper/NikodymNotGrothendieck.md)，v1错误撤回，随机割+双Nikodym有界性、Sikorski延拓。|
 |集合论／HOD地质学|[Hamkins–Yao Q18第一问、ZF-ground补问、Q19](https://arxiv.org/pdf/2611.19573v1#page=24)|5|3|**三个明确问完整候选肯定解**：[短合并证明](problems/iterated-hod-grounds/paper/IteratedHODGroundsShortProof.md)，第一支中后继HOD迭代为ZFC地层、全部为ZF地层、有bedrock稳定；原Q18另两问作者Theorem15已否，Q20未解。来自[独立研究台账](research-audits/Dot-2026-12-27.md)，已核合并。|
 |模型论／集合论|[Fuchs–Gitman–Hamkins Q4.12](https://arxiv.org/pdf/1501.01918#page=14)|5|5|**完整候选否定解**：[内部代数性反例](problems/internal-algebraic-ehrenfeucht/paper/EhrenfeuchtInternalAlgebraicCounterexample.md)，V=HOD的ω非标准模型紧致性；不声称ω标准反例。|
 |集合论／基数不变量|[Cieślak–Gappo–Martínez-Celis–Yamazoe Q3.22](https://arxiv.org/pdf/2601.07428#page=17)|5|4|**完整候选肯定相容性答案，独立双核**：[tall Borel理想共尾数分离](problems/idealized-miller-null/paper/SingularCofinalityTallBorelIdeal.md)，HRZ模型有限例外行和cof*=ℵω<cof*_ω，全ZFC相对一致。|
@@ -553,3 +555,5 @@
 - 2026-12-28 00:32：2de74e6 CGMY Q3.39第一存在问，两个理想join给相容性分离，双核确认；指定例子未解。累计196项候选完整纸面答案、29补充、1旧归档。
 
 - 2026-12-28 00:45：已核合并另一研究台账的 Hamkins–Yao 三个明确问题与 Fuchs–Gitman–Hamkins Q4.12，严格汇总台账200项；这是当前已合并的数量，另册[新研究记录](research-audits/Dot-2026-12-27.md)尚有其余待逐项核合并，非全仓库总数。不重算已有稿件、已知与部分结果。
+
+- 2026-12-28 00:48：dd6181a García §3 正则/有界度统一反例及3最小阈值，5cbcc82 HRRSU 有限染色理想两性质，三明确完整问独立双核。已核合并203项，29补充（未合并独立台账另列）。
