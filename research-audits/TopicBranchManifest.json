@@ -249,11 +249,12 @@
         "adjacent-math/ulam-anticodes",
         "adjacent-math/wild-number",
         "problems/condorcet-spin-prefactor",
+        "problems/graphing-cycle-matroid-extreme-points",
         "problems/uniform-cross-intersection-three",
         "problems/voloshin-recursive-doubling",
         "problems/wild-matching-ramsey-stability"
       ],
-      "last_synced_main_commit": "fea634ad15f0a2ae4a1f8aec862016c7fa451cb3"
+      "last_synced_main_commit": "153027d109dda2822b2c0528aff42fc5fc135fcd"
     },
     {
       "branch": "topics/algebra-number-theory",
