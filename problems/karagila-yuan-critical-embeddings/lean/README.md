@@ -109,6 +109,9 @@ This directory contains pieces of the paper proof in
 | Relative lift | `KYPriorImageGraphCompose.lean`, `KYPriorOwnedAmenability.lean`, `KYPriorGlobalOwnedProjection.lean` | Exact prior-owned sliced code table, same-W restriction graphs from literal transported action and projection, and whole-model positive endpoint with amenability derived. |
 | High generic | `KYPriorDenseDescent.lean`, `KYPriorDenseGeneric.lean`, `KYPriorHighTailSquare.lean` | Internal descending recursion and extraction of an actual prior-owned generic from the enumerated dense sets and prefix-closure hypothesis. For short target-coded families the actual high union needs only the internal ordinal-square injection at each active high stage. |
 | Relative negative | `KYPriorGlobalRank.lean`, `KYPriorGlobalSemantic.lean`, `KYPriorSelectorTail.lean`, `KYPriorSelectorOrbit.lean` | Actual selectors and their ground-owned root table produce one admitted orbit name. The native translated selectors agree above their support and the rank bound uses the internal inaccessible ordinal, not external uncountability. |
+| High generic | `KYPriorNativeSquare.lean`, `KYPriorActualTailGeneric.lean`, `KYPriorGCHTailNoSquare.lean` | Exact internal cardinal square on every infinite prior initial ordinal. The prior-owned high generic follows from actual internal GCH and an internal injection from the head condition pool into κ; the literal injection follows from intrinsic inaccessibility in `KYPriorEastonConditionSize.lean`. Prefixes of ordinal length below κ⁺ retain their original descending order even when their domain exceeds κ. |
+| Relative negative | `KYPriorMeasuredCofinality.lean`, `KYPriorMeasuredNegative.lean` | Actual active stages cofinal below the measured ordinal, with a same-native-W row obstruction against every admitted rank-critical restriction graph. `KYPriorActualGlobalNegative.lean` derives those graphs from each genuine whole-model candidate without assuming set amenability or U-choice. |
+| Q4.2 | `KYPriorCriticalCardinal.lean`, `KYPriorPureGlobalSentence.lean` | The literal least moved ordinal of a true global embedding is internally an uncountable cardinal. The exact pure Φ realization accepts arbitrary proper head presentations and genuine native positive/negative witnesses, not an ambient cardinal. `KYPriorActualQ41Global.lean` joins the positive and universal negative in the same W, and `KYPriorActualQ41Pure.lean` gives the actual pure sentence from that construction. |
 | Q4.2 | `KYCriticalTargetSentence.lean`, `KYTarskiElementarity.lean`, `KYTarskiAssignmentBook.lean`, `KYTarskiCodebook.lean` | Pure rank-segment sentence, with genuine full Tarski elementarity. This is not the paper’s global consistency interpretation. |
 | §6 | `KYMeasurePreservation.lean`, `KYClosedDecision.lean`, `KYCollapsePoset.lean` | κ-completeness preservation criteria, closure and short-sequence decisions, and concrete Lévy collapse forcing |
 
@@ -116,10 +119,10 @@ In particular, a quotient over all ambient Lean functions would not
 establish the internal ultrapower in §3. The proper prior-ground forcing now has an actual native group, a
 relative symmetric ZF model from the external head filter, and
 the literal split of its image forcing. From a supplied prior-owned high generic trace, the actual factored models
-and their elementary lift are constructed. The initial existence proof
-for that trace still needs internal cardinal arithmetic and exact coverage
-of the high-prefix lower bounds. The native whole-model ultrapower and
-full global obstruction still need final same-model assembly.
+and their elementary lift are constructed. The native whole-model ultrapower and full global obstruction are
+assembled in the same W. The relative internal GCH construction supplies
+the actual high trace from the prior ground, using the exact native
+condition-pool size and high-prefix lower bounds.
 The earlier ambient-source conditional theorem does not assert a head
 filter exists over every dense set of the ambient ZFSet universe.
 Even a proper transitive-ground theorem would not alone give the

@@ -60,3 +60,37 @@ For the optional lower bound, the useful first subgoal is `Φ_KY ⟹ there is a 
 ### Pure global target now has a checked semantic endpoint
 
 Use the closed pure-membership formula `KYGroundModel.GlobalUltrapowerSentence.PhiKY false` in `KYGlobalUltrapowerSentence.lean`. Its negative part ranges over arbitrary W-owned index sets and proper ultrafilters and tests global closure below the internal successor of κ. The theorem `actual_Q41_realizes_PhiKY_from_single_head` in `KYActualGlobalPureSentence.lean` verifies realization of that exact sentence for the already checked conditional actual W. The native and pure witnesses are compared through exact, internally formed bounded-chart codes with provable compatibility and through the actual global range. Neither this theorem nor the word “actual” implies a generic exists in the same ambient universe. The open interface for Q4.2 remains the transfer from the source theory to the realization of this specified sentence, without a countable transitive model premise.
+
+## Proper-ground interface
+
+The actual relative Mathlib endpoint is now split from the ambient-source
+prototype. The Lean entry point for the *pure membership-language* target on
+an arbitrary concrete head presentation is
+`KYGroundModel.PriorPureGlobal.presented_PhiKY` in
+`KYPriorPureGlobalSentence.lean`. Its negative input
+`NativeNoClosed A.codeGround.arena A.chain F κ` quantifies every genuine
+candidate with the same literal critical ordinal and does not assume normality,
+countable completeness, any candidate's U-choice, or prior ownership of
+the candidate target. It suffices to show that each such target is not closed
+under all W-owned countable graphs; the full below-Hartogs negative conclusion
+then follows. The entry point derives that κ is an uncountable initial ordinal
+inside W from actual critical movement; this is not an ambient countability
+assertion.
+
+The positive theorem
+`KYGroundModel.PriorEastonPresentation.prior_actual_easton_global_positive`
+constructs the whole-model internal ultrapower in the genuine actual head W
+from its ordinary external head filter and a genuine prior-owned high trace.
+The high-tail filter is now constructed from internal GCH-at-κ, an internal
+condition-pool injection into κ, and the native model data by
+`KYGroundModel.PriorDenseDescent.actual_prior_owned_high_generic_of_GCH`.
+Neither the high filter nor the exact dense enumeration is then an input.
+The size injection is proved on actual prior-owned graphs by
+`KYPriorEastonConditionSize.actual_prior_easton_conditions_inject`.
+`prior_actual_Q41_realizes_PhiKY` combines the actual positive and
+universal negative conclusions in one W, with no candidate U-choice
+or imported graph-admission assumptions. No ambient cardinal
+transport is used. These are theorems on actual prior transitive models,
+not an interpretation in arbitrary models supplied by Con. An application to
+nonstandard models, or a different formal relative-consistency proof, still
+requires the separately assigned syntactic transfer and preparation.
