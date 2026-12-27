@@ -1,10 +1,10 @@
 # 集合论与模型论：完整候选答案清单
 
-更新：2026-12-28 03:21（UTC+8）。依据[逐题计数台账](2026-12-27-count-ledger.md)和[研究榜单](../ResearchBacklog.zh.md)。本次已合并核心范围 **137 项**（集合论、大基数、描述集合论及相关逻辑 104 项；模型论与计算模型论 33 项），另列紧密相邻的 7 项，不重复计入。这里“完整”指原论文全部问题或明文独立子问已取得完整候选纸面答案，未经过外部同行审阅；对全球优先权仍保留，已知先案、部分证明和条件归约不混入。
+更新：2026-12-28 03:25（UTC+8）。依据[逐题计数台账](2026-12-27-count-ledger.md)和[研究榜单](../ResearchBacklog.zh.md)。本次已合并核心范围 **139 项**（集合论、大基数、描述集合论及相关逻辑 106 项；模型论与计算模型论 33 项），另列紧密相邻的 7 项，不重复计入。这里“完整”指原论文全部问题或明文独立子问已取得完整候选纸面答案，未经过外部同行审阅；对全球优先权仍保留，已知先案、部分证明和条件归约不混入。
 
 已对[独立研究台账](Dot-2026-12-27.md)首轮逐题协调，仍待优先权或定义澄清的问题保留未计。
 
-## 一、集合论、大基数、描述集合论及交叉逻辑（104 项）
+## 一、集合论、大基数、描述集合论及交叉逻辑（106 项）
 
 |重要性|论文原问|结论及准确范围|证明|
 |---|---|---|
@@ -95,7 +95,8 @@
 ## 二、模型论与计算模型论（33 项）
 
 |重要性|论文原问|结论及准确范围|证明|
-|---|---|---|---|
+|---|---|---|
+|★★★★★|[Escardó Q6.18、Remark6.5](https://arxiv.org/pdf/2609.10447v4#page=61)|两种Brouwer序数比较分别推出LPO；标准离散性也推出LPO，保守计两独立问。|[证明](../problems/brouwer-code-constructive-comparisons/paper/TwoComparisonsAndDiscretenessImplyLPO.md)|
 |★★★★★|[Ackerman–Freer–Golshani–Mirabi–Patel 2025 C8.1,8.6,8.7](https://arxiv.org/html/2606.14675v1#S8)|Cohen Fraïssé非等价、随机非刚性、一般Borel分离，三独立正式猜想完整候选。|[证明](../problems/invariant-measure-forcing-conjectures/paper/UnaryCounterexamplesAndExchangeableAverages.md)|
 |★★★★★|[Kurilić Q4.2](https://arxiv.org/pdf/2609.28606v1#page=11)|纯偏序Ehrenfeucht理论存在，且每n≥3恰n个可数模型，参数自由有限脊链编码保所有初等同价模型。|[证明](../problems/ehrenfeucht-partial-orders/paper/FiniteHeightPosetCoding.md)|
 |★★★★★|[Bazhenov 2021 §4](https://doi.org/10.33048/semi.2021.18.070)|closure代数 HKSS-complete，Boolean envelope保全维数、精确度谱和关系谱，双核；2026 Heyting定理明确归因。|[证明](../problems/closure-algebra-hkss-completeness/paper/ComputableBooleanEnvelope.md)|
