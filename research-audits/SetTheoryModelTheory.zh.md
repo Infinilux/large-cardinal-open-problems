@@ -1,11 +1,16 @@
 # 集合论与模型论：完整候选答案清单
 
-更新：2026-12-28 00:32（UTC+8）。依据[逐题计数台账](2026-12-27-count-ledger.md)和[研究榜单](../ResearchBacklog.zh.md)。核心范围 **35 项**（集合论、大基数、描述集合论及相关逻辑 25 项；模型论与计算模型论 10 项），另列紧密相邻的 4 项，不重复计入。这里“完整”指原论文全部问题或明文独立子问已取得完整候选纸面答案，未经过外部同行审阅；对全球优先权仍保留，已知先案、部分证明和条件归约不混入。
+更新：2026-12-28 00:45（UTC+8）。依据[逐题计数台账](2026-12-27-count-ledger.md)和[研究榜单](../ResearchBacklog.zh.md)。本次已合并核心范围 **39 项**（集合论、大基数、描述集合论及相关逻辑 28 项；模型论与计算模型论 11 项），另列紧密相邻的 4 项，不重复计入。这里“完整”指原论文全部问题或明文独立子问已取得完整候选纸面答案，未经过外部同行审阅；对全球优先权仍保留，已知先案、部分证明和条件归约不混入。
 
-## 一、集合论、大基数、描述集合论及交叉逻辑（25 项）
+另有[独立研究台账](Dot-2026-12-27.md)中未逐项合并的成果，以下非全仓库最终计数。
+
+## 一、集合论、大基数、描述集合论及交叉逻辑（28 项）
 
 |重要性|论文原问|结论及准确范围|证明|
 |---|---|---|---|
+|★★★★★|[Hamkins–Yao Q18第一问](https://arxiv.org/pdf/2611.19573v1#page=24)|第一支下全部后继HOD迭代为ZFC地层。|[短合并证明](../problems/iterated-hod-grounds/paper/IteratedHODGroundsShortProof.md)|
+|★★★★★|[Hamkins–Yao Q18后明确ZF-ground问](https://arxiv.org/pdf/2611.19573v1#page=24)|全部HOD迭代含极限为ZF地层；不必满足AC。|[证明](../problems/iterated-hod-grounds/paper/IteratedHODLimitGrounds.md)|
+|★★★★★|[Hamkins–Yao Q19](https://arxiv.org/pdf/2611.19573v1#page=24)|第一支且有bedrock时，generic multiverse所有ZFC世界HOD迭代最终稳定。|[证明](../problems/iterated-hod-grounds/paper/IteratedHODGroundsShortProof.md)|
 |★★★★★|[Cieślak–Gappo–Martínez-Celis–Yamazoe Q3.22](https://arxiv.org/pdf/2601.07428#page=17)|相对ZFC，一致存在tall Borel理想cof*=ℵω<cof*_ω；双核核证。|[证明](../problems/idealized-miller-null/paper/SingularCofinalityTallBorelIdeal.md)|
 |★★★★★|[Cieślak–Gappo–Martínez-Celis–Yamazoe Q3.39 第一存在问](https://arxiv.org/pdf/2601.07428#page=21)|相对ZFC一致存在Fσ理想non*=ℵ1<non*_ω=ℵ2，双核确认；原三个指定理想未判。|[证明](../problems/idealized-miller-null/paper/SoleckiSummableJoin.md)|
 |★★★★★|[Cardona–Mejía–Rivera-Madrid Q3.10](https://arxiv.org/html/2512.00235v3#S3)|任意区间划分所对应的第一纲加性理想方案 M_I 作为有向偏序均与 M Tukey 等价；不声称覆盖关系相同。|[证明](../problems/meager-additive-scheme/paper/TukeyEquivalence.md)|
@@ -32,10 +37,11 @@
 |★★★★|[Unger–Yung Q5.23 (PDF)](https://arxiv.org/pdf/2611.12505#page=111)|普通 Ellentuck 空间的有限置换给出自然、连续的弱投影但非强投影。|[证明](../problems/ramsey-projections/paper/WeakNotStrong.md)|
 |★★★★|[Unger–Yung Q5.24 (PDF)](https://arxiv.org/pdf/2611.12505#page=111)|存在两个 A2 空间，弱投影存在而任何强投影均不存在；还给出更强的两边均有最大元且有普通投影的例子。|[证明](../problems/ramsey-projections/paper/WeakNotStrong.md)|
 
-## 二、模型论与计算模型论（10 项）
+## 二、模型论与计算模型论（11 项）
 
 |重要性|论文原问|结论及准确范围|证明|
 |---|---|---|---|
+|★★★★★|[Fuchs–Gitman–Hamkins Q4.12](https://arxiv.org/pdf/1501.01918#page=14)|V=HOD的ω非标准模型内部有限代数性不保证参数自由可区分性。|[证明](../problems/internal-algebraic-ehrenfeucht/paper/EhrenfeuchtInternalAlgebraicCounterexample.md)|
 |★★★★★|[Daans Q8.6](https://ems.press/content/serial-article-files/26638#page=18)|任意全局分式域的有限生成子环在原带参数环语言中统一10个全称量词足够。|[证明](../problems/global-field-definability/paper/UniformSubringQuantifierBound.md)|
 |★★★★★|[Kim v4 Q8.12](https://arxiv.org/html/2609.36394v4#S8)|稳定理论是所有 n-variable consistency/inconsistency dividing lines 的最小元素，Q8.11 ACF为直接推论。|[证明](../problems/n-variable-dividing-lines/paper/StableLeastElement.md)|
 |★★★★|[Kim v4 Q10.27](https://arxiv.org/html/2609.36394v4#S10)|按原定义 single-consistency straight pattern 并不总属于高元 n-var 框架，稳定纯相等理论反例；需限制pattern本身。|[证明](../problems/n-variable-dividing-lines/paper/StableLeastElement.md#higher-arity-extension-and-question-1027)|
@@ -47,7 +53,7 @@
 |★★★★|[López-Callejas–Navarro-Castillo Q7.4](https://arxiv.org/html/2604.14461v3#S7)|有限图 Fraïssé 秩增长 N(n)∼2ⁿ，且 2ⁿ−2≤N(n)≤2ⁿ−1，精确到一。|[证明](../problems/fraisse-rank/paper/GraphRankGrowth.md)|
 |★★★★|[López-Callejas–Navarro-Castillo Q7.2 后半子问](https://arxiv.org/html/2604.14461v3#S7)|强 amalgamation+FEP 不足以替代 free amalgamation；给出完全图和完全多部图的反例。前半“最弱条件”未解。|[证明](../problems/fraisse-rank/paper/StrongAmalgamationIsNotEnough.md)|
 
-## 三、相关的 4 项，不混入上面 35 项
+## 三、相关的 4 项，不混入上面 39 项
 
 - ★★★★★ [Nies，Tianyuan Workshop Problem 2.3](https://arxiv.org/pdf/2608.26628v2#page=4)（有效描述集合论/可计算性）：有效闭类的可计算成员构成要求的极大几乎不交族。[证明](../problems/tianyuan-recursive-mad/paper/EffectivelyClosedMAD.md)。
 - ★★★★★ [Bradley-Williams 等 Q4.7](https://arxiv.org/pdf/2311.07995#page=10)（模型论相邻的结构扩张/EPPA）：任意 n≥2 顶点图的 EPPA/coherent EPPA 见证规模上界 n·2^{n−2}，原上界减半，回答明确要求改进上界的问句；精确 EPPA 数未解。[证明](../adjacent-math/graph-eppa/paper/ParityValuationWitness.md)。
