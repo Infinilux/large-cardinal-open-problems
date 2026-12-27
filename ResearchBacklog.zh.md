@@ -9,6 +9,8 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|数值分析／逼近论|[Eydelzon §12.1](https://arxiv.org/html/2612.40222v1#S12.SS1)|4|4|**明确唯一过渡子问完整候选解**：[所有固定j的归一化Chebyshev Lebesgue函数曲率严格递增、正号持续](adjacent-math/chebyshev-lebesgue/paper/UniqueTransitions.md)，无枚举，精确ceiling仍开。|
+|自动机／形式语言|[Otto 2025 P3.1(b)](https://www.informatik.uni-giessen.de/theorietag2025/2025-Theorietag35-Schotten.pdf#page=76)|4|4|**完整候选否定解**：[独立型有限前缀码非重复确定透明词机非半线性](adjacent-math/translucent-word-automata/paper/IndependentNonSemilinearity.md)，6状态、#=1截面纤维指数边界，邻近2026正式全文访问受限。|
 |非交换算法／代数|[Tu §7](https://arxiv.org/html/2612.40248v1#S7)|4|3|**完整系数类补充**：[任意有限生成交换函数域矩阵作用的右坐标及系数像算法](adjacent-math/ore-coefficients/paper/FunctionFieldCoefficientBackend.md)，Gröbner基、定位及维数，不宣称任意division rings。|
 |代数|[Kaygorodov等 Q8 ε=0](https://arxiv.org/pdf/2612.38449v1#page=35)|3|5|**完整子类补充**：[任意零乘法直和因子消去](adjacent-math/multiplicative-bases/paper/ZeroSummandCancellation.md)，非零幂等因子一般情形仍开；其他题已知MBMath issues。|
 |组合数学／编码|[Sun–Zhao–Ge §6](https://arxiv.org/html/2612.40620v1#S6)|3|4|**完整直径子类补充**：[Ulam d=1 与 d=n−2 的非lifted极值族](adjacent-math/ulam-anticodes/paper/ExtremeDiameters.md)，已有普通最大值不重计；相邻先案全文访问受限。|
@@ -403,3 +405,5 @@
 - 2026-12-27 08:13：Duncan–Karagila–Osinski Q3.3第二子问 ZF iff DC（0657bb5），Li等2016 P4凸性明确分支 dbbe662，Amarilli等STACS2026扩展最新v2 §8 两个固定语言精确概率复杂度题020efa2，新增4项。累计126项候选完整纸面答案、22项补充、1旧归档。Kaygorodov–Khudoyberdiyev–Yusupov 2612.38449 Q2/Q3/Q7/Q9/Q10 在实际作者仓库 MBMath issues #1–3 及 Trans1372 有公开先案，独立复证不计；Mráz–Otto NCMA2025 RDFAwtw 次平方成员算法已有作者更强 nrDFAwtw 会议报告，不计。Q3.3其他子问依然未全解。
 
 - 2026-12-27 08:16：上传 Tu §7 commutative coefficient backend ea4db4f、Kaygorodov Q8任意零乘法直和因子取消1bf813b（ε1一般未解）、Sun–Zhao–Ge Ulam端点d=1及d=n−2非lifted极值族e367dc7，均为完整子类补充。累计126项候选完整纸面答案、25项完整补充、1条旧归档。新增来源注意查作者GitHub公开issues和近期会议手稿，不能仅依赖研究索引。
+
+- 2026-12-27 08:19：Eydelzon §12.1 唯一转折明确子问全证明 c7410ab（源ancillary、前文作者GitHub及实际索引核对无同全局证明）；Otto IFIG2501 P3.1(b) 独立非重复确定机反例 bee0929（邻近repetitive正式全文不能访问）。加2，累计128项候选完整纸面答案、25项补充、1旧归档。其他明确子问未全解不计。
