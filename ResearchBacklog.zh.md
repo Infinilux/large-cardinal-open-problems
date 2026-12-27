@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|图论／有向图|[Bonato等 §5](https://arxiv.org/html/2611.03843v1#S5)|4|4|**完整候选渐近增长解**：[任意序列定理](adjacent-math/ilto-dichromatic-growth/paper/GeneralSequenceGrowth.md)，零步数量为z时Θ(2^{z/2})，归一化极限另问未解。|
 |模型论／无限组合|[Ivanov–Jaffrennou B/C/D](https://arxiv.org/pdf/2503.08312v1#page=5)|5|4|**三个明确问题完整候选解，独立复核**：[全投影与仿射元组 Ramsey](problems/classical-form-ramsey-degrees/paper/ProjectionRamseyTheorem.md)，GLR+RREF限制相容；B原proper反例归因，C/D任有限域。|
 |集合论／基数不变量|[Das–Filipów–Głąb–Tryba Q2](https://arxiv.org/pdf/2011.03777v3#page=15)|4|4|**完整候选相对独立性答案**：[多项式行宽理想cof*=cof(N)](problems/katetov-ef-ideals/paper/PolynomialRowsCofinality.md)，Sacks反例CH肯定，Bartoszyński定位定理归因；Q1 Fσ Katětov 仍开。|
 |集合论／理想强迫|[Cieślak Q3.33](https://arxiv.org/pdf/2609.28669v1#page=23)|5|4|**完整否定两明确子问**：[测度与P-point保持在原定义歧义两侧均失败](problems/coordinate-hit-ideal-forcing/paper/LiteralHitPreservationFailures.md)，新字面版缺一位排列块，操作版已有Cohen锥；bounding歧义及top强制性质不计。|
@@ -625,3 +626,5 @@
 - 2026-12-28 00:59：aae6f4a补齐Cieślak Q3.33两种定义的测度/P-point反例，新增2，严格台账273。
 
 - 2026-12-28 01:07：89349f6 B/C/D 三题，b547acf Q2定位计算，4新增，严格台账277。
+
+- 2026-12-28 01:13：60f31cb ILTO 任意序列增长阶完整原问1，严格台账278；Q33不可达一致强度存在WRS-P008729直接先案，不计。
