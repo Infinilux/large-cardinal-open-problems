@@ -9,8 +9,9 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|集合论／Katětov理想全序|[Hu–Luo Q7.2](https://arxiv.org/html/2608.02686v1#S7)＝[Kowalczuk Q3.4](https://arxiv.org/pdf/2603.00674v1#page=7)|5|3|**完整候选相对独立性，双核**：[全Katětov序GLB独立性](problems/dense-set-katetov-independence/paper/GreatestLowerBoundIndependence.md)，CH否定；有限色强Q强迫模型肯定；任意下界非仅坐标候选。Q3.7特别dense候选未全答。|
 |大基数／无穷逻辑|[Feller–Holy Q29(4)](https://arxiv.org/html/2608.20883v1#S10)|5|4|**完整候选肯定**：[局部紧致性推出L有不可达基数](problems/compact-cardinal-consistency-strength/paper/InaccessibleInL.md)，外部countable complete M-ultrafilter良基、临界点为L不可达；一致性下界非精确等一致，首问未解。|
-|集合论／Katětov理想|[Hu–Luo Q7.1](https://arxiv.org/html/2608.02686v1#S7)|5|4|**完整候选相对独立性**：[MA下所有稠密集同坐标理想等价](problems/dense-set-katetov-independence/paper/MartinAxiomCollapse.md)，原CH肯定、σ-centered MA否定，孤立点近似收缩；[Q7.2 CH下全序无GLB](problems/dense-set-katetov-independence/paper/CHNoGreatestLowerBound.md)已证条件结果、未算全解。|
+|集合论／Katětov理想|[Hu–Luo Q7.1](https://arxiv.org/html/2608.02686v1#S7)|5|4|**完整候选相对独立性**：[MA下所有稠密集同坐标理想等价](problems/dense-set-katetov-independence/paper/MartinAxiomCollapse.md)，原CH肯定、σ-centered MA否定，孤立点近似收缩；Q7.2独立性现亦完成，见上。|
 |集合论／超积模型论|[Yago Open Problem 2](https://arxiv.org/html/2608.07780v3#S3)|5|5|**完整候选uniform判据**：[超滤唯一普适充分条件](problems/ultrapower-direct-power-universal-criterion/paper/SharpUltrafilterCriterion.md)，主滤iff任意结构；大小≤κ的精确阈值κ⁺完备；P1部分补充不计。|
 |模型论／图极限|[Benediktsson–Macpherson–Adler §6 Grassmann](https://arxiv.org/html/2610.40054v1#S6)|5|3|**完整候选方向，双核**：[固定域Grassmann图完整极限理论](problems/grassmann-graph-limit-theory/paper/LimitModelsAndMorleyRank.md)，全部组件由两个向量空间有限双线性编码；ω稳定、MR ω、非monadic NIP；固定小维等补充。|
 |模型论／图极限|[Benediktsson–Macpherson–Adler §6 Hamming](https://arxiv.org/html/2610.40054v1#S6)|5|4|**完整候选方向，双核**：[Hamming三极限regimes理论及模型分类](problems/hamming-graph-limit-theory/paper/LimitModelsAndMorleyRank.md)，ω稳定、MR、monadic NIP完整；已知固定q=2稳定归因；Grassmann下列亦完成。|
@@ -674,3 +675,5 @@
 - 2026-12-28 02:13：60e174e Hu–Luo Q7.2／Kowalczuk Q3.4 同题，CH下严格下降ω₁链在整个Katětov序无GLB；不是只排除稠密集候选。未证明ZFC无或反方向相容性，不主计。
 
 - 2026-12-28 02:18：d6079e8 Feller–Holy Q29(4)完整肯定1，严格台账294。
+
+- 2026-12-28 02:25：ace5014 Hu–Luo Q7.2/Kowalczuk Q3.4 同题完整相对独立性，严格台账295。
