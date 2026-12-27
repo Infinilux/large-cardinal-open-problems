@@ -60,6 +60,7 @@
         "problems/katetov-ef-ideals",
         "problems/luzin-shiftability-nonlocally-compact",
         "problems/meager-additive-scheme",
+        "problems/non-galvin-club-filters",
         "problems/normal-measure-tukey-character",
         "problems/notaro-ladders",
         "problems/ordinal-collapse-dedekind-finite",
@@ -78,7 +79,7 @@
         "problems/ultrafilter-selecting-number",
         "problems/weak-strong-ad-separation"
       ],
-      "last_synced_main_commit": "73ce31a926168feb480ab914a06ae2f00bbe7c4d"
+      "last_synced_main_commit": "63902b6ceb3d2ad1b4e788a97422b3616a09afd3"
     },
     {
       "branch": "topics/logic-model-theory",
