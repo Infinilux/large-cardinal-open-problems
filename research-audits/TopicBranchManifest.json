@@ -49,6 +49,7 @@
         "problems/gamified-katotov-density-summable",
         "problems/gamified-katotov-random-solecki",
         "problems/gamified-katotov-tukey-zf",
+        "problems/hajnal-products-without-choice",
         "problems/hartogs-lindenbaum-regular-spectrum",
         "problems/luzin-shiftability-nonlocally-compact",
         "problems/meager-additive-scheme",
@@ -66,7 +67,7 @@
         "problems/ultrafilter-selecting-number",
         "problems/weak-strong-ad-separation"
       ],
-      "last_synced_main_commit": "12d18b3958766d030e6cd0e815f88f0954fab166"
+      "last_synced_main_commit": "7b53e19669acc4c4bc486a93edb7cc8790bd32bb"
     },
     {
       "branch": "topics/logic-model-theory",
