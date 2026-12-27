@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|图论／Ramsey|[Baldacchino–Caro–Mifsud P2](https://arxiv.org/html/2609.05268v1#S5)|4|4|**完整候选分类**：[断开对角Ramsey对](adjacent-math/maximal-planar-ramsey/paper/DisconnectedDiagonalClassification.md)，原连通与线性森林归因；新增claw+K2及双锥障碍。|
 |图论／有向图|[Bonato等 §5](https://arxiv.org/html/2611.03843v1#S5)|4|4|**完整候选渐近增长解**：[任意序列定理](adjacent-math/ilto-dichromatic-growth/paper/GeneralSequenceGrowth.md)，零步数量为z时Θ(2^{z/2})，归一化极限另问未解。|
 |模型论／无限组合|[Ivanov–Jaffrennou B/C/D](https://arxiv.org/pdf/2503.08312v1#page=5)|5|4|**三个明确问题完整候选解，独立复核**：[全投影与仿射元组 Ramsey](problems/classical-form-ramsey-degrees/paper/ProjectionRamseyTheorem.md)，GLR+RREF限制相容；B原proper反例归因，C/D任有限域。|
 |集合论／基数不变量|[Das–Filipów–Głąb–Tryba Q2](https://arxiv.org/pdf/2011.03777v3#page=15)|4|4|**完整候选相对独立性答案**：[多项式行宽理想cof*=cof(N)](problems/katetov-ef-ideals/paper/PolynomialRowsCofinality.md)，Sacks反例CH肯定，Bartoszyński定位定理归因；Q1 Fσ Katětov 仍开。|
@@ -628,3 +629,5 @@
 - 2026-12-28 01:07：89349f6 B/C/D 三题，b547acf Q2定位计算，4新增，严格台账277。
 
 - 2026-12-28 01:13：60f31cb ILTO 任意序列增长阶完整原问1，严格台账278；Q33不可达一致强度存在WRS-P008729直接先案，不计。
+
+- 2026-12-28 01:17：c2c1103 最大平面图断开对角P2完整结构分类，严格台账279。
