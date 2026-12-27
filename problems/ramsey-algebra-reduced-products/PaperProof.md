@@ -1,8 +1,8 @@
-# Exactly which filters preserve the predecessor Ramsey algebra?
+# Exactly which filters preserve Ramsey algebras under reduced products?
 
 **Source:** Zu Yao Teoh, *Structural Considerations of Ramsey Algebras*, J. Symbolic Logic **87** (2022), 1677–1692, [DOI:10.1017/jsl.2021.92](https://doi.org/10.1017/jsl.2021.92); [arXiv:1910.09724v3](https://arxiv.org/pdf/1910.09724v3), §6 (PDF p.17). After discussing the non-Ramsey product and nonprincipal ultrapowers of the predecessor algebra (Proposition 4.2 and Theorem 4.4), the author asks about obtaining Ramsey reduced products and characterizing the filters that accomplish this.
 
-**Scope.** If principal ultrafilters are allowed, the bare existence question is trivially positive for a nonempty family of Ramsey algebras: a reduced product modulo the principal ultrafilter at a coordinate is simply that factor. The nontrivial results below are the exact classification for the predecessor algebra, the resulting obstruction for free filters on a countable index set, the complete filter classification for preservation of all countable-signature unary Ramsey algebras, and the corresponding ultrafilter classification for arbitrary countable finitary signatures. We do not claim the full general filter classification in arbitrary non-unary signatures.
+**Scope.** If principal ultrafilters are allowed, the bare existence question is trivially positive for a nonempty family of Ramsey algebras: a reduced product modulo the principal ultrafilter at a coordinate is simply that factor. The nontrivial results below are the exact classification for the predecessor algebra, the resulting obstruction for free filters on a countable index set, the complete filter classification for preservation of all countable-signature unary Ramsey algebras, and the full universal filter classification over all countable finitary signatures without nullary operations. In the last classification the universal quantifier ranges over signatures as well as all the Ramsey-algebra factors; it does not assert that the same filter condition is necessary for each individual fixed signature.
 
 ## 1. The classification
 
@@ -71,9 +71,9 @@ Indeed every countably complete ultrafilter on \(\omega\) contains a singleton: 
 
 For arbitrary index sets, Theorem 1 gives the exact analogous condition in terms of finite intersections of countably complete ultrafilters (which need not be principal on large index sets). Thus if the reduced-product question asks for a free filter on a countable infinite index set, the constant predecessor family is a negative example. If it does not exclude principal coordinate projections, existence itself is immediate as explained above.
 
-## 3. Ultraproducts in arbitrary countable finitary signatures
+## 3. Universal preservation in arbitrary countable finitary signatures
 
-For completeness we can also classify *ultrafilters* that work universally beyond unary signatures.
+As a first step we classify the *ultrafilters* that work universally beyond unary signatures.
 
 **Theorem 2.** For an ultrafilter \(U\) on a nonempty set \(I\), the following are equivalent:
 - \(U\) is countably complete.
@@ -91,6 +91,54 @@ belongs to \(U\) precisely when the two term values in \(A\) coincide. If they d
 
 Evaluating the term that represents an element of \(A_*\) at this coordinate defines a well-defined injective homomorphism from \(A_*\) into \(A_i\): the simultaneous equalities give well-definedness and simultaneous inequalities give injectivity; evaluation of composite terms commutes with the operations. Its image is a subalgebra of \(A_i\), so is Ramsey by the subalgebra property (Teoh, Theorem 5.1). The isomorphic algebra \(A_*\) is Ramsey. It follows that the original sequence, viewed in \(A_*\), has a reduction homogeneous for \(X\cap A_*\). The reduction uses precisely the same orderly terms and blocks in the ambient algebra \(A\), so it is homogeneous for \(X\) there too. This proves that \(A\) is Ramsey. \(\square\)
 
-The countability of the signature is used in the countable set of term equalities. We have not extended this argument to arbitrarily large signatures using only countable completeness. Likewise Theorem 2 is a classification for ultrafilters, not all proper filters in non-unary signatures.
+The countability of the signature is used in the countable set of term equalities. We have not extended this argument to arbitrarily large signatures using only countable completeness. We next finish the universal classification for all proper filters of the index set.
 
-**Prior-work check:** searched the source title/identifier/DOI, the predecessor reduced-power and countably complete filter formulations, and later literature; both WRS answer/paper indexes and publicly indexed Hexagon/aiXiv searches produced no exact matching proof. The unary characterization and predecessor examples are explicitly credited to Teoh. The underlying filter-theoretic equivalence (2)–(3) is Bergman's earlier Lemma 4, independently reproved above. The present contribution is its connection to Teoh's Ramsey-algebra question, the universal countable unary-signature classification, and the stated countably complete ultrafilter preservation argument for countable finitary signatures. No novelty is claimed for the basic filter equivalence itself. This note makes no claim of an exhaustive literature search, and only the displayed classes of reduced products are classified.
+### 3.1 Two infinite Ramsey algebras whose product is not Ramsey
+
+Consider the common signature with two binary operation symbols \(F,G\), and these two infinite algebras on \(\omega\):
+\[
+\begin{array}{ll}
+ F^A(a,b)=a,\quad &G^A(a,b)=b,\\
+ F^B(a,b)=b,\quad &G^B(a,b)=a.
+\end{array}
+\]
+Both \(A\) and \(B\) are Ramsey. In either algebra every orderly term is a projection onto one of the input entries, by induction on its formation. Thus an infinite monochromatic subsequence of an arbitrary sequence is a homogeneous reduction for the given coloring, because all finite reductions are among its entries.
+
+In the Cartesian product \(A\times B\), the operations, interpreting these *same* two symbols coordinatewise, are
+\[
+ F((x,y),(u,v))=(x,v),\qquad
+ G((x,y),(u,v))=(u,y).
+\]
+Use the starting sequence \(((n,n))_{n<\omega}\). Every orderly finite block reduction of this sequence has both of its coordinates among the finitely many integers used in the block: each coordinate of every term in the product is a projection term in its factor. Therefore if \(\vec b\) is any reduction and \(b_0=(x_0,y_0)\), \(b_1=(x_1,y_1)\), the two successive input blocks have strictly separated integer intervals, so \(x_0<v\) for either coordinate \(v\) of \(b_1\), and \(y_0<v\) for either coordinate \(v\) of \(b_1\). It follows that
+\[
+ F(b_0,b_1)=(x_0,y_1)\quad\hbox{has first coordinate smaller than the second},
+\]
+whereas
+\[
+ G(b_0,b_1)=(x_1,y_0)\quad\hbox{has first coordinate larger than the second}.
+\]
+Both are finite reductions of \(\vec b\). The coloring of the product by \(x<y\) versus \(x\ge y\) consequently excludes every homogeneous reduction. Thus \(A\times B\) is not Ramsey.
+
+In particular this construction uses two binary symbols with fixed coordinate interpretations, not a rule that lets one independently choose symbols in each coordinate. It is distinct from the one-binary-operation groupoid product question. It supplies a simple finite-product obstruction for the universal problem below; we do not assume a finite-product counterexample from the original article.
+
+### 3.2 The full universal filter theorem
+
+**Theorem 3.** Let \(\mathcal F\) be a proper filter on a nonempty set \(I\). The following are equivalent:
+1. \(\mathcal F\) is a countably complete ultrafilter.
+2. For every countable finitary signature without nullary symbols, and every family \((A_i)_{i\in I}\) of Ramsey algebras in that signature, the reduced product \(\prod_i A_i/\mathcal F\) is Ramsey.
+
+**Proof.** The positive implication is Theorem 2. For the converse, (2) first implies the predecessor criterion of Theorem 1, so \(\mathcal F\) is an intersection of finitely many countably complete ultrafilters. If it is not an ultrafilter, two distinct ultrafilters \(U_0,U_1\) in this representation extend \(\mathcal F\). Choose a set \(J\subset I\) such that \(J\in U_0\) and \(I\setminus J\in U_1\).
+
+Use the two Ramsey algebras \(A,B\) from Section 3.1, taking \(A_i=A\) for \(i\in J\) and \(A_i=B\) otherwise, all in the same two-symbol signature. For \(a,b\in\omega\), let \(h_{a,b}\) have the constant value \(a\) on \(J\) and the constant value \(b\) on \(I\setminus J\). The map
+\[
+ A\times B\longrightarrow\prod_{i\in I}A_i/\mathcal F,\qquad
+ (a,b)\longmapsto [h_{a,b}]_{\mathcal F}
+\]
+is a homomorphism by the coordinatewise definitions. It is injective: if \(a\ne a'\) then the equality set of \(h_{a,b}\) and \(h_{a',b'}\) is disjoint from \(J\), hence not in \(U_0\), and therefore not in \(\mathcal F\). If instead \(b\ne b'\), use \(I\setminus J\in U_1\) in the same way. So the reduced product contains a subalgebra isomorphic to the non-Ramsey algebra \(A\times B\). Every subalgebra of a Ramsey algebra is Ramsey, which contradicts (2).
+
+It follows that \(\mathcal F\) is an ultrafilter. Since it satisfies the predecessor criterion, it is countably complete (equivalently, apply Theorem 2). \(\square\)
+
+Thus the universal question about filters that preserve all Ramsey algebras in the countable finitary setting has precisely the countably complete ultrafilters as its answer. In contrast, if the class of allowed signatures is restricted to unary ones, Theorem 1 gives all finite intersections of such ultrafilters. These different answers show why the quantification over signatures in Theorem 3 is essential.
+
+
+**Prior-work check:** searched the source title/identifier/DOI, the predecessor reduced-power and countably complete filter formulations, and later literature; both WRS answer/paper indexes and publicly indexed Hexagon/aiXiv searches produced no exact matching proof. The unary characterization and predecessor examples are explicitly credited to Teoh. The underlying filter-theoretic equivalence (2)–(3) is Bergman's earlier Lemma 4, independently reproved above. The present contribution is its connection to Teoh's Ramsey-algebra question, the universal countable unary-signature classification, and the full universal filter classification for countable finitary signatures using the countably complete ultraproduct argument and the two-projection product example. No novelty is claimed for the basic filter equivalence itself. This note makes no claim of an exhaustive literature search, and we make no claim for signatures of arbitrary uncountable size or a per-signature classification outside the unary case.
