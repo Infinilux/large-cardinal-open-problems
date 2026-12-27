@@ -238,9 +238,10 @@
         "adjacent-math/tree-path-hypergraphs",
         "adjacent-math/ulam-anticodes",
         "adjacent-math/wild-number",
-        "problems/uniform-cross-intersection-three"
+        "problems/uniform-cross-intersection-three",
+        "problems/wild-matching-ramsey-stability"
       ],
-      "last_synced_main_commit": "19222ac0321c0145f99f02ede043a24beea7bf54"
+      "last_synced_main_commit": "04e6543b0ce785d75274f82387f885003b3954f8"
     },
     {
       "branch": "topics/algebra-number-theory",
