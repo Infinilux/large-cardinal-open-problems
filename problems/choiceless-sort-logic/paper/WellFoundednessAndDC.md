@@ -10,7 +10,7 @@ Throughout, a relation E is well-founded when every nonempty subset of its domai
 
 Work in ZF+¬DC. There is a nonempty set X with a serial relation R and a prescribed x₀ in X for which no sequence (x_n)_{n<ω} starting at x₀ has x_n R x_{n+1} for all n. This is the failure of the usual (specified start) version of dependent choice.
 
-Let λ=ω₁. For any candidate sentence φ let δ be its syntactic rank, defined recursively: atoms have rank zero; Boolean nodes have rank sup of one plus the immediate subformula ranks; a quantifier block has rank one plus its matrix rank. Put θ=λ·(δ+1), and for η≤δ set t_η=λ·η.
+Let λ=ω₁. For any candidate sentence φ let δ be its syntactic rank, defined recursively: atoms have rank zero; Boolean nodes have rank sup{q(ψ)+1: ψ is an immediate subformula}; a quantifier block has rank q(matrix)+1 (ordinal successor). Put θ=λ·(δ+1), and for η≤δ set t_η=λ·η.
 
 Let P_θ be the set of finite strings of pairs (r,m), where m<λ, θ>r₀>⋯>r_{n−1}, including the empty string. Define the good tree G with universe P_θ, root the empty string, edge E(u,v) meaning u is obtained by appending one pair to v, and label θ for the root and the last r otherwise. Its relation E is well-founded, since along each child step the ordinal label strictly decreases.
 
