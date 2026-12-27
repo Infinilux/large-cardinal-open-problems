@@ -54,6 +54,7 @@
         "problems/e-luzin-dominating-image",
         "problems/feferman-levy-poset-dichotomies",
         "problems/finite-partition-choice-principles",
+        "problems/finitely-additive-almost-translation-invariance",
         "problems/free-ultrafilter-wellorderable-bases",
         "problems/gamified-katotov-density-summable",
         "problems/gamified-katotov-random-solecki",
@@ -78,6 +79,7 @@
         "problems/star-rothberger-generalized-psi",
         "problems/strong-ad-families-ldf",
         "problems/strong-density-like-ideal",
+        "problems/suslin-line-cut-choose",
         "problems/tianyuan-recursive-mad",
         "problems/truss-choice-fragment-separation",
         "problems/ultrafilter-exponentiation",
@@ -86,7 +88,7 @@
         "problems/vector-space-mad-choice",
         "problems/weak-strong-ad-separation"
       ],
-      "last_synced_main_commit": "05f4dfd904f16441748ce1533b848023bb83f8e4"
+      "last_synced_main_commit": "9e63f47c777379fb5703b363d81efcb0636cda03"
     },
     {
       "branch": "topics/logic-model-theory",
@@ -326,12 +328,14 @@
         "adjacent-math/vector-metric-contractions",
         "adjacent-math/weighted-tree-decoration",
         "problems/banach-ideal-complexity",
+        "problems/convex-measure-chains",
         "problems/invariant-measure-inner-regularity",
         "problems/invariant-sigma-algebra-periodicity",
+        "problems/krein-property-weak-topology",
         "problems/measurable-conditioning",
         "problems/stone-perfect-measures"
       ],
-      "last_synced_main_commit": "ae4a30d614a632484be141f52effebd2f87bae77"
+      "last_synced_main_commit": "298a0bbfb428c4bea15226d5c8e52f9fe91e29ff"
     },
     {
       "branch": "topics/algorithms-complexity",
