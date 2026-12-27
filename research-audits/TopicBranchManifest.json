@@ -172,9 +172,10 @@
         "problems/tianyuan-borel-fields",
         "problems/uncountable-wadge-semilinearity",
         "problems/universal-sets-unbounded-ideal-bases",
-        "problems/wadge-union-rank"
+        "problems/wadge-union-rank",
+        "problems/z-ramsey-thin-ideal-positive"
       ],
-      "last_synced_main_commit": "30e4984b8461cb67d2cb0d1ac77e58e03d698d14"
+      "last_synced_main_commit": "3ab3df927d3ff228c0e4c4b0b05bda210a208b40"
     },
     {
       "branch": "topics/graph-combinatorics",
