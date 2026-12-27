@@ -296,7 +296,8 @@
         "adjacent-math/translucent-word-automata",
         "adjacent-math/ufa-disambiguation",
         "adjacent-math/upper-clique-transversal"
-      ]
+      ],
+      "last_synced_main_commit": "2fe165cc98dde38f85934328e76a0488a14bafc0"
     }
   ]
 }
