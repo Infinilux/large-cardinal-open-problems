@@ -9,6 +9,9 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|数理逻辑／Ramsey代数|[Teoh JSL 2022 §§5–6](https://arxiv.org/pdf/1910.09724v3#page=17)|5|3|**两个独立完整候选**：[真子代数全Ramsey而整体非](problems/ramsey-algebra-proper-subalgebras/PaperProof.md)；[通用约化积滤子分类](problems/ramsey-algebra-reduced-products/PaperProof.md)，任意签名完备度版、可数版恰可数完备超滤，Bergman先案归因。|
+|泛函分析／范数格|[Bilokopytov Q5.6](https://arxiv.org/pdf/2609.03070v1#page=18)|5|3|**完整候选肯定**：[三色比例帽](problems/normed-lattice-monotone-boundedness/paper/ThreeColourRatioDisjointization.md)，有限joins有界则monotone bounded，不需demicontinuity。|
+|算子代数／抽象测度|[Fritz等 §3.1 Def3.1.11后](https://arxiv.org/pdf/2504.13708v2#page=23)|4|4|**完整候选否定**：[反对角σ子空间](problems/sigma-subspace-closure/paper/AntidiagonalSigmaSubspaces.md)，不必范数闭，另有含单位范数闭但非strong反例；σ-injection一般未解。|
 |集合论／拓扑与大基数|[Chiozini–Csernák–Soukup P1.4](https://arxiv.org/pdf/2510.05754v3#page=5)|5|3|**完整相对独立性候选**：[V=L时sm≤2的平方sm≤ω；可测κ给平方sm≥κ](problems/suslin-line-cut-choose/paper/SquareMembershipRelativeIndependence.md)，若Con(ZFC+proper class measurables)则原全称独立。|
 |集合论／拓扑游戏|[Chiozini–Csernák–Soukup P7.4](https://arxiv.org/pdf/2510.05754v3#page=16)|5|3|**完整ZFC候选**：[任意Baire空间sm=max(ω,logκ)](problems/suslin-line-cut-choose/paper/StationaryBranchMembershipBaireSpaces.md)，平稳叶与闭树Fodor/club反射，不需GCH。|
 |集合论／拓扑游戏|[Chiozini–Csernák–Soukup P7.2](https://arxiv.org/pdf/2510.05754v3#page=16)|5|3|**完整候选**：[ω*的ps=sm=𝔠](problems/suslin-line-cut-choose/paper/CubeQuotientsAndStoneCechRemainder.md)，满射立方体不可约递归、奇偶染色。|
