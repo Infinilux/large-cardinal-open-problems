@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|数理逻辑／一致性强度|[Hamkins–Stonestrom Q9/Q13](https://arxiv.org/html/2610.24919v1#S5)|5|4|**两个明确原题完整候选肯定**：[任意c.e.预序由成员与非成员一致性强度实现](problems/ce-consistency-preorder-universality/paper/AllComputablyEnumerablePreorders.md)，Σ₁蕴涵普适性+FGH桥接，保非边及同原文一致性假设。|
 |集合论／无选择正则性|[Chen Q8.3 明文AC_WO子问](https://arxiv.org/html/2608.21649v1#S8)|5|3|**完整候选否定子问**：[Truss三原则与良序集合族选择分离](problems/truss-choice-fragment-separation/paper/RealPrinciplesWithoutOrdinalChoice.md)，高分配对称扩张保全部实数集与DC、无ω₁ pairs choice；全三原则蕴涵图未解。|
 |模型论／超滤扩张|[Goranko §8.1](https://arxiv.org/html/2612.30836v1#S8.SS1)／[Saveliev 2013 conjecture](https://people.dm.unipi.it/dinasso/ultracombinatorics/saveliev.pdf#page=29)|5|4|**完整候选原子恒等式刻画，双核**：[有序线性化有限判据](problems/ultrafilter-stable-identities/paper/OrderedLinearizationCriterion.md)，自由代数语法充要、任意结构序列矩形、双canonical关系；全FO未解，同方向计1。|
 |集合论／Katětov理想全序|[Hu–Luo Q7.2](https://arxiv.org/html/2608.02686v1#S7)＝[Kowalczuk Q3.4](https://arxiv.org/pdf/2603.00674v1#page=7)|5|3|**完整候选相对独立性，双核**：[全Katětov序GLB独立性](problems/dense-set-katetov-independence/paper/GreatestLowerBoundIndependence.md)，CH否定；有限色强Q强迫模型肯定；任意下界非仅坐标候选。Q3.7特别dense候选未全答。|
@@ -683,3 +684,5 @@
 - 2026-12-28 02:33：2c19bee Goranko/Saveliev 全部atomic identity direction1，严格台账296。
 
 - 2026-12-28 02:38：8442b86 Chen Q8.3 AC_WO明确子问1，严格台账297。
+
+- 2026-12-28 02:47：e0a93ef Hamkins–Stonestrom Q9/Q13 两题，严格台账299。
