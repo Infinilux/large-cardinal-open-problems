@@ -1,8 +1,8 @@
-# 候选完整解的逐题计数台账（2026-12-28 02:03）
+# 候选完整解的逐题计数台账（2026-12-28 02:07）
 
 本表只统计目前有**原论文明确问题、猜想或独立明确子问**，有完整候选纸面答案，且在截至本次审计的检索中尚未找到直接既有答案的条目。不是证明全球第一次解决；也不宣称每篇预印本已同行评审。原文未编号但明确提出的问题可以计入，单纯自然推广、已有结果的再证、部分情形、条件归约均不纳入本表；原文中的明确子问按其确切范围计，不能把同一问的多篇证明重复计算。含原文笔误或自然范围解释的项目须保留注释。候选证明的数学正确性仍待外部审阅。
 
-本汇总台账已经逐项合并 **291 项**，按条目逐项加总，不再沿用每一轮历史增量累加得出的旧数字。下列不同子问共用同一论文时才会使数目大于论文的数量。**范围校正：** 另有协作者独立维护的 [新研究记录](Dot-2026-12-27.md) 含独立成果。本次已逐项过目全部81行，按严格原论文独立问口径协调合并；暂缓优先权或原文歧义的题目、MO独立题和补充仍另列，保留原记录及归属。291 是当前已核合并的完整候选数，不是历史上传篇数或世界首解数。来源文件均可通过原文链接或 [研究榜单](../ResearchBacklog.zh.md) 对应的证明文件进一步检查。
+本汇总台账已经逐项合并 **292 项**，按条目逐项加总，不再沿用每一轮历史增量累加得出的旧数字。下列不同子问共用同一论文时才会使数目大于论文的数量。**范围校正：** 另有协作者独立维护的 [新研究记录](Dot-2026-12-27.md) 含独立成果。本次已逐项过目全部81行，按严格原论文独立问口径协调合并；暂缓优先权或原文歧义的题目、MO独立题和补充仍另列，保留原记录及归属。292 是当前已核合并的完整候选数，不是历史上传篇数或世界首解数。来源文件均可通过原文链接或 [研究榜单](../ResearchBacklog.zh.md) 对应的证明文件进一步检查。
 
 |原论文/预印本/正式版|计数的确切问题或明确子问|项数|
 |---|---|---:|
@@ -211,7 +211,8 @@
 |[Michalski–Rałowski–Żeberski P1/P2/P3 (APAL 2026)](https://arxiv.org/pdf/2405.13775v1#page=4)|P1 meager全n肯定；P2 null否定；P3 closed-null生成理想全n肯定（conull-meager桥），三个编号|3|
 |[Acosta–Halevi–Hasson–Johnson–Peterzil Q4.5、Q4.16](https://arxiv.org/html/2610.03628v1#S4)|exchange下非估值cut局部常无限像、估值cut非局部常；两明确编号|2|
 |[Benediktsson–Macpherson–Adler §6 Hamming and Grassmann directions](https://arxiv.org/html/2610.40054v1#S6)|Hamming三极限regimes完整理论；固定有限域PGJ/Grassmann完整理论、任意模型分类、ω稳定/MR/monadic NIP，两个明确方向|2|
-|**合计**||**291**|
+|[Yago Open Problem 2](https://arxiv.org/html/2608.07780v3#S3)|P2 exact universal criterion: principal iff all structures, κ⁺-complete iff all structures size≤κ; P1 supplement not counted|1|
+|**合计**||**292**|
 
 说明：原 Chen Q1.4、Alvir 普通 Π₂ 指数、Kaygorodov Q2/Q3/Q7/C9/C10、复ℓ¹₂ DWC、Rand h5 及其他已知先案均未计入；Leonetti 同题两证明只计一次。Chen C3.3 只计低阶两项合为一个剩余猜想贡献，(1)(4) 不重复；原(2)的 Π/Π 笔误需按预期含义理解。Marcilon 最优指数属于开放定量改进方向，而非作者单列的明文编号问题；为更严格回应用户对正式问题的要求，保守放入补充。所有余下未解部分和子族补充不加入本表。
 
@@ -335,3 +336,5 @@ Nguyen–Doan 原文 §8 明确其九问来自作者研究过程，**并未宣�
 2026-12-28 01:58：0616807 Benediktsson等§6 Hamming明确研究方向完整三极限regimes，邻点方向等价+FO有限支持transversal模型分类、Gaifman/EF完备、ω稳定、MR ω/ω/d、非monadic依赖（d=1例外）。作者2021 thesis p108/111 明示未完整处理Hamming极限，既知q=2稳定归因；WRS/TR实际目录与当前三台账无直接先案。其余Grassmann/set-defined未解决，三regimes合1，累计290。
 
 2026-12-28 02:03：9f83a46 Benediktsson–Macpherson–Adler §6 Grassmann方向（固定有限域）完整候选，双独立复核：有限双线性编码与距离、Gaifman完备、elementary submodel projective span提取所有组件、ω稳定、MR ω、非monadic NIP；固定小维补充MR h，同方向计1。实际WRS/TR及源ID、Thesis后续方向与公开词检无直接先案。累计291。
+
+2026-12-28 02:07：40880f7 Yago Open Problem2 完整uniform判据：最小坏partition给出序数λ+1，任意嵌入投影到λ矛盾；主滤为任意大小唯一充分条件，大小≤κ精确κ⁺完备。归因源Prop3.2、既知principal；v2 infinitary代表元判据v3已删，非本结论。P1第一分句有参数反例，第二未解不计。WRS/TR及当前台账无直接先案，累计292。
