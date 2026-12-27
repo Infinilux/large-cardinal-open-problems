@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|集合论／理想|[Sobota–Żuchowski Q8.4](https://arxiv.org/pdf/2510.19744v2#page=47)|4|5|**完整候选肯定解**：[Fin⊗Fin具有LGBPl但无LGBPs](problems/finite-chromatic-ideal/paper/LocalToGlobalSubmeasureSeparation.md)，有限对角集与非lsc行计数；Q8.3后续定理推论不计。|
 |模型论／图论|[García §3](https://arxiv.org/html/2612.15720v1#S3)|5|4|**完整候选否定，独立双核**：[BS(2,3)连通纯图反例](problems/regular-graph-pseudofiniteness/paper/UnimodularNonpseudofiniteGraphs.md)，所有正则度r≥3对应幺模但非伪有限；局部邻域全分类未解。|
 |集合论／泛函分析|[Hrušák–Rincón-Villamizar–Sáenz–Uzcátegui §3末](https://arxiv.org/pdf/2607.25095v2#page=17)|5|4|**两个明确性质完整候选解，独立双核**：[有限染色图理想是Nikodym但非Grothendieck](problems/finite-chromatic-ideal/paper/NikodymNotGrothendieck.md)，v1错误撤回，随机割+双Nikodym有界性、Sikorski延拓。|
 |集合论／HOD地质学|[Hamkins–Yao Q18第一问、ZF-ground补问、Q19](https://arxiv.org/pdf/2611.19573v1#page=24)|5|3|**三个明确问完整候选肯定解**：[短合并证明](problems/iterated-hod-grounds/paper/IteratedHODGroundsShortProof.md)，第一支中后继HOD迭代为ZFC地层、全部为ZF地层、有bedrock稳定；原Q18另两问作者Theorem15已否，Q20未解。来自[独立研究台账](research-audits/Dot-2026-12-27.md)，已核合并。|
@@ -557,3 +558,5 @@
 - 2026-12-28 00:45：已核合并另一研究台账的 Hamkins–Yao 三个明确问题与 Fuchs–Gitman–Hamkins Q4.12，严格汇总台账200项；这是当前已合并的数量，另册[新研究记录](research-audits/Dot-2026-12-27.md)尚有其余待逐项核合并，非全仓库总数。不重算已有稿件、已知与部分结果。
 
 - 2026-12-28 00:48：dd6181a García §3 正则/有界度统一反例及3最小阈值，5cbcc82 HRRSU 有限染色理想两性质，三明确完整问独立双核。已核合并203项，29补充（未合并独立台账另列）。
+
+- 2026-12-28 00:49：1ef5df3 Sobota–Żuchowski Q8.4，已核合并204项。独立台账其余仍待合并，不称全仓库总数。
