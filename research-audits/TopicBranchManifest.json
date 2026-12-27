@@ -178,6 +178,7 @@
         "problems/ramsey-algebra-proper-subalgebras",
         "problems/ramsey-algebra-reduced-products",
         "problems/ramsey-projections",
+        "problems/random-forcing-oscillating-density",
         "problems/splitting-tree-null-sums",
         "problems/thin-group-partitions",
         "problems/tianyuan-borel-fields",
@@ -186,7 +187,7 @@
         "problems/wadge-union-rank",
         "problems/z-ramsey-thin-ideal-positive"
       ],
-      "last_synced_main_commit": "7fcf7824c8aa6dbe56664d7a73e7eec4e5de58bb"
+      "last_synced_main_commit": "1cf1da9a5447c1a400c596e3484a3b8ac2d73ddf"
     },
     {
       "branch": "topics/graph-combinatorics",
