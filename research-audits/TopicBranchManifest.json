@@ -227,13 +227,14 @@
         "adjacent-math/discrete-formal-balls",
         "adjacent-math/fractal-graph-spaceability",
         "adjacent-math/left-hausdorff",
+        "adjacent-math/metric-graph-dowker",
         "adjacent-math/popoviciu-pentagons",
         "adjacent-math/tverberg-nerve-probability",
         "adjacent-math/unit-square-surfaces",
         "adjacent-math/wilker-properties",
         "problems/affine-covering-number"
       ],
-      "last_synced_main_commit": "de2a477e3714a8509de1403b47f991ec45fee332"
+      "last_synced_main_commit": "d79f6793b6dc4ae5c278cc9accd58551172ac65b"
     },
     {
       "branch": "topics/analysis-probability",
