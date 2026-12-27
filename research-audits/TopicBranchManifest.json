@@ -70,7 +70,7 @@
         "problems/ultrafilter-selecting-number",
         "problems/weak-strong-ad-separation"
       ],
-      "last_synced_main_commit": "892406d2a114a21be810f0b6130bfdeecd99a11f"
+      "last_synced_main_commit": "c85d98f5c2a2c950e6c43b5a659b1a33e1b2db4e"
     },
     {
       "branch": "topics/logic-model-theory",
@@ -127,11 +127,13 @@
         "problems/rado-bilinear-bases",
         "problems/rainbow-block-arity-thresholds",
         "problems/ramsey-projections",
+        "problems/splitting-tree-null-sums",
         "problems/tianyuan-borel-fields",
         "problems/uncountable-wadge-semilinearity",
+        "problems/universal-sets-unbounded-ideal-bases",
         "problems/wadge-union-rank"
       ],
-      "last_synced_main_commit": "f28f3603e4cda76396e8f28b324ebed0ffdfeb25"
+      "last_synced_main_commit": "89a75cbedc671e2cf9eb2a9e075a5f13c3ba0703"
     },
     {
       "branch": "topics/graph-combinatorics",
