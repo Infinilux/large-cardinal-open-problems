@@ -36,3 +36,21 @@ Consequently the obstruction holds whenever G is not locally finite, extending T
 ## 3. Source and priority audit
 
 The original arXiv preprint v1 (15 Dec 2026) lists Q2.22 explicitly; no newer version was found at the time of review. Proposition 2.18 concerns *free* actions of locally finite groups; the full shift above is not free, and finite subgroup orbit relations do not automatically have clopen sections. The construction explicitly resolves this obstruction. Author talks in 2025/2026 and the [EBL 2025 abstract](https://zibaassadi.wordpress.com/wp-content/uploads/2025/10/livro-de-resumos-ebl2025-final-2.pdf#page=150) address compact finitely generated cases, not this counterexample. An actual WRS answer/paper-index query, TruReTuring index, and searches of title, exact ID, Prüfer/quasicyclic group and G-clopen terms across WRS, TR, Hexagon, Transoperability and ordinary literature results found no directly matching earlier solution. This is a candidate paper proof, not a claim of worldwide priority. Q2.8's known general negative case is not counted again.
+
+## 4. Supplement: all continuous Prüfer actions, and the uniform-finiteness obstruction
+
+The same construction works for every continuous action of the Prüfer p-group G on a zero-dimensional second-countable Hausdorff space X, whether or not the action is free and whether or not X is compact.
+
+Choose a compatible metric and nested clopen H_n-invariant sets U_n with U_0=X and
+
+    Fix(H_n) ⊆ U_n ⊆ {x : d(x,Fix(H_n)) < 2^{-n}}.
+
+For the inductive construction use the open set O=U_{n−1} intersected with that metric neighborhood. Since Fix(H_n)⊆O is closed, choose a clopen C between it and O: disjointify a countable clopen basis subordinate to O and the complement of the fixed-point set, and take the union of cells assigned to O. Set U_n=⋂_{h∈H_n} hC. This still contains Fix(H_n), is H_n-invariant, and lies in O because e∈H_n. If Fix(H_n) is empty, take U_n empty. The intersection of the U_n is exactly Fix(G), since if x is not fixed by H_j its distance from the closed set Fix(H_j) is positive and Fix(H_n)⊆Fix(H_j) for n≥j.
+
+For x outside Fix(G) define n_k(x)=min{n>k:x∉U_n} and use the class H_{n_k(x)−1}·x. Fixed points are singleton classes. The exit condition is U_{n−1}∖U_n when n>k+1 and X∖U_{k+1} otherwise; these are H_{n−1}-invariant, so the indicated classes form finite equivalence relations. For g of order p^j, the g-section is X for j≤k and exactly U_j otherwise. In fact x∈U_j guarantees the exit is later than j (or the point is globally fixed). If x∉U_j, exit n≤j and a putative collision g·x=h·x for h∈H_{n−1} would make x fixed by h^{-1}g, which generates H_j, contradicting x∉U_n⊇Fix(H_n). Thus all sections are clopen, and the increasing union of the relations is the whole orbit relation since their classes contain H_k·x.
+
+The result extends to a countable group with finite normal kernel K and Prüfer quotient: the orbit quotient X/K is zero-dimensional second-countable Hausdorff (finite orbits admit invariant clopen neighborhoods by finite union of translates); apply the result to the induced quotient action. Pullback gives finite equivalence classes and clopen sections, whose union is the original orbit relation.
+
+The requirement of finite rather than uniformly finite classes is essential. For *any* infinite countable group acting on its full shift, if a G-clopen relation contains constant-one in its field then, for each finite set A⊂G, the sections corresponding to all g∈A contain a common neighborhood of constant-one. A one-defect configuration δ_h lies in that neighborhood for h outside a finite set. Its distinct A-translates are all in the same class. Since |A| is arbitrary there is no uniform finite bound. In particular even the Prüfer full shift is not uniformly finitely continuously hyperfinite (or uniformly finitely continuously liminf, where the fixed point must belong to the fields eventually). This does not contradict the free-action result of source Proposition 2.18.
+
+This supplement answers no additional whole numbered question: the general locally finite/amenable action classification remains open. It strengthens the original Q2.22 counterexample and sharpens its uniformity boundary.
