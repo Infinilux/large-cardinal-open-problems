@@ -34,6 +34,7 @@
         "adjacent-math/real-tree-weak-choice",
         "problems/amorphous-projective-dual-finiteness",
         "problems/basic-cohen-martin-axiom",
+        "problems/bounded-borel-partition-independence",
         "problems/bristol-free-ultrafilter",
         "problems/bristol-x-amorphous",
         "problems/choice-free-infinite-tensor-basis",
@@ -65,7 +66,7 @@
         "problems/ultrafilter-selecting-number",
         "problems/weak-strong-ad-separation"
       ],
-      "last_synced_main_commit": "8267fda4c25d0737b3f8b41ed792ff06c05a88ce"
+      "last_synced_main_commit": "12d18b3958766d030e6cd0e815f88f0954fab166"
     },
     {
       "branch": "topics/logic-model-theory",
