@@ -107,12 +107,13 @@
         "problems/pseudo-nilpotent-groups",
         "problems/semilattice-leibniz-congruences",
         "problems/stemless-laver-homogeneity",
+        "problems/ultrafilter-stable-identities",
         "problems/ultrapower-direct-power-universal-criterion",
         "problems/uv-space-products",
         "problems/weak-amalgamation-sop",
         "problems/weak-o-minimal-exchange-cuts"
       ],
-      "last_synced_main_commit": "c958a2b4cf6e2d4a9c2c219139c655c201b96549"
+      "last_synced_main_commit": "85b597f66175254207c7b57d4c0e216f321127d4"
     },
     {
       "branch": "topics/infinite-combinatorics",
