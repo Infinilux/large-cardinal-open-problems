@@ -1,11 +1,12 @@
 # 集合论与模型论：完整候选答案清单
 
-更新：2026-12-27 10:02（UTC+8）。依据[逐题计数台账](2026-12-27-count-ledger.md)和[研究榜单](../ResearchBacklog.zh.md)。核心范围 **31 项**（集合论、大基数、描述集合论及相关逻辑 21 项；模型论与计算模型论 10 项），另列紧密相邻的 4 项，不重复计入。这里“完整”指原论文全部问题或明文独立子问已取得完整候选纸面答案，未经过外部同行审阅；对全球优先权仍保留，已知先案、部分证明和条件归约不混入。
+更新：2026-12-27 10:05（UTC+8）。依据[逐题计数台账](2026-12-27-count-ledger.md)和[研究榜单](../ResearchBacklog.zh.md)。核心范围 **32 项**（集合论、大基数、描述集合论及相关逻辑 22 项；模型论与计算模型论 10 项），另列紧密相邻的 4 项，不重复计入。这里“完整”指原论文全部问题或明文独立子问已取得完整候选纸面答案，未经过外部同行审阅；对全球优先权仍保留，已知先案、部分证明和条件归约不混入。
 
-## 一、集合论、大基数、描述集合论及交叉逻辑（21 项）
+## 一、集合论、大基数、描述集合论及交叉逻辑（22 项）
 
 |重要性|论文原问|结论及准确范围|证明|
 |---|---|---|---|
+|★★★★★|[Cardona–Mejía–Rivera-Madrid Q3.10](https://arxiv.org/html/2512.00235v3#S3)|任意区间划分所对应的第一纲加性理想方案 M_I 作为有向偏序均与 M Tukey 等价；不声称覆盖关系相同。|[证明](../problems/meager-additive-scheme/paper/TukeyEquivalence.md)|
 |★★★★★|[Wang Q7.9 Hamel 基类别](https://arxiv.org/pdf/2610.09707v3#page=28)|V=L 下联合 Hausdorff／packing 维数组合恰为 0≤s≤t≤1 且 t>0。|[证明](../problems/coanalytic-hamel-measure/paper/JointHausdorffPackingDimensions.md)|
 |★★★★★|[Wang Q7.9 超越基类别](https://arxiv.org/pdf/2610.09707v3#page=28)|V=L 下 C 的超越基联合维数组合恰为 0≤s≤t≤2 且 t>0；第三类真子环未解。|[证明](../problems/coanalytic-hamel-measure/paper/JointHausdorffPackingDimensions.md)|
 |★★★★★|[Wang Q7.5 第一分问](https://arxiv.org/pdf/2610.09707v3#page=27)|V=L 下两类 coanalytic 基（Hamel 与超越基）在全部原定 Hausdorff 维数范围均可包含非空完美子集；subfield 分问尚未解决。|[证明](../problems/coanalytic-hamel-measure/paper/PerfectSubsetsInBases.md)|
