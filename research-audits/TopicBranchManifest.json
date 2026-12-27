@@ -336,10 +336,11 @@
         "problems/krein-property-weak-topology",
         "problems/measurable-conditioning",
         "problems/normed-lattice-monotone-boundedness",
+        "problems/semicosimplicial-hilbert-normal-extension",
         "problems/sigma-subspace-closure",
         "problems/stone-perfect-measures"
       ],
-      "last_synced_main_commit": "d2436d88fbed6b088fc5b646c798a6588c80e59b"
+      "last_synced_main_commit": "cd71663cea343ed11d832e033895b60840b887d8"
     },
     {
       "branch": "topics/algorithms-complexity",
