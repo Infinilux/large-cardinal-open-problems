@@ -38,6 +38,7 @@
         "problems/cofinitary-symmetric-group",
         "problems/conditional-subseries-ideal",
         "problems/convex-bounding-cardinal",
+        "problems/coordinate-hit-ideal-forcing",
         "problems/countable-partition-wellorderable-closure",
         "problems/e-luzin-dominating-image",
         "problems/finite-partition-choice-principles",
@@ -58,7 +59,7 @@
         "problems/ultrafilter-selecting-number",
         "problems/weak-strong-ad-separation"
       ],
-      "last_synced_main_commit": "beaeca6f93f0730f10544576d9b94e593d4e23eb"
+      "last_synced_main_commit": "d75c9fb13582577808771b03742dedaae5861a8c"
     },
     {
       "branch": "topics/logic-model-theory",
