@@ -10,6 +10,22 @@
 
 来源与历史归属说明见 [PROVENANCE.md](PROVENANCE.md)。
 
+## 按领域浏览
+
+以下分类分支保存相应领域的题目及完整证明文件，`main` 保留全量研究记录。
+
+- [内模型、大基数与集合论地质学](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/inner-models)
+- [集合论、选择公理、强迫与基数不变量](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/set-theory)
+- [数理逻辑、模型论及可计算结构](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/logic-model-theory)
+- [描述集合论、Borel 与无穷组合](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/infinite-combinatorics)
+- [图论、有限组合与极值问题](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/graph-combinatorics)
+- [代数、群论、交换代数与数论](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/algebra-number-theory)
+- [几何、拓扑与分形](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/geometry-topology)
+- [分析、概率、动力系统与优化](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/analysis-probability)
+- [算法、计算复杂性与自动机](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/algorithms-complexity)
+
+[分类清单与同步规则](research-audits/TopicBranchManifest.json) · [新成果台账](research-audits/Dot-2026-12-27.md)
+
 ## English Introduction
 
 This repository is a research collection of mathematical open problems and their proofs. Its goal is to identify precisely formulated, worthwhile questions from the mathematical literature and develop rigorous arguments, counterexamples, or verifiable partial results.
