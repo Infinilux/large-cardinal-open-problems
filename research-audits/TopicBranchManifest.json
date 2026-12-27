@@ -24,11 +24,12 @@
         "problems/nonamalgamable-exact-pairs",
         "problems/outward-compactness",
         "problems/recognizable-closure-below-hod",
+        "problems/recognizable-hull-collection",
         "problems/set-theoretic-inevitability",
         "problems/side-by-side-sacks-mansfield-solovay",
         "problems/stable-core-non-idempotence"
       ],
-      "last_synced_main_commit": "736a259cb5e5a27f31301d7835c56081c7464517"
+      "last_synced_main_commit": "3026a98fc6cf8c4e617c26ce358425036f43adff"
     },
     {
       "branch": "topics/set-theory",
