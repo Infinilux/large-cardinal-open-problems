@@ -41,3 +41,12 @@ Build with Lean 4.36.0, `--trust=0 -DwarningAsError=true`. No `sorry`, `admit`, 
 ## Whole-model Mathlib endpoint
 
 `KaragilaYuan.GroundUltrapower.Actual.PosetPresentation.actual_Q41_global_from_single_head` in `KYActualGlobalQ41.lean` is the endpoint to audit first. Unlike the old rank theorem, it produces the entire global diagonal of the actual W-admitted ultrapower, and rules out global countable closure for a candidate indexed by any W set and its own W ultrafilter. The candidate need not carry a separately assumed W-coded restriction or U-choice. The contradiction uses the specific low-rank selected-row graph, and therefore excludes the global closure required in the paper. It still requires an external head generic, ambient ground normal measure, and `2^κ = κ⁺`. A nonvacuous external realization and syntactic consistency are separate obligations.
+
+### Prior-ground head-filter handoff
+
+The proper-ground filter input now has an exact Lean type:
+`KYGroundModel.PriorEastonForcingCodes.ExternalF C Q F`, in `KYPriorEastonForcingCodes.lean`.
+
+Here C is the actual transitive coded ground, Q is its actual literal Easton condition-set code, and F is an external filter on the type `Typed Q.val` with extension by reverse inclusion. Its `meet` field quantifies over actual D in C for which the trace `{ p : Typed Q.val | code p ∈ D.val }` is dense, not over all external dense sets. `externalF_ground_traces` proves the equivalence with the explicit trace form. The head generic's own graph need not be in C. A proof on arbitrary first-order, possibly externally ill-founded grounds should transport the analogous internally interpreted formula instead of using this transitive code representation as an implicit hypothesis.
+
+In this same relative implementation, `collapse_ordinalIdentitySeed` and `relativeJ_fixes_below` identify the true `[id]` seed with the literal internal κ and fix its lower ordinals by prior-model-coded functions and the internal normal measure. They do not assume that κ is uncountable in the metatheory.
