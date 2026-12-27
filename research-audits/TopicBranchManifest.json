@@ -43,6 +43,7 @@
         "problems/ccc3-iteration-countable-choice",
         "problems/choice-free-infinite-tensor-basis",
         "problems/choice-free-integration",
+        "problems/choice-free-pspace-models",
         "problems/cofinitary-symmetric-group",
         "problems/conditional-subseries-ideal",
         "problems/convex-bounding-cardinal",
@@ -81,7 +82,7 @@
         "problems/ultrafilter-selecting-number",
         "problems/weak-strong-ad-separation"
       ],
-      "last_synced_main_commit": "3a08951f3f4d8dc3b7f2f23ee7d27a680146c98b"
+      "last_synced_main_commit": "2eebbda49899f0c11d68a55909d1866fd541ff7a"
     },
     {
       "branch": "topics/logic-model-theory",
@@ -105,6 +106,7 @@
         "problems/infinitary-real-logic",
         "problems/internal-algebraic-ehrenfeucht",
         "problems/local-stability-finite-definitions",
+        "problems/medvedev-top-index-completeness",
         "problems/mooney-foley-cohesive-products",
         "problems/n-variable-dividing-lines",
         "problems/nation-paolini-free-lattice-rigidity",
@@ -122,7 +124,7 @@
         "problems/weak-amalgamation-sop",
         "problems/weak-o-minimal-exchange-cuts"
       ],
-      "last_synced_main_commit": "67fdddb19dce38c3230f5248c3ce378fd82e0d2d"
+      "last_synced_main_commit": "e24abb735ab86945d10fdb692ec0f955f8f9b080"
     },
     {
       "branch": "topics/infinite-combinatorics",
@@ -277,7 +279,7 @@
         "problems/maximal-hereditary-local-compactness",
         "problems/sequential-fan-product-zf"
       ],
-      "last_synced_main_commit": "5b6a78b9541ac27723e4ab9f7c8ef668d80e20a3"
+      "last_synced_main_commit": "0a758924901d18d76046ec0e15d5d1fbf85ad6b4"
     },
     {
       "branch": "topics/analysis-probability",
