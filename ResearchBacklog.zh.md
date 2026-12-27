@@ -9,6 +9,9 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|图论／参数算法|[Jaffke–de Lima–Nikabadi MFCS2026 Q2](https://drops.dagstuhl.de/storage/00lipics/lipics-vol386-mfcs2026/html/LIPIcs.MFCS.2026.99/LIPIcs.MFCS.2026.99.html#sec-5)|4|4|**明确XP算法子问完整候选解**：[simultaneous interval number d 下n^{O(2^d)}扫线](adjacent-math/upper-clique-transversal/paper/SimultaneousIntervalXP.md)，W[1]-hardness/FPT仍开。|
+|微分代数|[Pogudin 作者公开问题笔记 Q8](https://www.lix.polytechnique.fr/~pogudin/files/da_problems.pdf#page=4)|4|4|**明确数值例问完整候选解**：[m≥2 scheme degree精确2m+4，reduced degree恒6](adjacent-math/differential-algebra-open-questions/paper/ProlongationDegreeExample.md)，一般任意p仍开；公开问题笔记非refereed。|
+|离散几何|[Oliveros等 Conj2 k(1)=1](https://arxiv.org/html/2310.08563v1#S3)|4|5|**明文一维分支完整候选证明**：[n≥2r连通及r≥3的锐性](adjacent-math/tverberg-nerve-probability/paper/OneDimensionalConnectivity.md)，高维未知。|
 |概率论／随机分析|[Leobacher–Steinicke §1.1](https://arxiv.org/html/2612.38984v1#S1.SS1)|5|4|**完整猜想候选证明**：[任意有限确定预算的adapted变差过程以统一正概率与Brownian图不可数相交](adjacent-math/brownian-graph-avoidance/paper/AdaptedObstruction.md)，Tanaka/Girsanov；anticipating原定理不受影响。|
 |图论／复杂性|[Baucher–Dross–Gavoille MFCS2025 §4 第二问](https://drops.dagstuhl.de/storage/00lipics/lipics-vol345-mfcs2025/html/LIPIcs.MFCS.2025.16/LIPIcs.MFCS.2025.16.html#sec-4)|4|5|**完整候选解**：[两个外平面等距最小宿主判定NP-complete，直径2路径宽2](adjacent-math/isometric-universal-graphs/paper/TwoOuterplanarComplexity.md)，上一arboricity问已有WRS先案。|
 |自动机／性质测试|[Bathie–Fijalkow–Mascle ICALP2025 §7](https://arxiv.org/html/2504.19152v2#S7)|5|3|**两明确问题完整候选解**：[DFA trivial coNP、easy DP、hard NP-complete，二元字母](adjacent-math/regular-property-testing/paper/DeterministicClassification.md)；[普通编辑距离同三分刻画反例](adjacent-math/regular-property-testing/paper/EditDistanceCounterexample.md)，adaptive和edit一般新分类未解。|
@@ -485,3 +488,5 @@
 - 2026-12-27 09:29：aa9c390、9290ed4 两题，严格台账157项完整候选答案、28补充、1旧归档。
 
 - 2026-12-27 09:29：GD2026 Q2 ab946fe，严格台账158项候选完整答案、28补充、1旧归档。
+
+- 2026-12-27 09:33：cb0897b、81ecaeef、55285bf三独立明文子问，严格台账161项候选完整答案、28补充、1旧归档。
