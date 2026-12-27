@@ -11,13 +11,17 @@ This directory contains pieces of the paper proof in
 | §3 | `UniformSupportChoice.lean` | Construction of a supported choice graph on a measure-large domain, given appropriate name/forcing inputs |
 | §3 | `InternalLos.lean` | Łoś's theorem and diagonal elementarity for the quotient of **model-admitted** functions |
 | §3 | `ActualNameBridge.lean`, `RealizationOperations.lean`, `InternalFactorCollapse.lean` | Actual HS graph output, closure operations on realized codes, and the derived-measure transitive collapse under explicit coding/lift inputs |
+| §2 | `KYDerivedSeedSet.lean` | Internal Separation applied to the amenable graph constructs the seed-positive subset of the internal power set |
 | §3 | `RankBuckets.lean` | Smallness of bounded rank pools and extraction of a uniform rank bound from the actual family graph name |
-| §4 | `KYLocalCohen.lean`, `KYEastonCohen.lean` | Cardinal-bounded partial bits, Easton support, and transposition contradiction with explicit forcing-semantics inputs |
+| §3 | `ChoiceFormulas.lean`, `ChoicePool.lean` | Choice code predicates from atomic forcing, with a small child-closed pool constructed explicitly |
+| §4 | `KYLocalCohen.lean`, `KYEastonCohen.lean`, `KYRankGraph.lean` | Cardinal-bounded partial bits, Easton support, and transposition contradiction with explicit forcing-semantics inputs; choice graph rank bound |
 | §2 | `KYEastonTailClosure.lean`, `KYTailedNames.lean` | Actual Easton directed unions and generic filter; tail interpretation of genuine forcing names; dependent product decomposition in `KYEastonFactorization.lean` |
 | §3 | `SupportLosBridge.lean` | Derive internal Łoś from uniform supported-name choice under the explicit paper interfaces |
 | §5 | `UniformNameGluing.lean`, `HighCoordinateObstruction.lean`, `TailElementaryTransfer.lean` | Name restriction and orbit union, high-coordinate obstruction, and first-order transfer, with the tail formula supplied by `MembershipTailFormula.lean` |
 | §5 | `KYForcingNames.lean`, `KYActualNameGluing.lean` | Recursive valuation of extensional forcing names, transitivity of HS evaluations, and actual-name gluing |
 | Foundation | `KYGroundModel.lean` | Ground-admitted HS evaluation class and five basic internal ZF axioms under the specified ground code operations |
+| Foundation | `KYSeparation.lean`, `KYLosForcingBridge.lean`, `KYPowerSets.lean` | Separation for each formula, internal infinity and power set, from stated ground code operations |
+| Foundation | `KYReplacement.lean` | Replacement using the ground-admitted image name constructed from a small witness pool and its support orbit |
 | Foundation | `KYAtomicForcing.lean`, `KYFirstOrderForcing.lean`, `KYDescendantNames.lean` | Truth and symmetry on an admitted name pool; small hereditary descendant closure and name comprehension |
 | §6 | `KYMeasurePreservation.lean`, `KYClosedDecision.lean`, `KYCollapsePoset.lean` | κ-completeness preservation criteria, closure and short-sequence decisions, and concrete Lévy collapse forcing |
 
