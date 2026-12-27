@@ -84,7 +84,7 @@
         "problems/vector-space-mad-choice",
         "problems/weak-strong-ad-separation"
       ],
-      "last_synced_main_commit": "3bf2f1657b381c33f8cf55d2722535d92322ac71"
+      "last_synced_main_commit": "eede241b2255b4f8a3bed5b22c102444a9f74d7c"
     },
     {
       "branch": "topics/logic-model-theory",
@@ -320,7 +320,7 @@
         "problems/measurable-conditioning",
         "problems/stone-perfect-measures"
       ],
-      "last_synced_main_commit": "f1c7c6e2a5bfe9a006397f766d0c6be98985e19f"
+      "last_synced_main_commit": "ae4a30d614a632484be141f52effebd2f87bae77"
     },
     {
       "branch": "topics/algorithms-complexity",
