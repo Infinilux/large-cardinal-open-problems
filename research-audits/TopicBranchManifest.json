@@ -268,10 +268,11 @@
         "adjacent-math/unit-square-surfaces",
         "adjacent-math/wilker-properties",
         "problems/affine-covering-number",
+        "problems/generalized-baire-condensation",
         "problems/maximal-hereditary-local-compactness",
         "problems/sequential-fan-product-zf"
       ],
-      "last_synced_main_commit": "a78f6c8d6cd83c37108ad67d12dbbf6ec84ddfe1"
+      "last_synced_main_commit": "53eb4f29bc961a339780e67149cf917b65e3a44e"
     },
     {
       "branch": "topics/analysis-probability",
