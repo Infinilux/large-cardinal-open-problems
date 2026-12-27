@@ -9,6 +9,10 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|自由群代数／无限模|[Bahturin–Olshanskii P5](https://arxiv.org/pdf/0901.0566#page=38)|5|3|**完整候选肯定解**：[自由群代数最大增长三角模，所有商剩余有限、简单截面一维](adjacent-math/maximal-growth-actions/paper/TriangularFreeGroupModules.md)，正密度树及Newton-Laurent基，原Theorem4全部五属性；最终正式全文访问受限。|
+|大基数／模型论|[Holy–Lücke–Müller Q7.4](https://arxiv.org/pdf/2402.15788v2#page=31)|4|4|**明文正式条件完整候选肯定解**：[强紧致性与outward compactness的形式naturality](problems/outward-compactness/paper/FormalStrongCompactnessMeasure.md)，仅按Def4.3；利用低参数条件的形式弱点，不宣称更强非正式naturality。|
+|图论／组合算法|[Digrazia–Lucci–Tolomei §6](https://arxiv.org/html/2612.39908v1#S6)|5|4|**完整明确扩展候选解**：[任意k的join精确公式、P4-sparse/cographs全部等级O(n²)动态规划](adjacent-math/fault-tolerant-power-domination/paper/JoinsAndSpiderDynamicProgramming.md)，严格fort分类与恢复最优集合，两个方向合计一项。|
+|计算几何|[CCCG2025 Q6](https://cccg-wads-2025.eecs.yorku.ca/CCCG_2025_Open_Problems.pdf#page=5)|4|4|**完整候选复杂度答案**：[代表树即使每区域≤2个候选、全部共享点仍强NP-hard](adjacent-math/map-spanning-trees/paper/RepresentativeTreeHardness.md)，实数模型NP-complete，普通bit模型sqrt-sum上界限制。|
 |自由代数／模论|[Bahturin–Olshanskii P4](https://arxiv.org/pdf/0901.0566#page=27)|4|5|**完整候选否定解**：[skinny亚代数局部有限性强迫所有循环模有限维](adjacent-math/maximal-growth-actions/paper/SkinnySubalgebrasAndFixedRankGrowth.md)；仅限有限生成skinny的另题未解，原最终全文访问受限。P1固定秩parity精确判据记完整补充，Bradford变量秩已有。|
 |自动机／复杂度|[Cari–Muñoz–Riveros ESA2026 §4](https://arxiv.org/html/2607.06894v2#S4)|4|4|**完整复杂度补充**：[最优partition-oracle UFA的状态数一元K NP-complete，二元字母仍NP-hard](adjacent-math/ufa-disambiguation/paper/OptimalPartitionOracleComplexity.md)，无条件全局最优高效scheme原问不计主数。|
 |模型论／huge 基数|[Boney–Osinski Q4.7](https://arxiv.org/html/2505.15574v2#S4)|5|4|**完整候选肯定解，双独立核查**：[一阶逻辑单类型省略紧致性等价huge](problems/huge-type-omission/paper/FirstOrderHugeCompactness.md)，不假设模型良基，只强制κ以下序数锥；原文更强逻辑的已知方向注明。|
@@ -424,3 +428,5 @@
 - 2026-12-27 08:34：Boney–Osinski Q4.7 完整候选肯定解 d66bbe0，经两条独立论证核查，普通一阶单类型省略已足以刻画huge；Bonnet Q3/Q4 0d82f94 两个完整编号题。加3，同时复核早期台账剔除已公开先案Kaygorodov Q7/C10两项（MBMath #3/#1），Weaver Q5.1/Q5.2独立复核不重复计算。当前严格台账逐行相加132项候选完整纸面答案、25项完整补充、1旧归档。尚无外部评审或全局优先权保证。
 
 - 2026-12-27 08:39：Bahturin–Olshanskii P4 完整否定 b1eb0c5，原文未限有限生成skinny。P1指定rank精确parity判据在同文件为补充；Cari–Muñoz–Riveros §4 二元oracle精确最小化复杂性51e232c亦完整补充，不将原全局高效scheme问题计主数。Boney–Osinski Q4.7 同题扩展任意κ-robust I 8bbd7cf，不重复计。累计133项完整候选答案、27项完整补充、1旧归档。
+
+- 2026-12-27 08:46：上传 Bahturin–Olshanskii P5 ab10a30、Holy–Lücke–Müller Q7.4 52500b0（明文形式naturality，不主张更强哲学标准）、Digrazia等§6 5ef60e0（任意join和P4-sparse variable k算法合计1）、CCCG25 Q6 d0d9fb2（几何实数模型精确复杂度、bit限制）。加4，当前137项完整候选纸面答案、27项完整补充、1旧归档。发现既有解决 Chi–Pozdnyakov WRS-P007278、Perales–Sormani WRS-P005248、Xu–Xu MSS Jung Zenodo及Luminary，原题均未计。继续核对作者与优先权，部分和已知永不计。
