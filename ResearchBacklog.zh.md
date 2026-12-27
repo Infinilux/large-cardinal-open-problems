@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|集合论／Katětov理想|[Hu–Luo Q7.1](https://arxiv.org/html/2608.02686v1#S7)|5|4|**完整候选相对独立性**：[MA下所有稠密集同坐标理想等价](problems/dense-set-katetov-independence/paper/MartinAxiomCollapse.md)，原CH肯定、σ-centered MA否定，孤立点近似收缩；Q7.2未解。|
 |集合论／超积模型论|[Yago Open Problem 2](https://arxiv.org/html/2608.07780v3#S3)|5|5|**完整候选uniform判据**：[超滤唯一普适充分条件](problems/ultrapower-direct-power-universal-criterion/paper/SharpUltrafilterCriterion.md)，主滤iff任意结构；大小≤κ的精确阈值κ⁺完备；P1部分补充不计。|
 |模型论／图极限|[Benediktsson–Macpherson–Adler §6 Grassmann](https://arxiv.org/html/2610.40054v1#S6)|5|3|**完整候选方向，双核**：[固定域Grassmann图完整极限理论](problems/grassmann-graph-limit-theory/paper/LimitModelsAndMorleyRank.md)，全部组件由两个向量空间有限双线性编码；ω稳定、MR ω、非monadic NIP；固定小维等补充。|
 |模型论／图极限|[Benediktsson–Macpherson–Adler §6 Hamming](https://arxiv.org/html/2610.40054v1#S6)|5|4|**完整候选方向，双核**：[Hamming三极限regimes理论及模型分类](problems/hamming-graph-limit-theory/paper/LimitModelsAndMorleyRank.md)，ω稳定、MR、monadic NIP完整；已知固定q=2稳定归因；Grassmann下列亦完成。|
@@ -666,3 +667,5 @@
 - 2026-12-28 02:03：9f83a46 Grassmann完整理论分类独立方向1，严格台账291。
 
 - 2026-12-28 02:07：40880f7 Yago Open Problem2完整uniform判据1，严格台账292。
+
+- 2026-12-28 02:08：e6cc2ce Hu–Luo Q7.1 相对独立性1，严格台账293。
