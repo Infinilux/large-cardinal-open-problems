@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|模型论／稳定性|[Kim v4 Q8.12](https://arxiv.org/html/2609.36394v4#S8)|5|5|**完整候选肯定解**：[稳定理论是n-var dividing lines最小元素](problems/n-variable-dividing-lines/paper/StableLeastElement.md)，稳定局部类型可定义性及原cofinality；Q8.11为直接推论不重计。|
 |计数复杂性／模式匹配|[Amarilli等 §7/§8](https://arxiv.org/html/2510.08127v2#S8)|5|4|**明确严格限制问完整候选解**：[单个{1,?}正spaced seed、全均匀二元词计数#P-complete](adjacent-math/probabilistic-word-membership/paper/UniformSpacedSeedHardness.md)，B3嵌入+inclusion-exclusion平衡进制，两次oracle Turing归约。|
 |计数复杂性／VASS|[Probabilistic word membership 2510.08127v2 §8](https://arxiv.org/html/2510.08127v2#S8)|5|4|**完整候选一／二计数器阈值解**：[one-counter net FP（含ε），two-counter #P-hard且partial completions #P-complete](adjacent-math/probabilistic-word-membership/paper/CounterNetThreshold.md)，归功作者max-vector建议和blind counter先前下界。|
 |图论／参数算法|[Jaffke–de Lima–Nikabadi MFCS2026 Q2](https://drops.dagstuhl.de/storage/00lipics/lipics-vol386-mfcs2026/html/LIPIcs.MFCS.2026.99/LIPIcs.MFCS.2026.99.html#sec-5)|4|4|**明确XP算法子问完整候选解**：[simultaneous interval number d 下n^{O(2^d)}扫线](adjacent-math/upper-clique-transversal/paper/SimultaneousIntervalXP.md)，W[1]-hardness/FPT仍开。|
@@ -496,3 +497,5 @@
 - 2026-12-27 09:34：47ba747同一阈值问计1，累计162项候选完整纸面答案、28补充、1旧归档。
 
 - 2026-12-27 09:36：af96196新完整计数问题，累计163项候选完整答案、28补充、1旧归档。
+
+- 2026-12-27 09:37：Kim Q8.12 af392cf，累计164项候选完整纸面答案、28补充、1旧归档。
