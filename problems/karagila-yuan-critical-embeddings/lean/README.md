@@ -161,3 +161,27 @@ The source checks use `--trust=0 -DwarningAsError=true`.
 To check the directory from the pinned Mathlib checkout, run
 `lake env python /absolute/path/to/check.py`. The script builds in a
 temporary directory and uses strict flags for every Lean file.
+
+### Q4.2: completeness and the native atomic forcing stage
+
+`KYQ42HenkinCompleteness` proves `satisfiable_of_syntacticCon` directly
+for this repository's first-order deduction system. For the exact
+one-measurable source theory it produces a countable model from
+syntactic consistency, without assuming external well-foundedness or
+transitivity. The verified endpoint
+`relative_Con_of_preparation_forcing` still takes the concrete source
+preparation and prepared forcing as inputs.
+
+The native Easton atomic frame now uses internal descendant bounds and
+internal recursion on names. The original ranked hereditary-symmetry
+guard is preserved when passing to an admitted child name. Neither fact
+asserts that every ZF schema or the final pure target sentence is forced.
+The additional code for the finite-row obstruction builds the internal
+restriction graph and an orbit-domain root; the full forcing evaluation
+of the orbit name remains distinct from these steps.
+
+The exact Q4.2 relative-consistency upper bound is **not complete**:
+the preparatory forcing must yield local GCH while preserving the
+measured cardinal, and the actual symmetric forcing must produce the
+positive and negative conclusions in the same model over an arbitrary
+countable prepared ground.
