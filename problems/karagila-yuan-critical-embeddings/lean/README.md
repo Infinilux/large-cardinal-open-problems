@@ -20,6 +20,9 @@ This directory contains pieces of the paper proof in
 | §2 | `KYActualGroundRows.lean`, `KYActualRowActionTables.lean`, `KYActualRowActionFactor.lean`, `KYActualActionPresentation.lean` | Genuine Easton row permutations, literal transported action/support tables, and action equivariance for the exact head/tail factorization |
 | §2 | `KYActualPosetCodes.lean`, `KYActualGroundModels.lean`, `KYActualAtomicParameters.lean`, `KYActualTopCodes.lean`, `KYActualGroundSize.lean`, `KYActualTypedFactor.lean` | Actual rank-coded source and target posets, pure ZF in the transitive collapse, exact transport of atomic parameters and top, and the ground cardinal bound |
 | §2 | `KYActualForcingTransport.lean`, `KYActualForcingProduct.lean`, `KYActualHighProjection.lean` | All eleven context codes transport under the actual normal ultrapower. Actual product forcing preserves all formulas at the original condition with empty tail; the elementary lift still needs the actual joint generic |
+| §2 | `KYActualHighOrder.lean`, `KYActualHighGeneric.lean` | For the same actual factor, constructs a tail filter meeting every dense set coded in the collapsed ultrapower |
+| §2 | `KYActualSymmetricModels.lean`, `KYActualSameWAmenability.lean` | Conditional on ordinary head and product generics, both symmetric models satisfy ZF, the lift is elementary, the target values are in the source W, and its set restrictions have their graph in that W |
+| §2 | `KYCanonicalNameConstruction.lean`, `KYNameImageActionTransport.lean`, `KYActualDiagonalAction.lean` | Canonical source-name coding and exact commuting of transported names and diagonal automorphisms with head and tail |
 | §2 | `KYDerivedSeedSet.lean` | Internal Separation applied to the amenable graph constructs the seed-positive subset of the internal power set |
 | §3 | `KYSeedUltrafilter.lean`, `KYSeedCountable.lean` | Relative complement decisions and internal countable completeness of the seed set from elementarity |
 | §3 | `GroundChoiceAtomic.lean`, `GroundLosChoice.lean` | Ground-coded choice and the resulting Łoś theorem on the exact W |
@@ -69,13 +72,16 @@ This directory contains pieces of the paper proof in
 | Q4.2 | `KYTarskiCertificate.lean`, `KYCriticalSentenceParts.lean` | A pure certificate checking all formulas at once, and pure rank-critical/countable-closure clauses; not the full consistency reduction |
 | §3 | `KYWActualLiftCodes.lean` | Internal identity graph, standard natural indices, and actual graph-application codes from the elementary lift core |
 | §5 | `KYLiteralGroundRows.lean`, `KYGroundPairedImages.lean`, `KYLiteralGroundBlocks.lean`, `KYLiteralGlobalFamily.lean` | Concrete Cohen rows, blocks, global-family name, active-stage set and selected incidence from the literal ground poset |
+| §3 | `KYWBaseClosure.lean`, `KYPositiveFromLiftCore.lean` | Derives the positive ultrapower helper from the lift core and concrete choice/generic obligations, using the same W’s ZF |
+| §5 | `KYLiteralGroundSourceInputs.lean`, `KYLiteralNegativeEndpoint.lean` | W-coded rank-critical embeddings in the literal model have no relatively countably closed transitive target; derives the high coordinate instead of assuming it |
+| Q4.2 | `KYTarskiFormation.lean`, `KYAmbientGenericBoundary.lean`, `KYActualGenericScope.lean` | Internal truth-table formation over admitted syntax; an atomless head generic is not an element meeting all dense sets in the same ambient universe |
 | §6 | `KYMeasurePreservation.lean`, `KYClosedDecision.lean`, `KYCollapsePoset.lean` | κ-completeness preservation criteria, closure and short-sequence decisions, and concrete Lévy collapse forcing |
 
 In particular, a quotient over all ambient Lean functions would not
 establish the internal ultrapower in §3. The remaining model-level
 work includes instantiating both forcing and lifting on the particular
 measurable-ultrapower ground models, identifying the actual transported action and support tables, admitting the specific construction names, and connecting the
-choice and obstruction conclusions in the same symmetric extension.
+choice and obstruction conclusions in the same symmetric extension. In the concrete modules the ambient source is the ambient ZFSet universe, so the conditional head-generic inputs do not assert a filter exists in the same universe. They must be interpreted in a relative forcing construction; they are not a proof of the stated consistency implication.
 
 Use Lean 4.36.0 and Mathlib v4.36.0
 (`fc4f59e577feb1a4956671bc04ac18aaaf8cd842`).
