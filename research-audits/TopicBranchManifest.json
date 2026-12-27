@@ -51,6 +51,7 @@
         "problems/meager-additive-scheme",
         "problems/notaro-ladders",
         "problems/random-algebra-tukey",
+        "problems/rudin-blass-directedness",
         "problems/selective-ultrafilter-rank",
         "problems/shelah-ultrafilter-closed-forcing",
         "problems/star-rothberger-generalized-psi",
@@ -61,7 +62,7 @@
         "problems/ultrafilter-selecting-number",
         "problems/weak-strong-ad-separation"
       ],
-      "last_synced_main_commit": "dd236e208016bb362576687147355c1f059e00b1"
+      "last_synced_main_commit": "263bd5464baccd2c624978b4134ba84d0bde4b05"
     },
     {
       "branch": "topics/logic-model-theory",
