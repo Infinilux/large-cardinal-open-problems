@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|模型论／量词复杂度|[Hongyu Zhu Q8.4、Q8.5 (JSL 2026)](https://doi.org/10.1017/jsl.2026.10208)|5|4|**两个原编号完整候选肯定解，独立复核**：[纯图∃₂完备理论有无界类型](problems/bounded-graph-theory-unbounded-types/paper/PureGraphExistentialUniversalTheory.md)，单边关系、非森林三角块、Gaifman+有限局部代表、原back-and-forth树归因；Q8.1/8.2不计。|
 |代数／模型论邻接|[Elliott–Levine Q5.2](https://arxiv.org/html/2605.14862v1#S5)|5|4|**完整候选存在问肯定**：[Rado End交换宽度≤3](adjacent-math/random-graph-commutative-width/paper/RadoEndomorphismWidth.md)，固定三交换子幺半群；其余三个对象与精确下界不计。|
 |图论／Ramsey|[Baldacchino–Caro–Mifsud P2](https://arxiv.org/html/2609.05268v1#S5)|4|4|**完整候选分类**：[断开对角Ramsey对](adjacent-math/maximal-planar-ramsey/paper/DisconnectedDiagonalClassification.md)，原连通与线性森林归因；新增claw+K2及双锥障碍。|
 |图论／有向图|[Bonato等 §5](https://arxiv.org/html/2611.03843v1#S5)|4|4|**完整候选渐近增长解**：[任意序列定理](adjacent-math/ilto-dichromatic-growth/paper/GeneralSequenceGrowth.md)，零步数量为z时Θ(2^{z/2})，归一化极限另问未解。|
@@ -634,3 +635,5 @@
 - 2026-12-28 01:17：c2c1103 最大平面图断开对角P2完整结构分类，严格台账279。
 
 - 2026-12-28 01:21：b8e18d7 Elliott–Levine Q5.2，随机图自同态幺半群交换宽度≤3；严格台账280。
+
+- 2026-12-28 01:25：2dd8bb5 Zhu Q8.4/Q8.5 两明文问完整候选，纯图三角块理论∃₂且具有无界型；严格台账282。
