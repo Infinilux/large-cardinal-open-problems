@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|图论／参数复杂性|[Das–Islam–Lokshtanov ESA2026 Q1](https://drops.dagstuhl.de/storage/00lipics/lipics-vol388-esa2026/html/LIPIcs.ESA.2026.152/LIPIcs.ESA.2026.152.html#sec-6)|4|5|**明确FPT子问完整候选解**：[平面Multipacking按解大小FPT](adjacent-math/multipacking/paper/PlanarFPT.md)，nowhere-dense FO、geodesic直径/树宽双论证，普通P/NP未全解。|
 |代数／半群|[Shahzamanian OP3.10](https://arxiv.org/html/2612.27017v1#S3.SS2)|5|4|**完整候选肯定解**：[13元Frobenius反例Iχ非ideal，18元强化同时保持M/G良定义](adjacent-math/finite-monoid-determinant/paper/FrobeniusNonideal.md)，同问计1。|
 |图论／复杂性|[Dupré la Tour等 ICALP2026 §5](https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/html/LIPIcs.ICALP.2026.83/LIPIcs.ICALP.2026.83.html#sec-5)|5|4|**ordinary affine操作明确方向完整候选解**：[mim/sim/omim/Omim width精确k·w+l](adjacent-math/mim-width/paper/AffineWidthOperation.md)，线性版跨split云upper bound尚未解决，不夸称。|
 |数理逻辑／数论|[Daans Documenta Math 2021 Q8.6](https://ems.press/content/serial-article-files/26638#page=18)|5|5|**完整候选肯定解**：[任意全局分式域的有限生成子环统一10个全称量词](problems/global-field-definability/paper/UniformSubringQuantifierBound.md)，归功已知2024定理及conductor法，补集有限析取共享见证；2022博士论文仍明问。|
@@ -508,3 +509,5 @@
 - 2026-12-27 09:39：Daans Q8.6 ba201b0，累计166项候选完整纸面答案、28补充、1旧归档。
 
 - 2026-12-27 09:44：9047620+0c51ddf、8af6ce3/5eb9110，2项，严格累计168项候选完整答案、28补充、1旧归档。DDF Q8.26 4f258da外部近期已知定理直接推论，不新计。
+
+- 2026-12-27 09:46：c8ee469一题，严格台账169项候选完整答案、28补充、1旧归档。Beer-index WG2026 先案WRS-P009459不计。
