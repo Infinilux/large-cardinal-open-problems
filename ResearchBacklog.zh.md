@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|集合论／基数不变量|[Cieślak–Gappo–Martínez-Celis–Yamazoe Q3.22](https://arxiv.org/pdf/2601.07428#page=17)|5|4|**完整候选肯定相容性答案，独立双核**：[tall Borel理想共尾数分离](problems/idealized-miller-null/paper/SingularCofinalityTallBorelIdeal.md)，HRZ模型有限例外行和cof*=ℵω<cof*_ω，全ZFC相对一致。|
 |应用组合／TDA|[Aksoy等 OP1.3(i),(ii)](https://arxiv.org/pdf/2303.11464#page=7)|5|5|**两明确子问完整候选解**：[有限顶点度量的Dowker环障碍及瓶颈界](adjacent-math/metric-graph-dowker/paper/CycleObstructionAndPersistenceBound.md)：单位C4任意landmarks无H1，任cycle basis最长M时dB≤M/4+ε/2，不需保genus。|
 |应用组合／拓扑|[Aksoy等 OP1.4(ii)](https://arxiv.org/pdf/2303.11464#page=8)|4|5|**完整候选解**：[同尺度landmark同伦判据](adjacent-math/metric-graph-dowker/paper/LandmarkHomotopyAndWeightStability.md)，双向见证包含/距离gap，单位C6同ε-net非同伦；(i)旧稳定定理应用及锐(n−1)权重因子不计。|
 |计算复杂性／量子电路组合|[Kay–Bennink OP2.3](https://arxiv.org/pdf/2303.11464#page=16)|5|5|**完整候选复杂度解**：[精确碰撞概率分子#P-complete](adjacent-math/commutative-circuit-expressiveness/paper/CollisionCountingComplexity.md)，任意固定t≥2及weight-2 masks，t=1秩公式；非NP判定问题；归因Dyer–Greenhill。|
@@ -543,3 +544,5 @@
 - 2026-12-28 00:12：f0f98bd Bahrke–Trang Q3，完整候选一般否定解，有限赋值计数排除任意无限独立族，不依赖DC；6c04cb5 Q2有界CDM+五类族补充，不计主问题。累计190项完整候选答案、29项完整补充、1旧归档。
 
 - 2026-12-28 00:27：Aksoy等OP1.3两明确独立问7ca4093；OP1.4(ii) d79f679；Kay–Bennink OP2.3 1578d65。共4项完整候选，原OP1.4(i)已知稳定机制不计。累计194项候选完整纸面答案、29项完整补充、1旧归档。
+
+- 2026-12-28 00:30：2f684d3/21a2ea0 完整CGMY Q3.22，双核验证共尾性及Borel/tall，累计195项候选完整纸面答案、29补充、1旧归档。
