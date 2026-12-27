@@ -9,6 +9,8 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|集合论／Banach理想与描述复杂性|[López-Abad–Olmos-Prieto–Uzcátegui](https://arxiv.org/html/2501.15643v1)|5|4|**六个完整候选原问**：[分数覆盖与良基树归约](problems/banach-ideal-complexity/paper/FractionalCoversAndTreeReductions.md)，Q3.9同cotype表示、Q4.7非Borel、Q5.20/21 coanalytic-complete、Q5.27平方和闭合、Q6.8收敛染色；Q5.32直接推论不重复。|
+|泛函分析／等价范数|[Bhattarai Q9.4](https://arxiv.org/html/2612.19556v1#S9)|5|3|**完整候选明确可分子问，双核**：[全部可分Banach空间无单调三元组的等价范数](adjacent-math/separable-banach-monotone-renorming/paper/MonotoneSequenceObstruction.md)，包括c0、有限p的ℓp；非可分常规反例和Q9.5推论不另计。|
 |数理逻辑／一致性强度|[Hamkins–Stonestrom Q9/Q13](https://arxiv.org/html/2610.24919v1#S5)|5|4|**两个明确原题完整候选肯定**：[任意c.e.预序由成员与非成员一致性强度实现](problems/ce-consistency-preorder-universality/paper/AllComputablyEnumerablePreorders.md)，Σ₁蕴涵普适性+FGH桥接，保非边及同原文一致性假设。|
 |集合论／无选择正则性|[Chen Q8.3 明文AC_WO子问](https://arxiv.org/html/2608.21649v1#S8)|5|3|**完整候选否定子问**：[Truss三原则与良序集合族选择分离](problems/truss-choice-fragment-separation/paper/RealPrinciplesWithoutOrdinalChoice.md)，高分配对称扩张保全部实数集与DC、无ω₁ pairs choice；全三原则蕴涵图未解。|
 |模型论／超滤扩张|[Goranko §8.1](https://arxiv.org/html/2612.30836v1#S8.SS1)／[Saveliev 2013 conjecture](https://people.dm.unipi.it/dinasso/ultracombinatorics/saveliev.pdf#page=29)|5|4|**完整候选原子恒等式刻画，双核**：[有序线性化有限判据](problems/ultrafilter-stable-identities/paper/OrderedLinearizationCriterion.md)，自由代数语法充要、任意结构序列矩形、双canonical关系；全FO未解，同方向计1。|
