@@ -81,9 +81,10 @@
         "problems/ultrafilter-exponentiation",
         "problems/ultrafilter-selecting-number",
         "problems/upwards-homogeneity-limits",
+        "problems/vector-space-mad-choice",
         "problems/weak-strong-ad-separation"
       ],
-      "last_synced_main_commit": "28c2cb1142747d13f0ae14c985307de23001e5c9"
+      "last_synced_main_commit": "3bf2f1657b381c33f8cf55d2722535d92322ac71"
     },
     {
       "branch": "topics/logic-model-theory",
