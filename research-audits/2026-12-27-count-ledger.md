@@ -1,8 +1,8 @@
-# 候选完整解的逐题计数台账（2026-12-28 03:49）
+# 候选完整解的逐题计数台账（2026-12-28 03:54）
 
 本表只统计目前有**原论文明确问题、猜想或独立明确子问**，有完整候选纸面答案，且在截至本次审计的检索中尚未找到直接既有答案的条目。不是证明全球第一次解决；也不宣称每篇预印本已同行评审。原文未编号但明确提出的问题可以计入，单纯自然推广、已有结果的再证、部分情形、条件归约均不纳入本表；原文中的明确子问按其确切范围计，不能把同一问的多篇证明重复计算。含原文笔误或自然范围解释的项目须保留注释。候选证明的数学正确性仍待外部审阅。
 
-本汇总台账已经逐项合并 **329 项**，按条目逐项加总，不再沿用每一轮历史增量累加得出的旧数字。下列不同子问共用同一论文时才会使数目大于论文的数量。**范围校正：** 另有协作者独立维护的 [新研究记录](Dot-2026-12-27.md) 含独立成果。本次已逐项过目全部81行，按严格原论文独立问口径协调合并；暂缓优先权或原文歧义的题目、MO独立题和补充仍另列，保留原记录及归属。329 是当前已核合并的完整候选数，不是历史上传篇数或世界首解数。来源文件均可通过原文链接或 [研究榜单](../ResearchBacklog.zh.md) 对应的证明文件进一步检查。
+本汇总台账已经逐项合并 **333 项**，按条目逐项加总，不再沿用每一轮历史增量累加得出的旧数字。下列不同子问共用同一论文时才会使数目大于论文的数量。**范围校正：** 另有协作者独立维护的 [新研究记录](Dot-2026-12-27.md) 含独立成果。本次已逐项过目全部81行，按严格原论文独立问口径协调合并；暂缓优先权或原文歧义的题目、MO独立题和补充仍另列，保留原记录及归属。333 是当前已核合并的完整候选数，不是历史上传篇数或世界首解数。来源文件均可通过原文链接或 [研究榜单](../ResearchBacklog.zh.md) 对应的证明文件进一步检查。
 
 |原论文/预印本/正式版|计数的确切问题或明确子问|项数|
 |---|---|---:|
@@ -232,7 +232,10 @@
 |[Ashtab–Fernández-Bretón Q5.2(1)](https://arxiv.org/pdf/2607.26522v1#page=17)|ATI neither ultrafilter nor TI|1|
 |[Chiozini–Csernák–Soukup P1.4, P7.1, P7.2, P7.4](https://arxiv.org/pdf/2510.05754v3#page=16)|relative independence square sm；Suslin-line ps=sm=ω₁；Stone–Čech remainder ps=sm=𝔠；all Baire sm=max(ω,logκ)|4|
 |[Gheysens thesis P13](https://egg.epfl.ch/~gheysens/articles/gheysens_thesis_version_finale.pdf#page=165)|Krein stronger topology, weak failure|1|
-|**合计**||**329**|
+|[Bilokopytov Q5.6](https://arxiv.org/pdf/2609.03070v1#page=18)|monotone boundedness without demicontinuity|1|
+|[Fritz et al. §3.1 after Def.3.1.11](https://arxiv.org/pdf/2504.13708v2#page=23)|sigma-subspace need not be norm-closed|1|
+|[Teoh JSL 2022 §§5–6](https://arxiv.org/pdf/1910.09724v3#page=17)|Ramsey proper subalgebras converse；universal reduced-product filters|2|
+|**合计**||**333**|
 
 说明：原 Chen Q1.4、Alvir 普通 Π₂ 指数、Kaygorodov Q2/Q3/Q7/C9/C10、复ℓ¹₂ DWC、Rand h5 及其他已知先案均未计入；Leonetti 同题两证明只计一次。Chen C3.3 只计低阶两项合为一个剩余猜想贡献，(1)(4) 不重复；原(2)的 Π/Π 笔误需按预期含义理解。Marcilon 最优指数属于开放定量改进方向，而非作者单列的明文编号问题；为更严格回应用户对正式问题的要求，保守放入补充。所有余下未解部分和子族补充不加入本表。
 
@@ -402,3 +405,7 @@ Nguyen–Doan 原文 §8 明确其九问来自作者研究过程，**并未宣�
 03:43 审计：Chiozini–Csernák–Soukup [P7.2](../problems/suslin-line-cut-choose/paper/CubeQuotientsAndStoneCechRemainder.md)（205e99f8），紧空间满射立方体的不可约纤维递归＋有限翻转奇偶染色，自足independent family，ω*两不变量皆𝔠；[P7.4](../problems/suslin-line-cut-choose/paper/StationaryBranchMembershipBaireSpaces.md)（9e63f47c），正则基数平稳叶与有限前缀长度再压缩，闭树Fodor/club反射，推广任意基数，sm=max(ω,logκ)，两独立原问各计1。P7.5点分离例与WRS-P002077先案可能重叠保留不计。Gheysens 2017 P13 [强拓扑Krein、弱失败完整反例](../problems/krein-property-weak-topology/paper/AtomicMackeyKreinCounterexample.md)（9f003bd4），2010 Bonet–Cascales 已知弱半明确归因，新增Mackey子拓扑收敛列必范数收敛（property(V)+Schur），任意紧集范数紧，完整比较计1。实际WRS/TR、原文及仓库查重，双核；累计328，待外审。
 
 03:49 审计：同篇 [P1.4 相对独立性](../problems/suslin-line-cut-choose/paper/SquareMembershipRelativeIndependence.md)（19752e6c），无含可测基数的内模型时 sm≤2 蕴涵有限specialization分层、每层σ-discrete、平方sm≤ω（Kunen–Szymański–Tall及Kunen–Tall；2025 2510.04242 p6明确概括）。每个可测κ给T₁超滤拓扑两拷贝反例，平方sm≥κ；若Con(ZFC+proper class measurables)，全称对ZFC独立，未声称等一致性。WRS/TR无P1.4先案，原问无Hausdorff附加限制，计1。累计329。
+
+
+03:54 审计：Bilokopytov Q5.6 [三色比例帽完整肯定](../problems/normed-lattice-monotone-boundedness/paper/ThreeColourRatioDisjointization.md)（066ae665），无需demicont或SMP，universal completion仅作证明工具，F内有限格运算和三色离散集合即可界定定向集。Fritz等 v2 [σ子空间反对角例](../problems/sigma-subspace-closure/paper/AntidiagonalSigmaSubspaces.md)（d2436d88），非范数闭独立原问计1，无条件非strong为直接后果，另含单位范数闭反例与σ-injection交换/可分B(H)子情形补充不计。两源实际WRS/TR及原文精确核实。
+独立Dot新记录逐项复核：Teoh JSL 2022 [真子代数全Ramsey但整体非Ramsey](../problems/ramsey-algebra-proper-subalgebras/PaperProof.md)（726adf25，甚至连续统个无限真子代数）、[约化积通用滤子精确分类](../problems/ramsey-algebra-reduced-products/PaperProof.md)（d6af441，所有可数或基数限制签名，通用保持 iff相应完备超滤，任意签名 iff主超滤；一元为有限交）。两原文独立问各计1，旧Teoh例和Bergman滤子定理归因，严格不声称固定每个签名必要条件。根已重新查原文PDF、真实WRS answers/papers 19716/13537和TR全文零匹配、public精确搜索无直接先案；独立Dot的三个MO条目不纳入原论文严格总数。累计333，仍待外审。
