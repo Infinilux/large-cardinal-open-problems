@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|集合论／超积模型论|[Yago Open Problem 2](https://arxiv.org/html/2608.07780v3#S3)|5|5|**完整候选uniform判据**：[超滤唯一普适充分条件](problems/ultrapower-direct-power-universal-criterion/paper/SharpUltrafilterCriterion.md)，主滤iff任意结构；大小≤κ的精确阈值κ⁺完备；P1部分补充不计。|
 |模型论／图极限|[Benediktsson–Macpherson–Adler §6 Grassmann](https://arxiv.org/html/2610.40054v1#S6)|5|3|**完整候选方向，双核**：[固定域Grassmann图完整极限理论](problems/grassmann-graph-limit-theory/paper/LimitModelsAndMorleyRank.md)，全部组件由两个向量空间有限双线性编码；ω稳定、MR ω、非monadic NIP；固定小维等补充。|
 |模型论／图极限|[Benediktsson–Macpherson–Adler §6 Hamming](https://arxiv.org/html/2610.40054v1#S6)|5|4|**完整候选方向，双核**：[Hamming三极限regimes理论及模型分类](problems/hamming-graph-limit-theory/paper/LimitModelsAndMorleyRank.md)，ω稳定、MR、monadic NIP完整；已知固定q=2稳定归因；Grassmann下列亦完成。|
 |集合论／测度树理想|[Michalski–Rałowski–Żeberski P3 (APAL 2026)](https://arxiv.org/pdf/2405.13775v1#page=9)|5|4|**完整候选肯定**：[闭零测生成理想保持定理](problems/splitting-tree-null-sums/paper/ClosedNullGeneratedSumsPreserved.md)，conull+compact-positive全空间反证；同篇P1/P2/P3现已全答。|
@@ -663,3 +664,5 @@
 - 2026-12-28 01:58：0616807 Hamming完整理论分类方向1，严格台账290。
 
 - 2026-12-28 02:03：9f83a46 Grassmann完整理论分类独立方向1，严格台账291。
+
+- 2026-12-28 02:07：40880f7 Yago Open Problem2完整uniform判据1，严格台账292。
