@@ -1,8 +1,8 @@
-# 候选完整解的逐题计数台账（2026-12-28 00:32）
+# 候选完整解的逐题计数台账（2026-12-28 00:45）
 
 本表只统计目前有**原论文明确问题、猜想或独立明确子问**，有完整候选纸面答案，且在截至本次审计的检索中尚未找到直接既有答案的条目。不是证明全球第一次解决；也不宣称每篇预印本已同行评审。原文未编号但明确提出的问题可以计入，单纯自然推广、已有结果的再证、部分情形、条件归约均不纳入本表；原文中的明确子问按其确切范围计，不能把同一问的多篇证明重复计算。含原文笔误或自然范围解释的项目须保留注释。候选证明的数学正确性仍待外部审阅。
 
-表中共 **196 项**，按条目逐项加总，不再沿用每一轮历史增量累加得出的旧数字。下列不同子问共用同一论文时才会使数目大于论文的数量。来源文件均可通过原文链接或 [研究榜单](../ResearchBacklog.zh.md) 对应的证明文件进一步检查。
+本汇总台账已经逐项合并 **200 项**，按条目逐项加总，不再沿用每一轮历史增量累加得出的旧数字。下列不同子问共用同一论文时才会使数目大于论文的数量。**范围校正：** 另有协作者独立维护的 [新研究记录](Dot-2026-12-27.md) 含未全部纳入本表的成果。200 是已进入本严格台账的数量，不能称作全仓库总数；正在逐题审计合并，保留独立记录和归属。来源文件均可通过原文链接或 [研究榜单](../ResearchBacklog.zh.md) 对应的证明文件进一步检查。
 
 |原论文/预印本/正式版|计数的确切问题或明确子问|项数|
 |---|---|---:|
@@ -140,7 +140,9 @@
 |[Kay–Bennink in Aksoy et al. OP2.3](https://arxiv.org/pdf/2303.11464#page=16)|exact collision count #P-complete for fixed t≥2; numerical-function interpretation as original|1|
 |[Cieślak–Gappo–Martínez-Celis–Yamazoe Q3.22](https://arxiv.org/pdf/2601.07428#page=17)|consistent tall Borel ideal with cof* singular aleph_omega < cof*_omega|1|
 |[Cieślak–Gappo–Martínez-Celis–Yamazoe Q3.39 first sentence](https://arxiv.org/pdf/2601.07428#page=21)|consistent tall Fσ ideal with non*=aleph1<non*_omega=aleph2; named three examples not decided|1|
-|**合计**||**196**|
+|[Hamkins–Yao Q18第一问、后续ZF-ground补问、Q19](https://arxiv.org/pdf/2611.19573v1#page=24)|后继HOD迭代为ZFC地层；每个极限迭代为ZF地层；bedrock下稳定，3个明确问|3|
+|[Fuchs–Gitman–Hamkins Q4.12](https://arxiv.org/pdf/1501.01918#page=14)|ω非标准模型内部代数性不蕴含参数自由可区分性|1|
+|**合计**||**200**|
 
 说明：原 Chen Q1.4、Alvir 普通 Π₂ 指数、Kaygorodov Q2/Q3/Q7/C9/C10、复ℓ¹₂ DWC、Rand h5 及其他已知先案均未计入；Leonetti 同题两证明只计一次。Chen C3.3 只计低阶两项合为一个剩余猜想贡献，(1)(4) 不重复；原(2)的 Π/Π 笔误需按预期含义理解。Marcilon 最优指数属于开放定量改进方向，而非作者单列的明文编号问题；为更严格回应用户对正式问题的要求，保守放入补充。所有余下未解部分和子族补充不加入本表。
 
@@ -214,3 +216,5 @@ Nguyen–Doan 原文 §8 明确其九问来自作者研究过程，**并未宣�
 2026-12-28 00:30：2f684d3/21a2ea0 CGMY Q3.22 完整肯定相容性答案，HRZ许多不同Fσ cof模型，经独立Sacks-product fusion核d=ℵ1，finite-exception row sum cof*=ℵω、countable-family投影对角得cof*_ω>ℵω。双核核对原文与强迫基底，WRS JSON无直接先案。不需新增大基数假设。累计195，补充29。
 
 2026-12-28 00:32：2de74e6 CGMY Q3.39 首个明文存在问完整肯定，Solecki∨weighted summable ideal Fσ且proper、non*不可数，dyadic selectors+BC上界non(N)，原Prop3.32下界cov(N)，random model ℵ1<ℵ2，双核确认。三个指定理想EDfin/IL/IP未全解，不计它们。累计196，完整补充29。
+
+2026-12-28 00:45：检查独立研究记录，Hamkins–Yao Q18 第一问、紧随的全部ZF-ground问、Q19（6edbc34、9fffc85、63fa58b为同组而非新增三稿）；Fuchs–Gitman–Hamkins Q4.12（1bfcfd8）未入旧台账。核对原文、短证明以及 WRS 两公开JSON、可访问TR目录和精确主题检索，未见直接先案；按原明确问合并4，计数200。原Q18另外两问已由作者Theorem15直接反例，不计；Q20仍开。未核合并的独立台账其余行不擅加总。
