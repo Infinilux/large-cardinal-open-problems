@@ -9,6 +9,10 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|模型论／Fraïssé秩|[López-Callejas–Navarro-Castillo Q7.4](https://arxiv.org/html/2604.14461v3#S7)|4|5|**完整增长率候选解**：[2^n−2≤N(n)≤2^n−1，故N(n)∼2^n](problems/fraisse-rank/paper/GraphRankGrowth.md)，无向层结构与局部型单元计数。|
+|计算机科学／流算法|[Amarilli–Labbé–Paperman ICALP2026 §5及§6](https://arxiv.org/html/2602.13100v2#S5)|5|4|**两明确问题完整候选解**：[任意固定交替块语言乱序成员Θ(log n)](adjacent-math/out-of-order-membership/paper/BoundedRunsMomentSketch.md)；[最早判答可把Θ(log n)提升至Θ(n)](adjacent-math/out-of-order-membership/paper/EarliestAnswerSeparation.md)，非monoid evaluation。|
+|集合论／确定性|[Bahrke–Trang Q1](https://arxiv.org/html/2611.14366v1#S2)|5|4|**完整候选否定解**：[ZF+AD下任意可数共尾κ不存在可良序化的reaping族](problems/determinacy-reaping/paper/CountableCofinalitySplitting.md)，序型编码对奇异后继基数也成立；Q2/3仍开。|
+|组合调度|[Kanellopoulos ISAAC2026 §6](https://arxiv.org/html/2607.28574v5#S6)|3|5|**完整有限horizon构造补充**：[替代模型收敛至无限covering密度阈值且有O(1/H)及O(1/(k log k))误差界](adjacent-math/finite-pinwheel-covering/paper/HorizonThreshold.md)，不宣称解决原exact-k-visits conjectures。|
 |模型论／无穷逻辑|[Aubone–Dueñez–Iovino Q31](https://arxiv.org/html/2611.02247v5)|5|3|**完整候选肯定解，独立核查**：[有界Borel δ-Lipschitz函数由原始实值无穷逻辑句表示](problems/infinitary-real-logic/paper/QuantitativeAnalyticSeparation.md)，定量解析集分离+uniform syntactic bounds+Vaught变换，无ρ度量可分或取值间隔假设；作者12/25版本仍列开放。|
 |集合论／超滤半群|[Fernández-Bretón等 Q3.21](https://arxiv.org/pdf/2412.13499v2#page=22)|5|5|**完整候选肯定解**：[ρ_p(u+v)=ρ_p(v)+ρ_p(u)（通常序数加法）](problems/selective-ultrafilter-rank/paper/OrdinalAdditionFormula.md)，以原Cor3.17和rank最小性超限归纳，顺序不可交换；原Blass猜想未声称解决。|
 |自由群代数／无限模|[Bahturin–Olshanskii P5](https://arxiv.org/pdf/0901.0566#page=38)|5|3|**完整候选肯定解**：[自由群代数最大增长三角模，所有商剩余有限、简单截面一维](adjacent-math/maximal-growth-actions/paper/TriangularFreeGroupModules.md)，正密度树及Newton-Laurent基，原Theorem4全部五属性；最终正式全文访问受限。|
@@ -436,3 +440,5 @@
 - 2026-12-27 08:49：Fernández-Bretón等Q3.21 完整序数和公式3129f0c，推论所有可数秩实现5c5a2fe，原文Cor3.17/Def3.9直接归纳，不重复主张原下界；同题计1。累计138项候选完整纸面答案、27项补充、1旧归档。
 
 - 2026-12-27 08:51：Aubone–Dueñez–Iovino Q31 fa60699 完整一般原语法表示，定量解析集分离和严格统一的先验语法界；v5/作者12-25版原题、定量分析和Vaught转译经独立核查，计1。累计139项候选完整纸面答案、27项补充、1旧归档。
+
+- 2026-12-27 08:56：上传 López等Q7.4 a7360a8、Amarilli等§5 1f1c23c及§6 earliest c8d49a1、Bahrke–Trang Q1 714b552，4项完整明确问题；Kanellopoulos finite horizon 11738e4作为完整补充，不计原exact-visits题。当前143项候选完整纸面答案、28项完整补充、1旧归档。排除FWCG Flex Partition WRS-P008341 12/12已先案，不计。
