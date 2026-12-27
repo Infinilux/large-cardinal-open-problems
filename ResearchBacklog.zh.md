@@ -9,6 +9,9 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|集合论／Berkeley 基数|[Osinski Q7.3](https://arxiv.org/html/2609.25291v2#S7)|5|3|**完整候选肯定解**：[club Berkeley 等价固定有限sort logic链紧致性](problems/choiceless-sort-logic/paper/ClubBerkeleyCompactness.md)，冻结真实外在Sat table，避免目标模型语义误算，ZF。|
+|集合论／I0邻域|[Osinski Q7.4](https://arxiv.org/html/2609.25291v2#S7)|5|3|**完整候选紧致性刻画**：[ultraexacting等价OD理论固定关系类型FO链紧致性](problems/choiceless-sort-logic/paper/UltraexactingCompactness.md)，ZFC以及ZF的OD-predicate定义；原ABGL谓词刻画和已知I0等一致性，非新一致性强度论断。|
+|集合论／部分推进|[Duncan–Karagila–Osinski Q3.3(1)/(3)](https://arxiv.org/html/2612.26418v1#S3)|5|2|**部分，不计完成**：[无选择的链紧致性必要条件与线性序选择假设](problems/choiceless-sort-logic/paper/RemainingChainCompactnessObstructions.md)，κ完备超滤/正则性/no surjection，仍未全解。|
 |数值分析／逼近论|[Eydelzon §12.1](https://arxiv.org/html/2612.40222v1#S12.SS1)|4|4|**明确唯一过渡子问完整候选解**：[所有固定j的归一化Chebyshev Lebesgue函数曲率严格递增、正号持续](adjacent-math/chebyshev-lebesgue/paper/UniqueTransitions.md)，无枚举，精确ceiling仍开。|
 |自动机／形式语言|[Otto 2025 P3.1(b)](https://www.informatik.uni-giessen.de/theorietag2025/2025-Theorietag35-Schotten.pdf#page=76)|4|4|**完整候选否定解**：[独立型有限前缀码非重复确定透明词机非半线性](adjacent-math/translucent-word-automata/paper/IndependentNonSemilinearity.md)，6状态、#=1截面纤维指数边界，邻近2026正式全文访问受限。|
 |非交换算法／代数|[Tu §7](https://arxiv.org/html/2612.40248v1#S7)|4|3|**完整系数类补充**：[任意有限生成交换函数域矩阵作用的右坐标及系数像算法](adjacent-math/ore-coefficients/paper/FunctionFieldCoefficientBackend.md)，Gröbner基、定位及维数，不宣称任意division rings。|
@@ -407,3 +410,5 @@
 - 2026-12-27 08:16：上传 Tu §7 commutative coefficient backend ea4db4f、Kaygorodov Q8任意零乘法直和因子取消1bf813b（ε1一般未解）、Sun–Zhao–Ge Ulam端点d=1及d=n−2非lifted极值族e367dc7，均为完整子类补充。累计126项候选完整纸面答案、25项完整补充、1条旧归档。新增来源注意查作者GitHub公开issues和近期会议手稿，不能仅依赖研究索引。
 
 - 2026-12-27 08:19：Eydelzon §12.1 唯一转折明确子问全证明 c7410ab（源ancillary、前文作者GitHub及实际索引核对无同全局证明）；Otto IFIG2501 P3.1(b) 独立非重复确定机反例 bee0929（邻近repetitive正式全文不能访问）。加2，累计128项候选完整纸面答案、25项补充、1旧归档。其他明确子问未全解不计。
+
+- 2026-12-27 08:25：Osinski 2609.25291v2 Q7.3 2f16f4c（ZF club Berkeley固定有限sort层级刻画）及 Q7.4 f3d09c0（ZFC及ZF的OD谓词定义下，ultraexacting 的OD理论关系类型链紧致性刻画）经源文献、作者页和证明核验上传。加2，累计130项候选完整纸面答案、25项补充、1旧归档。Duncan–Karagila–Osinski Q3.3(1)/(3) 部分障碍53126d9单列，不计完成。Osinski Q7.2 printed μ-chain版本原Theorem4.7已答、拟议(μ,λ)大小受限版在AC下不相容的部分结论待录，强度仍开，不计。
