@@ -9,6 +9,7 @@
       "entries": [
         "problems/blurry-hod-leaps-gch",
         "problems/cody-pre-ramsey",
+        "problems/delta-logic-missing-reals",
         "problems/determinacy-reaping",
         "problems/dimonte-iannella-luecke-perfect-sets",
         "problems/dimonte-icarus",
@@ -22,7 +23,7 @@
         "problems/set-theoretic-inevitability",
         "problems/stable-core-non-idempotence"
       ],
-      "last_synced_main_commit": "1c71ce7b437c140112a135ba6cbffda0a8c32a0f"
+      "last_synced_main_commit": "62da74e6fac8533f73ad123cbaed878cff79f0a6"
     },
     {
       "branch": "topics/set-theory",
