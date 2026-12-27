@@ -1,8 +1,8 @@
-# 候选完整解的逐题计数台账（2026-12-28 00:04）
+# 候选完整解的逐题计数台账（2026-12-28 00:08）
 
 本表只统计目前有**原论文明确问题、猜想或独立明确子问**，有完整候选纸面答案，且在截至本次审计的检索中尚未找到直接既有答案的条目。不是证明全球第一次解决；也不宣称每篇预印本已同行评审。原文未编号但明确提出的问题可以计入，单纯自然推广、已有结果的再证、部分情形、条件归约均不纳入本表；原文中的明确子问按其确切范围计，不能把同一问的多篇证明重复计算。含原文笔误或自然范围解释的项目须保留注释。候选证明的数学正确性仍待外部审阅。
 
-表中共 **188 项**，按条目逐项加总，不再沿用每一轮历史增量累加得出的旧数字。下列不同子问共用同一论文时才会使数目大于论文的数量。来源文件均可通过原文链接或 [研究榜单](../ResearchBacklog.zh.md) 对应的证明文件进一步检查。
+表中共 **189 项**，按条目逐项加总，不再沿用每一轮历史增量累加得出的旧数字。下列不同子问共用同一论文时才会使数目大于论文的数量。来源文件均可通过原文链接或 [研究榜单](../ResearchBacklog.zh.md) 对应的证明文件进一步检查。
 
 |原论文/预印本/正式版|计数的确切问题或明确子问|项数|
 |---|---|---:|
@@ -131,9 +131,10 @@
 |[Souop–Bitjoka P3/P7](https://arxiv.org/html/2609.01486v3#S12)|P3 first explicit ratio question; P7 boundedness question|2|
 |[Ramanujan OP6.1/6.2](https://arxiv.org/html/2612.32231v1#S6)|t-mode nonregularity and full component hierarchy both modes|2|
 |[Ramanujan OP6.4](https://arxiv.org/html/2612.32231v1#S6)|Strict-switch common-state node-consuming model: class collapse, two components and inclusion structure|1|
+|[Ramanujan OP6.3(a,b)](https://arxiv.org/html/2612.32231v1#S6)|TAGED and local Presburger tree automata explicit target separation, together once|1|
 |[Di Giacomo et al WADS2025 §7](https://arxiv.org/pdf/2506.23943#page=15)|(iv) density; (v) chi-binding and clique complexity|3|
 |[Bojikian et al IPEC2026 §7](https://arxiv.org/html/2608.25530v1#S7)|weighted Set of Degrees MST by vertex cover|1|
-|**合计**||**188**|
+|**合计**||**189**|
 
 说明：原 Chen Q1.4、Alvir 普通 Π₂ 指数、Kaygorodov Q2/Q3/Q7/C9/C10、复ℓ¹₂ DWC、Rand h5 及其他已知先案均未计入；Leonetti 同题两证明只计一次。Chen C3.3 只计低阶两项合为一个剩余猜想贡献，(1)(4) 不重复；原(2)的 Π/Π 笔误需按预期含义理解。Marcilon 最优指数属于开放定量改进方向，而非作者单列的明文编号问题；为更严格回应用户对正式问题的要求，保守放入补充。所有余下未解部分和子族补充不加入本表。
 
@@ -197,3 +198,5 @@ Nguyen–Doan 原文 §8 明确其九问来自作者研究过程，**并未宣�
 
 
 2026-12-28 00:04：2fe165c Ramanujan P6.4，indexed-component duplication保全五种无界类，反转f规则使双组件严格同步，原D_k的strict =k不成立而存在结论成立；仅Def3.1的strict-switch变体，不声称2013带非消耗步模型。完整原明确问题计1，累计188项候选答案。检索未见直接公共先案，仍待同行核查。
+
+2026-12-28 00:08：363c1ad Ramanujan P6.3(a,b) TAGED及local PTA两明确target完全分离，同一word-copy witness合计1；existential global-cardinality MSO亦证，unrestricted MSO及(c)不计。累计189。
