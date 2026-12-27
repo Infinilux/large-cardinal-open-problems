@@ -1,9 +1,0 @@
-# Ground-admitted evaluated names and basic internal ZF axioms
-
-`KYGroundModel.lean` uses the actual extensional forcing names and Mathlib ZF-set valuation from `KYForcingNames`. A name enters the symmetric quantifier pool only if it is both ground-admitted and hereditarily symmetric. In `CodedGround`, admission is witnessed by a decoder code belonging to a supplied transitive ground class. Immediate subname closure follows from following the actual Kuratowski pair encoding through the transitive ground class. In particular an ambient check name is not automatically admitted; the file proves that admitting every ambient check name would give every ambient set.
-
-The evaluated class is transitive. Its inherited membership satisfies Extensionality and Foundation. A ground-admitted empty check name produces the empty set. The literal two-entry pair name and the common-refinement union name satisfy exact evaluation equations and hereditary symmetry; admitted ground-code operations furnish Pairing and Union. The file proves these five axiom formulas in the pure first-order membership language for this evaluated class, with the indicated grounding hypotheses.
-
-The admitted HS pool is child-closed and subgroup-invariant when ground admission is action-invariant and the support subgroups are normal. Its evaluated image is exactly the modeled class. No Power Set, Infinity, Separation or Replacement is asserted. The ground class, decoding, ground-code operations, and any genericity truth or lifting theorem are separate inputs/results.
-
-Strict check with Lean 4.36.0, the pinned repository Mathlib, and `KYForcingNames.olean`, `UniformSupportChoice.olean`, `ActualNameBridge.olean`, and `InternalLos.olean` available on `LEAN_PATH`: `lean -j1 --trust=0 -DwarningAsError=true /absolute/path/to/KYGroundModel.lean`.
