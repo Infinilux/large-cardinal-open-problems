@@ -38,7 +38,7 @@ singleton family \(\{E\}\) is maximal, but does not contribute to the
 infinite MAD cardinal. The argument below works for any field if
 \(\dim E=\aleph_0\); the source's countable-field case is immediate.
 
-## 2. The category-theoretic combinatorial input (meager ideal)
+## 2. The combinatorial input from the meager ideal
 
 We use the following classical characterization of the uniformity of
 the meager ideal by finite-set-valued predictors. For
