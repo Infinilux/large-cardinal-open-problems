@@ -1,6 +1,6 @@
 # Disconnected diagonal Ramsey pairs in maximal planar graphs
 
-**Source.** C. Baldacchino, Y. Caro and J. Mifsud, [Ramsey properties of maximal (outer)planar graphs, arXiv:2609.05268v1](https://arxiv.org/html/2609.05268v1#S5), Problem 2. This asks for all disconnected planar graphs \(H\) such that every two-coloring of the edges of every sufficiently large maximal planar graph contains a monochromatic copy of \(H\). We solve that classification. Copies are ordinary subgraphs, not necessarily induced. The source's Theorems 2, 11, 12 and Remark 5 provide the connected and linear-forest cases; the additional cases and obstructions below complete the disconnected case.
+**Source.** Adriana Baldacchino, Yair Caro and Xandru Mifsud, [Ramsey properties of maximal (outer)planar graphs, arXiv:2609.05268v1](https://arxiv.org/html/2609.05268v1#S5), Problem 2. This asks for all disconnected planar graphs \(H\) such that every two-coloring of the edges of every sufficiently large maximal planar graph contains a monochromatic copy of \(H\). We solve that classification. Copies are ordinary subgraphs, not necessarily induced. The source's Theorems 2, 11, 12 and Remark 5 provide the connected and linear-forest cases; the additional cases and obstructions below complete the disconnected case.
 
 ## Classification
 
