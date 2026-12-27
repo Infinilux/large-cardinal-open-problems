@@ -9,6 +9,10 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|集合论／大基数|[Duncan–Karagila–Osinski Q3.4](https://arxiv.org/html/2612.26418v1#S3)|5|3|**完整候选相对一致性否定解**：[fully critical 未必给出 Lκκ(QWF) 链紧致性](problems/choiceless-sort-logic/paper/FullyCriticalNotChainCompact.md)，Karagila–Yuan已知对称模型+单个 countable quantifier sentence；不把已知强迫障碍宣称新发明。|
+|理论计算机科学|[Borelli等 TIME2026 §6](https://doi.org/10.4230/OASIcs.TIME.2026.3)|4|4|**完整候选解**：[Σ-chain pastification DAG 复杂度精确线性](adjacent-math/sigma-chain-pastification/paper/LinearDAG.md)，共享测试和不相交reset partition；固定字母表下界。|
+|拓扑度|[Nguyen–Doan Q3(a)(b)](https://arxiv.org/pdf/2612.41146v1#page=41)|4|3|**完整候选解（两子问按一编号计）**：[边界退化指标不由原指定数据决定；原点向内/向外正规化指标和](adjacent-math/boundary-degree/paper/DegenerateBoundaryIndices.md)，光滑全局反例。|
+|分析／微分几何|[Nguyen–Doan Q7/Q8](https://arxiv.org/pdf/2612.41146v1#page=63)|3|4|**完整子类补充，非一般全解**：[稳健recession方向判据及cut locus三择一](adjacent-math/boundary-degree/paper/RecessionAndCutLocus.md)，不穷尽所有C。|
 |微分拓扑|[Nguyen–Doan Q9](https://arxiv.org/pdf/2612.41146v1#page=64)|4|3|**完整候选解**：[紧流形例外锥与相对指数和](adjacent-math/boundary-degree/paper/ManifoldExceptionalCone.md)，局部梯度度数+半球无零粘接，非定向亦成立；原文不保证历史文献开放。|
 |集合论／强逻辑|[Duncan–Karagila–Osinski Q6.4](https://arxiv.org/html/2612.26418v1#S6)|5|3|**完整候选肯定解**：[ZF rank-indexed sort logic 表达性](problems/choiceless-sort-logic/paper/RankIndexedExpressivity.md)，逐次良基外延 end-extension 与非良序合取；Fact6.2/6.3 均覆盖，Conj6.5仍开。|
 |复分析|[Kosiński–McCarthy 2026 P6.3](https://ems.press/content/serial-article-files/52362#page=11)|5|4|**完整候选解**：[Carathéodory 距离相等但无等范数延拓](adjacent-math/caratheodory-sets/paper/DistanceWithoutExtension.md)，四复直线、平衡凸包及Schwarz等号；与已知tridisk后续结果不同。|
@@ -383,3 +387,5 @@
 - 2026-12-27 07:57：Duncan–Karagila–Osinski Q6.4 ZF表达性（b77bd79，原文及2024 thesis定义核对；不保同一精确复杂度层级，Conj6.5未解），Kosiński–McCarthy 2026 P6.3 一般Cartan pair反例（154952f），Kiefer–Ryzhikov MFCS2025 §9 精确死亡词阶（13dd9bf），计3项。半群素数平方及有限交换环/格组合补充13ffe51，主数不加。累计116项候选完整纸面答案、21项完整补充、1条旧归档。Nguyen–Doan 原文§8声明九问是研究中提出、并不声称全是文献未解；严格候选口径保留这一重要限制，标准技术与新推导分别归因（详台账）。
 
 - 2026-12-27 07:59：同文Nguyen–Doan Q9全维紧流形的精确异常锥和指标和（2b26b9e）已上传，计1个候选完整问题；累计117项候选完整纸面答案、21项完整补充、1条旧归档。继续核对原文其余问及已有理论，尤其该作者并未宣称九问均历史文献开放。
+
+- 2026-12-27 08:04：Duncan–Karagila–Osinski Q3.4 相对可测基数的否定解 d79aa50（KY 2026已知模型和精确Dedekind-finite障碍、加单χ；未证明更广义的Q3.3），Borelli等TIME2026 §6 Σ-chain DFA pastification 线性锐bound 7e4d411，Nguyen–Doan Q3(a)(b) bd8e8d0（一个编号计1），合计新增3。另Q7/Q8 recession/cut locus c470fc9作1完整子类补充。累计120项候选完整纸面答案、22项补充、1旧归档。Yankovskiy Q12.5 的2^-class gap 有 Jaber–Wagner 2020 Cor6.7 精确先案，独立差分法不计新解。Q12.4另案待验证；一律不计不完整答案。
