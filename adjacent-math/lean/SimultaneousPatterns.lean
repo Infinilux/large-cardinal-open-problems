@@ -766,6 +766,255 @@ theorem exact_enumeration (n : Nat) :
   exact ⟨(rawWords_length ..).trans (compressedCount_exact (n+1)).symm,
     rawWords_nodup ..,fun tail => rawWords_mem _ _ _ _ _ initial_zero_avoids⟩
 
+
+/-- Number of binary ascents after k changes, starting with zero. -/
+def rises (k : Nat) : Nat := (k+1)/2
+
+/-- Apply m binary transitions, summing the value of f over resulting
+change counts. A transition either preserves k or increments it. -/
+def iter (m : Nat) (f : Nat → Nat) (k : Nat) : Nat :=
+  match m with
+  | 0 => f k
+  | n+1 => iter n f k + iter n f (k+1)
+
+def beforeByChanges : Nat → Nat → Nat
+  | 0, _ => 1
+  | n+1, k => beforeByChanges n k + beforeByChanges n (k+1) + row (rises k) n
+
+theorem before_changes (n k : Nat) :
+    beforeFirstHigh n (k % 2) (rises k) = beforeByChanges n k := by
+  induction n generalizing k with
+  | zero => rfl
+  | succ n ih =>
+    rw [beforeFirstHigh,beforeByChanges]
+    by_cases he : k % 2 = 0
+    · have he' : (k+1) % 2 = 1 := by omega
+      have hr : rises (k+1) = rises k + 1 := by unfold rises; omega
+      simp only [he,Nat.zero_lt_succ,ite_true]
+      have h0 := ih k
+      have h1 := ih (k+1)
+      rw [he] at h0
+      rw [he',hr] at h1
+      rw [h0,h1]
+    · have he₁ : k % 2 = 1 := by omega
+      have he' : (k+1) % 2 = 0 := by omega
+      have hr : rises (k+1) = rises k := by unfold rises; omega
+      simp only [he₁,Nat.lt_irrefl,ite_false]
+      have h0 := ih (k+1)
+      have h1 := ih k
+      rw [he',hr] at h0
+      rw [he₁] at h1
+      rw [h0,h1,Nat.add_comm (beforeByChanges n (k+1))]
+
+theorem sum_map_add (l : List α) (f g : α → Nat) :
+    (l.map (fun a => f a + g a)).sum = (l.map f).sum + (l.map g).sum := by
+  induction l with
+  | nil => rfl
+  | cons a as ih =>
+    simp only [List.map_cons,List.sum_cons,ih]
+    omega
+
+def contributions (n k : Nat) : Nat :=
+  ((List.range n).map (fun m =>
+    iter m (fun j => row (rises j) (n-1-m)) k)).sum
+
+theorem contributions_succ (n k : Nat) :
+    contributions (n+1) k =
+      row (rises k) n + contributions n k + contributions n (k+1) := by
+  simp only [contributions,List.range_succ_eq_map,List.map_cons,List.map_map,List.sum_cons,
+    Nat.add_sub_cancel, Nat.sub_zero, iter]
+  have hsub (m : Nat) : n-m-1 = n-1-m := by omega
+  change row (rises k) n + ((List.range n).map (fun m => iter (m+1) (fun j => row (rises j) (n-(m+1))) k)).sum = _
+  simp only [Nat.sub_add_eq,hsub,iter]
+  rw [sum_map_add]
+  omega
+
+theorem before_changes_expansion (n k : Nat) :
+    beforeByChanges n k = 2^n + contributions n k := by
+  induction n generalizing k with
+  | zero => rfl
+  | succ n ih =>
+    rw [beforeByChanges,ih,ih,contributions_succ,Nat.pow_succ]
+    omega
+
+theorem exact_coefficient_by_changes (n : Nat) :
+    ascentAvoidanceCount (n+1) = 2^n +
+      ((List.range n).map (fun m =>
+        iter m (fun j => row (rises j) (n-1-m)) 0)).sum := by
+  rw [← compressedCount_exact]
+  change beforeFirstHigh n 0 0 = 2^n + contributions n 0
+  rw [← before_changes_expansion]
+  exact before_changes n 0
+
+
+def delta (j k : Nat) : Nat := if k = j then 1 else 0
+
+/-- Binomial coefficients given by the binomial transform on a delta.
+The following zero and Pascal identities identify this as the usual choose. -/
+def choose (m j : Nat) : Nat := iter m (delta j) 0
+
+theorem iter_add (m : Nat) (f g : Nat → Nat) (k : Nat) :
+    iter m (fun i => f i + g i) k = iter m f k + iter m g k := by
+  induction m generalizing k with
+  | zero => rfl
+  | succ m ih => simp only [iter,ih]; omega
+
+theorem iter_mul (m : Nat) (f : Nat → Nat) (k a : Nat) :
+    iter m (fun i => f i * a) k = iter m f k * a := by
+  induction m generalizing k with
+  | zero => rfl
+  | succ m ih => simp [iter,ih,Nat.add_mul]
+
+theorem iter_shift (m : Nat) (f : Nat → Nat) (k a : Nat) :
+    iter m (fun i => f (i+a)) k = iter m f (k+a) := by
+  induction m generalizing k with
+  | zero => rfl
+  | succ m ih => simp [iter,ih, show k+1+a = k+a+1 by omega]
+
+theorem iter_ext_range (m k : Nat) (f g : Nat → Nat)
+    (h : ∀ s, k ≤ s → s ≤ k+m → f s = g s) : iter m f k = iter m g k := by
+  induction m generalizing k with
+  | zero => exact h k (by omega) (by omega)
+  | succ m ih =>
+    simp only [iter]
+    rw [ih k (fun _ _ _ => h _ (by omega) (by omega)),
+      ih (k+1) (fun _ _ _ => h _ (by omega) (by omega))]
+
+theorem choose_zero (j : Nat) : choose 0 j = delta j 0 := rfl
+
+theorem choose_succ_zero (m : Nat) : choose (m+1) 0 = choose m 0 := by
+  change choose m 0 + iter m (delta 0) 1 = choose m 0
+  have h : iter m (delta 0) 1 = iter m (fun _ => 0) 1 :=
+    iter_ext_range _ _ _ _ (fun s hs _ => by simp [delta,show s ≠ 0 by omega])
+  rw [h]
+  suffices hh : ∀ k, iter m (fun _ => 0) k = 0 by simp [hh]
+  clear h
+  induction m with
+  | zero => intro _; rfl
+  | succ m ih => intro _; simp [iter,ih]
+
+theorem choose_pascal (m j : Nat) :
+    choose (m+1) (j+1) = choose m (j+1) + choose m j := by
+  change choose m (j+1) + iter m (delta (j+1)) (0+1) = _
+  rw [← iter_shift]
+  have hd : (fun i => delta (j+1) (i+1)) = delta j := by
+    funext i
+    simp [delta]
+  rw [hd]
+  rfl
+
+theorem ascent_multiplicity (m r : Nat) :
+    iter m (fun k => if rises k = r then 1 else 0) 0 = choose (m+1) (2*r) := by
+  cases r with
+  | zero =>
+    have he : (fun k => if rises k = 0 then 1 else 0) = delta 0 := by
+      funext k
+      unfold rises delta
+      have hh : (k+1)/2 = 0 ↔ k = 0 := by omega
+      simp [hh]
+    rw [he, Nat.mul_zero, choose_succ_zero]
+    rfl
+  | succ r =>
+    let j := 2 * r + 1
+    have hj : 2 * (r+1) = j+1 := by dsimp [j]; omega
+    have he : (fun k => if rises k = r+1 then 1 else 0) =
+        fun k => delta (j+1) k + delta j k := by
+      funext k
+      simp only [rises, delta]
+      dsimp [j]
+      by_cases h1 : (k+1)/2 = r+1 <;> by_cases h2 : k = 2*r+1+1 <;>
+        by_cases h3 : k = 2*r+1 <;> simp [h1,h2,h3] <;> omega
+    rw [he, iter_add, hj, choose_pascal]
+    rfl
+
+theorem sum_range_indicator (N j : Nat) (f : Nat → Nat) :
+    ((List.range N).map (fun i => if i=j then f i else 0)).sum =
+      if j<N then f j else 0 := by
+  induction N with
+  | zero => simp
+  | succ N ih =>
+    simp only [List.range_succ, List.map_append, List.map_cons, List.map_nil,
+      List.sum_append,List.sum_cons,List.sum_nil,Nat.add_zero,ih]
+    split <;> split <;> split <;> simp_all <;> omega
+
+theorem iter_sum (m k : Nat) (l : List Nat) (f : Nat → Nat → Nat) :
+    iter m (fun j => (l.map (fun i => f i j)).sum) k =
+     (l.map (fun i => iter m (f i) k)).sum := by
+  induction l with
+  | nil =>
+    simp only [List.map_nil,List.sum_nil]
+    suffices hh : ∀ k, iter m (fun _ => 0) k = 0 by exact hh k
+    induction m with
+    | zero => intro _; rfl
+    | succ m ih => intro _; simp [iter,ih]
+  | cons a as ih =>
+    simp only [List.map_cons,List.sum_cons]
+    rw [iter_add,ih]
+
+theorem iter_row_choose (m q : Nat) :
+    iter m (fun j => row (rises j) q) 0 =
+      ((List.range (m+1)).map (fun r => choose (m+1) (2*r) * row r q)).sum := by
+  calc
+    _ = iter m (fun j => ((List.range (m+1)).map
+      (fun r => if r = rises j then row r q else 0)).sum) 0 := by
+      apply iter_ext_range
+      intro s _ hs
+      rw [sum_range_indicator]
+      have hr : rises s < m+1 := by unfold rises; omega
+      simp [hr]
+    _ = _ := by
+      rw [iter_sum]
+      apply congrArg List.sum
+      apply List.map_congr_left
+      intro r _
+      have he : (fun j => if r = rises j then row r q else 0) =
+          fun j => (if rises j = r then 1 else 0) * row r q := by
+        funext j
+        by_cases hr : rises j = r
+        · simp [hr]
+        · simp [hr,Ne.symm hr]
+      rw [he,iter_mul,ascent_multiplicity]
+
+/-- Coefficient form of the ordinary generating function. Here m counts
+binary transitions after the initial zero, so the paper's binary-prefix
+length is m+1. The inner row is the finite transfer-matrix row sum; r=0
+contributes zero and can be left in the sum. -/
+theorem ordinaryGenerating_coefficients (n : Nat) :
+    ascentAvoidanceCount (n+1) = 2^n +
+      ((List.range n).map (fun m =>
+        ((List.range (m+1)).map (fun r =>
+          choose (m+1) (2*r) * row r (n-1-m))).sum)).sum := by
+  simp only [exact_coefficient_by_changes,iter_row_choose]
+
+
+theorem erase_marks_shorter (l : List Bool) (h : l.any id = true) :
+    (l.filter (! ·)).length < l.length := by
+  induction l with
+  | nil => simp at h
+  | cons a as ih =>
+    cases a
+    · simp only [List.any_cons, id_eq, Bool.false_or] at h
+      simpa using ih h
+    · have he : (as.filter (! ·)).length ≤ as.length := List.filter_sublist.length_le
+      simp
+      omega
+
+/-- Every row calculation stays inside the finite size bound used by the
+transfer matrix in the paper. -/
+theorem step_size_bound (L K : List Bool) (h : K ∈ step L) :
+    K.length ≤ L.length := by
+  unfold step at h
+  obtain ⟨⟨l,a,r⟩,hm,rfl⟩ := List.mem_map.mp h
+  rw [mem_cuts.mp hm]
+  change (if l.any id then l.filter (! ·) ++ true :: r ++ [false] else l ++ true :: r).length ≤ (l ++ a :: r).length
+  split
+  · rename_i he
+    have hh := erase_marks_shorter l he
+    simp only [List.length_append,List.length_cons,List.length_nil]
+    omega
+  · simp
+
 end SimultaneousPatterns
 
 #print axioms SimultaneousPatterns.exact_enumeration
+#print axioms SimultaneousPatterns.ordinaryGenerating_coefficients

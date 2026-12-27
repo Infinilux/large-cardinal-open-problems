@@ -12,9 +12,12 @@ extensions, the initial binary phase, and preservation of transition
 multiplicities after switching to the bit labels. The empty word is also counted
 by `SimultaneousPatterns.compressedCount`.
 
-The recurrence computes coefficients of the paper's generating function. This
-file does not formalize the rational-series presentation of that function, the
-logarithmic asymptotic estimate, or the non-P-recursiveness result.
+`SimultaneousPatterns.ordinaryGenerating_coefficients` proves the paper's
+explicit binomial-weighted transfer formula for every coefficient. The
+definition of the binomial coefficients has the usual initial and Pascal
+identities, and `step_size_bound` proves the finite bound on transfer labels.
+The presentation in terms of formal matrix inverses, the logarithmic
+asymptotic estimate, and non-P-recursiveness are not formalized.
 
 Verified with Lean 4.36.0:
 
