@@ -296,10 +296,11 @@
         "adjacent-math/symmetric-product-spin",
         "adjacent-math/weak-split-extensions",
         "adjacent-math/whisker-matching-complex",
+        "problems/ding-defective-moduli",
         "problems/evasive-fields",
         "problems/hooshmand-subfactor-spectra"
       ],
-      "last_synced_main_commit": "0d550f9ea85ee964bd345f16dc41ee925864a3da"
+      "last_synced_main_commit": "f82825a88fe95b4e66783e1ead08dd6e6a96850d"
     },
     {
       "branch": "topics/geometry-topology",
