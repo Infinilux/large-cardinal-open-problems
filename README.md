@@ -29,7 +29,7 @@
 - [ramsey-projections](problems/ramsey-projections)
 - [tianyuan-borel-fields](problems/tianyuan-borel-fields)
 
-最近同步自 main：[`4b28b50`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/4b28b5051badf72204a6ba40fca48578c1f5f788)。
+最近同步自 main：[89349f6](https://github.com/Infinilux/xiaoti-kuangzuo/commit/89349f6fb96571cb46d6e6328f64ebd0d8e0452a)
 
 ## 全仓库及其他分类
 
