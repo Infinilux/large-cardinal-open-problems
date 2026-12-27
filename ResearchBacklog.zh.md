@@ -9,6 +9,28 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|模型论／结构|Krawczyk–Kruckman–Kubiś–Panagiotopoulos [Q4.6](https://arxiv.org/pdf/1907.09577#page=15)|5|—|**既有独立台账合并，1项明确候选问题**：[证明](problems/weak-amalgamation-sop/paper/HiddenCliqueColours.md)。Q4.6（有限关系语言的可数范畴弱齐性，无SOP且无CAP）。|
+|其他数学／组合|Galvin–Sharpe [§1 最后一段](https://arxiv.org/pdf/2409.15555#page=8)|3|—|**既有独立台账合并，1项明确候选问题**：[证明](adjacent-math/pendant-hypergraph-independence/paper/HyperpathEndpointFibres.md)。§1明确解释问（已知整除的自由循环群作用解释，不声称新整除）。|
+|集合论／相关方向|Schneider [Q3.3](https://arxiv.org/html/2611.20267v1#S3) ([作者稿](https://websites.umich.edu/sschnei/N2hypersmooth.pdf#page=14))|5|—|**既有独立台账合并，1项明确候选问题**：[证明](problems/hypersmooth-finite-index/paper/FiniteIndexHypersmoothness.md)。Q3.3（有限指数Borel扩张保持hypersmooth）。|
+|其他数学／组合|Yuan Si [Conj. 1.5](https://arxiv.org/html/2612.37543v1#S1)|4|—|**既有独立台账合并，1项明确候选问题**：[证明](adjacent-math/strong-lubell-2-plus-1/paper/StrongLubell2Plus1.md)。Conj1.5（n≥7剩余范围，n≤6原文已知）。|
+|模型论／结构|Ivanov–Jaffrennou [Question A](https://arxiv.org/pdf/2503.08312v1#page=5)|5|—|**既有独立台账合并，1项明确候选问题**：[证明](problems/classical-form-ramsey-degrees/paper/ClassicalSpaceRamseyDegrees.md)。Question A（symplectic/orthogonal/unitary同一明确问题，合计1；F₂辛已有先案）。|
+|其他数学／组合|Geneson–Lu–Worley [Q8.3](https://arxiv.org/html/2612.35538v1#S8)|4|—|**既有独立台账合并，1项明确候选问题**：[证明](adjacent-math/grid-probabilistic-dimension/paper/GridProbabilisticDimension.md)。Q8.3（矩形网格三个概率度量维数同编号合计1）。|
+|其他数学／组合|Ortiz-Aquino–Gabbard [Conj. 1](https://arxiv.org/pdf/2612.31667v1#page=11)|3|—|**既有独立台账合并，1项明确候选问题**：[证明](adjacent-math/invariant-spanning-trees/paper/InvariantTreesConjecture1.md)。Conj1（原五点极值图纠正；n≥6同题强化）。|
+|集合论／相关方向|Bezhanishvili–Holliday [Remark 8.26](https://arxiv.org/html/2112.06859v1#S8.SS6)|4|—|**既有独立台账合并，1项明确候选问题**：[证明](problems/uv-space-products/paper/UVFiniteGridProducts.md)。Remark8.26（ZF中UV空间范畴积的直接构造）。|
+|集合论／相关方向|Tachtsis [Remark 5.27(3)，JSL](https://doi.org/10.1017/jsl.2024.71) 及 2021 Problem 3.17(3)|5|—|**既有独立台账合并，1项明确候选问题**：[证明](problems/basic-cohen-martin-axiom/paper/BasicCohenMartinAxiom.md)。Remark5.27(3)／2021 P3.17(3)（同一Basic Cohen MA(ℵ₀)问题）。|
+|集合论／相关方向|Luperi Baglini–Šobot [Problems 6.1、6.2](https://arxiv.org/html/2610.16475v1#S6)|4|—|**既有独立台账合并，2项明确候选问题**：[证明](problems/ultrafilter-exponentiation/paper/UltrafilterExponentiationCounterexamples.md)。P6.1、P6.2 两独立问（超滤指数必要条件与双边纤维反例）。|
+|集合论／相关方向|Cieślak [Q5.5](https://arxiv.org/html/2609.28669v1#S5)|4|—|**既有独立台账合并，1项明确候选问题**：[证明](problems/e-luzin-dominating-image/paper/ELuzinDominatingContinuousImage.md)。Q5.5（CH下E-Luzin集合连续支配像）。|
+|集合论／相关方向|Elekes–Pálfy [Q14.9](https://arxiv.org/pdf/2610.36265v2#page=49)|4|—|**既有独立台账合并，1项明确候选问题**：[证明](problems/cantor-cube-universal-baire/paper/CantorCubeUniversalBaireness.md)。Q14.9（Cantor立方体uB测试与CH反例；Q14.3无条件不计）。|
+|集合论／相关方向|Alam–Chandra [Problem 4.25](https://arxiv.org/pdf/2611.40859v1#page=26)|3|—|**既有独立台账合并，1项明确候选问题**：[证明](problems/star-rothberger-generalized-psi/paper/StarRothbergerLuzin.md)。P4.25（GCH Luzin广义Psi空间反例）。|
+|集合论／相关方向|Karagila [Q10.16](https://doi.org/10.1017/bsl.2025.10126)|5|—|**既有独立台账合并，1项明确候选问题**：[证明](problems/bristol-free-ultrafilter/paper/BristolNoFreeUltrafilter.md)。Q10.16（Bristol model 无自由超滤）。|
+|其他数学／组合|Costa–Traetta [§4，FP(S₃)](https://doi.org/10.26493/1855-3974.2616.4a9)|4|—|**既有独立台账合并，1项明确候选问题**：[证明](problems/infinite-three-star-factorization/paper/ThreeStarFactorization.md)。§4 FP(S₃)（无限完全图的三星因子分解）。|
+|集合论／相关方向|Klinga–Nowik [Question 8.13（Uzcátegui survey 2019）](https://arxiv.org/pdf/1902.08677#page=16)|4|—|**既有独立台账合并，1项明确候选问题**：[证明](problems/conditional-subseries-ideal/paper/ConditionalSubseriesAndDivergentWeight.md)。Q8.13（R性质理想中条件收敛及发散正权子级数）。|
+|集合论／相关方向|Ikegami–Viale [Question 1 第一问（2024）](https://arxiv.org/pdf/2412.16546v1#page=15)，同 Khomskii 等 Q3.53|5|—|**既有独立台账合并，1项明确候选问题**：[证明](problems/uncountable-wadge-semilinearity/paper/UniversalBaireWadgeSemilinearity.md)。Q1第一问（不可数Cantor乘积拓扑Wadge半线性失败；2016同题不重复）。|
+|集合论／相关方向|Kihara–Ng [Problem 6（2026 v2）](https://arxiv.org/pdf/2602.08138v2#page=49)，[后续 Discussion 2.9](https://arxiv.org/pdf/2605.21473v1#page=11)|4|—|**既有独立台账合并，1项明确候选问题**：[证明](problems/gamified-katotov-density-summable/paper/GamifiedKatetovDensitySummable.md)。P6明确concrete test（零密度/调和可和理想游戏化严格分离）。|
+|集合论／相关方向|Kihara–Ng [Discussion 2.9（2026）](https://arxiv.org/pdf/2605.21473v1#page=11) 及 Problem 6 推广|4|—|**既有独立台账合并，1项明确候选问题**：[证明](problems/gamified-katotov-density-summable/paper/GamifiedKatetovPIdealCollapse.md)。Discussion2.9独立中间可和理想比较（P6具体题不重复）。|
+|集合论／相关方向|Kihara–Ng [Problem 4（2026）](https://arxiv.org/pdf/2602.08138v2#page=49)，Discussion 4.10|4|—|**既有独立台账合并，1项明确候选问题**：[证明](problems/gamified-katotov-tukey-zf/paper/GamifiedKatetovTukeyInZF.md)。P4（ZF游戏化Katětov与Tukey两个方向不可比，同题合计1）。|
+|集合论／相关方向|Friedman–Gitman–Müller [Q2、Q3（JSL 2023）](https://doi.org/10.1017/jsl.2023.10)|5|—|**既有独立台账合并，1项明确候选问题**：[证明](problems/stable-core-non-idempotence/paper/StableCoreNonIdempotence.md)。Q2（稳定核心非幂等；Q3部分不计）。|
+|集合论／相关方向|Väänänen–Ya’ar [Q35 provable-idempotence 部分（2026）](https://arxiv.org/pdf/2508.07892v3#page=15)|5|—|**既有独立台账合并，1项明确候选问题**：[证明](problems/delta-logic-missing-reals/paper/DeltaLogicNonIdempotence.md)。Q35 provable-idempotence明确子问（两Delta内模型同证）。|
 |集合论／理想|[Sobota–Żuchowski Q8.4](https://arxiv.org/pdf/2510.19744v2#page=47)|4|5|**完整候选肯定解**：[Fin⊗Fin具有LGBPl但无LGBPs](problems/finite-chromatic-ideal/paper/LocalToGlobalSubmeasureSeparation.md)，有限对角集与非lsc行计数；Q8.3后续定理推论不计。|
 |模型论／图论|[García §3](https://arxiv.org/html/2612.15720v1#S3)|5|4|**完整候选否定，独立双核**：[BS(2,3)连通纯图反例](problems/regular-graph-pseudofiniteness/paper/UnimodularNonpseudofiniteGraphs.md)，所有正则度r≥3对应幺模但非伪有限；局部邻域全分类未解。|
 |集合论／泛函分析|[Hrušák–Rincón-Villamizar–Sáenz–Uzcátegui §3末](https://arxiv.org/pdf/2607.25095v2#page=17)|5|4|**两个明确性质完整候选解，独立双核**：[有限染色图理想是Nikodym但非Grothendieck](problems/finite-chromatic-ideal/paper/NikodymNotGrothendieck.md)，v1错误撤回，随机割+双Nikodym有界性、Sikorski延拓。|
@@ -560,3 +582,5 @@
 - 2026-12-28 00:48：dd6181a García §3 正则/有界度统一反例及3最小阈值，5cbcc82 HRRSU 有限染色理想两性质，三明确完整问独立双核。已核合并203项，29补充（未合并独立台账另列）。
 
 - 2026-12-28 00:49：1ef5df3 Sobota–Żuchowski Q8.4，已核合并204项。独立台账其余仍待合并，不称全仓库总数。
+
+- 2026-12-28 00:54：已有独立研究记录第一批核合并23项，当前严格汇总227；不是23项新做或全仓库最终总数，原 Dot 台账及归属保留。
