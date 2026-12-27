@@ -62,6 +62,7 @@
         "problems/hartogs-lindenbaum-regular-spectrum",
         "problems/katetov-ef-ideals",
         "problems/luzin-shiftability-nonlocally-compact",
+        "problems/maharam-broad-families",
         "problems/mammen-reaping-bound",
         "problems/meager-additive-scheme",
         "problems/non-galvin-club-filters",
@@ -85,7 +86,7 @@
         "problems/vector-space-mad-choice",
         "problems/weak-strong-ad-separation"
       ],
-      "last_synced_main_commit": "eede241b2255b4f8a3bed5b22c102444a9f74d7c"
+      "last_synced_main_commit": "05f4dfd904f16441748ce1533b848023bb83f8e4"
     },
     {
       "branch": "topics/logic-model-theory",
@@ -158,6 +159,7 @@
         "problems/minkowski-sigma-projective",
         "problems/rado-bilinear-bases",
         "problems/rainbow-block-arity-thresholds",
+        "problems/ramsey-algebra-proper-subalgebras",
         "problems/ramsey-projections",
         "problems/splitting-tree-null-sums",
         "problems/thin-group-partitions",
@@ -166,7 +168,7 @@
         "problems/universal-sets-unbounded-ideal-bases",
         "problems/wadge-union-rank"
       ],
-      "last_synced_main_commit": "00ac1653e0bb3dc36e03d436e790447d164a1136"
+      "last_synced_main_commit": "53a2aa3cf5a3b1b5bd7ea66421420db1f92d96bc"
     },
     {
       "branch": "topics/graph-combinatorics",
