@@ -1,13 +1,35 @@
 # 集合论与模型论：完整候选答案清单
 
-更新：2026-12-28 00:54（UTC+8）。依据[逐题计数台账](2026-12-27-count-ledger.md)和[研究榜单](../ResearchBacklog.zh.md)。本次已合并核心范围 **61 项**（集合论、大基数、描述集合论及相关逻辑 47 项；模型论与计算模型论 14 项），另列紧密相邻的 4 项，不重复计入。这里“完整”指原论文全部问题或明文独立子问已取得完整候选纸面答案，未经过外部同行审阅；对全球优先权仍保留，已知先案、部分证明和条件归约不混入。
+更新：2026-12-28 00:57（UTC+8）。依据[逐题计数台账](2026-12-27-count-ledger.md)和[研究榜单](../ResearchBacklog.zh.md)。本次已合并核心范围 **95 项**（集合论、大基数、描述集合论及相关逻辑 78 项；模型论与计算模型论 17 项），另列紧密相邻的 5 项，不重复计入。这里“完整”指原论文全部问题或明文独立子问已取得完整候选纸面答案，未经过外部同行审阅；对全球优先权仍保留，已知先案、部分证明和条件归约不混入。
 
-另有[独立研究台账](Dot-2026-12-27.md)中未逐项合并的成果，以下非全仓库最终计数。
+已对[独立研究台账](Dot-2026-12-27.md)首轮逐题协调，仍待优先权或定义澄清的问题保留未计。
 
-## 一、集合论、大基数、描述集合论及交叉逻辑（47 项）
+## 一、集合论、大基数、描述集合论及交叉逻辑（78 项）
 
 |重要性|论文原问|结论及准确范围|证明|
 |---|---|---|---|
+|★★★★★|Venkataramani [Q10.2](https://arxiv.org/html/2610.29752v1#S10)、Banerjee [Q7.2](https://arxiv.org/abs/2109.05914)|Q10.2／Banerjee Q7.2 同问（良序族的良序集合并仍可良序）（1项）|[证明](../problems/countable-partition-wellorderable-closure/paper/PartitionModelWellOrderableClosure.md)|
+|★★★★★|Venkataramani [Q10.3 第一问](https://arxiv.org/html/2610.29752v1#S10)|Q10.3第一问（AC_WO的κ阈值，DC不计）（1项）|[证明](../problems/countable-partition-wellorderable-closure/paper/PartitionModelChoiceThreshold.md)|
+|★★★★★|Venkataramani [Q8.3](https://arxiv.org/html/2607.22196v1#S8)|Q8.3（2r块FM模型的rainbow arity阈值）（1项）|[证明](../problems/rainbow-block-arity-thresholds/paper/RainbowBlockArityThresholds.md)|
+|★★★★★|Venkataramani [Q7.15](https://arxiv.org/html/2607.22196v1#S7)|Q7.15（每固定m，所有颜色重数层级严格）（1项）|[证明](../problems/rainbow-block-arity-thresholds/paper/RainbowBoundHierarchyGadgets.md)|
+|★★★★★|Banerjee [Q7.1 三个明确子问](https://arxiv.org/html/2109.05914v4#S7.SS2)|Q7.1三个明列原则 CAC、RT、Form233 的判定（3项）|[证明](../problems/finite-partition-choice-principles/paper/FinitePartitionChoicePrinciples.md)|
+|★★★★★|Karagila [Q10.20](https://doi.org/10.1017/bsl.2025.10126)|Q10.20（Bristol model 存在x-amorphous集）（1项）|[证明](../problems/bristol-x-amorphous/paper/BristolXAmorphous.md)|
+|★★★★☆|Schneider [Q7.4](https://arxiv.org/pdf/2611.20267v1#page=39)|Q7.4（非最终常值横行域的最优连续3色）（1项）|[证明](../problems/horizontal-shift-continuous-coloring/paper/ContinuousHorizontalShiftColoring.md)|
+|★★★★☆|Schneider [Q8.27](https://arxiv.org/pdf/2611.20267v1#page=52)|Q8.27（对角移位Borel、连续色数同为3）（1项）|[证明](../problems/horizontal-shift-continuous-coloring/paper/ExactDiagonalShiftColoring.md)|
+|★★★★★|Brendle–Parente [Q5.3](https://arxiv.org/pdf/2009.11530v2#page=15)|Q5.3（CH下随机代数非Tukey极大超滤）（1项）|[证明](../problems/random-algebra-tukey/paper/MeasureAlgebraCHNonmaximal.md)|
+|★★★★☆|Balderas–Chodounský–Guzmán [Q73](https://arxiv.org/pdf/2512.08081v1#page=19)|Q73（对偶迭代Fin滤扩张σ-closed）（1项）|[证明](../problems/shelah-ultrafilter-closed-forcing/paper/ShelahUltrafilterSigmaClosed.md)|
+|★★★★☆|Schneider [Def4.1 后未证期待](https://arxiv.org/pdf/2611.20267v1#page=17)|Def4.1后明确未证期待（正Bernoulli测度上无regular Borel marker）（1项）|[证明](../problems/horizontal-shift-continuous-coloring/paper/PerfectMarkerObstruction.md)|
+|★★★★★|Ryan-Smith [Q5.5 两问（2024）](https://doi.org/10.1002/malq.202300047)|Q5.5（一般κ分类涵盖ω首问，合计1）（1项）|[证明](../problems/hartogs-lindenbaum-regular-spectrum/paper/HartogsLindenbaumRegularSpectrum.md)|
+|★★★★★|Chen–Dai [Q5.4](https://arxiv.org/pdf/2611.03320v1#page=20)|Q5.4（Borel vertex-coloring 2-edge weighting的Σ¹₂完全性）（1项）|[证明](../problems/borel-two-edge-weighting-complexity/paper/BorelTwoEdgeWeightingComplexity.md)|
+|★★★★★|Tachtsis [Q3（2019）](https://www.impan.pl/shop/en/publication/transaction/download/product/113031#page=23)|Q3（强几乎不交族不排除线序Dedekind有限）（1项）|[证明](../problems/strong-ad-families-ldf/paper/StrongAlmostDisjointFamiliesAndLDF.md)|
+|★★★★★|Kechris–Marks [Problem 8.6（2020）](https://pma.caltech.edu/documents/5616/combinatorics20book.pdf#page=89)|P8.6（概率测度/Baire两个独立列表边染色问）（2项）|[证明](../problems/measurable-list-edge-coloring/paper/MeasurableListEdgeCounterexample.md)|
+|★★★★★|Tachtsis [Q2（2019）](https://www.impan.pl/shop/en/publication/transaction/download/product/113031#page=23)|Q2（弱不可数几乎不交族与幂集Dedekind有限的分离）（1项）|[证明](../problems/weak-strong-ad-separation/paper/WeakStrongAlmostDisjointSeparation.md)|
+|★★★★★|Kwela–Leonetti [Question 5 (JSL 2022)](https://doi.org/10.1017/jsl.2021.95)|Q5（任density-like ideal存在强density-like定义子测度）（1项）|[证明](../problems/strong-density-like-ideal/paper/StrongDensityLikeRenormalization.md)|
+|★★★★★|Hu–Mao–Shen [Q6.1–6.2（2026）](https://arxiv.org/pdf/2510.13508v1#page=9)|Q6.1、Q6.2两编号（射影型与幂集各有限幂的对偶Dedekind无限）（2项）|[证明](../problems/amorphous-projective-dual-finiteness/paper/AmorphousProjectiveDualFiniteness.md)|
+|★★★★★|Schilhan [Q7.1 / 出版 Q43（2026）](https://arxiv.org/pdf/2506.15308v1#page=15)|Q7.1／出版Q43（side-by-side Sacks模型MS精确层级）（1项）|[证明](../problems/side-by-side-sacks-mansfield-solovay/paper/SideBySideSacksMansfieldSolovay.md)|
+|★★★★☆|Dialiatsis–Khomskii [Q8.2(a)/(b) 两模型子问（2026）](https://arxiv.org/pdf/2602.23340v2#page=18)|Q8.2(a) NA分离；(b) Cohen、Miller 两列举模型；MA/Hechler未解（3项）|[证明](../problems/raisonnier-sparse-slaloms/paper/RaisonnierCohenPreservation.md)|
+|★★★★★|Carroy–Levine–Notaro [Q4.6（JSL 2026）](https://home.mathematik.uni-freiburg.de/maxwell/onentangledsets-website.pdf#page=16)|Q4.6（CH下拓扑齐性entangled set）（1项）|[证明](../problems/homogeneous-entangled-orders/paper/TopologicallyHomogeneousEntangled.md)|
+|★★★★☆|Cieślak [Q5.9 四明确子问（2026）](https://arxiv.org/pdf/2609.28669v1#page=32)|Q5.9 四明确方向 Kσ、Dω、Iioe、自然σ理想例；porosity与非强支配未解（4项）|[证明](../problems/luzin-shiftability-nonlocally-compact/paper/LuzinShiftabilityNonlocallyCompact.md)|
 |★★★★★|Schneider [Q3.3](https://arxiv.org/html/2611.20267v1#S3) ([作者稿](https://websites.umich.edu/sschnei/N2hypersmooth.pdf#page=14))|Q3.3（有限指数Borel扩张保持hypersmooth）（1项）|[证明](../problems/hypersmooth-finite-index/paper/FiniteIndexHypersmoothness.md)|
 |★★★★☆|Bezhanishvili–Holliday [Remark 8.26](https://arxiv.org/html/2112.06859v1#S8.SS6)|Remark8.26（ZF中UV空间范畴积的直接构造）（1项）|[证明](../problems/uv-space-products/paper/UVFiniteGridProducts.md)|
 |★★★★★|Tachtsis [Remark 5.27(3)，JSL](https://doi.org/10.1017/jsl.2024.71) 及 2021 Problem 3.17(3)|Remark5.27(3)／2021 P3.17(3)（同一Basic Cohen MA(ℵ₀)问题）（1项）|[证明](../problems/basic-cohen-martin-axiom/paper/BasicCohenMartinAxiom.md)|
@@ -55,10 +77,13 @@
 |★★★★|[Unger–Yung Q5.23 (PDF)](https://arxiv.org/pdf/2611.12505#page=111)|普通 Ellentuck 空间的有限置换给出自然、连续的弱投影但非强投影。|[证明](../problems/ramsey-projections/paper/WeakNotStrong.md)|
 |★★★★|[Unger–Yung Q5.24 (PDF)](https://arxiv.org/pdf/2611.12505#page=111)|存在两个 A2 空间，弱投影存在而任何强投影均不存在；还给出更强的两边均有最大元且有普通投影的例子。|[证明](../problems/ramsey-projections/paper/WeakNotStrong.md)|
 
-## 二、模型论与计算模型论（14 项）
+## 二、模型论与计算模型论（17 项）
 
 |重要性|论文原问|结论及准确范围|证明|
 |---|---|---|---|
+|★★★★★|Iovino–Tall [§10(2)](https://arxiv.org/html/2612.14132v2#S10)|§10(2)（实现类型与泛双极限不蕴含有限实例统一逼近）（1项）|[证明](../problems/local-stability-finite-definitions/paper/OrdinalStableFiniteDefinitions.md)|
+|★★★★★|Iovino–Tall [§10(1)](https://arxiv.org/html/2612.14132v2#S10)|§10(1)（单实例连续定义不蕴含泛双极限）（1项）|[证明](../problems/local-stability-finite-definitions/paper/OrdinalContinuousDefinitionsUnstable.md)|
+|★★★★★|Krupiński–Lee–Moconja [Q3.37](https://arxiv.org/html/2609.25132v1#S3)|Q3.37（无限群Stone–Čech ambit非separately finite DRdeg）（1项）|[证明](../problems/infinite-group-definable-ramsey-degree/paper/InfiniteGroupDefinableRamseyDegree.md)|
 |★★★★★|Krawczyk–Kruckman–Kubiś–Panagiotopoulos [Q4.6](https://arxiv.org/pdf/1907.09577#page=15)|Q4.6（有限关系语言的可数范畴弱齐性，无SOP且无CAP）（1项）|[证明](../problems/weak-amalgamation-sop/paper/HiddenCliqueColours.md)|
 |★★★★★|Ivanov–Jaffrennou [Question A](https://arxiv.org/pdf/2503.08312v1#page=5)|Question A（symplectic/orthogonal/unitary同一明确问题，合计1；F₂辛已有先案）（1项）|[证明](../problems/classical-form-ramsey-degrees/paper/ClassicalSpaceRamseyDegrees.md)|
 |★★★★★|[García §3](https://arxiv.org/html/2612.15720v1#S3)|所有有限r≥3存在连通r正则图对应幺模但非伪有限，形式多项式及群作用解释。|[证明](../problems/regular-graph-pseudofiniteness/paper/UnimodularNonpseudofiniteGraphs.md)|
@@ -74,13 +99,15 @@
 |★★★★|[López-Callejas–Navarro-Castillo Q7.4](https://arxiv.org/html/2604.14461v3#S7)|有限图 Fraïssé 秩增长 N(n)∼2ⁿ，且 2ⁿ−2≤N(n)≤2ⁿ−1，精确到一。|[证明](../problems/fraisse-rank/paper/GraphRankGrowth.md)|
 |★★★★|[López-Callejas–Navarro-Castillo Q7.2 后半子问](https://arxiv.org/html/2604.14461v3#S7)|强 amalgamation+FEP 不足以替代 free amalgamation；给出完全图和完全多部图的反例。前半“最弱条件”未解。|[证明](../problems/fraisse-rank/paper/StrongAmalgamationIsNotEnough.md)|
 
-## 三、相关的 4 项，不混入上面 61 项
+## 三、相关的 5 项，不混入上面 95 项
 
 - ★★★★★ [Nies，Tianyuan Workshop Problem 2.3](https://arxiv.org/pdf/2608.26628v2#page=4)（有效描述集合论/可计算性）：有效闭类的可计算成员构成要求的极大几乎不交族。[证明](../problems/tianyuan-recursive-mad/paper/EffectivelyClosedMAD.md)。
 - ★★★★★ [Bradley-Williams 等 Q4.7](https://arxiv.org/pdf/2311.07995#page=10)（模型论相邻的结构扩张/EPPA）：任意 n≥2 顶点图的 EPPA/coherent EPPA 见证规模上界 n·2^{n−2}，原上界减半，回答明确要求改进上界的问句；精确 EPPA 数未解。[证明](../adjacent-math/graph-eppa/paper/ParityValuationWitness.md)。
 - ★★★★★ [Isaev §1.1、Corollary 2.33 后](https://arxiv.org/html/2612.34465v1)（无选择/构造测度论）：构造性积分空间不能一般由布尔测度环重建，sheaf 反模型。不是经典 ZFC 反例，Haar 特例仍开。[证明](../problems/choice-free-integration/paper/SheafCountermodel.md)。
 
 - ★★★★★ [Gabelaia–Tognetti §5.3](https://arxiv.org/html/2612.34321v1#S5.SS3)（模态逻辑/拓扑）：加入 universal modality 后，紧多面体类可定义恰等价于对全域面序满 p-morphism 闭合。[证明](../problems/polyhedral-modal-definability/paper/UniversalModality.md)。
+
+- ★★★★ [Khan §8(c)](https://arxiv.org/html/2612.32970v1#S8)（模态逻辑）：Box-T冗余与严格更小等价公理基。[证明](../problems/covering-logic-c3-basis/paper/C3RedundantBoxT.md)。
 
 ## 尚未完全解决（不计）
 
@@ -92,3 +119,5 @@
 - Duncan–Karagila–Osinski Q3.3 其余子问、Conj.6.5；Osinski Q7.2；Holy–Lücke–Müller Q7.3；Tianyuan Borel 域 Q5.2；Fazyl–Markhabatov Q6.1；PA 扩张格、自由格刚性等原问：按榜单标注部分或条件。
 
 按和极端大基数的直接联系，我最推荐先独立审阅 Osinski Q7.3/7.4、Boney–Osinski Q4.7、Karagila–Yuan Q4.1/4.2。按模型论技术价值，Aubone–Dueñez–Iovino Q31 特别值得先做外部复核。五星是研究重要性的主观推荐，不是奖项或同行评审保证。
+
+综合独立台账之后，集合论地质学应把 Hamkins–Yao Q18/Q19 提为最高优先级之一。Bristol 模型 Karagila Q10.16/Q10.20、Ryan-Smith Q5.5、稳定核心 Q2、Delta-logic Q35、Hu–Mao–Shen Q6.1/6.2 同样在基础集合论方向尤其值得独立审阅。这里只是理论价值评估；不把题名著名程度或AI复核替代同行审查。
