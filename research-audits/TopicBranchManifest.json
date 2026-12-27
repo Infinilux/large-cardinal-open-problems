@@ -76,6 +76,7 @@
         "problems/normal-measure-tukey-character",
         "problems/notaro-ladders",
         "problems/ordinal-collapse-dedekind-finite",
+        "problems/productive-ideal-weak-fubini-cofinality",
         "problems/projective-narrow-coverings",
         "problems/raisonnier-sparse-slaloms",
         "problems/random-algebra-tukey",
@@ -95,7 +96,7 @@
         "problems/vector-space-mad-choice",
         "problems/weak-strong-ad-separation"
       ],
-      "last_synced_main_commit": "17309eddc9598b378cc3746efcf5871537d1b1af"
+      "last_synced_main_commit": "a64ff947e1463b9cd0703bf84fc975025dce4046"
     },
     {
       "branch": "topics/logic-model-theory",
