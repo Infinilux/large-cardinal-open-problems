@@ -2,7 +2,9 @@
 
 **Status:** complete candidate answer to the multiplicative-factor part of the open question in Section 5.3 of A. Karpov, K. Markström, P. Moros, S. Riis and B. Zhou, *Spin recurrences and the asymptotic growth of Condorcet domains*, [arXiv:2612.32241v1](https://arxiv.org/abs/2612.32241). The argument uses their proven asymptotic and boundary-matrix estimates, and supplies a new choice of terminal trees together with a finite exact certificate. It does not improve their exponential base, and the new computation is not claimed to be Lean-formalized.
 
-## 1. Statement
+**Main strengthened result (two-ended construction, Addendum):** the same exponential base supports the uniform bound \(0.317\,\Lambda^N\) for every positive integer \(N\), exceeding the original uniform coefficient by more than 56%. The initial one-ended result \(0.26835\,\Lambda^N\) is retained below as a proved intermediate result.
+
+## 1. Statement of the one-ended intermediate theorem
 
 Let
 \[
@@ -180,7 +182,7 @@ For efficiency, the inner product in (6) is computed from integer dot products: 
 \]
 and its denominator is \(Q_{512}(0,0)\). The weighted norm and all displayed constants use exact fractions. The code asserts both inequalities for every \(s\) in the range; no floating-point comparisons enter the certificate.
 
-A complete run produced:
+A complete run of the updated unified checker produced (including the stronger two-ended addendum):
 
 ~~~text
 Q 2 count 2
@@ -197,12 +199,15 @@ Seed 5 head count [17, 17, 4, 2, 1]
 Seed 6 head count [38, 38, 14, 3, 1]
 Seed 7 head count [83, 83, 28, 7, 3, 1]
 Seed 8 head count [179, 179, 62, 26, 4, 1]
+two-ended initial row and N=1,2 checks passed
 permutations tested: 46233
-standalone checks: 512 attached checks: 512
-verified uniform prefactor 5367/20000
+one-ended standalone checks: 512 attached checks: 512
+verified one-ended uniform prefactor 5367/20000
+two-ended standalone checks: 512 attached checks: 512
+verified two-ended uniform prefactor 317/1000
 ~~~
 
-The SHA-256 of the exact checker bytes is \(\texttt{3f5ba9e7f7dc543edbbeeb30c40648607d48e5f2cd2a0daa4c8246dc4893da26}\).
+The SHA-256 of the exact checker bytes is \(\texttt{b3dc2fae40604f207511af1686bd882cc0a3df5540ceda6107039db9caa33e22}\).
 
 By (1)–(6) the theorem follows. Every constructed tree and spin assignment yields a coherent domain by KMMRZ Theorem 2.7, and coherence implies the peak-pit property. The uniform multiplicative-factor improvement therefore has the asserted scope. \(\square\)
 
@@ -213,3 +218,97 @@ This result relies on the original authors' boundary shuffle rule, recurrence an
 The repository and public indexes were checked for the exact arXiv identifier, source section, and relevant terms before preparing this result, including WRS's available paper and answer catalogues, Hexagon's publicly indexed results, Aixiv and Transoperability. No preceding matching answer to this concrete uniform-factor improvement was located; an exhaustive live Hexagon catalogue check was not available in this round. This remains a paper-proof candidate, not a claim of peer review or assured priority.
 
 **Source.** A. Karpov, K. Markström, P. Moros, S. Riis and B. Zhou, *Spin recurrences and the asymptotic growth of Condorcet domains*, [arXiv:2612.32241v1](https://arxiv.org/abs/2612.32241), Definition 2.1, Theorem 2.7, Theorem 4.1, equations (7)–(10), Lemma 5.1, and Theorem 5.2 with equations (19)–(22); Section 5.3 states the open question. [PDF](https://arxiv.org/pdf/2612.32241v1).
+
+
+## Addendum: a stronger two-ended construction, uniform coefficient \(0.317\)
+
+The preceding one-ended construction already answers the multiplicative-factor question. A further modification on the **same problem** proves the stronger uniform bound
+\[
+\boxed{\quad 0.317\,\Lambda^N\quad\text{for every integer }N\geq1.\quad} \tag{7}
+\]
+This coefficient is \(317/1000\), more than \(56\%\) above the original \(0.2029\), and larger than even the original paper's reported flipped-end dyadic factor \(A'\approx0.30484\). The exponential base remains unchanged.
+
+### A one-sided extension of the boundary inequality
+
+If the right block \(Y\) contains both spins, then KMMRZ Lemma 5.1 implies the following one-sided inequality even when the left block \(X\) is monochromatic:
+\[
+ e_0^\top Q_{J(X,Y)}\ \geq\ e_0^\top Q_X T Q_Y
+ \quad\text{entrywise}.                                  \tag{8}
+\]
+Indeed, in the boundary shuffle rule (Lemma 2.2), the head and tail of \(\beta\in Y\) are disjoint because \(Y\) has both spins. Thus the tail of \(\beta\) lies in the unshuffled suffix after the merge window, and is still a terminal segment of the corresponding color chain in the full adjacent interval: all labels in the left block precede all labels in the right block on the axis, so adding left-block labels only adds earlier members of that chain. Every merge therefore has tail length at least \(t(\beta)\), irrespective of the left block's spin counts. Summing the number of merges (using the same kernel identity as in Lemma 5.1) over pairs \((\alpha,\beta)\) for which \(t(\beta)\geq j\) proves the \(j\)-th entry of (8).
+
+### The construction and analytic estimate
+
+For \(N\geq3\), first use a monochromatic two-leaf tree \(C=(1,1)\) on labels 1 and 2. Its tail-count vector is \(y=Q_C^\top e_0=(2,1,1)^\top\): the increasing order has tail length two and the decreasing order has tail length zero. On the remaining \(N-2\) labels use the block decomposition of Section 3, with the same eight terminal seeds and a final nonempty seed of size \(1+((N-3)\bmod8)\).
+
+As always, join consecutive blocks from left to right. Each intermediate dyadic block contains both spins, so (8) permits propagation of the tail row. Use the exact-size part of Lemma 5.1 at the last join. The resulting size is at least
+\[
+ L_2(N)=y^\top TQ_{n_1}T\cdots TQ_{n_q}Tv_r,
+\]
+where \(n_1+\cdots+n_q+r=N-2\) and the list of dyadic blocks may be empty. In that case the expression is \(y^\top T v_r\). Split the large blocks of size at least 512 as before and set
+\[
+ s=(N-2)-\sum_{i=1}^{p}n_i\in\{1,\ldots,512\}.
+\]
+This time it is \(N-2\), rather than \(N\), that has the residual decomposition. The same \(x_s\) defined in (2) gives the lower-bound product, and if \(p=0\) it gives \(L_2(N)=y^\top T x_s\).
+
+For \(p\geq1\), change the initial row in (4) to
+\[
+ w_1^\top=y^\top T P_{n_1}
+        =c_1 u_{n_1}^\top+g_1^\top,\qquad
+ c_1=y^\top T u_{n_1},\quad g_1^\top=y^\top T C_{n_1},
+\]
+where \(C_n=P_n-u_n u_n^\top\) is the covariance defect in KMMRZ. Define the exact rational
+\[
+ c_0=y^\top T u_{512}-S\|y\|_z.
+\]
+Equation (10), \(\|u_{n_1}-u_{512}\|_z\leq S\), and the exact certificate below give
+\[
+ c_1\geq c_0>0,\qquad
+ \|g_1\|_z\leq\|y\|_z\|C_{n_1}\|_z
+            \leq5c_1\|C_{n_1}\|_z,
+\]
+because the certificate verifies \(\|y\|_z\leq5c_0\).
+
+These are precisely the initial bounds needed for the induction preceding KMMRZ equation (19), except for the scaling \(c_1\geq c_0\) in place of \(c_1=1\). To spell out the induction, let \(\gamma_i=\|C_{n_i}\|_z\) and \(\nu_i=u_{n_i}^\top T u_{n_{i+1}}\geq2\) as in the original proof. The same row update \(w_{i+1}^\top=w_i^\top T P_{n_{i+1}}\) gives
+\[
+ \begin{aligned}
+ c_{i+1}&\geq c_i\nu_i-8\|g_i\|_z
+          \geq c_i\nu_i(1-20\gamma_i)\geq1.99c_i,\\
+ \|g_{i+1}\|_z&\leq (8c_i+\|g_i\|_z)\gamma_{i+1}
+          \leq5c_{i+1}\gamma_{i+1}.
+ \end{aligned}
+\]
+Here the source bound \(\gamma_i\leq D\) is more than sufficient for the last inequality. Inducting, and using the product estimates from their (19) exactly as before, yields
+\[
+ c_p\geq c_0 R^{p-1}(1-16S)(1-40D),\qquad
+ \|g_p\|_z\leq5Dc_p.
+\]
+The bound on the product of \(d_{n_i}\) has not changed, except that the sum of the large block sizes is \(N-2-s\). The derivation of (5) therefore now gives
+\[
+ L_2(N)\geq A(1-16S)^2(1-40D)c_0\Lambda^{N-2-s}
+      \left(u_{512}^\top T x_s-(S+5D)\|x_s\|_z\right).      \tag{9}
+\]
+
+### Exact certificate for the stronger coefficient
+
+The same seed and balanced-block data were reused, with an updated unified exact checker [`check_prefactor.py`](../check/check_prefactor.py), whose run preserves all 1,024 intermediate one-ended inequalities and verifies the 1,024 additional two-ended inequalities. The initial checks on \(c_0\) and \(\|y\|_z\) above were verified, as were the inequalities \(0.317\Lambda_+\leq1\) and \(0.317\Lambda_+^2\leq2\), handling \(N=1,2\) by the trivial domains.
+
+For each of the 512 residual values \(s=1,\ldots,512\), the further exact assertions are
+\[
+ \begin{aligned}
+ y^\top T x_s &\geq 0.317 \Lambda_+^{s+2},\\
+ A_-(1-16S)^2(1-40D)c_0
+   \left(u_{512}^\top T x_s-(S+5D)\|x_s\|_z\right)
+   &\geq 0.317 \Lambda_+^{s+2}.
+ \end{aligned}                                             \tag{10}
+\]
+The checker's complete run again tested 46,233 seed permutations and passed all 512 standalone and 512 attached inequalities, using only integers and exact fractions, with the final output \(\texttt{verified two-ended uniform prefactor 317/1000}\). Its SHA-256 is \(\texttt{b3dc2fae40604f207511af1686bd882cc0a3df5540ceda6107039db9caa33e22}\).
+
+For \(p=0\), apply the first assertion in (10) with \(s=N-2\). For \(p\geq1\), the second makes the bracket in (9) positive and gives
+\[
+ L_2(N)\geq0.317\Lambda^{N-2-s}\Lambda_+^{s+2}
+          \geq0.317\Lambda^N .
+\]
+Together with \(N=1,2\) this proves (7) for every positive integer \(N\). \(\square\)
+
+This addendum remains an answer to the same multiplicative-factor question, not an independent solved problem. Neither a change of the exponential growth base nor optimality of either coefficient is asserted.
