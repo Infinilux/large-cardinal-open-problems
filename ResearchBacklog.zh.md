@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|描述集合论／预几何|[Wang Q7.5](https://arxiv.org/pdf/2610.09707v3#page=27)|5|4|**第一明确分问完整候选解**：[任意维数Hamel及transcendence basis含完美子集](problems/coanalytic-hamel-measure/paper/PerfectSubsetsInBases.md)，代数独立紧种子各有限幂零维、代数闭包零维、选择定理；subfields第二问未解。|
 |描述集合论／实分析|[Wang Q7.8](https://arxiv.org/pdf/2610.09707v3#page=28)|5|4|**完整候选肯定解**：[V=L下任意所问维数及正有限Hausdorff测度的coanalytic Hamel基](problems/coanalytic-hamel-measure/paper/PositiveFiniteMeasure.md)，紧独立种子及四仿射编码。Q7.5其余和Q7.9不计。|
 |优化／几何|[Eichfelder–Hoff §4](https://arxiv.org/pdf/2612.38536#page=28)|4|5|**第二明确方向候选完整解**：[扩展实数局部界与紧化弱前沿逼近](adjacent-math/local-bound-sets/paper/ExtendedBounds.md)；需要有误差保证的采样net，非强Pareto一般收敛；分离盒族是另问充分族，不计完整分类。|
 |凸几何|[CCCG2023 O'Rourke/Burago OP1](https://wadscccg2023.encs.concordia.ca/assets/pdf/cccg_open_problems.pdf#page=1)|5|4|**完整候选否定解**：[光滑凸曲面的标准正交cap覆盖数无统一有限界](adjacent-math/convex-cap-cover/paper/UnboundedSmoothCaps.md)，N个marks各cap至多3，C∞允许平面片，strict convex未解。|
