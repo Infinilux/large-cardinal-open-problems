@@ -120,6 +120,7 @@
         "problems/mooney-foley-cohesive-products",
         "problems/n-variable-dividing-lines",
         "problems/nation-paolini-free-lattice-rigidity",
+        "problems/one-variable-commutativity",
         "problems/optimal-scott-sentences",
         "problems/parafinite-congruence-complexity",
         "problems/polyhedral-modal-definability",
@@ -135,7 +136,7 @@
         "problems/weak-amalgamation-sop",
         "problems/weak-o-minimal-exchange-cuts"
       ],
-      "last_synced_main_commit": "9153809352dc926666d0cc393d6ed6a6d7b5f5bc"
+      "last_synced_main_commit": "a64358ac34d86bb414f6ab3cab4b167e7d671a4b"
     },
     {
       "branch": "topics/infinite-combinatorics",
