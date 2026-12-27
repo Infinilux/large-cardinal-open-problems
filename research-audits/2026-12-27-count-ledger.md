@@ -1,8 +1,8 @@
-# 候选完整解的逐题计数台账（2026-12-27 10:02）
+# 候选完整解的逐题计数台账（2026-12-27 10:05）
 
 本表只统计目前有**原论文明确问题、猜想或独立明确子问**，有完整候选纸面答案，且在截至本次审计的检索中尚未找到直接既有答案的条目。不是证明全球第一次解决；也不宣称每篇预印本已同行评审。原文未编号但明确提出的问题可以计入，单纯自然推广、已有结果的再证、部分情形、条件归约均不纳入本表；原文中的明确子问按其确切范围计，不能把同一问的多篇证明重复计算。含原文笔误或自然范围解释的项目须保留注释。候选证明的数学正确性仍待外部审阅。
 
-表中共 **177 项**，按条目逐项加总，不再沿用每一轮历史增量累加得出的旧数字。下列不同子问共用同一论文时才会使数目大于论文的数量。来源文件均可通过原文链接或 [研究榜单](../ResearchBacklog.zh.md) 对应的证明文件进一步检查。
+表中共 **181 项**，按条目逐项加总，不再沿用每一轮历史增量累加得出的旧数字。下列不同子问共用同一论文时才会使数目大于论文的数量。来源文件均可通过原文链接或 [研究榜单](../ResearchBacklog.zh.md) 对应的证明文件进一步检查。
 
 |原论文/预印本/正式版|计数的确切问题或明确子问|项数|
 |---|---|---:|
@@ -126,7 +126,10 @@
 |[Wang Q7.5](https://arxiv.org/pdf/2610.09707v3#page=27)|first explicit basis subquestion (both Hamel and transcendence)|1|
 |[Domokos Conjectures 7.1, 7.2](https://arxiv.org/pdf/2202.07002v3#page=11)|both explicit conjectures, all diagonalizable groups in source|2|
 |[Wang Q7.9](https://arxiv.org/pdf/2610.09707v3#page=28)|Hamel bases and transcendence bases (two explicitly listed kinds)|2|
-|**合计**||**177**|
+|[Cardona–Mejía–Rivera-Madrid Q3.10](https://arxiv.org/html/2512.00235v3#S3)|Q3.10|1|
+|[Khargeliia–Sagunov ESA2026 Q4](https://drops.dagstuhl.de/storage/00lipics/lipics-vol388-esa2026/html/LIPIcs.ESA.2026.118/LIPIcs.ESA.2026.118.html#sec-6)|weighted MaxCut above MaxST parameterized complexity|1|
+|[Souop–Bitjoka P3/P7](https://arxiv.org/html/2609.01486v3#S12)|P3 first explicit ratio question; P7 boundedness question|2|
+|**合计**||**181**|
 
 说明：原 Chen Q1.4、Alvir 普通 Π₂ 指数、Kaygorodov Q2/Q3/Q7/C9/C10、复ℓ¹₂ DWC、Rand h5 及其他已知先案均未计入；Leonetti 同题两证明只计一次。Chen C3.3 只计低阶两项合为一个剩余猜想贡献，(1)(4) 不重复；原(2)的 Π/Π 笔误需按预期含义理解。Marcilon 最优指数属于开放定量改进方向，而非作者单列的明文编号问题；为更严格回应用户对正式问题的要求，保守放入补充。所有余下未解部分和子族补充不加入本表。
 
@@ -183,3 +186,5 @@ Nguyen–Doan 原文 §8 明确其九问来自作者研究过程，**并未宣�
 10:00：85baffb Domokos BLMS2023 Conj7.1/7.2 两独立猜想，模p稀疏关系格、Helly=1+rk、τ≤1+dim+rk且对每character group sharp，有限/torus旧案已归因，三个引用PDF 403审计范围明示。
 
 10:02：e7085d9 Wang Q7.9两明确列举类别，Hamel与transcendence bases联合H/P维数恰0≤s≤t≤d,t>0；proper subring第三类未解。有限digit masks low dimension同步编码、packing compact cover demands与选择定理，t=0必要性由产品/根Hölder。
+
+10:05：5ba7193 Cardona Q3.10全部M_I≅_T M，common cofinal coarsening，原Lemma3.6/Cor3.8归功；ae763ce ESA2026 Q4 weighted MaxCut excess=max独立集、W1-hard；6fe065c/c9d0b06 Souop–Bitjoka P3 ratio→0、P7 cyclic gap无界（随机F2^k部分同构刚性+Roth），P3第二equality、P7全图分类及P5 liminf未解，计4。
