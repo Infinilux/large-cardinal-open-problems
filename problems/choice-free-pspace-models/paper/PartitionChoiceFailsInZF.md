@@ -1,4 +1,4 @@
-# PS_0(C) is not provable in ZF: a new paired-block permutation model
+# PS_0(C) is not provable in ZF: a paired-block permutation model
 
 Source: Tachtsis–Wajch, [Constructing crowded Hausdorff P-spaces in set theory without the axiom of choice](https://arxiv.org/html/2510.11935v1#S11), Question 11.2(1), which explicitly asks for a model of ZF where PS_0(C) fails. We give one by a permutation-model construction and the Jech–Sochor embedding theorem. Candidate complete relative-consistency answer; not externally reviewed.
 
@@ -26,7 +26,7 @@ Suppose there were an internal simultaneous choice, yielding a sequence (P_n) of
 
 No such partition into finite pieces can have any non-singleton piece. If a piece contains distinct a,b, choose c outside that finite piece and in U_n, necessarily possible; the transposition of a and c fixes b, sends the piece to a different one and forces those distinct pieces to overlap at b. Contradiction. Thus P_n is the singleton partition, which has cardinality |U_n| internally uncountable, and cannot be countable. This contradicts the simultaneous choice. Hence N satisfies not PS_0(C).
 
-The support construction deliberately differs from a globally pair-preserving model, where the pair partitions themselves would already be invariant and might supply the required simultaneous choice. The full finitary permutations crossing pairs are essential; fixing individual indexed pairings is only a local support condition.
+The finite-permutation support architecture has a close antecedent in Keremedis–Tachtsis–Wajch, Monatshefte für Mathematik 196 (2021), 67–102, [DOI 10.1007/s00605-021-01582-0](https://doi.org/10.1007/s00605-021-01582-0), Theorem 13 (reusing its reference [6, Theorem 3.3]); we credit that model idea rather than claiming that this general architecture is new. The specific PS_0(C) principle was defined in the 2025 source, and the witness and transfer above answer its new question. The support construction deliberately differs from a globally pair-preserving model, where the pair partitions themselves would already be invariant and might supply the required simultaneous choice. The full finitary permutations crossing pairs are essential; fixing individual indexed pairings is only a local support condition.
 
 ## 4. Transfer to ZF
 
