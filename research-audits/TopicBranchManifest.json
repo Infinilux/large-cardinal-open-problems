@@ -103,13 +103,14 @@
         "problems/hypersmooth-finite-index",
         "problems/infinite-group-definable-ramsey-degree",
         "problems/infinite-three-star-factorization",
+        "problems/list-reaping-number",
         "problems/measurable-list-edge-coloring",
         "problems/rainbow-block-arity-thresholds",
         "problems/ramsey-projections",
         "problems/tianyuan-borel-fields",
         "problems/uncountable-wadge-semilinearity"
       ],
-      "last_synced_main_commit": "c1f0a349fd2f131b6979bd75ea2f2925a7ef9205"
+      "last_synced_main_commit": "0e0c5a81b2465579626c86160b77d89e5ac72069"
     },
     {
       "branch": "topics/graph-combinatorics",
