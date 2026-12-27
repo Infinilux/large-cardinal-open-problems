@@ -31,6 +31,7 @@
       "initial_commit": "c18d3f2392f2be03eca686d7ba7ffbab841ca5e8",
       "entries": [
         "adjacent-math/real-tree-weak-choice",
+        "problems/amorphous-projective-dual-finiteness",
         "problems/basic-cohen-martin-axiom",
         "problems/bristol-free-ultrafilter",
         "problems/bristol-x-amorphous",
@@ -59,7 +60,7 @@
         "problems/ultrafilter-selecting-number",
         "problems/weak-strong-ad-separation"
       ],
-      "last_synced_main_commit": "d75c9fb13582577808771b03742dedaae5861a8c"
+      "last_synced_main_commit": "dd236e208016bb362576687147355c1f059e00b1"
     },
     {
       "branch": "topics/logic-model-theory",
