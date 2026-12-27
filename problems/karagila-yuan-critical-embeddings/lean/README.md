@@ -10,7 +10,10 @@ This directory contains pieces of the paper proof in
 | §3 | `UniformSupportChoice.lean` | Construction of a supported choice graph on a measure-large domain, given appropriate name/forcing inputs |
 | §3 | `InternalLos.lean` | Łoś's theorem and diagonal elementarity for the quotient of **model-admitted** functions |
 | §4 | `KYLocalCohen.lean`, `KYEastonCohen.lean` | Cardinal-bounded partial bits, Easton support, and transposition contradiction with explicit forcing-semantics inputs |
-| §5 | `UniformNameGluing.lean`, `HighCoordinateObstruction.lean`, `TailElementaryTransfer.lean` | Name restriction and orbit union, high-coordinate obstruction, and first-order transfer from formulas for the tail domain and equality of evaluations |
+| §3 | `SupportLosBridge.lean` | Derive internal Łoś from uniform supported-name choice under the explicit paper interfaces |
+| §5 | `UniformNameGluing.lean`, `HighCoordinateObstruction.lean`, `TailElementaryTransfer.lean` | Name restriction and orbit union, high-coordinate obstruction, and first-order transfer, with the tail formula supplied by `MembershipTailFormula.lean` |
+| §5 | `KYForcingNames.lean`, `KYActualNameGluing.lean` | Recursive valuation of extensional forcing names, transitivity of HS evaluations, and actual-name gluing |
+| §6 | `KYMeasurePreservation.lean`, `KYClosedDecision.lean`, `KYCollapsePoset.lean` | κ-completeness preservation criteria, closure and short-sequence decisions, and concrete Lévy collapse forcing |
 
 In particular, a quotient over all ambient Lean functions would not
 establish the internal ultrapower in §3. The remaining model-level
@@ -22,5 +25,5 @@ Use Lean 4.36.0 and Mathlib v4.36.0
 (`fc4f59e577feb1a4956671bc04ac18aaaf8cd842`).
 Compile `KYLocalCohen` before `KYEastonCohen` and
 `UniformNameGluing` before `HighCoordinateObstruction`, with the
-olean output directory on `LEAN_PATH`.
+olean output directory on `LEAN_PATH`. Other imports are shown in each source.
 The source checks use `--trust=0 -DwarningAsError=true`.
