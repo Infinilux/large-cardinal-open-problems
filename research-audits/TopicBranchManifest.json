@@ -47,6 +47,7 @@
         "problems/e-luzin-dominating-image",
         "problems/feferman-levy-poset-dichotomies",
         "problems/finite-partition-choice-principles",
+        "problems/free-ultrafilter-wellorderable-bases",
         "problems/gamified-katotov-density-summable",
         "problems/gamified-katotov-random-solecki",
         "problems/gamified-katotov-tukey-zf",
@@ -69,7 +70,7 @@
         "problems/ultrafilter-selecting-number",
         "problems/weak-strong-ad-separation"
       ],
-      "last_synced_main_commit": "98e0431f1f9561bfd6fcd81d1186ddafdc4d2cdb"
+      "last_synced_main_commit": "6e6e37790199170ce1218131f792366a8249849d"
     },
     {
       "branch": "topics/logic-model-theory",
