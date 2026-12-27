@@ -124,6 +124,7 @@
         "problems/optimal-scott-sentences",
         "problems/parafinite-congruence-complexity",
         "problems/polyhedral-modal-definability",
+        "problems/product-nice-structures",
         "problems/projection-natural-transformations",
         "problems/pseudo-nilpotent-groups",
         "problems/random-intersection-families",
@@ -136,7 +137,7 @@
         "problems/weak-amalgamation-sop",
         "problems/weak-o-minimal-exchange-cuts"
       ],
-      "last_synced_main_commit": "a64358ac34d86bb414f6ab3cab4b167e7d671a4b"
+      "last_synced_main_commit": "88e399eb6dff1f776cd9e26e2f0e6e9bb05458af"
     },
     {
       "branch": "topics/infinite-combinatorics",
