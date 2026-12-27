@@ -317,9 +317,10 @@
         "problems/banach-ideal-complexity",
         "problems/invariant-measure-inner-regularity",
         "problems/invariant-sigma-algebra-periodicity",
+        "problems/measurable-conditioning",
         "problems/stone-perfect-measures"
       ],
-      "last_synced_main_commit": "d74a5fc8374121c38511a0cf0c06888e7b235743"
+      "last_synced_main_commit": "f1c7c6e2a5bfe9a006397f766d0c6be98985e19f"
     },
     {
       "branch": "topics/algorithms-complexity",
