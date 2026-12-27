@@ -95,7 +95,7 @@
 ## 二、模型论与计算模型论（33 项）
 
 |重要性|论文原问|结论及准确范围|证明|
-|---|---|---|
+|---|---|---|---|
 |★★★★★|[Escardó Q6.18、Remark6.5](https://arxiv.org/pdf/2609.10447v4#page=61)|两种Brouwer序数比较分别推出LPO；标准离散性也推出LPO，保守计两独立问。|[证明](../problems/brouwer-code-constructive-comparisons/paper/TwoComparisonsAndDiscretenessImplyLPO.md)|
 |★★★★★|[Ackerman–Freer–Golshani–Mirabi–Patel 2025 C8.1,8.6,8.7](https://arxiv.org/html/2606.14675v1#S8)|Cohen Fraïssé非等价、随机非刚性、一般Borel分离，三独立正式猜想完整候选。|[证明](../problems/invariant-measure-forcing-conjectures/paper/UnaryCounterexamplesAndExchangeableAverages.md)|
 |★★★★★|[Kurilić Q4.2](https://arxiv.org/pdf/2609.28606v1#page=11)|纯偏序Ehrenfeucht理论存在，且每n≥3恰n个可数模型，参数自由有限脊链编码保所有初等同价模型。|[证明](../problems/ehrenfeucht-partial-orders/paper/FiniteHeightPosetCoding.md)|
