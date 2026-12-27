@@ -187,10 +187,11 @@
         "problems/tianyuan-borel-fields",
         "problems/uncountable-wadge-semilinearity",
         "problems/universal-sets-unbounded-ideal-bases",
+        "problems/van-der-waerden-ramsey-nonreduction",
         "problems/wadge-union-rank",
         "problems/z-ramsey-thin-ideal-positive"
       ],
-      "last_synced_main_commit": "c513e31f1d31ae3e428d149ff3ad4cc11bdae766"
+      "last_synced_main_commit": "331f5e53d7b6eba1d5c97a81a9fd0854c47ab6f7"
     },
     {
       "branch": "topics/graph-combinatorics",
@@ -247,7 +248,7 @@
         "problems/uniform-cross-intersection-three",
         "problems/wild-matching-ramsey-stability"
       ],
-      "last_synced_main_commit": "19651a47e6756748147082c39f7e2936b3cf3957"
+      "last_synced_main_commit": "b225b9209ffe3d160edafec79f249fb38246f517"
     },
     {
       "branch": "topics/algebra-number-theory",
