@@ -9,6 +9,9 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|集合论／无穷逻辑|[Duncan–Karagila–Osinski Q3.3(2)](https://arxiv.org/html/2612.26418v1#S3)|5|3|**明确第二子问完整候选解**：[ZF中DC等价于Lω₁ω₁可定义良基性](problems/choiceless-sort-logic/paper/WellFoundednessAndDC.md)，可数元组rank-tree back-and-forth、确定删除ord ranks，无FM transfer或ω₁正则需求；第一、三子问仍开。|
+|复几何／凸分析|[Li–Pelejo–Poon–Wang 2016 P4凸性](https://arxiv.org/pdf/1505.05382#page=18)|4|4|**明确凸性分支完整候选解**：[普适凸集乘积因子为0中心盘或径向线段](adjacent-math/product-numerical-range/paper/UniversalConvexProducts.md)，支撑函数ODE；星形分支仍开。|
+|理论计算机科学|[Amarilli–Monet–Raphaël–Salvati STACS2026扩展v2 §8](https://arxiv.org/html/2510.08127v2#S8)|4|4|**两明确题完整候选解**：[L_eq reversal与Shamir factor概率成员精确计数#P-hard](adjacent-math/probabilistic-words/paper/ReversalAndShamirHardness.md)，共享随机赋值/独立候选复制和有理插值；有界歧义NFA v2已有先案不计。|
 |算子理论／复几何|[Puchała 等 2011 Q4](https://arxiv.org/pdf/1008.3482#page=14)|5|3|**完整候选解**：[三纯张量因子 PNR 可有任意多孔，双分部始终无孔](adjacent-math/product-numerical-range/paper/UnboundedGenusThreeFactors.md)，固定两个2×2正规因子，仅第三维变化；全部固定因子数最佳界。|
 |有限群论|[Yankovskiy §12.4](https://arxiv.org/pdf/2612.39889#page=16)|5|3|**完整候选解**：[非squarefree幂方程无概率gap最小导出长度恰3](adjacent-math/power-equation-gaps/paper/DerivedLengthThree.md)，所有有限metabelian有2^−(2n−2) gap、显式三阶构造，独立代理复核。|
 |集合论／大基数|[Duncan–Karagila–Osinski Q3.4](https://arxiv.org/html/2612.26418v1#S3)|5|3|**完整候选相对一致性否定解**：[fully critical 未必给出 Lκκ(QWF) 链紧致性](problems/choiceless-sort-logic/paper/FullyCriticalNotChainCompact.md)，Karagila–Yuan已知对称模型+单个 countable quantifier sentence；不把已知强迫障碍宣称新发明。|
@@ -393,3 +396,5 @@
 - 2026-12-27 08:04：Duncan–Karagila–Osinski Q3.4 相对可测基数的否定解 d79aa50（KY 2026已知模型和精确Dedekind-finite障碍、加单χ；未证明更广义的Q3.3），Borelli等TIME2026 §6 Σ-chain DFA pastification 线性锐bound 7e4d411，Nguyen–Doan Q3(a)(b) bd8e8d0（一个编号计1），合计新增3。另Q7/Q8 recession/cut locus c470fc9作1完整子类补充。累计120项候选完整纸面答案、22项补充、1旧归档。Yankovskiy Q12.5 的2^-class gap 有 Jaber–Wagner 2020 Cor6.7 精确先案，独立差分法不计新解。Q12.4另案待验证；一律不计不完整答案。
 
 - 2026-12-27 08:09：Puchała 等2011 Q4 三纯张量固定两个2×2因子产生任意多孔，另全一般双分部无孔精确最佳界 aa930ee；Yankovskiy §12.4 d_min=3 完整上下界、两代理独立核验 fb8b79f。加2，累计122项候选完整答案、22项补充、1旧归档。该文Q12.5有2020 Jaber–Wagner Cor6.7确切先案未计。Q3.3(2)、概率词与其他研究待进一步复核。
+
+- 2026-12-27 08:13：Duncan–Karagila–Osinski Q3.3第二子问 ZF iff DC（0657bb5），Li等2016 P4凸性明确分支 dbbe662，Amarilli等STACS2026扩展最新v2 §8 两个固定语言精确概率复杂度题020efa2，新增4项。累计126项候选完整纸面答案、22项补充、1旧归档。Kaygorodov–Khudoyberdiyev–Yusupov 2612.38449 Q2/Q3/Q7/Q9/Q10 在实际作者仓库 MBMath issues #1–3 及 Trans1372 有公开先案，独立复证不计；Mráz–Otto NCMA2025 RDFAwtw 次平方成员算法已有作者更强 nrDFAwtw 会议报告，不计。Q3.3其他子问依然未全解。
