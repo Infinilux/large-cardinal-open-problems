@@ -1,0 +1,50 @@
+# 集合论与模型论：完整候选答案清单
+
+更新：2026-12-27 09:07（UTC+8）。依据[逐题计数台账](2026-12-27-count-ledger.md)和[研究榜单](../ResearchBacklog.zh.md)。核心范围 **22 项**（集合论、大基数、描述集合论及相关逻辑 15 项；模型论与计算模型论 7 项），另列紧密相邻的 3 项，不重复计入。这里“完整”指原论文全部问题或明文独立子问已取得完整候选纸面答案，未经过外部同行审阅；对全球优先权仍保留，已知先案、部分证明和条件归约不混入。
+
+## 一、集合论、大基数、描述集合论及交叉逻辑（15 项）
+
+|重要性|论文原问|结论及准确范围|证明|
+|---|---|---|---|
+|★★★★★|[Osinski, Compactness beyond choice and HOD Q7.3](https://arxiv.org/html/2609.25291v2#S7)|在 ZF 中以固定有限层级 sort logic 的链紧致性刻画 club Berkeley 基数。|[证明](../problems/choiceless-sort-logic/paper/ClubBerkeleyCompactness.md)|
+|★★★★★|[Osinski Q7.4](https://arxiv.org/html/2609.25291v2#S7)|以 OD 理论的固定关系类型一阶链紧致性刻画 ultraexacting 基数（ZFC 及所注明的 ZF OD 谓词定义）。它与 I0 等一致属于已有理论，不是新的 I0 一致性证明。|[证明](../problems/choiceless-sort-logic/paper/UltraexactingCompactness.md)|
+|★★★★★|[Boney–Osinski Q4.7](https://arxiv.org/html/2505.15574v2#S4)|一阶逻辑单类型省略紧致性已足以刻画具有指定目标 λ 的 huge 基数。|[证明](../problems/huge-type-omission/paper/FirstOrderHugeCompactness.md)|
+|★★★★★|[Karagila–Yuan Q4.1](https://link.springer.com/article/10.1007/s00605-026-02215-0)|临界基数可以有真正的初等超积嵌入而没有所问的闭目标模型；给出分离例子。|[证明](../problems/karagila-yuan-critical-embeddings/paper/UniformSupportConstruction.md)|
+|★★★★★|[Karagila–Yuan Q4.2](https://link.springer.com/article/10.1007/s00605-026-02215-0)|上述分离现象的一致性强度不超过单个可测基数；这是上界而非新等一致性论断。|[证明](../problems/karagila-yuan-critical-embeddings/paper/UniformSupportConstruction.md)|
+|★★★★★|[Duncan–Karagila–Osinski Q3.3 第二子问](https://arxiv.org/html/2612.26418v1#S3)|ZF 下 DC 等价于 L_{ω₁ω₁} 对良基性的可定义性。仅该明确子问完成。|[证明](../problems/choiceless-sort-logic/paper/WellFoundednessAndDC.md)|
+|★★★★★|[Duncan–Karagila–Osinski Q3.4](https://arxiv.org/html/2612.26418v1#S3)|相对一个可测基数，fully critical 不保证所问带良基性量词的链紧致性。|[证明](../problems/choiceless-sort-logic/paper/FullyCriticalNotChainCompact.md)|
+|★★★★★|[Duncan–Karagila–Osinski Q6.4](https://arxiv.org/html/2612.26418v1#S6)|ZF 下 rank-indexed sort logic 的表达能力，按原文明示替换方向解决。|[证明](../problems/choiceless-sort-logic/paper/RankIndexedExpressivity.md)|
+|★★★★★|[Calderoni–Sinapova Q5.13](https://arxiv.org/html/2503.14811v4#S5)|Mathias forcing 给出反例，超有限泛型等价关系并不保证 Borel 不变的 Cohen 泛型一致选取。|[证明](../problems/generic-equivalence-uniformization/paper/MathiasCounterexample.md)|
+|★★★★★|[Bahrke–Trang Q1](https://arxiv.org/html/2611.14366v1#S2)|仅 ZF+AD 即足够：可数共尾基数上不存在可良序化的所述 reaping 族。|[证明](../problems/determinacy-reaping/paper/CountableCofinalitySplitting.md)|
+|★★★★★|[Fernández-Bretón 等 Q3.21](https://arxiv.org/pdf/2412.13499v2#page=22)|选择性超滤迭代族的和之秩恰为 ρₚ(u+v)=ρₚ(v)+ρₚ(u)，通常序数加法，次序不可交换。|[证明](../problems/selective-ultrafilter-rank/paper/OrdinalAdditionFormula.md)|
+|★★★★★|[Scambler–Straffelini §6 Theorem 33 后](https://arxiv.org/html/2610.31040v1#S6)|完全有向泛型扩张系统的并集不必是一个类坍缩泛型扩张。反例的外部基数不可数；不反驳原 Theorem 33 的初等理论一致性。|[证明](../problems/set-theoretic-inevitability/paper/UncountableConvergentUnion.md)|
+|★★★★|[Holy–Lücke–Müller Q7.4](https://arxiv.org/pdf/2402.15788v2#page=31)|按 Definition 4.3 **正式自然性条件**给出强紧致基数的 outward compactness 刻画。利用形式条件的低参数特性，不声称更强非正式自然性。|[证明](../problems/outward-compactness/paper/FormalStrongCompactnessMeasure.md)|
+|★★★★|[Unger–Yung Q5.23 (PDF)](https://arxiv.org/pdf/2611.12505#page=111)|普通 Ellentuck 空间的有限置换给出自然、连续的弱投影但非强投影。|[证明](../problems/ramsey-projections/paper/WeakNotStrong.md)|
+|★★★★|[Unger–Yung Q5.24 (PDF)](https://arxiv.org/pdf/2611.12505#page=111)|存在两个 A2 空间，弱投影存在而任何强投影均不存在；还给出更强的两边均有最大元且有普通投影的例子。|[证明](../problems/ramsey-projections/paper/WeakNotStrong.md)|
+
+## 二、模型论与计算模型论（7 项）
+
+|重要性|论文原问|结论及准确范围|证明|
+|---|---|---|---|
+|★★★★★|[Aubone–Dueñez–Iovino Q31](https://arxiv.org/html/2611.02247v5)|原始实值无穷逻辑中的句子可表示所有有界 Borel、δ-Lipschitz 函数；不需原有有限取值或统一间隔假设。|[证明](../problems/infinitary-real-logic/paper/QuantitativeAnalyticSeparation.md)|
+|★★★★★|[Chen–Gonzalez–Harrison-Trainor Conj.3.3 剩余低阶部分](https://arxiv.org/html/2505.00893v2#S3)|给出所问的奇偶精确秩构造，剩余两项按同一个猜想贡献计数。Q1.4 已有先案，不计。|[证明](../problems/back-and-forth-types/paper/ExactParityRanks.md)|
+|★★★★★|[Cipriani 等 Q3.10](https://arxiv.org/pdf/2512.09832v2#page=7)|在自然规范族意义下，任意有界元数 Σ₁/Π₁ 关系族不足以实现 cograph jump，而可计算的无界元数模板族充分。|[证明](../problems/cograph-jump/paper/UnboundedArityNecessity.md)|
+|★★★★★|[Cipriani 等 Q1.1](https://arxiv.org/pdf/2512.09832v2#page=7)|构造图同构 GI-complete 的遗传图类，却不具有所问固定维第一阶解释归约。|[证明](../problems/cograph-jump/paper/GICompleteWithoutFOInterpretation.md)|
+|★★★★★|[Mooney–Foley Q6.7](https://arxiv.org/pdf/2612.27939#page=29)|有效模型论中非 c.e. 年龄的分离：cohesive products 的有限因素可实现所问结构，但年龄内的因素不能实现。|[证明](../problems/mooney-foley-cohesive-products/paper/EffectiveAgeSeparation.md)|
+|★★★★|[López-Callejas–Navarro-Castillo Q7.4](https://arxiv.org/html/2604.14461v3#S7)|有限图 Fraïssé 秩增长 N(n)∼2ⁿ，且 2ⁿ−2≤N(n)≤2ⁿ−1，精确到一。|[证明](../problems/fraisse-rank/paper/GraphRankGrowth.md)|
+|★★★★|[López-Callejas–Navarro-Castillo Q7.2 后半子问](https://arxiv.org/html/2604.14461v3#S7)|强 amalgamation+FEP 不足以替代 free amalgamation；给出完全图和完全多部图的反例。前半“最弱条件”未解。|[证明](../problems/fraisse-rank/paper/StrongAmalgamationIsNotEnough.md)|
+
+## 三、相关的 3 项，不混入上面 22 项
+
+- ★★★★★ [Nies，Tianyuan Workshop Problem 2.3](https://arxiv.org/pdf/2608.26628v2#page=4)（有效描述集合论/可计算性）：有效闭类的可计算成员构成要求的极大几乎不交族。[证明](../problems/tianyuan-recursive-mad/paper/EffectivelyClosedMAD.md)。
+- ★★★★★ [Bradley-Williams 等 Q4.7](https://arxiv.org/pdf/2311.07995#page=10)（模型论相邻的结构扩张/EPPA）：任意 n≥2 顶点图的 EPPA/coherent EPPA 见证规模上界 n·2^{n−2}，原上界减半，回答明确要求改进上界的问句；精确 EPPA 数未解。[证明](../adjacent-math/graph-eppa/paper/ParityValuationWitness.md)。
+- ★★★★★ [Isaev §1.1、Corollary 2.33 后](https://arxiv.org/html/2612.34465v1)（无选择/构造测度论）：构造性积分空间不能一般由布尔测度环重建，sheaf 反模型。不是经典 ZFC 反例，Haar 特例仍开。[证明](../problems/choice-free-integration/paper/SheafCountermodel.md)。
+
+## 尚未完全解决（不计）
+
+- I1 下的完美集问题高层版本 Q5.1：目前只有条件化间隙迭代；原作者已宣布的低层结果另行归属。
+- I0 Q11.3、Icarus Q10.8：分别已有条件性的内模型限制、proper 嵌入推论，但一般问题未解。
+- Rank Berkeley 不一致性（Goldberg Q5.1/Q5.2）：无完整证明，不将搜索或有限推论当成不一致性证明。
+- Duncan–Karagila–Osinski Q3.3 其余子问、Conj.6.5；Osinski Q7.2；Holy–Lücke–Müller Q7.3；Tianyuan Borel 域 Q5.2；Fazyl–Markhabatov Q6.1；PA 扩张格、自由格刚性等原问：按榜单标注部分或条件。
+
+按和极端大基数的直接联系，我最推荐先独立审阅 Osinski Q7.3/7.4、Boney–Osinski Q4.7、Karagila–Yuan Q4.1/4.2。按模型论技术价值，Aubone–Dueñez–Iovino Q31 特别值得先做外部复核。五星是研究重要性的主观推荐，不是奖项或同行评审保证。
