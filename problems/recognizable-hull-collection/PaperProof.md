@@ -158,7 +158,24 @@ The matrix is bounded by exactly the same branch verification as above; the disp
 
 The exact description (2) also shows that this hull satisfies Extensionality, Foundation, Empty Set, Pairing, Union, Infinity, \(\Delta_0\)-Separation, and that each of its sets admits a well-order in the hull. These follow from transitivity, the directedness of the finite-index extensions, bounded absoluteness and ZFC in each such extension. This is not a claim about the complete axiom theory of arbitrary recognizable hulls.
 
-## 7. Scope and prior results
+## 7. Comparison with the implicitly constructible universe
+
+There is a further distinction between the recognizable hull and familiar inner models in this very example:
+
+\[
+\mathcal R^M\subsetneq \mathrm{Imp}^M=\mathrm{HOD}^M=M.
+\tag{7}
+\]
+
+Here \(\mathrm{Imp}\) is the implicitly constructible universe of J. D. Hamkins and C. Leahy, *Algebraicity and implicit definability in set theory*, Notre Dame J. Formal Logic 57 (2016), 431–439, [arXiv:1305.5953, Theorem 6](https://arxiv.org/pdf/1305.5953#page=7). Their theorem gives that \(\mathrm{Imp}\) is an inner model of ZF with \(L\subseteq\mathrm{Imp}\subseteq\mathrm{HOD}\).
+
+To see (7), choose a sufficiently large stage \(\mathrm{Imp}_\alpha^M\) containing the entire constructible indexed tree family, the level and order maps, and \(\delta=\omega_1^L\). Such a stage exists because these are finitely many sets from \(L\). For each \(i\in A\), its unique branch \(b_i\subseteq\delta\) is a subset of this transitive stage. The expanded-language formula requiring its predicate to be a subset of the indexed cone and to be a chain meeting every required level is a bounded condition using the indicated parameters. It has exactly one external solution because §3 proves uniqueness through that actual tree in \(M\). Thus \(b_i\) is implicitly definable over that stage and belongs to \(\mathrm{Imp}_{\alpha+1}^M\). This is precisely the implicit-branch mechanism of Hamkins–Leahy's Theorem 7.
+
+Now, in the ZF model \(\mathrm{Imp}^M\), Separation applied to the ground set \(I\) and the formula stating existence of a cofinal branch of the indexed tree recovers the exact active set \(A\). The correctness follows from bounded absoluteness and the fact that every present branch is in \(\mathrm{Imp}^M\), whereas the absent trees have no branch even in \(M\). Replacement in \(\mathrm{Imp}^M\) then collects the unique branches as the sequence \((b_i:i\in A)\).
+
+This sequence together with \(A\) reconstructs the original generic filter for the full finite-support product: a condition belongs to the generic exactly when every one of its finitely many non-top entries is either off at an absent coordinate or the node of a selected coordinate lies on its corresponding branch. For the reverse direction of this criterion, each such entry is in its coordinate generic projection, and finitely many witnessing conditions of the full filter have a common stronger member; hence the condition itself is in the filter. All this is a Separation definition on the ground set \(\mathbb P\). Therefore \(G\in\mathrm{Imp}^M\), and the ZF inner-model property yields \(M=L[G]\subseteq\mathrm{Imp}^M\). The reverse inclusion and \(\mathrm{Imp}^M\subseteq\mathrm{HOD}^M\) are automatic. Strictness on the left of (7) follows from the power set, Collection, or real-set witnesses above. This is an additional comparison in our model, not a claim of a separate solution to the general axiomatization of \(\mathrm{Imp}\).
+
+## 8. Scope and prior results
 
 The construction uses only ZFC, by first passing to \(L\) and its free Suslin tree, and then taking the set forcing (3). The free-tree existence and the preservation arguments are classical. The added step is the finite-coordinate localization of any recognized code in a lottery product with the trivial alternatives, which yields the exact hull (2) and its small Collection and Separation failures.
 
