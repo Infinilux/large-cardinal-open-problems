@@ -45,6 +45,7 @@
         "problems/convex-bounding-cardinal",
         "problems/coordinate-hit-ideal-forcing",
         "problems/countable-partition-wellorderable-closure",
+        "problems/dense-set-katetov-independence",
         "problems/e-luzin-dominating-image",
         "problems/feferman-levy-poset-dichotomies",
         "problems/finite-partition-choice-principles",
@@ -103,6 +104,7 @@
         "problems/pseudo-nilpotent-groups",
         "problems/semilattice-leibniz-congruences",
         "problems/stemless-laver-homogeneity",
+        "problems/ultrapower-direct-power-universal-criterion",
         "problems/uv-space-products",
         "problems/weak-amalgamation-sop",
         "problems/weak-o-minimal-exchange-cuts"
