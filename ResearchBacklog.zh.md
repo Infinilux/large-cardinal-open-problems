@@ -10,6 +10,7 @@
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
 |自动机／形式语言|[Ramanujan P6.1/P6.2](https://arxiv.org/html/2612.32231v1#S6)|5|4|**两个完整候选答案**：[two-component t-mode strict REC](adjacent-math/distributed-tree-automata/paper/TwoComponentTMode.md)；[任意k、p之严格组件层级](adjacent-math/distributed-tree-automata/paper/StrictComponentHierarchy.md) 两种block模式，projected-trace pumping。|
+|自动机／形式语言|[Ramanujan P6.4](https://arxiv.org/html/2612.32231v1#S6)|4|5|**完整候选解**：[严格切换变体](adjacent-math/distributed-tree-automata/paper/StrictSwitch.md)；全部无限制component数语言类不变，双组件通过反转f规则仍得非正则语言，Prop5.7全部成立；只限Def3.1，无2013非消耗步。|
 |图论／布局|[Di Giacomo等 WADS2025 §7](https://arxiv.org/pdf/2506.23943#page=15)|5|4|**三明确方向完整候选解**：[pqn≤k⇒12k-degenerate、grounded L χ bound、最长下降子序列最大团算法](adjacent-math/priority-queue-layouts/paper/DensityAndConflictGraphs.md)，源(iv)及(v)两问。|
 |图论／参数复杂性|[Bojikian等 IPEC2026 §7](https://arxiv.org/html/2608.25530v1#S7)|5|4|**完整候选复杂性解**：[weighted degree-set MST 按vertex-cover W[1]-hard](adjacent-math/degree-set-mst/paper/WeightedVertexCoverHardness.md)，Sidon标签、凸罚和强制根星；不影响unweighted FPT。|
 |描述集合论／基数不变量|[Cardona–Mejía–Rivera-Madrid Q3.10](https://arxiv.org/html/2512.00235v3#S3)|5|5|**完整候选加强解**：[全部M_I与meager ideal Tukey等价](problems/meager-additive-scheme/paper/TukeyEquivalence.md)，共同粗化共尾偏序，非covering system等价。|
@@ -527,3 +528,6 @@
 - 2026-12-27 09:47：mim-width同题加强d0714b8/1005d14，linear mim/Omim/sim的精确加法（不同构造），其余线性待证，不重复计。严格台账仍169+28+1。
 
 - 2026-12-27 09:50：62af49c一完整明文题，严格台账170项候选完整答案、28补充、1旧归档。
+
+
+- 2026-12-28 00:04：2fe165c 完整候选 Ramanujan P6.4，加1；严格台账逐项加总188（原187），补充28、旧归档1不变。论文6.3/6.5不计。
