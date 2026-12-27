@@ -1,0 +1,32 @@
+# Free-algebra actions: skinny subalgebras and fixed-rank growth
+
+**Candidate complete negative answer to Open Problem 4**, plus an exact fixed-rank growth theorem for Open Problem 1, of Bahturin–Olshanskii, [*Actions of Maximal Growth*, arXiv:0901.0566](https://arxiv.org/pdf/0901.0566), Proc. London Math. Soc. 101 (2010), 27–72, [DOI 10.1112/plms/pdp047](https://doi.org/10.1112/plms/pdp047). Paper proof, external review pending. The fixed-rank theorem is conservatively classified as a supplement because a recent result already gives the variable-rank realization of unbounded strictly increasing functions.
+
+## 1. Open Problem 4: no such action exists
+
+The paper's p.27 asks for a maximal-growth or infinite-dimensional cyclic right module over the free associative algebra A_r which is locally finite over every skinny unital subalgebra. Here r≥2 as in the paper. A unital subalgebra B is fat when A_r is the linear span of UBV for some finite-dimensional spaces U,V⊂A_r, and skinny otherwise.
+
+Write A_r=k⟨x_1,...,x_r⟩. For each i, consider B_i=k·1+x_i A_r. This is a unital subalgebra: multiplication of two words starting with x_i again starts with x_i, and scalar terms preserve this condition. The algebra surjection π_i killing x_i sends A_r onto the free algebra on the other r−1 generators and sends B_i to k. If B_i were fat, the image of a finite-dimensional U B_i V span would be the finite-dimensional span of π_i(U)π_i(V). But the target free algebra on r−1≥1 generators is infinite dimensional. Thus each B_i is skinny.
+
+Now assume M is locally finite over every skinny subalgebra. For any u∈M all r spaces u B_i are finite-dimensional. The free monomial basis splits by its first letter, giving A_r=k·1+Σ_i x_i A_r. Therefore u A_r=Σ_i u B_i is finite-dimensional. Every cyclic A_r-submodule is finite-dimensional, eliminating the requested infinite-dimensional cyclic module and, by the paper's cyclic-submodule criterion for maximal growth, any maximal-growth module. This answers both alternatives of the same numbered question.
+
+The literal question allows all skinny subalgebras, not only finitely generated ones; in fact the immediately preceding group question and other results explicitly include finite generation when intended. Our B_i are not asserted finitely generated as algebras. A separately strengthened question restricted to finitely generated skinny subalgebras is not settled by this argument.
+
+## 2. Open Problem 1: exact sphere-size characterization at fixed rank
+
+Fix r≥1 and a finite nonempty generating set A of an F_r-action, using the symmetric free basis for the word metric. Let g(n)=|A·B_{F_r}(n)|, set d_0=g(0)>0 and d_n=g(n)−g(n−1) for n≥1; all d_n must be nonnegative integers. Write c_0=0 and c_n=2 ceil(d_n/2) for n≥1. Then such an action exists with exactly g(n) iff
+```
+c_n+c_{n+1} ≤ 2r d_n   for all n≥0.
+```
+
+Necessity: the undirected Schreier pseudograph (loops counted twice, parallel edges retained) is 2r-regular. Let e_n count edges between spheres n−1 and n. Every vertex in sphere n has a predecessor, so e_n≥d_n. By even regularity the cut of the finite ball of radius n−1 is even, so e_n≥c_n. Counting degrees of sphere n gives e_n+e_{n+1}≤2r d_n, as claimed.
+
+Sufficiency: take disjoint layers of sizes d_n. Allocate c_n incoming and c_{n+1} outgoing half-edges in layer n, with every vertex in layer n≥1 having at least one incoming half-edge. This is possible by first allocating one incoming half-edge to each vertex, then distributing the remaining incoming and outgoing half-edges over the remaining capacity, using the assumed inequality. In each layer pair all remaining half-edges internally; their number is even. Pair the outgoing half-edges of layer n with incoming half-edges of layer n+1 arbitrarily. This constructs a 2r-regular pseudograph (allowing loops and multiple edges) in which every vertex at positive layer has a predecessor. All edges stay within or between consecutive layers. Consequently distance from the layer-0 generating set is exactly the layer index; this includes finite or empty terminal layers.
+
+Every countable 2r-regular undirected pseudograph can be oriented and colored as the Schreier graph of an action of F_r. For a finite graph, orient each Euler circuit, making all indegrees and outdegrees r. Form the bipartite tail/head graph of the directed edges; its r-regular degrees allow iterative perfect matching by Hall's theorem. The r matchings label the edges by free generators, one incoming and outgoing per label at each vertex. For an infinite countable graph, use finite compactness on the finitely many orientation/color possibilities per edge. Any finite list of vertex requirements is satisfiable: retain those vertices and their internal edges, then pair the dangling half-edges arbitrarily to produce a finite 2r-regular pseudograph. The number of dangling half-edges is even by degree parity; assign the resulting labels on each half-edge back to its original boundary edge with its orientation. All specified vertices now have the required labels. Compactness gives consistent labels globally. The labeled outgoing edges are bijections with the labeled incoming edges as their inverses, defining the desired free-group action.
+
+This condition is stricter than the paper's unrestricted branching inequalities at fixed rank: for r=2, d_0=1,d_1=1,d_2=3,d_n=0 for n≥3 passes d_1≤2r d_0 and d_2≤(2r−1)d_1 but c_1+c_2=2+4>4. 
+
+## Source and prior-answer scope
+
+Open Problem 1 is printed on p.11 after the fixed-rank inequalities and the free-monoid converse. Bradford 2026, [*Controlling LEF growth in some group extensions*, §§5.2–5.4](https://pmc.ncbi.nlm.nih.gov/articles/PMC12945987/#Sec5), already realizes unbounded strictly increasing rooted growth functions with bounded consecutive difference ratios when rank can vary. The exact parity-rounded criterion for a prescribed rank is the additional contribution here, not the known variable-rank theorem. The Schreier representation of even-regular pseudographs is standard; the short proof is included for clarity. Related P3 has an Olshanskii follow-up and is not claimed new. Open Problem 4 is explicitly stated in the full preprint; its formal publication metadata is verified, but the final typeset full text was not accessible. Live WRS/IIS/TR/Transoperability/Luminary indexes and targeted skinny/fat algebra, title and author searches found no exact prior P4 answer. The bounded audit is not a guarantee of priority or external validation.
