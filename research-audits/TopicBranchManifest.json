@@ -59,6 +59,7 @@
         "problems/luzin-shiftability-nonlocally-compact",
         "problems/meager-additive-scheme",
         "problems/notaro-ladders",
+        "problems/projective-narrow-coverings",
         "problems/raisonnier-sparse-slaloms",
         "problems/random-algebra-tukey",
         "problems/rudin-blass-directedness",
@@ -72,7 +73,7 @@
         "problems/ultrafilter-selecting-number",
         "problems/weak-strong-ad-separation"
       ],
-      "last_synced_main_commit": "aee9e82d78a15e3cd99b48e99a02feea2a391cd7"
+      "last_synced_main_commit": "fab1d23e912321b140968b5b62e58ed6053133ef"
     },
     {
       "branch": "topics/logic-model-theory",
