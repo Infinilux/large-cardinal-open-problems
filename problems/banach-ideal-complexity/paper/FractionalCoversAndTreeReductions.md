@@ -54,7 +54,7 @@ As a supplement, for fixed X=C(2^N) the equivalence B(g)=B(h) is Pi^1_1-complete
 
 ## Source and priority audit
 
-The original five questions are explicitly stated at the linked source (printed pp. 17, 28, 30, 36); Q5.32 is explicitly a weakening. We checked the WRS full papers/answers indices and TruReTuring open-problems list for the source, exact question and key terms, and public bibliographic results; no direct answers found. López-Callejas 2610.00659v3 is credited for the pre-existing fractional approach and graph-block special case. This is bounded literature checking, not a guarantee of world priority. Other questions in the source remain open here.
+The original questions are explicitly stated at the linked source (printed pp. 17, 28, 30, 36); Q5.32 is explicitly a weakening. We checked the WRS full papers/answers indices and TruReTuring open-problems list for the source, exact question and key terms, and public bibliographic results; no direct answers found. López-Callejas 2610.00659v3 is credited for the pre-existing fractional approach and graph-block special case. This is bounded literature checking, not a guarantee of world priority. Other questions in the source remain open here.
 
 ## 7. Q3.9: prescribed finite cotype and nonsummable norm powers
 
