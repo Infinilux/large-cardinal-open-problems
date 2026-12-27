@@ -75,6 +75,7 @@
       "title": "数理逻辑、模型论及可计算结构",
       "initial_commit": "b0df706efc2a07edda4ea43c8474993f743c4bfe",
       "entries": [
+        "adjacent-math/graph-eppa",
         "problems/abdul-quader-pa-lattices",
         "problems/abelian-group-automorphisms",
         "problems/back-and-forth-types",
@@ -90,12 +91,13 @@
         "problems/n-variable-dividing-lines",
         "problems/nation-paolini-free-lattice-rigidity",
         "problems/optimal-scott-sentences",
+        "problems/parafinite-congruence-complexity",
         "problems/polyhedral-modal-definability",
         "problems/pseudo-nilpotent-groups",
         "problems/uv-space-products",
-        "problems/weak-amalgamation-sop",
-        "adjacent-math/graph-eppa"
-      ]
+        "problems/weak-amalgamation-sop"
+      ],
+      "last_synced_main_commit": "d657c36761c98749ae62053fe7e1b0c16486f8bd"
     },
     {
       "branch": "topics/infinite-combinatorics",
