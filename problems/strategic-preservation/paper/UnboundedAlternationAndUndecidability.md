@@ -71,7 +71,7 @@ All legal moves for this conjunction have \(P=\varnothing\). Player 1's foregoin
 
 ## 4. The decision problem is undecidable
 
-**Theorem 2.** There is no algorithm to decide whether an arbitrary first-order sentence in the fixed language of two binary relations \(R,S\) and one unary relation \(U\) is strategically preserved.
+**Theorem 2.** There is no algorithm to decide whether an arbitrary first-order sentence in the fixed language of one binary relation \(R\) and one unary relation \(U\) is strategically preserved.
 
 **Proof.** Begin with any sentence \(\psi\) in the smaller vocabulary \(\{R\}\). Let \(\psi^U\) be the usual relativization of every quantifier of \(\psi\) to \(U\). When \(U\ne\varnothing\), its truth is equivalent to the induced \(R\)-structure on \(U\) satisfying \(\psi\). Define
 \[
@@ -83,16 +83,16 @@ All legal moves for this conjunction have \(P=\varnothing\). Player 1's foregoin
        \left(\exists x\,U(x)\right)
        \land \psi^U
        \land \exists z\left(\neg U(z)\land
-                 \forall w\,(\neg U(w)\rightarrow S(z,w))\right)
+                 \forall w\,(\neg U(w)\rightarrow R(z,w))\right)
     \right].
  \end{aligned}
 \]
 
 If \(\psi\) has no model, the second disjunct cannot hold. Hence \(\eta_\psi\) is equivalent to the universal sentence \(U=\varnothing\). It is strategically preserved and has legal nonempty models.
 
-If \(\psi\) has a model, player 1 chooses a structure \(A_0\) with \(U^{A_0}\) carrying such an \(R\)-model and a singleton complement. The complement point is given an \(S\)-self-loop. Cross relations are irrelevant and can be arbitrary. The second disjunct holds, so this is a legal opening move. It also guarantees that \(U\) remains nonempty at all future stages and in the union.
+If \(\psi\) has a model, player 1 chooses a structure \(A_0\) with \(U^{A_0}\) carrying such an \(R\)-model and a singleton complement. The complement point is given an \(R\)-self-loop. Cross relations are irrelevant and can be arbitrary. The second disjunct holds, so this is a legal opening move. It also guarantees that \(U\) remains nonempty at all future stages and in the union.
 
-After each move of player 2, use the following strategy. Keep the entire current structure, adding a fresh element \(a\) outside \(U\). Since the existing \(U\)-substructure is unchanged (including the restriction of \(R\)), it still satisfies \(\psi\). Set \(S(x,a)\) false for each old point \(x\notin U\), while setting \(S(a,y)\) true for every complement point \(y\), including \(a\). Other relations on tuples involving \(a\) can be chosen arbitrarily. This is a legal move, because the relativized \(\psi\)-condition is preserved and \(a\) supplies the required universal row on the complement.
+After each move of player 2, use the following strategy. Keep the entire current structure, adding a fresh element \(a\) outside \(U\). Since the existing \(U\)-substructure is unchanged (including the restriction of \(R\)), it still satisfies \(\psi\). Set \(R(x,a)\) false for each old point \(x\notin U\), while setting \(R(a,y)\) true for every complement point \(y\), including \(a\). Other relations on tuples involving \(a\) can be chosen arbitrarily. This is a legal move, because the relativized \(\psi\)-condition is preserved and \(a\) supplies the required universal row on the complement. The same binary symbol \(R\) can serve both roles because the two tests concern disjoint induced substructures: \(U\) and its complement.
 
 In the union, \(U\) is nonempty, so the first disjunct fails. Every complement point appears at some finite stage and is made nonuniversal by one of the later fresh complement points introduced by player 1. The last conjunct in the second disjunct fails permanently in the union. Therefore player 1 wins.
 
