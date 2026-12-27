@@ -104,6 +104,7 @@
         "problems/abdul-quader-pa-lattices",
         "problems/abelian-group-automorphisms",
         "problems/back-and-forth-types",
+        "problems/borel-propositional-theories",
         "problems/bounded-graph-theory-unbounded-types",
         "problems/brouwer-code-constructive-comparisons",
         "problems/choiceless-sort-logic",
@@ -143,7 +144,7 @@
         "problems/weak-amalgamation-sop",
         "problems/weak-o-minimal-exchange-cuts"
       ],
-      "last_synced_main_commit": "57087edb4646ce8f4d916f0beb28265853a3d1d7"
+      "last_synced_main_commit": "0ea8634caa1d3521d925e6d1ddef5d8f4065e0aa"
     },
     {
       "branch": "topics/infinite-combinatorics",
