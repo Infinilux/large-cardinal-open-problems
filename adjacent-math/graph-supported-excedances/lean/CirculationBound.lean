@@ -160,7 +160,7 @@ def bound (k : Int) (c : WeightedCycle) : Rat :=
   c.1 * ((B*B : Int) : Rat)
 
 /-- Applying the cycle cap to a finite nonnegative weighted sum.
-The graph/permutation covariance identity in the source is not formalized here. -/
+The orientation-fiber moment identity is proved below. -/
 theorem weighted_sum_bound {k : Int} (hk : 0 < k) {cs : List WeightedCycle}
     (hp : ∀ c ∈ cs, 0 ≤ c.1 ∧ Valid k c.2 ∧ c.2.sum = 0) :
     (cs.map actual).sum ≤ (cs.map (bound k)).sum := by
@@ -178,8 +178,9 @@ theorem weighted_sum_bound {k : Int} (hk : 0 < k) {cs : List WeightedCycle}
     simp only [List.map_cons, List.sum_cons]
     grind
 
-/-- The covariances enter only through an identity and the minimum property.
-This is the implication used to rule out a given number of colors. -/
+/-- An implication used to rule out a given number of colors given a
+quadratic-form representation. See `OrientationLaw.chromatic_variance_bound`
+for a direct variance bound that does not assume the covariance identity. -/
 theorem consequence_of_covariance_identity {k : Int} (hk : 0 < k)
     {cs : List WeightedCycle} {q value : Rat}
     (hmin : q ≤ value) (hid : value = (cs.map actual).sum)
@@ -246,4 +247,259 @@ theorem k4_strict_improvement (o : List Nat) (ho : o ∈ orders4) :
 #print axioms of_cyclic_colors
 #print axioms consequence_of_covariance_identity
 #print axioms k4_strict_improvement
+end ExcedanceVariance
+
+namespace ExcedanceVariance
+namespace OrientationLaw
+
+/-- Average over the two equally likely directions of each cycle.
+A cycle of length one or two has no orientation bit. The parameter `r`
+is a running total for the signed long-cycle circulation. -/
+def orientAvg (g : Rat → Rat) : List Rat → Rat → Rat
+  | [], r => g r
+  | s :: ss, r => (orientAvg g ss (r+s) + orientAvg g ss (r-s)) / 2
+
+def squareSum (ss : List Rat) : Rat :=
+  (ss.map fun s => s*s).sum
+
+theorem orient_polynomial (a b c : Rat) (ss : List Rat) (r : Rat) :
+    orientAvg (fun x => a*x*x + b*x + c) ss r =
+      a*r*r + b*r + c + a*squareSum ss := by
+  induction ss generalizing r with
+  | nil => simp [orientAvg, squareSum, Rat.add_zero]
+  | cons s ss ih =>
+    simp only [orientAvg, ih, squareSum, List.map_cons, List.sum_cons]
+    grind
+
+/-- Compute a moment from literal ascent counts: each cycle contributes either
+the first count or the second count, according to its direction. Start at
+the number of transpositions, which contribute one ascent each. -/
+def countAvg (g : Rat → Rat) : List (Rat × Rat) → Rat → Rat
+  | [], x => g x
+  | (a,d) :: cs, x => (countAvg g cs (x+a) + countAvg g cs (x+d)) / 2
+
+def signedCounts (cs : List (Rat × Rat)) : List Rat :=
+  cs.map fun p => p.1-p.2
+
+def movedCounts (cs : List (Rat × Rat)) : Rat :=
+  (cs.map fun p => p.1+p.2).sum
+
+/-- Bridge from choosing literal ascent counts to choosing signed circulation.
+The two input coordinates are the forward and backward ascent counts. -/
+theorem countAvg_eq (g : Rat → Rat) (cs : List (Rat × Rat)) (x : Rat) :
+    countAvg g cs x =
+      orientAvg (fun s => g ((2*x + movedCounts cs + s)/2)) (signedCounts cs) 0 := by
+  have h (cs : List (Rat × Rat)) (x r : Rat) :
+      countAvg g cs (x+r/2) =
+        orientAvg (fun s => g ((2*x + movedCounts cs + s)/2)) (signedCounts cs) r := by
+    induction cs generalizing x r with
+    | nil =>
+      simp only [countAvg, orientAvg, movedCounts, List.map_nil, List.sum_nil, signedCounts]
+      congr 1
+      grind
+    | cons hd cs ih =>
+      obtain ⟨a,d⟩ := hd
+      simp only [countAvg, orientAvg, movedCounts, signedCounts, List.map_cons, List.sum_cons]
+      rw [show x+r/2+a = x+(a+d)/2+(r+(a-d))/2 by grind,
+          show x+r/2+d = x+(a+d)/2+(r-(a-d))/2 by grind, ih, ih]
+      have he : (fun s => g ((2*(x+(a+d)/2) + movedCounts cs + s)/2)) =
+          (fun s => g ((2*x + (a+d + (cs.map fun p => p.1+p.2).sum) + s)/2)) := by
+        funext s
+        congr 1
+        simp only [movedCounts]
+        grind
+      rw [he]
+      rfl
+  have hz : (0 : Rat)/2 = 0 := by rw [Rat.div_def, Rat.zero_mul]
+  simpa only [hz, Rat.add_zero] using h cs x 0
+
+/-- A fiber groups supported permutations that differ only by reversal of
+their long cycles. Each such reversal preserves the fixed-point count and
+cycle lengths. A forest of signed circulations labels one representative
+orientation of each long cycle; `mass` is the probability of the whole fiber. -/
+structure Fiber where
+  mass : Rat
+  fixedPoints : Rat
+  circulations : List Rat
+
+def expectation (fs : List Fiber) (g : Fiber → Rat) : Rat :=
+  match fs with
+  | [] => 0
+  | f :: rest => f.mass * g f + expectation rest g
+
+theorem expectation_affine (fs : List Fiber) (g h : Fiber → Rat) (a b c : Rat) :
+    expectation fs (fun f => a*g f + b*h f + c) =
+      a*expectation fs g + b*expectation fs h + c*expectation fs (fun _ => 1) := by
+  induction fs with
+  | nil => simp [expectation, Rat.mul_zero, Rat.add_zero]
+  | cons f fs ih =>
+    simp only [expectation]
+    rw [ih]
+    grind
+
+def excedance (n : Rat) (f : Fiber) (s : Rat) : Rat :=
+  (n - f.fixedPoints + s)/2
+
+/-- If the vertex count is fixed + twice the transposition count + the
+number on long cycles, the moment definition agrees with the actual
+ascents computed from the cycle decomposition, for every statistic `g`. -/
+theorem moment_from_ascent_counts
+    (g : Rat → Rat) (n p : Rat) (f : Fiber) (cs : List (Rat × Rat))
+    (hs : f.circulations = signedCounts cs)
+    (hn : n = f.fixedPoints + 2*p + movedCounts cs) :
+    orientAvg (fun s => g (excedance n f s)) f.circulations 0 =
+      countAvg g cs p := by
+  rw [countAvg_eq, hs]
+  have he : (fun s => g (excedance n f s)) =
+      (fun s => g ((2*p + movedCounts cs + s)/2)) := by
+    funext s
+    congr 1
+    unfold excedance
+    rw [hn]
+    grind
+  rw [he]
+
+def excMean (n : Rat) (fs : List Fiber) : Rat :=
+  expectation fs fun f => orientAvg (excedance n f) f.circulations 0
+
+def excSecond (n : Rat) (fs : List Fiber) : Rat :=
+  expectation fs fun f =>
+    orientAvg (fun s => excedance n f s * excedance n f s) f.circulations 0
+
+def fixMean (fs : List Fiber) : Rat :=
+  expectation fs Fiber.fixedPoints
+
+def fixSecond (fs : List Fiber) : Rat :=
+  expectation fs fun f => f.fixedPoints*f.fixedPoints
+
+def circulationsSecond (fs : List Fiber) : Rat :=
+  expectation fs fun f => squareSum f.circulations
+
+theorem excMean_eq (n : Rat) (fs : List Fiber)
+    (hn : expectation fs (fun _ => 1) = 1) :
+    excMean n fs = (n - fixMean fs)/2 := by
+  unfold excMean
+  have hp (f : Fiber) :
+      orientAvg (excedance n f) f.circulations 0 =
+        (-1/2)*f.fixedPoints + (n/2) := by
+    have hfun : excedance n f =
+        (fun x => (0 : Rat)*x*x + (1/2)*x + (n-f.fixedPoints)/2) := by
+      funext x
+      unfold excedance
+      grind
+    rw [hfun, orient_polynomial]
+    grind
+  rw [show (fun f => orientAvg (excedance n f) f.circulations 0) = _ from funext hp]
+  have h := expectation_affine fs Fiber.fixedPoints (fun _ => 0) (-1/2) 0 (n/2)
+  simp only [Rat.zero_mul, Rat.add_zero, hn, Rat.mul_one] at h
+  unfold fixMean
+  rw [h]
+  grind
+
+theorem excSecond_eq (n : Rat) (fs : List Fiber)
+    (hn : expectation fs (fun _ => 1) = 1) :
+    excSecond n fs =
+      (n*n - 2*n*fixMean fs + fixSecond fs + circulationsSecond fs)/4 := by
+  unfold excSecond
+  have hp (f : Fiber) :
+      orientAvg (fun s => excedance n f s * excedance n f s) f.circulations 0 =
+        (1/4)*(f.fixedPoints*f.fixedPoints + squareSum f.circulations) +
+          (-n/2)*f.fixedPoints + (n*n/4) := by
+    have hfun :
+        (fun s => excedance n f s * excedance n f s) =
+        (fun x => (1/4 : Rat)*x*x + ((n-f.fixedPoints)/2)*x +
+          (n-f.fixedPoints)*(n-f.fixedPoints)/4) := by
+      funext x
+      unfold excedance
+      grind
+    rw [hfun, orient_polynomial]
+    grind
+  rw [show (fun f => orientAvg (fun s => excedance n f s * excedance n f s)
+      f.circulations 0) = _ from funext hp]
+  rw [expectation_affine]
+  have h := expectation_affine fs (fun f => f.fixedPoints*f.fixedPoints)
+    (fun f => squareSum f.circulations) 1 1 0
+  simp only [Rat.one_mul, Rat.zero_mul, Rat.add_zero] at h
+  rw [h, hn, Rat.mul_one]
+  unfold fixMean fixSecond circulationsSecond
+  grind
+
+/-- The source covariance identity, written without its matrix notation:
+for the law defined by the finite reversal fibers, four times the excedance
+variance minus the fixed-point variance is the mean sum of squared
+circulations. This is not postulated as a hypothesis. -/
+theorem variance_eq (n : Rat) (fs : List Fiber)
+    (hn : expectation fs (fun _ => 1) = 1) :
+    4 * (excSecond n fs - excMean n fs * excMean n fs) -
+      (fixSecond fs - fixMean fs * fixMean fs) = circulationsSecond fs := by
+  rw [excSecond_eq n fs hn, excMean_eq n fs hn]
+  grind
+
+/-- Cycle data in color order, retaining the integer differences rather than
+just their circulations. All cycles here have length at least three; fixed
+points and transpositions do not contribute to the signed circulation. -/
+structure ColoredFiber where
+  mass : Rat
+  fixedPoints : Nat
+  differences : List (List Int)
+
+def circulation (xs : List Int) : Rat := (rises xs - falls xs : Int)
+
+def ColoredFiber.toFiber (f : ColoredFiber) : Fiber :=
+  ⟨f.mass, f.fixedPoints, f.differences.map circulation⟩
+
+def cycleCap (k : Int) (xs : List Int) : Rat :=
+  let B := (xs.length : Int) - 2*ceilDiv xs.length k
+  (B*B : Int)
+
+def colorBound (k : Int) (fs : List ColoredFiber) : Rat :=
+  match fs with
+  | [] => 0
+  | f :: rest => f.mass * (f.differences.map (cycleCap k)).sum + colorBound k rest
+
+theorem squareSum_color_le {k : Int} (hk : 0 < k) (cs : List (List Int))
+    (hv : ∀ xs ∈ cs, Valid k xs ∧ xs.sum = 0) :
+    squareSum (cs.map circulation) ≤ (cs.map (cycleCap k)).sum := by
+  induction cs with
+  | nil => simp [squareSum]
+  | cons xs cs ih =>
+    have ⟨hv', hz⟩ := hv xs (by simp)
+    have ht := ih (fun ys hy => hv ys (by simp [hy]))
+    have hh : circulation xs * circulation xs ≤ cycleCap k xs := by
+      simpa only [circulation, cycleCap, Rat.intCast_mul] using
+        Rat.intCast_le_intCast.mpr (squared_circulation_bound hk hv' hz)
+    simp only [squareSum, List.map_cons, List.sum_cons] at ht ⊢
+    grind
+
+theorem circulationsSecond_color_le {k : Int} (hk : 0 < k) (fs : List ColoredFiber)
+    (hv : ∀ f ∈ fs, 0 ≤ f.mass ∧ ∀ xs ∈ f.differences, Valid k xs ∧ xs.sum = 0) :
+    circulationsSecond (fs.map ColoredFiber.toFiber) ≤ colorBound k fs := by
+  induction fs with
+  | nil => exact Rat.le_refl
+  | cons f fs ih =>
+    have ⟨hw, hd⟩ := hv f (by simp)
+    have ht := ih (fun g hg => hv g (by simp [hg]))
+    have hh := Rat.mul_le_mul_of_nonneg_left (squareSum_color_le hk _ hd) hw
+    simp only [colorBound, circulationsSecond, List.map_cons, expectation,
+      ColoredFiber.toFiber] at ht ⊢
+    grind
+
+/-- No covariance premise: substituting the exact expected circulation
+moment gives the strengthened bound for the normalized color-order law.
+Consequently the minimum over orders also satisfies this bound. -/
+theorem chromatic_variance_bound {k : Int} (hk : 0 < k)
+    (n : Rat) (fs : List ColoredFiber)
+    (hn : expectation (fs.map ColoredFiber.toFiber) (fun _ => 1) = 1)
+    (hv : ∀ f ∈ fs, 0 ≤ f.mass ∧ ∀ xs ∈ f.differences, Valid k xs ∧ xs.sum = 0) :
+    let law := fs.map ColoredFiber.toFiber
+    4 * (excSecond n law - excMean n law * excMean n law) -
+      (fixSecond law - fixMean law * fixMean law) ≤ colorBound k fs := by
+  dsimp
+  rw [variance_eq n _ hn]
+  exact circulationsSecond_color_le hk fs hv
+
+#print axioms moment_from_ascent_counts
+#print axioms variance_eq
+#print axioms chromatic_variance_bound
+end OrientationLaw
 end ExcedanceVariance
