@@ -9,6 +9,8 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|集合论／HOD地质学|[Hamkins–Yao Q18第一问、ZF-ground补问、Q19](https://arxiv.org/pdf/2611.19573v1#page=24)|5|3|**三个明确问完整候选肯定解**：[短合并证明](problems/iterated-hod-grounds/paper/IteratedHODGroundsShortProof.md)，第一支中后继HOD迭代为ZFC地层、全部为ZF地层、有bedrock稳定；原Q18另两问作者Theorem15已否，Q20未解。来自[独立研究台账](research-audits/Dot-2026-12-27.md)，已核合并。|
+|模型论／集合论|[Fuchs–Gitman–Hamkins Q4.12](https://arxiv.org/pdf/1501.01918#page=14)|5|5|**完整候选否定解**：[内部代数性反例](problems/internal-algebraic-ehrenfeucht/paper/EhrenfeuchtInternalAlgebraicCounterexample.md)，V=HOD的ω非标准模型紧致性；不声称ω标准反例。|
 |集合论／基数不变量|[Cieślak–Gappo–Martínez-Celis–Yamazoe Q3.22](https://arxiv.org/pdf/2601.07428#page=17)|5|4|**完整候选肯定相容性答案，独立双核**：[tall Borel理想共尾数分离](problems/idealized-miller-null/paper/SingularCofinalityTallBorelIdeal.md)，HRZ模型有限例外行和cof*=ℵω<cof*_ω，全ZFC相对一致。|
 |集合论／基数不变量|[Cieślak–Gappo–Martínez-Celis–Yamazoe Q3.39 第一存在问](https://arxiv.org/pdf/2601.07428#page=21)|5|4|**完整候选肯定相容性解，经独立双核**：[Solecki与可求和理想join](problems/idealized-miller-null/paper/SoleckiSummableJoin.md)，随机模型Fσ理想non*=ℵ1<non*_ω=ℵ2；三个指定理想EDfin/IL/IP未判。|
 |应用组合／TDA|[Aksoy等 OP1.3(i),(ii)](https://arxiv.org/pdf/2303.11464#page=7)|5|5|**两明确子问完整候选解**：[有限顶点度量的Dowker环障碍及瓶颈界](adjacent-math/metric-graph-dowker/paper/CycleObstructionAndPersistenceBound.md)：单位C4任意landmarks无H1，任cycle basis最长M时dB≤M/4+ε/2，不需保genus。|
@@ -549,3 +551,5 @@
 - 2026-12-28 00:30：2f684d3/21a2ea0 完整CGMY Q3.22，双核验证共尾性及Borel/tall，累计195项候选完整纸面答案、29补充、1旧归档。
 
 - 2026-12-28 00:32：2de74e6 CGMY Q3.39第一存在问，两个理想join给相容性分离，双核确认；指定例子未解。累计196项候选完整纸面答案、29补充、1旧归档。
+
+- 2026-12-28 00:45：已核合并另一研究台账的 Hamkins–Yao 三个明确问题与 Fuchs–Gitman–Hamkins Q4.12，严格汇总台账200项；这是当前已合并的数量，另册[新研究记录](research-audits/Dot-2026-12-27.md)尚有其余待逐项核合并，非全仓库总数。不重算已有稿件、已知与部分结果。
