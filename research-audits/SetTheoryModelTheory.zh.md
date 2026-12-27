@@ -1,13 +1,14 @@
 # 集合论与模型论：完整候选答案清单
 
-更新：2026-12-28 02:33（UTC+8）。依据[逐题计数台账](2026-12-27-count-ledger.md)和[研究榜单](../ResearchBacklog.zh.md)。本次已合并核心范围 **116 项**（集合论、大基数、描述集合论及相关逻辑 88 项；模型论与计算模型论 28 项），另列紧密相邻的 7 项，不重复计入。这里“完整”指原论文全部问题或明文独立子问已取得完整候选纸面答案，未经过外部同行审阅；对全球优先权仍保留，已知先案、部分证明和条件归约不混入。
+更新：2026-12-28 02:38（UTC+8）。依据[逐题计数台账](2026-12-27-count-ledger.md)和[研究榜单](../ResearchBacklog.zh.md)。本次已合并核心范围 **117 项**（集合论、大基数、描述集合论及相关逻辑 89 项；模型论与计算模型论 28 项），另列紧密相邻的 7 项，不重复计入。这里“完整”指原论文全部问题或明文独立子问已取得完整候选纸面答案，未经过外部同行审阅；对全球优先权仍保留，已知先案、部分证明和条件归约不混入。
 
 已对[独立研究台账](Dot-2026-12-27.md)首轮逐题协调，仍待优先权或定义澄清的问题保留未计。
 
-## 一、集合论、大基数、描述集合论及交叉逻辑（88 项）
+## 一、集合论、大基数、描述集合论及交叉逻辑（89 项）
 
 |重要性|论文原问|结论及准确范围|证明|
 |---|---|---|---|
+|★★★★★|[Chen Q8.3 AC_WO子问](https://arxiv.org/html/2608.21649v1#S8)|三Truss正则性原则与DC的合取不蕴涵AC_WO，保持全部实数集的高分配对称扩张无ω₁ indexed pairs选择；其余蕴涵关系未解。|[证明](../problems/truss-choice-fragment-separation/paper/RealPrinciplesWithoutOrdinalChoice.md)|
 |★★★★★|[Hu–Luo Q7.2](https://arxiv.org/html/2608.02686v1#S7)＝[Kowalczuk Q3.4](https://arxiv.org/pdf/2603.00674v1#page=7)|全Katětov序GLB存在与ZFC相对独立：CH无、固定有限色uniformization强迫模型有；独立双核，两个论文编号同题计1。|[证明](../problems/dense-set-katetov-independence/paper/GreatestLowerBoundIndependence.md)|
 |★★★★★|[Feller–Holy Q29(4)](https://arxiv.org/html/2608.20883v1#S10)|局部(ω₁,κ)-紧致性推出L有不可达基数，严格超过ZFC一致性下界；并非精确等一致性；首问未答。|[证明](../problems/compact-cardinal-consistency-strength/paper/InaccessibleInL.md)|
 |★★★★★|[Hu–Luo Q7.1](https://arxiv.org/html/2608.02686v1#S7)|坐标理想依赖稠密集的原CH结论与ZFC相对独立：MA_ω1(σ-centered)下全部等价；Q7.2 GLB独立性另已完成。|[证明](../problems/dense-set-katetov-independence/paper/MartinAxiomCollapse.md)|
@@ -115,7 +116,7 @@
 |★★★★|[López-Callejas–Navarro-Castillo Q7.4](https://arxiv.org/html/2604.14461v3#S7)|有限图 Fraïssé 秩增长 N(n)∼2ⁿ，且 2ⁿ−2≤N(n)≤2ⁿ−1，精确到一。|[证明](../problems/fraisse-rank/paper/GraphRankGrowth.md)|
 |★★★★|[López-Callejas–Navarro-Castillo Q7.2 后半子问](https://arxiv.org/html/2604.14461v3#S7)|强 amalgamation+FEP 不足以替代 free amalgamation；给出完全图和完全多部图的反例。前半“最弱条件”未解。|[证明](../problems/fraisse-rank/paper/StrongAmalgamationIsNotEnough.md)|
 
-## 三、相关的 7 项，不混入上面 116 项
+## 三、相关的 7 项，不混入上面 117 项
 
 - ★★★★★ [Nies，Tianyuan Workshop Problem 2.3](https://arxiv.org/pdf/2608.26628v2#page=4)（有效描述集合论/可计算性）：有效闭类的可计算成员构成要求的极大几乎不交族。[证明](../problems/tianyuan-recursive-mad/paper/EffectivelyClosedMAD.md)。
 - ★★★★★ [Bradley-Williams 等 Q4.7](https://arxiv.org/pdf/2311.07995#page=10)（模型论相邻的结构扩张/EPPA）：任意 n≥2 顶点图的 EPPA/coherent EPPA 见证规模上界 n·2^{n−2}，原上界减半，回答明确要求改进上界的问句；精确 EPPA 数未解。[证明](../adjacent-math/graph-eppa/paper/ParityValuationWitness.md)。
