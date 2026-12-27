@@ -9,6 +9,38 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|其他数学|Lyudogovskiy [Conj. 6.1](https://arxiv.org/pdf/2612.35794v1#page=6)|4|—|**既有独立台账合并，1项明确候选问题**：[证明](adjacent-math/partition-graph-staircase/paper/StaircaseStabilityConjecture.md)。Conj6.1（四公式及稳定性同一个猜想）。|
+|其他数学|Khan–Hayat–Haidar [Remark 7.4](https://arxiv.org/pdf/2612.29991v1#page=26)|4|—|**既有独立台账合并，1项明确候选问题**：[证明](adjacent-math/k-adjacency-single-join/paper/SingleVertexJoinExcess.md)。R7.4 十一点反例存在问（斜率和精确E4另有TR先案）。|
+|模型论／结构|Iovino–Tall [§10(2)](https://arxiv.org/html/2612.14132v2#S10)|5|—|**既有独立台账合并，1项明确候选问题**：[证明](problems/local-stability-finite-definitions/paper/OrdinalStableFiniteDefinitions.md)。§10(2)（实现类型与泛双极限不蕴含有限实例统一逼近）。|
+|模态逻辑|Khan [§8(c)](https://arxiv.org/html/2612.32970v1#S8)|4|—|**既有独立台账合并，1项明确候选问题**：[证明](problems/covering-logic-c3-basis/paper/C3RedundantBoxT.md)。§8(c)（Box-T冗余及严格更小等价公理基，合计1）。|
+|模型论／结构|Iovino–Tall [§10(1)](https://arxiv.org/html/2612.14132v2#S10)|5|—|**既有独立台账合并，1项明确候选问题**：[证明](problems/local-stability-finite-definitions/paper/OrdinalContinuousDefinitionsUnstable.md)。§10(1)（单实例连续定义不蕴含泛双极限）。|
+|其他数学|Brendle–Lacaze-Masmonteil–Ueckerdt [Q7.3](https://arxiv.org/html/2612.35905v1#S7)|4|—|**既有独立台账合并，1项明确候选问题**：[证明](adjacent-math/attacking-cop-ratios/paper/AttackingCopRatiosDense.md)。Q7.3（连通图攻击型/普通cop数比稠密）。|
+|模型论／结构|Krupiński–Lee–Moconja [Q3.37](https://arxiv.org/html/2609.25132v1#S3)|5|—|**既有独立台账合并，1项明确候选问题**：[证明](problems/infinite-group-definable-ramsey-degree/paper/InfiniteGroupDefinableRamseyDegree.md)。Q3.37（无限群Stone–Čech ambit非separately finite DRdeg）。|
+|集合论／相关方向|Venkataramani [Q10.2](https://arxiv.org/html/2610.29752v1#S10)、Banerjee [Q7.2](https://arxiv.org/abs/2109.05914)|5|—|**既有独立台账合并，1项明确候选问题**：[证明](problems/countable-partition-wellorderable-closure/paper/PartitionModelWellOrderableClosure.md)。Q10.2／Banerjee Q7.2 同问（良序族的良序集合并仍可良序）。|
+|集合论／相关方向|Venkataramani [Q10.3 第一问](https://arxiv.org/html/2610.29752v1#S10)|5|—|**既有独立台账合并，1项明确候选问题**：[证明](problems/countable-partition-wellorderable-closure/paper/PartitionModelChoiceThreshold.md)。Q10.3第一问（AC_WO的κ阈值，DC不计）。|
+|集合论／相关方向|Venkataramani [Q8.3](https://arxiv.org/html/2607.22196v1#S8)|5|—|**既有独立台账合并，1项明确候选问题**：[证明](problems/rainbow-block-arity-thresholds/paper/RainbowBlockArityThresholds.md)。Q8.3（2r块FM模型的rainbow arity阈值）。|
+|集合论／相关方向|Venkataramani [Q7.15](https://arxiv.org/html/2607.22196v1#S7)|5|—|**既有独立台账合并，1项明确候选问题**：[证明](problems/rainbow-block-arity-thresholds/paper/RainbowBoundHierarchyGadgets.md)。Q7.15（每固定m，所有颜色重数层级严格）。|
+|其他数学|Liwski [Q2](https://arxiv.org/html/2610.18213v1#S4)|4|—|**既有独立台账合并，1项明确候选问题**：[证明](adjacent-math/binomial-edge-ideal-v-numbers/paper/CutsetBoundaryProfiles.md)。Q2（两个cutset-v数界共同一问）。|
+|集合论／相关方向|Banerjee [Q7.1 三个明确子问](https://arxiv.org/html/2109.05914v4#S7.SS2)|5|—|**既有独立台账合并，3项明确候选问题**：[证明](problems/finite-partition-choice-principles/paper/FinitePartitionChoicePrinciples.md)。Q7.1三个明列原则 CAC、RT、Form233 的判定。|
+|其他数学|Agarwal–Chbili–Gupta [Q6.4 无界性子问](https://arxiv.org/html/2612.37195v1#S6)|4|—|**既有独立台账合并，1项明确候选问题**：[证明](adjacent-math/crystallization-stabilizers/paper/CrystallizationStabilizersUnbounded.md)。Q6.4（固定PL流形稳定子阶无界性子问）。|
+|其他数学|Gomez Solis [Problem 6.1 四问](https://arxiv.org/html/2612.35895v1#S6)|5|—|**既有独立台账合并，4项明确候选问题**：[证明](adjacent-math/weighted-tree-decoration/paper/WeightedTreeDecorationCriteria.md)。P6.1 四明确问（兼容基空间、闭值域、核维数、独立本征空间）。|
+|集合论／相关方向|Karagila [Q10.20](https://doi.org/10.1017/bsl.2025.10126)|5|—|**既有独立台账合并，1项明确候选问题**：[证明](problems/bristol-x-amorphous/paper/BristolXAmorphous.md)。Q10.20（Bristol model 存在x-amorphous集）。|
+|集合论／相关方向|Schneider [Q7.4](https://arxiv.org/pdf/2611.20267v1#page=39)|4|—|**既有独立台账合并，1项明确候选问题**：[证明](problems/horizontal-shift-continuous-coloring/paper/ContinuousHorizontalShiftColoring.md)。Q7.4（非最终常值横行域的最优连续3色）。|
+|集合论／相关方向|Schneider [Q8.27](https://arxiv.org/pdf/2611.20267v1#page=52)|4|—|**既有独立台账合并，1项明确候选问题**：[证明](problems/horizontal-shift-continuous-coloring/paper/ExactDiagonalShiftColoring.md)。Q8.27（对角移位Borel、连续色数同为3）。|
+|集合论／相关方向|Brendle–Parente [Q5.3](https://arxiv.org/pdf/2009.11530v2#page=15)|5|—|**既有独立台账合并，1项明确候选问题**：[证明](problems/random-algebra-tukey/paper/MeasureAlgebraCHNonmaximal.md)。Q5.3（CH下随机代数非Tukey极大超滤）。|
+|集合论／相关方向|Balderas–Chodounský–Guzmán [Q73](https://arxiv.org/pdf/2512.08081v1#page=19)|4|—|**既有独立台账合并，1项明确候选问题**：[证明](problems/shelah-ultrafilter-closed-forcing/paper/ShelahUltrafilterSigmaClosed.md)。Q73（对偶迭代Fin滤扩张σ-closed）。|
+|集合论／相关方向|Schneider [Def4.1 后未证期待](https://arxiv.org/pdf/2611.20267v1#page=17)|4|—|**既有独立台账合并，1项明确候选问题**：[证明](problems/horizontal-shift-continuous-coloring/paper/PerfectMarkerObstruction.md)。Def4.1后明确未证期待（正Bernoulli测度上无regular Borel marker）。|
+|集合论／相关方向|Ryan-Smith [Q5.5 两问（2024）](https://doi.org/10.1002/malq.202300047)|5|—|**既有独立台账合并，1项明确候选问题**：[证明](problems/hartogs-lindenbaum-regular-spectrum/paper/HartogsLindenbaumRegularSpectrum.md)。Q5.5（一般κ分类涵盖ω首问，合计1）。|
+|集合论／相关方向|Chen–Dai [Q5.4](https://arxiv.org/pdf/2611.03320v1#page=20)|5|—|**既有独立台账合并，1项明确候选问题**：[证明](problems/borel-two-edge-weighting-complexity/paper/BorelTwoEdgeWeightingComplexity.md)。Q5.4（Borel vertex-coloring 2-edge weighting的Σ¹₂完全性）。|
+|集合论／相关方向|Tachtsis [Q3（2019）](https://www.impan.pl/shop/en/publication/transaction/download/product/113031#page=23)|5|—|**既有独立台账合并，1项明确候选问题**：[证明](problems/strong-ad-families-ldf/paper/StrongAlmostDisjointFamiliesAndLDF.md)。Q3（强几乎不交族不排除线序Dedekind有限）。|
+|集合论／相关方向|Kechris–Marks [Problem 8.6（2020）](https://pma.caltech.edu/documents/5616/combinatorics20book.pdf#page=89)|5|—|**既有独立台账合并，2项明确候选问题**：[证明](problems/measurable-list-edge-coloring/paper/MeasurableListEdgeCounterexample.md)。P8.6（概率测度/Baire两个独立列表边染色问）。|
+|集合论／相关方向|Tachtsis [Q2（2019）](https://www.impan.pl/shop/en/publication/transaction/download/product/113031#page=23)|5|—|**既有独立台账合并，1项明确候选问题**：[证明](problems/weak-strong-ad-separation/paper/WeakStrongAlmostDisjointSeparation.md)。Q2（弱不可数几乎不交族与幂集Dedekind有限的分离）。|
+|集合论／相关方向|Kwela–Leonetti [Question 5 (JSL 2022)](https://doi.org/10.1017/jsl.2021.95)|5|—|**既有独立台账合并，1项明确候选问题**：[证明](problems/strong-density-like-ideal/paper/StrongDensityLikeRenormalization.md)。Q5（任density-like ideal存在强density-like定义子测度）。|
+|集合论／相关方向|Hu–Mao–Shen [Q6.1–6.2（2026）](https://arxiv.org/pdf/2510.13508v1#page=9)|5|—|**既有独立台账合并，2项明确候选问题**：[证明](problems/amorphous-projective-dual-finiteness/paper/AmorphousProjectiveDualFiniteness.md)。Q6.1、Q6.2两编号（射影型与幂集各有限幂的对偶Dedekind无限）。|
+|集合论／相关方向|Schilhan [Q7.1 / 出版 Q43（2026）](https://arxiv.org/pdf/2506.15308v1#page=15)|5|—|**既有独立台账合并，1项明确候选问题**：[证明](problems/side-by-side-sacks-mansfield-solovay/paper/SideBySideSacksMansfieldSolovay.md)。Q7.1／出版Q43（side-by-side Sacks模型MS精确层级）。|
+|集合论／相关方向|Dialiatsis–Khomskii [Q8.2(a)/(b) 两模型子问（2026）](https://arxiv.org/pdf/2602.23340v2#page=18)|4|—|**既有独立台账合并，3项明确候选问题**：[证明](problems/raisonnier-sparse-slaloms/paper/RaisonnierCohenPreservation.md)。Q8.2(a) NA分离；(b) Cohen、Miller 两列举模型；MA/Hechler未解。|
+|集合论／相关方向|Carroy–Levine–Notaro [Q4.6（JSL 2026）](https://home.mathematik.uni-freiburg.de/maxwell/onentangledsets-website.pdf#page=16)|5|—|**既有独立台账合并，1项明确候选问题**：[证明](problems/homogeneous-entangled-orders/paper/TopologicallyHomogeneousEntangled.md)。Q4.6（CH下拓扑齐性entangled set）。|
+|集合论／相关方向|Cieślak [Q5.9 四明确子问（2026）](https://arxiv.org/pdf/2609.28669v1#page=32)|4|—|**既有独立台账合并，4项明确候选问题**：[证明](problems/luzin-shiftability-nonlocally-compact/paper/LuzinShiftabilityNonlocallyCompact.md)。Q5.9 四明确方向 Kσ、Dω、Iioe、自然σ理想例；porosity与非强支配未解。|
 |模型论／结构|Krawczyk–Kruckman–Kubiś–Panagiotopoulos [Q4.6](https://arxiv.org/pdf/1907.09577#page=15)|5|—|**既有独立台账合并，1项明确候选问题**：[证明](problems/weak-amalgamation-sop/paper/HiddenCliqueColours.md)。Q4.6（有限关系语言的可数范畴弱齐性，无SOP且无CAP）。|
 |其他数学／组合|Galvin–Sharpe [§1 最后一段](https://arxiv.org/pdf/2409.15555#page=8)|3|—|**既有独立台账合并，1项明确候选问题**：[证明](adjacent-math/pendant-hypergraph-independence/paper/HyperpathEndpointFibres.md)。§1明确解释问（已知整除的自由循环群作用解释，不声称新整除）。|
 |集合论／相关方向|Schneider [Q3.3](https://arxiv.org/html/2611.20267v1#S3) ([作者稿](https://websites.umich.edu/sschnei/N2hypersmooth.pdf#page=14))|5|—|**既有独立台账合并，1项明确候选问题**：[证明](problems/hypersmooth-finite-index/paper/FiniteIndexHypersmoothness.md)。Q3.3（有限指数Borel扩张保持hypersmooth）。|
@@ -584,3 +616,5 @@
 - 2026-12-28 00:49：1ef5df3 Sobota–Żuchowski Q8.4，已核合并204项。独立台账其余仍待合并，不称全仓库总数。
 
 - 2026-12-28 00:54：已有独立研究记录第一批核合并23项，当前严格汇总227；不是23项新做或全仓库最终总数，原 Dot 台账及归属保留。
+
+- 2026-12-28 00:57：独立台账81条全部完成首轮逐项合并审核。本轮已有研究合并71项（含Hamkins四项），新增数学4项；严格合并台账累计271。另列MO、部分、已知、歧义待澄清、优先权待核成果，不混主数。完整补充29是此前汇总的原数，独立台账补充另保留而不随意合并加总。
