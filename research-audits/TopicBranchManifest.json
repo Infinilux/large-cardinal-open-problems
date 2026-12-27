@@ -36,6 +36,7 @@
         "problems/amorphous-posets-woam",
         "problems/amorphous-projective-dual-finiteness",
         "problems/basic-cohen-martin-axiom",
+        "problems/boolean-tightly-filtered-quotients",
         "problems/bounded-borel-partition-independence",
         "problems/bristol-free-ultrafilter",
         "problems/bristol-x-amorphous",
@@ -79,7 +80,7 @@
         "problems/ultrafilter-selecting-number",
         "problems/weak-strong-ad-separation"
       ],
-      "last_synced_main_commit": "63902b6ceb3d2ad1b4e788a97422b3616a09afd3"
+      "last_synced_main_commit": "7f3fb4dc45b596b31637d7567925d42b619d4681"
     },
     {
       "branch": "topics/logic-model-theory",
@@ -270,10 +271,11 @@
         "adjacent-math/wilker-properties",
         "problems/affine-covering-number",
         "problems/generalized-baire-condensation",
+        "problems/hattori-power-lindelofness",
         "problems/maximal-hereditary-local-compactness",
         "problems/sequential-fan-product-zf"
       ],
-      "last_synced_main_commit": "53eb4f29bc961a339780e67149cf917b65e3a44e"
+      "last_synced_main_commit": "5b6a78b9541ac27723e4ab9f7c8ef668d80e20a3"
     },
     {
       "branch": "topics/analysis-probability",
@@ -298,6 +300,7 @@
         "adjacent-math/probabilistic-words",
         "adjacent-math/product-numerical-range",
         "adjacent-math/q-extended-beta-gamma",
+        "adjacent-math/separable-banach-monotone-renorming",
         "adjacent-math/set-based-opinion",
         "adjacent-math/simons-matrix-questions",
         "adjacent-math/super-lumping",
@@ -305,10 +308,11 @@
         "adjacent-math/vector-metric-completions",
         "adjacent-math/vector-metric-contractions",
         "adjacent-math/weighted-tree-decoration",
+        "problems/banach-ideal-complexity",
         "problems/invariant-sigma-algebra-periodicity",
         "problems/stone-perfect-measures"
       ],
-      "last_synced_main_commit": "829df1e507b679df9d318015ac5306439bcec57a"
+      "last_synced_main_commit": "252c7a3d539448c8657e1370c8177b6650819a6f"
     },
     {
       "branch": "topics/algorithms-complexity",
