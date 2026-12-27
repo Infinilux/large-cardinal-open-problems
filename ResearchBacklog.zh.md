@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|计数复杂性／模式匹配|[Amarilli等 §7/§8](https://arxiv.org/html/2510.08127v2#S8)|5|4|**明确严格限制问完整候选解**：[单个{1,?}正spaced seed、全均匀二元词计数#P-complete](adjacent-math/probabilistic-word-membership/paper/UniformSpacedSeedHardness.md)，B3嵌入+inclusion-exclusion平衡进制，两次oracle Turing归约。|
 |计数复杂性／VASS|[Probabilistic word membership 2510.08127v2 §8](https://arxiv.org/html/2510.08127v2#S8)|5|4|**完整候选一／二计数器阈值解**：[one-counter net FP（含ε），two-counter #P-hard且partial completions #P-complete](adjacent-math/probabilistic-word-membership/paper/CounterNetThreshold.md)，归功作者max-vector建议和blind counter先前下界。|
 |图论／参数算法|[Jaffke–de Lima–Nikabadi MFCS2026 Q2](https://drops.dagstuhl.de/storage/00lipics/lipics-vol386-mfcs2026/html/LIPIcs.MFCS.2026.99/LIPIcs.MFCS.2026.99.html#sec-5)|4|4|**明确XP算法子问完整候选解**：[simultaneous interval number d 下n^{O(2^d)}扫线](adjacent-math/upper-clique-transversal/paper/SimultaneousIntervalXP.md)，W[1]-hardness/FPT仍开。|
 |微分代数|[Pogudin 作者公开问题笔记 Q8](https://www.lix.polytechnique.fr/~pogudin/files/da_problems.pdf#page=4)|4|4|**明确数值例问完整候选解**：[m≥2 scheme degree精确2m+4，reduced degree恒6](adjacent-math/differential-algebra-open-questions/paper/ProlongationDegreeExample.md)，一般任意p仍开；公开问题笔记非refereed。|
@@ -493,3 +494,5 @@
 - 2026-12-27 09:33：cb0897b、81ecaeef、55285bf三独立明文子问，严格台账161项候选完整答案、28补充、1旧归档。
 
 - 2026-12-27 09:34：47ba747同一阈值问计1，累计162项候选完整纸面答案、28补充、1旧归档。
+
+- 2026-12-27 09:36：af96196新完整计数问题，累计163项候选完整答案、28补充、1旧归档。
