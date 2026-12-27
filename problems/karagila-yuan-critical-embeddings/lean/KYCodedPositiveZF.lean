@@ -1,6 +1,8 @@
 import KYCodedPositive
 import KYGroundCodeDischarge
 import KYSetRecursion
+import KYInternalHierarchy
+import KYWFamilyFormation
 
 /-! The auxiliary set operations in the coded positive theorem are ordinary
 ZF operations on the same transitive symmetric model. -/
@@ -89,7 +91,7 @@ local notation "W₀" => WType V (acceptable H) F
 local notation "X" => (actualW V H F)
 
 /-- Discharge the auxiliary model-closure operations and transitive
-bound from the same actual W's ZF and its actual rank-domain object. -/
+bound, family formation, and rank-domain existence from the same actual W's ZF. -/
 theorem actual_mathlib_coded_ZF {top : P} (ht : top ∈ F)
     (htop : ∀ g : G, g • top = top)
     (ord : ∀ (g : G) (p q : P), g • p ≤ g • q ↔ p ≤ q)
@@ -111,7 +113,6 @@ theorem actual_mathlib_coded_ZF {top : P} (ht : top ∈ F)
       (∀ z, z ∈ seq.val ↔ ∃ n, ZFSet.pair (natIdx n).val (a n).val = z) →
       ∀ k y, applicationAt WMem J.application seq (natIdx k) y ↔ y = a k)
     (C : GroundCodeClosure V top idx (fun n => (natIdx n).val))
-    (FF : WFamilyFormation V H F idx)
     (generic : ∀ family, GenericOver
       (obligations (choicePool top idx family) ∪ codeObligations H I) F)
     (tables : ∀ (D : I → ZFSet.{u}) (family : Name P),
@@ -127,9 +128,7 @@ theorem actual_mathlib_coded_ZF {top : P} (ht : top ∈ F)
     (identityOK : (groundData O).GraphOK (fun i x => x = J.indexCode i))
     (fixLift : ∀ x : W₀, WMem x J.indexSet → Ambient.toZFSet (J.j x).val = x.val)
     (seedValue : Ambient.toZFSet J.seed.val = κ.ord.toZFSet)
-    (model : ZFSyntax.WModelOfZF (WMem (V := V) (S := acceptable H) (F := F)))
-    (dom : W₀)
-    (rankSpec : ∀ x : W₀, WMem x dom ↔ ZFSet.rank x.val < Order.succ κ.ord) :
+    (model : ZFSyntax.WModelOfZF (WMem (V := V) (S := acceptable H) (F := F))) :
     ∃ target graph : W₀, TransitivePart (target.val : Set ZFSet.{u}) ∧
       ∃ j : rankPart X κ.ord ↪ₑ[memLanguage] (target.val : Set ZFSet.{u}),
         (∀ z, z ∈ graph.val ↔ ∃ a : rankPart X κ.ord, z = ZFSet.pair a.val (j a).val) ∧
@@ -141,11 +140,13 @@ theorem actual_mathlib_coded_ZF {top : P} (ht : top ∈ F)
     intro a b hab hb
     exact transitive hb hab
   have hModel : ZFSyntax.WModelOfZF (@Mem X) := model
-  have hd : dom.val.IsTransitive := by
-    intro a ha b hb
-    let a' : W₀ := ⟨a,transitive dom.property ha⟩
-    let b' : W₀ := ⟨b,transitive a'.property hb⟩
-    exact (rankSpec b').2 ((ZFSet.rank_lt_of_mem hb).trans ((rankSpec a').1 ha))
+  have Family : WFamilyFormation V H F idx :=
+    wFamilyFormation_of_modelOfZF V H F model idx J.indexSet
+      (fun i => indexVal i ▸ (J.indexes _).2 ⟨i,rfl⟩)
+  obtain ⟨dom,hd,hs⟩ := KYGroundModel.InternalHierarchy.rank_domain_of_modelOfZF
+    V H F model κ.ord (indexOrdinal ▸ J.indexSet.property)
+  have rankSpec (x : W₀) : WMem x dom ↔ x.val.rank < Order.succ κ.ord :=
+    (hs x.val).trans (and_iff_right x.property)
   have he : WMem empty dom := by
     apply (rankSpec empty).2
     rw [emptyVal,ZFSet.rank_empty]
@@ -153,7 +154,7 @@ theorem actual_mathlib_coded_ZF {top : P} (ht : top ∈ F)
   obtain ⟨t,hdt,het,htrans⟩ := transitive_bound_of_zf hX hModel dom empty hd he
   exact actual_mathlib_coded_W ht htop ord groundAction hH hnorm groundSep sepGeneric
     J hidx indexVal U empty power omega emptyVal power_spec derived natIdx sourceNat
-    targetNat seqApp C FF generic tables L indexOrdinal identityOK fixLift seedValue
+    targetNat seqApp C Family generic tables L indexOrdinal identityOK fixLift seedValue
     (pairs_of_zf hX hModel) (repl_of_zf hModel)
     (KYGroundModel.SetRecursion.boundedUltrapower_setRecursion X hX hModel)
     (products_of_zf hX hModel) (powers_of_zf hX hModel) t dom het htrans hdt rankSpec

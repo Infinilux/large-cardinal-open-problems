@@ -19,7 +19,7 @@ This directory contains pieces of the paper proof in
 | §3 | `KYFactorZFSetBridge.lean`, `KYSetRestriction.lean` | Internal ultrapower’s transitive elementary target in the actual ZF-set universe and elementary restriction to a domain set |
 | §3 | `RankBuckets.lean` | Smallness of bounded rank pools and extraction of a uniform rank bound from the actual family graph name |
 | §3 | `ChoiceFormulas.lean`, `ChoicePool.lean` | Choice code predicates from atomic forcing, with a small child-closed pool constructed explicitly |
-| §3 | `KYBoundedUltrapower.lean`, `KYCodedPositive.lean`, `KYSetRecursion.lean`, `KYCodedPositiveZF.lean` | Actual W-coded quotient and diagonal restriction graph, with local Mostowski recursion derived from W’s ZF |
+| §3 | `KYBoundedUltrapower.lean`, `KYCodedPositive.lean`, `KYSetRecursion.lean`, `KYInternalHierarchy.lean`, `KYCodedPositiveZF.lean` | Actual W-coded quotient and diagonal restriction graph, with local Mostowski recursion, rank domain and witness-family formation derived from W’s ZF |
 | §3 | `KYWCodeOperations.lean`, `KYWFamilyFormation.lean` | Internal graph, subset and fiber-graph formation derived from W satisfying ZF |
 | §3 | `KYActualPositive.lean`, `KYPositiveMathlibEmbedding.lean` | Positive elementary ultrapower and critical rank restriction for the actual W from the normalized internal seed and coded-witness inputs, in the same Mathlib embedding language and rank domain as the obstruction |
 | §3 | `KYInternalCriticalPoint.lean` | Critical point of internal ultrapower under the explicitly coded κ-completeness, normality and admitted-graph conditions |
@@ -34,6 +34,8 @@ This directory contains pieces of the paper proof in
 | §5 | `KYGroundOrbitReplacement.lean`, `KYGroundOrbitAdmission.lean`, `KYGroundNatCheckTable.lean` | Ground Separation and Replacement collect the exact orbit-sequence code from one uniform defining formula |
 | §5 | `KYGroundGuardTables.lean`, `KYGroundAtomicOrbit.lean`, `KYGroundAtomicBounds.lean` | One common transitive ground bound and exact ground orbit-sequence construction from bounded membership tables |
 | Foundation | `KYGroundAtomicTable.lean` | Ground construction of bounded forcing tables from first-order local rule presentations, with exactness for ordinary atomic forcing |
+| §5 | `KYGroundAtomicRuleOrbit.lean`, `KYConcreteGroundAtomicCodes.lean` | Actual canonical ground codes yield the obstruction with no assumed forcing-table or orbit-sequence-name admission |
+| Foundation | `KYGroundRulePresentation.lean`, `KYGroundAtomicRowFormula.lean`, `KYGroundAtomicDefinability.lean` | A uniform pure membership formula for ordinary equality and membership forcing in the actual coded ground, from exact ground condition and order codes |
 | §5 | `KYCanonicalGraphs.lean`, `KYCanonicalRankInputs.lean` | Actual global Cohen family and canonical selectors, rank bounds and translated tail agreement |
 | §5 | `KYFinalRankSemantics.lean`, `KYFinalRankFormulas.lean`, `KYFinalRankNoClosure.lean`, `KYFinalRankTail.lean`, `KYFinalRankOrbit.lean` | Actual rank and graph language, high-coordinate elementarity, and nonclosure from the supported orbit sequence |
 | §5 | `UniformNameGluing.lean`, `HighCoordinateObstruction.lean`, `TailElementaryTransfer.lean` | Name restriction and orbit union, high-coordinate obstruction, and first-order transfer, with the tail formula supplied by `MembershipTailFormula.lean` |
