@@ -9,6 +9,8 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|泛函分析／自同构群表示|[Evans–Gohm–Köstler §8](https://arxiv.org/pdf/2603.27373v2#page=26)|5|3|**完整候选肯定**：[任半余单纯Hilbert空间正规扩张](problems/semicosimplicial-hilbert-normal-extension/paper/RationalOrderInductiveLimit.md)，有理序直极限接Tsankov表示分类，含空层及非可分情形。|
+|抽象测度／Boolean σ代数|[Fritz–Lorenzin §2.5](https://arxiv.org/pdf/2504.13708v2#page=19)|5|3|**完整候选否定**：[regular σ tensor非函子](problems/sigma-subspace-closure/paper/RegularTensorNotFunctorial.md)，零测商和离散Cantor积RO给规范坐标延拓矛盾。|
 |数理逻辑／Ramsey代数|[Teoh JSL 2022 §§5–6](https://arxiv.org/pdf/1910.09724v3#page=17)|5|3|**两个独立完整候选**：[真子代数全Ramsey而整体非](problems/ramsey-algebra-proper-subalgebras/PaperProof.md)；[通用约化积滤子分类](problems/ramsey-algebra-reduced-products/PaperProof.md)，任意签名完备度版、可数版恰可数完备超滤，Bergman先案归因。|
 |泛函分析／范数格|[Bilokopytov Q5.6](https://arxiv.org/pdf/2609.03070v1#page=18)|5|3|**完整候选肯定**：[三色比例帽](problems/normed-lattice-monotone-boundedness/paper/ThreeColourRatioDisjointization.md)，有限joins有界则monotone bounded，不需demicontinuity。|
 |算子代数／抽象测度|[Fritz等 §3.1 Def3.1.11后](https://arxiv.org/pdf/2504.13708v2#page=23)|4|4|**完整候选否定**：[反对角σ子空间](problems/sigma-subspace-closure/paper/AntidiagonalSigmaSubspaces.md)，不必范数闭，另有含单位范数闭但非strong反例；σ-injection一般未解。|
