@@ -1,13 +1,14 @@
 # 集合论与模型论：完整候选答案清单
 
-更新：2026-12-28 00:59（UTC+8）。依据[逐题计数台账](2026-12-27-count-ledger.md)和[研究榜单](../ResearchBacklog.zh.md)。本次已合并核心范围 **97 项**（集合论、大基数、描述集合论及相关逻辑 80 项；模型论与计算模型论 17 项），另列紧密相邻的 5 项，不重复计入。这里“完整”指原论文全部问题或明文独立子问已取得完整候选纸面答案，未经过外部同行审阅；对全球优先权仍保留，已知先案、部分证明和条件归约不混入。
+更新：2026-12-28 01:07（UTC+8）。依据[逐题计数台账](2026-12-27-count-ledger.md)和[研究榜单](../ResearchBacklog.zh.md)。本次已合并核心范围 **101 项**（集合论、大基数、描述集合论及相关逻辑 81 项；模型论与计算模型论 20 项），另列紧密相邻的 5 项，不重复计入。这里“完整”指原论文全部问题或明文独立子问已取得完整候选纸面答案，未经过外部同行审阅；对全球优先权仍保留，已知先案、部分证明和条件归约不混入。
 
 已对[独立研究台账](Dot-2026-12-27.md)首轮逐题协调，仍待优先权或定义澄清的问题保留未计。
 
-## 一、集合论、大基数、描述集合论及交叉逻辑（80 项）
+## 一、集合论、大基数、描述集合论及交叉逻辑（81 项）
 
 |重要性|论文原问|结论及准确范围|证明|
 |---|---|---|---|
+|★★★★|[Das–Filipów–Głąb–Tryba Q2](https://arxiv.org/pdf/2011.03777v3#page=15)|多项式行宽理想cof*=cof(N)，Sacks模型反例、CH肯定。|[证明](../problems/katetov-ef-ideals/paper/PolynomialRowsCofinality.md)|
 |★★★★★|[Cieślak Q3.33 两明确子问](https://arxiv.org/pdf/2609.28669v1#page=23)|印刷y(n)与操作y(k)两种定义，均不保证外测度/P-point保持（2项）；bounding歧义不计。|[证明](../problems/coordinate-hit-ideal-forcing/paper/LiteralHitPreservationFailures.md)|
 |★★★★★|Venkataramani [Q10.2](https://arxiv.org/html/2610.29752v1#S10)、Banerjee [Q7.2](https://arxiv.org/abs/2109.05914)|Q10.2／Banerjee Q7.2 同问（良序族的良序集合并仍可良序）（1项）|[证明](../problems/countable-partition-wellorderable-closure/paper/PartitionModelWellOrderableClosure.md)|
 |★★★★★|Venkataramani [Q10.3 第一问](https://arxiv.org/html/2610.29752v1#S10)|Q10.3第一问（AC_WO的κ阈值，DC不计）（1项）|[证明](../problems/countable-partition-wellorderable-closure/paper/PartitionModelChoiceThreshold.md)|
@@ -78,10 +79,11 @@
 |★★★★|[Unger–Yung Q5.23 (PDF)](https://arxiv.org/pdf/2611.12505#page=111)|普通 Ellentuck 空间的有限置换给出自然、连续的弱投影但非强投影。|[证明](../problems/ramsey-projections/paper/WeakNotStrong.md)|
 |★★★★|[Unger–Yung Q5.24 (PDF)](https://arxiv.org/pdf/2611.12505#page=111)|存在两个 A2 空间，弱投影存在而任何强投影均不存在；还给出更强的两边均有最大元且有普通投影的例子。|[证明](../problems/ramsey-projections/paper/WeakNotStrong.md)|
 
-## 二、模型论与计算模型论（17 项）
+## 二、模型论与计算模型论（20 项）
 
 |重要性|论文原问|结论及准确范围|证明|
 |---|---|---|---|
+|★★★★★|[Ivanov–Jaffrennou B/C/D](https://arxiv.org/pdf/2503.08312v1#page=5)|三个明确问，全秩交错空间Ramsey iff 全投影；onto子空间族及n-space-tuple均Ramsey。|[证明](../problems/classical-form-ramsey-degrees/paper/ProjectionRamseyTheorem.md)|
 |★★★★★|Iovino–Tall [§10(2)](https://arxiv.org/html/2612.14132v2#S10)|§10(2)（实现类型与泛双极限不蕴含有限实例统一逼近）（1项）|[证明](../problems/local-stability-finite-definitions/paper/OrdinalStableFiniteDefinitions.md)|
 |★★★★★|Iovino–Tall [§10(1)](https://arxiv.org/html/2612.14132v2#S10)|§10(1)（单实例连续定义不蕴含泛双极限）（1项）|[证明](../problems/local-stability-finite-definitions/paper/OrdinalContinuousDefinitionsUnstable.md)|
 |★★★★★|Krupiński–Lee–Moconja [Q3.37](https://arxiv.org/html/2609.25132v1#S3)|Q3.37（无限群Stone–Čech ambit非separately finite DRdeg）（1项）|[证明](../problems/infinite-group-definable-ramsey-degree/paper/InfiniteGroupDefinableRamseyDegree.md)|
@@ -100,7 +102,7 @@
 |★★★★|[López-Callejas–Navarro-Castillo Q7.4](https://arxiv.org/html/2604.14461v3#S7)|有限图 Fraïssé 秩增长 N(n)∼2ⁿ，且 2ⁿ−2≤N(n)≤2ⁿ−1，精确到一。|[证明](../problems/fraisse-rank/paper/GraphRankGrowth.md)|
 |★★★★|[López-Callejas–Navarro-Castillo Q7.2 后半子问](https://arxiv.org/html/2604.14461v3#S7)|强 amalgamation+FEP 不足以替代 free amalgamation；给出完全图和完全多部图的反例。前半“最弱条件”未解。|[证明](../problems/fraisse-rank/paper/StrongAmalgamationIsNotEnough.md)|
 
-## 三、相关的 5 项，不混入上面 97 项
+## 三、相关的 5 项，不混入上面 101 项
 
 - ★★★★★ [Nies，Tianyuan Workshop Problem 2.3](https://arxiv.org/pdf/2608.26628v2#page=4)（有效描述集合论/可计算性）：有效闭类的可计算成员构成要求的极大几乎不交族。[证明](../problems/tianyuan-recursive-mad/paper/EffectivelyClosedMAD.md)。
 - ★★★★★ [Bradley-Williams 等 Q4.7](https://arxiv.org/pdf/2311.07995#page=10)（模型论相邻的结构扩张/EPPA）：任意 n≥2 顶点图的 EPPA/coherent EPPA 见证规模上界 n·2^{n−2}，原上界减半，回答明确要求改进上界的问句；精确 EPPA 数未解。[证明](../adjacent-math/graph-eppa/paper/ParityValuationWitness.md)。
