@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|集合论／树理想|[Michalski–Rałowski–Żeberski P2 (APAL 2026)](https://arxiv.org/pdf/2405.13775v1#page=7)|5|4|**完整候选否定解**：[null集与每splitting子树求和得全空间](problems/splitting-tree-null-sums/paper/NullSetAllSplittingSubtrees.md)，模2校验码构造，P1/P3未解。|
 |集合论／描述集合论|[Cieślak–Michalski P1 (2018)](https://arxiv.org/pdf/1907.08323v1#page=9)|4|4|**完整候选否定解**：[无projective universal set的无界Borel基理想](problems/universal-sets-unbounded-ideal-bases/paper/NoProjectiveUniversalSet.md)，字面无定义性限制；定义性强化版未证。|
 |拓扑代数／模型论邻接|[Bardyla–Elliott Q6.6](https://arxiv.org/html/2605.26906v1#S6)|5|3|**完整候选肯定解，独立双核**：[随机图property XX不扩展到顶J类](adjacent-math/random-graph-property-xx/paper/PropertyXXNotTopJ.md)，稠密Gδ泛型纤维+FIN连续归约。|
 |模型论／量词复杂度|[Hongyu Zhu Q8.4、Q8.5 (JSL 2026)](https://doi.org/10.1017/jsl.2026.10208)|5|4|**两个原编号完整候选肯定解，独立复核**：[纯图∃₂完备理论有无界类型](problems/bounded-graph-theory-unbounded-types/paper/PureGraphExistentialUniversalTheory.md)，单边关系、非森林三角块、Gaifman+有限局部代表、原back-and-forth树归因；Q8.1/8.2不计。|
@@ -645,3 +646,5 @@
 - 2026-12-28 01:34：eb88ec0 [独立重证](problems/coanalytic-bases-perfect-seeds/paper/PerfectSeedsAndPositiveFiniteMeasure.md) 同为既有Wang Q7.5第一句及Q7.8，旧稿b9eb1f8、28d7bc8早已计数；不重复，严格台账283。
 
 - 2026-12-28 01:38：bd2865f Cieślak–Michalski P1完整候选；严格台账284。
+
+- 2026-12-28 01:45：89a75cb splitting-tree P2完整反例，严格台账285。
