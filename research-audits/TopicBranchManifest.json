@@ -39,6 +39,7 @@
         "problems/bounded-borel-partition-independence",
         "problems/bristol-free-ultrafilter",
         "problems/bristol-x-amorphous",
+        "problems/ccc3-iteration-countable-choice",
         "problems/choice-free-infinite-tensor-basis",
         "problems/choice-free-integration",
         "problems/cofinitary-symmetric-group",
@@ -77,7 +78,7 @@
         "problems/ultrafilter-selecting-number",
         "problems/weak-strong-ad-separation"
       ],
-      "last_synced_main_commit": "6fe3cdddd2a5f8111dc4f833d59c0ea5e1787113"
+      "last_synced_main_commit": "73ce31a926168feb480ab914a06ae2f00bbe7c4d"
     },
     {
       "branch": "topics/logic-model-theory",
