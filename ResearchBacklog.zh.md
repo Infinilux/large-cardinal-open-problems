@@ -54,7 +54,9 @@
 |概率论／谱理论|[Andrew Lin §5.2](https://arxiv.org/html/2612.39704v1#S5.SS2)|5|4|**明确谱分支完整候选解**：[任意字母数super-lumping谱分解和二阶支配，count-chain完整特征基](adjacent-math/super-lumping/paper/HigherAlphabetSpectrum.md)，普通/绝对谱隙两阶确定；可逆混合法则全分类尚未完成。|
 |模型论／Fraïssé秩|[López-Callejas–Navarro-Castillo Q7.4](https://arxiv.org/html/2604.14461v3#S7)|4|5|**完整增长率候选解**：[2^n−2≤N(n)≤2^n−1，故N(n)∼2^n](problems/fraisse-rank/paper/GraphRankGrowth.md)，无向层结构与局部型单元计数。|
 |计算机科学／流算法|[Amarilli–Labbé–Paperman ICALP2026 §5及§6](https://arxiv.org/html/2602.13100v2#S5)|5|4|**两明确问题完整候选解**：[任意固定交替块语言乱序成员Θ(log n)](adjacent-math/out-of-order-membership/paper/BoundedRunsMomentSketch.md)；[最早判答可把Θ(log n)提升至Θ(n)](adjacent-math/out-of-order-membership/paper/EarliestAnswerSeparation.md)，非monoid evaluation。|
-|集合论／确定性|[Bahrke–Trang Q1](https://arxiv.org/html/2611.14366v1#S2)|5|4|**完整候选否定解**：[ZF+AD下任意可数共尾κ不存在可良序化的reaping族](problems/determinacy-reaping/paper/CountableCofinalitySplitting.md)，序型编码对奇异后继基数也成立；Q2/3仍开。|
+|集合论／确定性|[Bahrke–Trang Q1](https://arxiv.org/html/2611.14366v1#S2)|5|4|**完整候选否定解**：[ZF+AD下任意可数共尾κ不存在可良序化的reaping族](problems/determinacy-reaping/paper/CountableCofinalitySplitting.md)，序型编码对奇异后继基数也成立；Q2完整Chang模型仍开，Q3见下。|
+|集合论／确定性|[Bahrke–Trang Q3](https://arxiv.org/html/2611.14366v1#S3)|5|5|**完整候选否定解**：[不需要DC的最大独立族不存在定理](problems/determinacy-reaping/paper/MaximalIndependenceWithoutDC.md)，在原文底公理下不限理想完备性，有限见证2^n计数；普通ω情形先案已归因。|
+|集合论／Chang模型|[Bahrke–Trang Q2](https://arxiv.org/html/2611.14366v1#S2)|5|4|**完整有界模型补充，不计Q2全解**：[集合生成AD+DC Chang模型中五类族尾部存在](problems/determinacy-reaping/paper/SetGeneratedChangModels.md)；使用Gappo–Müller–Sargsyan的有界CDM⁺，全L(On^ω)主分支仍开。|
 |组合调度|[Kanellopoulos ISAAC2026 §6](https://arxiv.org/html/2607.28574v5#S6)|3|5|**完整有限horizon构造补充**：[替代模型收敛至无限covering密度阈值且有O(1/H)及O(1/(k log k))误差界](adjacent-math/finite-pinwheel-covering/paper/HorizonThreshold.md)，不宣称解决原exact-k-visits conjectures。|
 |模型论／无穷逻辑|[Aubone–Dueñez–Iovino Q31](https://arxiv.org/html/2611.02247v5)|5|3|**完整候选肯定解，独立核查**：[有界Borel δ-Lipschitz函数由原始实值无穷逻辑句表示](problems/infinitary-real-logic/paper/QuantitativeAnalyticSeparation.md)，定量解析集分离+uniform syntactic bounds+Vaught变换，无ρ度量可分或取值间隔假设；作者12/25版本仍列开放。|
 |集合论／超滤半群|[Fernández-Bretón等 Q3.21](https://arxiv.org/pdf/2412.13499v2#page=22)|5|5|**完整候选肯定解**：[ρ_p(u+v)=ρ_p(v)+ρ_p(u)（通常序数加法）](problems/selective-ultrafilter-rank/paper/OrdinalAdditionFormula.md)，以原Cor3.17和rank最小性超限归纳，顺序不可交换；原Blass猜想未声称解决。|
@@ -534,3 +536,5 @@
 - 2026-12-28 00:04：2fe165c 完整候选 Ramanujan P6.4，加1；严格台账逐项加总188（原187），补充28、旧归档1不变。论文6.3/6.5不计。
 
 - 2026-12-28 00:08：363c1ad，P6.3(a,b)中两明确自动机target 同一见证计1，累计189项候选完整答案、28补充；未宣称完整原6.3所有方向。
+
+- 2026-12-28 00:12：f0f98bd Bahrke–Trang Q3，完整候选一般否定解，有限赋值计数排除任意无限独立族，不依赖DC；6c04cb5 Q2有界CDM+五类族补充，不计主问题。累计190项完整候选答案、29项完整补充、1旧归档。
