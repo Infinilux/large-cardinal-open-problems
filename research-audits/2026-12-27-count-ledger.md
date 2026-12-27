@@ -1,8 +1,8 @@
-# 候选完整解的逐题计数台账（2026-12-28 03:29）
+# 候选完整解的逐题计数台账（2026-12-28 03:36）
 
 本表只统计目前有**原论文明确问题、猜想或独立明确子问**，有完整候选纸面答案，且在截至本次审计的检索中尚未找到直接既有答案的条目。不是证明全球第一次解决；也不宣称每篇预印本已同行评审。原文未编号但明确提出的问题可以计入，单纯自然推广、已有结果的再证、部分情形、条件归约均不纳入本表；原文中的明确子问按其确切范围计，不能把同一问的多篇证明重复计算。含原文笔误或自然范围解释的项目须保留注释。候选证明的数学正确性仍待外部审阅。
 
-本汇总台账已经逐项合并 **322 项**，按条目逐项加总，不再沿用每一轮历史增量累加得出的旧数字。下列不同子问共用同一论文时才会使数目大于论文的数量。**范围校正：** 另有协作者独立维护的 [新研究记录](Dot-2026-12-27.md) 含独立成果。本次已逐项过目全部81行，按严格原论文独立问口径协调合并；暂缓优先权或原文歧义的题目、MO独立题和补充仍另列，保留原记录及归属。322 是当前已核合并的完整候选数，不是历史上传篇数或世界首解数。来源文件均可通过原文链接或 [研究榜单](../ResearchBacklog.zh.md) 对应的证明文件进一步检查。
+本汇总台账已经逐项合并 **325 项**，按条目逐项加总，不再沿用每一轮历史增量累加得出的旧数字。下列不同子问共用同一论文时才会使数目大于论文的数量。**范围校正：** 另有协作者独立维护的 [新研究记录](Dot-2026-12-27.md) 含独立成果。本次已逐项过目全部81行，按严格原论文独立问口径协调合并；暂缓优先权或原文歧义的题目、MO独立题和补充仍另列，保留原记录及归属。325 是当前已核合并的完整候选数，不是历史上传篇数或世界首解数。来源文件均可通过原文链接或 [研究榜单](../ResearchBacklog.zh.md) 对应的证明文件进一步检查。
 
 |原论文/预印本/正式版|计数的确切问题或明确子问|项数|
 |---|---|---:|
@@ -228,7 +228,10 @@
 |[Ackerman–Freer–Golshani–Mirabi–Patel 2025 §8](https://arxiv.org/html/2606.14675v1#S8)|C8.1；C8.4两方向整体；C8.6；C8.7|4|
 |[Escardó v4](https://arxiv.org/pdf/2609.10447v4#page=61)|Q6.18 两比较整体；Remark6.5标准离散性|2|
 |[Duarte Maia JSL Q3（arXiv Q5）](https://arxiv.org/html/2603.04599v1#S5)|单二元谓词定义等价PA+真Π_n且可计算非标准模型（涵三元）|1|
-|**合计**||**322**|
+|[Langemets–Mõttus–Saealle Q5.5](https://arxiv.org/pdf/2607.10409v1#page=25)|chordal circle SBCP|1|
+|[Ashtab–Fernández-Bretón Q5.2(1)](https://arxiv.org/pdf/2607.26522v1#page=17)|ATI neither ultrafilter nor TI|1|
+|[Chiozini–Csernák–Soukup P7.1](https://arxiv.org/pdf/2510.05754v3#page=16)|Suslin-line ps=sm=ω₁ (one problem)|1|
+|**合计**||**325**|
 
 说明：原 Chen Q1.4、Alvir 普通 Π₂ 指数、Kaygorodov Q2/Q3/Q7/C9/C10、复ℓ¹₂ DWC、Rand h5 及其他已知先案均未计入；Leonetti 同题两证明只计一次。Chen C3.3 只计低阶两项合为一个剩余猜想贡献，(1)(4) 不重复；原(2)的 Π/Π 笔误需按预期含义理解。Marcilon 最优指数属于开放定量改进方向，而非作者单列的明文编号问题；为更严格回应用户对正式问题的要求，保守放入补充。所有余下未解部分和子族补充不加入本表。
 
@@ -391,3 +394,5 @@ Nguyen–Doan 原文 §8 明确其九问来自作者研究过程，**并未宣�
 03:27 审计：Ackerman等 C8.4 [实际κ测度集中条件下两方向互斥](../problems/invariant-measure-forcing-conjectures/paper/MutualExclusionUnderConcentration.md)，按原文默认非平凡约定；双核，保守整题计1。C8.8任意语言普通概率测度部分已给证明，但κ>ω未解，未计。
 
 03:29 审计：Maia [完整单二元定义等价构造](../problems/tennenbaum-definitional-binary/paper/SameDomainGraphReduction.md)，算术内部同域配对编码与逆恢复，源已有任意有限元谓词；期刊Q3/arXiv Q5同一问题，计1。WRS/TR/原文查重。
+
+03:36 审计：Langemets–Mõttus–Saealle [圆周强球覆盖完整肯定](../problems/lipschitz-circle-strong-ball-covering/paper/UniformRadiusCircleCover.md)（82f6cdce），统一线性坡差与远处紧致间隔，Q3.14充分条件仅补充。Ashtab–Fernández-Bretón [ATI非超滤/非平移不变](../problems/finitely-additive-almost-translation-invariance/paper/RectangularBandMeasures.md)（e4cf016a），Q5.2(1)右零带完整正解，(3)原例直接推论不另计，(2)正性版但signed未解。Chiozini–Csernák–Soukup [Suslin line 两个切分不变量精确ω₁](../problems/suslin-line-cut-choose/paper/CountableDistributivityGameBounds.md)（e2c46321），P7.1整体计1，C7.6已查出WRS-P002077精确先案不计；P1.2和P7.3亦分别有先案。三个完整候选已实际WRS/TR目录、原文与仓库查重；累计325，尚待外审。
