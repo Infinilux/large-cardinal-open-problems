@@ -40,6 +40,7 @@
         "problems/basic-cohen-martin-axiom",
         "problems/boolean-tightly-filtered-quotients",
         "problems/bounded-borel-partition-independence",
+        "problems/bounded-finite-to-one-division",
         "problems/bristol-free-ultrafilter",
         "problems/bristol-x-amorphous",
         "problems/ccc3-iteration-countable-choice",
@@ -91,7 +92,7 @@
         "problems/vector-space-mad-choice",
         "problems/weak-strong-ad-separation"
       ],
-      "last_synced_main_commit": "987a02c138504c26ea61fd3851c3fe88df0c0592"
+      "last_synced_main_commit": "26e0c977550a61f236beedd6cb6f04bfffcace96"
     },
     {
       "branch": "topics/logic-model-theory",
