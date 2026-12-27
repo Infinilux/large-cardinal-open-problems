@@ -182,6 +182,7 @@
         "problems/ramsey-projections",
         "problems/random-forcing-oscillating-density",
         "problems/splitting-tree-null-sums",
+        "problems/syndetic-logarithmic-sumsets",
         "problems/thin-group-partitions",
         "problems/tianyuan-borel-fields",
         "problems/uncountable-wadge-semilinearity",
@@ -189,7 +190,7 @@
         "problems/wadge-union-rank",
         "problems/z-ramsey-thin-ideal-positive"
       ],
-      "last_synced_main_commit": "4045e95b22c95238f43417d85a984ec2b102a641"
+      "last_synced_main_commit": "c513e31f1d31ae3e428d149ff3ad4cc11bdae766"
     },
     {
       "branch": "topics/graph-combinatorics",
