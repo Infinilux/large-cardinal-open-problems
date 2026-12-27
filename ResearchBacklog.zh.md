@@ -9,6 +9,9 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|描述集合论|[Jackson–Kang Q2.22](https://arxiv.org/html/2612.23502v1#S2.SS3)|5|5|**完整候选否定解**：[Prüfer群全移位连续超有限](problems/continuous-hyperfiniteness/paper/PruferShift.md)，原不可能性可推广至任意非局部有限群。|
+|流计算／自动机|[Amarilli–Labbé–Paperman §6 常空间](https://arxiv.org/html/2602.13100v2#S6)|5|4|**明确常空间分支完整候选解**：[余数列内部换位判据及DFA NL-complete/NFA PSPACE-complete](adjacent-math/out-of-order-membership/paper/ConstantSpaceLanguages.md)，其余空间级别未全解。|
+|自动机理论|[Berry–Héam–Jecker CONCUR2026 §7](https://arxiv.org/abs/2604.25619)|4|5|**明确存在问完整肯定解**：[有限单词singleton的所有严格交分解因子必须无限](adjacent-math/finite-language-decomposition/paper/InfiniteFactors.md)，一般closure分类未解；归因Spenner既有有限语言criterion。|
 |图论／燃烧数|[MFCS2026 Jansson等 §5](https://arxiv.org/abs/2604.23004)|4|4|**明确最小值子问完整候选解**：[精确极值 M_k(t) 及反函数](adjacent-math/branching-tree-burning/paper/MinimumBurningNumber.md)，最大值及经典burning猜想未解决。|
 |集合论／Ramsey空间|[Unger–Yung Q5.23/Q5.24 (PDF)](https://arxiv.org/pdf/2611.12505#page=111)|4|5|**两编号题完整候选解**：[weak≠strong自然置换与空间间不可strong反例](problems/ramsey-projections/paper/WeakNotStrong.md)，另可两边都有最大元素、普通投影仍无strong。|
 |集合论／forcing多宇宙|[Scambler–Straffelini §6](https://arxiv.org/html/2610.31040v1#S6)|5|4|**明确猜想完整候选否定**：[完全有向泛型系统的并集外部不可数，不能等于单class collapse扩张](problems/set-theoretic-inevitability/paper/UncountableConvergentUnion.md)，原Theorem33不受影响。|
@@ -459,3 +462,5 @@
 - 2026-12-27 09:07：为整理集合论／模型论清单重新逐题审计，旧Nguyen–Doan 9项行与后来的严格6项行重复；剔除旧行9项，当前141项候选完整纸面答案、28项补充、1条旧归档。此为计数纠错，不是9项数学结论被推翻。同步去除榜单中Unger–Yung/Scambler两条重复展示。以最新严格台账为准。
 
 - 2026-12-27 09:11：MFCS2026 最小k-branching tree burning 67acb50，完整明确子问1，累计142项候选完整纸面答案、28补充、1旧归档。
+
+- 2026-12-27 09:15：上传CONCUR2026 finite factors 5bbaac1、ICALP2026常空间6636538、Jackson–Kang Q2.22 4694361，累计145项候选完整纸面答案、28补充、1旧归档。
