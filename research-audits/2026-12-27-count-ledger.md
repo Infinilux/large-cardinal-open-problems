@@ -1,8 +1,8 @@
-# 候选完整解的逐题计数台账（2026-12-28 00:49）
+# 候选完整解的逐题计数台账（2026-12-28 00:54）
 
 本表只统计目前有**原论文明确问题、猜想或独立明确子问**，有完整候选纸面答案，且在截至本次审计的检索中尚未找到直接既有答案的条目。不是证明全球第一次解决；也不宣称每篇预印本已同行评审。原文未编号但明确提出的问题可以计入，单纯自然推广、已有结果的再证、部分情形、条件归约均不纳入本表；原文中的明确子问按其确切范围计，不能把同一问的多篇证明重复计算。含原文笔误或自然范围解释的项目须保留注释。候选证明的数学正确性仍待外部审阅。
 
-本汇总台账已经逐项合并 **204 项**，按条目逐项加总，不再沿用每一轮历史增量累加得出的旧数字。下列不同子问共用同一论文时才会使数目大于论文的数量。**范围校正：** 另有协作者独立维护的 [新研究记录](Dot-2026-12-27.md) 含未全部纳入本表的成果。204 是已进入本严格台账的数量，不能称作全仓库总数；正在逐题审计合并，保留独立记录和归属。来源文件均可通过原文链接或 [研究榜单](../ResearchBacklog.zh.md) 对应的证明文件进一步检查。
+本汇总台账已经逐项合并 **227 项**，按条目逐项加总，不再沿用每一轮历史增量累加得出的旧数字。下列不同子问共用同一论文时才会使数目大于论文的数量。**范围校正：** 另有协作者独立维护的 [新研究记录](Dot-2026-12-27.md) 含未全部纳入本表的成果。227 是已进入本严格台账的数量，不能称作全仓库总数；正在逐题审计合并，保留独立记录和归属。来源文件均可通过原文链接或 [研究榜单](../ResearchBacklog.zh.md) 对应的证明文件进一步检查。
 
 |原论文/预印本/正式版|计数的确切问题或明确子问|项数|
 |---|---|---:|
@@ -145,7 +145,29 @@
 |[García §3](https://arxiv.org/html/2612.15720v1#S3)|correspondence-unimodularity不保证正则或有界度图伪有限性，同一反例计1，所有r≥3|1|
 |[Hrušák–Rincón-Villamizar–Sáenz–Uzcátegui v2 §3末](https://arxiv.org/pdf/2607.25095v2#page=17)|有限染色图理想Nikodym（是）与Grothendieck（否），两个明确性质|2|
 |[Sobota–Żuchowski Q8.4](https://arxiv.org/pdf/2510.19744v2#page=47)|Fin⊗Fin satisfies LGBPl but fails LGBPs|1|
-|**合计**||**204**|
+|Krawczyk–Kruckman–Kubiś–Panagiotopoulos [Q4.6](https://arxiv.org/pdf/1907.09577#page=15)|Q4.6（有限关系语言的可数范畴弱齐性，无SOP且无CAP）|1|
+|Galvin–Sharpe [§1 最后一段](https://arxiv.org/pdf/2409.15555#page=8)|§1明确解释问（已知整除的自由循环群作用解释，不声称新整除）|1|
+|Schneider [Q3.3](https://arxiv.org/html/2611.20267v1#S3) ([作者稿](https://websites.umich.edu/sschnei/N2hypersmooth.pdf#page=14))|Q3.3（有限指数Borel扩张保持hypersmooth）|1|
+|Yuan Si [Conj. 1.5](https://arxiv.org/html/2612.37543v1#S1)|Conj1.5（n≥7剩余范围，n≤6原文已知）|1|
+|Ivanov–Jaffrennou [Question A](https://arxiv.org/pdf/2503.08312v1#page=5)|Question A（symplectic/orthogonal/unitary同一明确问题，合计1；F₂辛已有先案）|1|
+|Geneson–Lu–Worley [Q8.3](https://arxiv.org/html/2612.35538v1#S8)|Q8.3（矩形网格三个概率度量维数同编号合计1）|1|
+|Ortiz-Aquino–Gabbard [Conj. 1](https://arxiv.org/pdf/2612.31667v1#page=11)|Conj1（原五点极值图纠正；n≥6同题强化）|1|
+|Bezhanishvili–Holliday [Remark 8.26](https://arxiv.org/html/2112.06859v1#S8.SS6)|Remark8.26（ZF中UV空间范畴积的直接构造）|1|
+|Tachtsis [Remark 5.27(3)，JSL](https://doi.org/10.1017/jsl.2024.71) 及 2021 Problem 3.17(3)|Remark5.27(3)／2021 P3.17(3)（同一Basic Cohen MA(ℵ₀)问题）|1|
+|Luperi Baglini–Šobot [Problems 6.1、6.2](https://arxiv.org/html/2610.16475v1#S6)|P6.1、P6.2 两独立问（超滤指数必要条件与双边纤维反例）|2|
+|Cieślak [Q5.5](https://arxiv.org/html/2609.28669v1#S5)|Q5.5（CH下E-Luzin集合连续支配像）|1|
+|Elekes–Pálfy [Q14.9](https://arxiv.org/pdf/2610.36265v2#page=49)|Q14.9（Cantor立方体uB测试与CH反例；Q14.3无条件不计）|1|
+|Alam–Chandra [Problem 4.25](https://arxiv.org/pdf/2611.40859v1#page=26)|P4.25（GCH Luzin广义Psi空间反例）|1|
+|Karagila [Q10.16](https://doi.org/10.1017/bsl.2025.10126)|Q10.16（Bristol model 无自由超滤）|1|
+|Costa–Traetta [§4，FP(S₃)](https://doi.org/10.26493/1855-3974.2616.4a9)|§4 FP(S₃)（无限完全图的三星因子分解）|1|
+|Klinga–Nowik [Question 8.13（Uzcátegui survey 2019）](https://arxiv.org/pdf/1902.08677#page=16)|Q8.13（R性质理想中条件收敛及发散正权子级数）|1|
+|Ikegami–Viale [Question 1 第一问（2024）](https://arxiv.org/pdf/2412.16546v1#page=15)，同 Khomskii 等 Q3.53|Q1第一问（不可数Cantor乘积拓扑Wadge半线性失败；2016同题不重复）|1|
+|Kihara–Ng [Problem 6（2026 v2）](https://arxiv.org/pdf/2602.08138v2#page=49)，[后续 Discussion 2.9](https://arxiv.org/pdf/2605.21473v1#page=11)|P6明确concrete test（零密度/调和可和理想游戏化严格分离）|1|
+|Kihara–Ng [Discussion 2.9（2026）](https://arxiv.org/pdf/2605.21473v1#page=11) 及 Problem 6 推广|Discussion2.9独立中间可和理想比较（P6具体题不重复）|1|
+|Kihara–Ng [Problem 4（2026）](https://arxiv.org/pdf/2602.08138v2#page=49)，Discussion 4.10|P4（ZF游戏化Katětov与Tukey两个方向不可比，同题合计1）|1|
+|Friedman–Gitman–Müller [Q2、Q3（JSL 2023）](https://doi.org/10.1017/jsl.2023.10)|Q2（稳定核心非幂等；Q3部分不计）|1|
+|Väänänen–Ya’ar [Q35 provable-idempotence 部分（2026）](https://arxiv.org/pdf/2508.07892v3#page=15)|Q35 provable-idempotence明确子问（两Delta内模型同证）|1|
+|**合计**||**227**|
 
 说明：原 Chen Q1.4、Alvir 普通 Π₂ 指数、Kaygorodov Q2/Q3/Q7/C9/C10、复ℓ¹₂ DWC、Rand h5 及其他已知先案均未计入；Leonetti 同题两证明只计一次。Chen C3.3 只计低阶两项合为一个剩余猜想贡献，(1)(4) 不重复；原(2)的 Π/Π 笔误需按预期含义理解。Marcilon 最优指数属于开放定量改进方向，而非作者单列的明文编号问题；为更严格回应用户对正式问题的要求，保守放入补充。所有余下未解部分和子族补充不加入本表。
 
@@ -225,3 +247,5 @@ Nguyen–Doan 原文 §8 明确其九问来自作者研究过程，**并未宣�
 2026-12-28 00:48：dd6181a García §3 全r≥3纯连通正则图反例，BS(2,3)有限模型障碍与形式多项式守恒独立双核，3正则最小度数；5cbcc82 HRRSU 原§3末两性质，有限染色理想 Nikodym 由两次有界性定理+随机割，非Grothendieck由Sikorski正延拓的首异边族，独立双核；v1错误已撤回。加3，当前已核合并203，未合并其他协作者台账仍单列。
 
 2026-12-28 00:49：1ef5df3 Sobota–Żuchowski Q8.4 原明确题肯定，Fin⊗Fin的对角有限集合与非lsc行计数，源Def6.1/6.2确核；旧定理直接推论Q8.3不重复计。已核合并204（未合并另一台账另列）。
+
+2026-12-28 00:54：独立 Dot 台账第一批复核合并（第2、4、5、7、8、9、10、28、29、30、31、33、35、36、38、55、56、57、58、59、61、64行，共23道）。均为已有研究文件，非本轮新做；原论文明确问按保守范围计，Ivanov–Jaffrennou Question A 三类合1，已知F₂辛结果归因；Luperi Baglini–Šobot两编号计2；Kihara–Ng P6和后续独立中间理想比较分开而不重复。单独排除行1、3（子类）6（已知原题、复数补充）32（MO）34、37（Hamkins已计）60（原正向已有）62（MO）63（原字面直接先案、强化补充）。WRS两公开JSON实际查本批源，命中 Geneson 的另两问题、Yaqubi 的另两题，不覆盖此处原问；TR实际详细索引仅匹配另有后续需核的Khan以及既有Araújo问题。已合并227项，仍不是全仓库最终数。
