@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|凸几何|[CCCG2023 O'Rourke/Burago OP1](https://wadscccg2023.encs.concordia.ca/assets/pdf/cccg_open_problems.pdf#page=1)|5|4|**完整候选否定解**：[光滑凸曲面的标准正交cap覆盖数无统一有限界](adjacent-math/convex-cap-cover/paper/UnboundedSmoothCaps.md)，N个marks各cap至多3，C∞允许平面片，strict convex未解。|
 |图论／参数复杂性|[Das–Islam–Lokshtanov ESA2026 Q1](https://drops.dagstuhl.de/storage/00lipics/lipics-vol388-esa2026/html/LIPIcs.ESA.2026.152/LIPIcs.ESA.2026.152.html#sec-6)|4|5|**明确FPT子问完整候选解**：[平面Multipacking按解大小FPT](adjacent-math/multipacking/paper/PlanarFPT.md)，nowhere-dense FO、geodesic直径/树宽双论证，普通P/NP未全解。|
 |代数／半群|[Shahzamanian OP3.10](https://arxiv.org/html/2612.27017v1#S3.SS2)|5|4|**完整候选肯定解**：[13元Frobenius反例Iχ非ideal，18元强化同时保持M/G良定义](adjacent-math/finite-monoid-determinant/paper/FrobeniusNonideal.md)，同问计1。|
 |图论／复杂性|[Dupré la Tour等 ICALP2026 §5](https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/html/LIPIcs.ICALP.2026.83/LIPIcs.ICALP.2026.83.html#sec-5)|5|4|**ordinary affine操作明确方向完整候选解**：[mim/sim/omim/Omim width精确k·w+l](adjacent-math/mim-width/paper/AffineWidthOperation.md)，另以private ports独立构造解决 linear mim/Omim/sim精确加l；linear omim和乘法待证，不重计。|
@@ -513,3 +514,5 @@
 - 2026-12-27 09:46：c8ee469一题，严格台账169项候选完整答案、28补充、1旧归档。Beer-index WG2026 先案WRS-P009459不计。
 
 - 2026-12-27 09:47：mim-width同题加强d0714b8/1005d14，linear mim/Omim/sim的精确加法（不同构造），其余线性待证，不重复计。严格台账仍169+28+1。
+
+- 2026-12-27 09:50：62af49c一完整明文题，严格台账170项候选完整答案、28补充、1旧归档。
