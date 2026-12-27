@@ -63,7 +63,7 @@
 - [ulam-anticodes](adjacent-math/ulam-anticodes)
 - [wild-number](adjacent-math/wild-number)
 
-最近同步自 main：[`153027d`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/153027d109dda2822b2c0528aff42fc5fc135fcd)。
+最近同步自 main：[`7aa17f9`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/7aa17f9310418024d31ac6f0d94ebfa285bc4534)。
 
 ## 全仓库及其他分类
 
