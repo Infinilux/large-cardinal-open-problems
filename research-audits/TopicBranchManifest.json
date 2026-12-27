@@ -175,6 +175,7 @@
         "problems/list-reaping-number",
         "problems/measurable-list-edge-coloring",
         "problems/minkowski-sigma-projective",
+        "problems/nonergodic-shift-density",
         "problems/rado-bilinear-bases",
         "problems/rainbow-block-arity-thresholds",
         "problems/ramsey-algebra-proper-subalgebras",
@@ -191,7 +192,7 @@
         "problems/wadge-union-rank",
         "problems/z-ramsey-thin-ideal-positive"
       ],
-      "last_synced_main_commit": "331f5e53d7b6eba1d5c97a81a9fd0854c47ab6f7"
+      "last_synced_main_commit": "434714a36dd61e4a3d019710be4bb71adb15fc04"
     },
     {
       "branch": "topics/graph-combinatorics",
