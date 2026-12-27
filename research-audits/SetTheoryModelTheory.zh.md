@@ -7,7 +7,10 @@
 ## 一、集合论、大基数、描述集合论及交叉逻辑（106 项）
 
 |重要性|论文原问|结论及准确范围|证明|
-|---|---|---|
+|---|---|---|---|
+|★★★★★|[Escardó Q6.18、Remark6.5](https://arxiv.org/pdf/2609.10447v4#page=61)|两种Brouwer序数比较分别推出LPO；标准离散性也推出LPO，保守计两独立问。|[证明](../problems/brouwer-code-constructive-comparisons/paper/TwoComparisonsAndDiscretenessImplyLPO.md)|
+|★★★★★|[Pallen Open Q3](https://arxiv.org/html/2610.32522v1#S4)|最大非空Medvedev度指数Σ⁰₃完备，COF有限伤害，全部Q3。|[证明](../problems/medvedev-top-index-completeness/paper/RelaxedDNRPriorityReduction.md)|
+|★★★★★|[Tachtsis–Wajch Q11.2(1), Q11.5 WO](https://arxiv.org/html/2510.11935v1#S11)|PS₀(C)纯ZF相对独立性负模型；WO稠密无孤点P空间与不可数正则共尾度存在等价，Gitik WO否；独立两项。|[模型](../problems/choice-free-pspace-models/paper/PartitionChoiceFailsInZF.md)；[WO](../problems/choice-free-pspace-models/paper/WellOrderableCrowdedPspaceEquivalence.md)|
 |★★★★★|[Tachtsis–Wajch §11](https://arxiv.org/html/2510.11935v1#S11)|ZF主定理：有限集P空间当且仅当可数集构成σ-理想，CUC⇔PS₀⇔PS₁；另独立N53的PS₀(D)为真，N1/N17为主定理直接结果。共计2。|[主定理](../problems/choice-free-pspace-models/paper/CanonicalCountableTransversals.md)；[模型](../problems/choice-free-pspace-models/paper/ThreePermutationModelAnswers.md)|
 |★★★★★|[Hu Q25](https://arxiv.org/html/2610.00853v1#S8)|Hattori全部有限及可数幂Lindelöf性，统一单调Cantor覆盖数充要刻画；原问整体计1。|[证明](../problems/hattori-power-lindelofness/paper/MonotoneCantorCoverInvariant.md)|
 |★★★★★|[Avilés–Rossetto Q4.2](https://arxiv.org/html/2610.16672v1#S4)|ZFC否定，任意完备代数为紧σ过滤且CSP代数的P-理想商，P(ω₂)不为retract；不解BFPP。|[证明](../problems/boolean-tightly-filtered-quotients/paper/CompleteQuotientsNeedNotRetract.md)|
@@ -96,12 +99,9 @@
 
 |重要性|论文原问|结论及准确范围|证明|
 |---|---|---|---|
-|★★★★★|[Escardó Q6.18、Remark6.5](https://arxiv.org/pdf/2609.10447v4#page=61)|两种Brouwer序数比较分别推出LPO；标准离散性也推出LPO，保守计两独立问。|[证明](../problems/brouwer-code-constructive-comparisons/paper/TwoComparisonsAndDiscretenessImplyLPO.md)|
 |★★★★★|[Ackerman–Freer–Golshani–Mirabi–Patel 2025 C8.1,8.6,8.7](https://arxiv.org/html/2606.14675v1#S8)|Cohen Fraïssé非等价、随机非刚性、一般Borel分离，三独立正式猜想完整候选。|[证明](../problems/invariant-measure-forcing-conjectures/paper/UnaryCounterexamplesAndExchangeableAverages.md)|
 |★★★★★|[Kurilić Q4.2](https://arxiv.org/pdf/2609.28606v1#page=11)|纯偏序Ehrenfeucht理论存在，且每n≥3恰n个可数模型，参数自由有限脊链编码保所有初等同价模型。|[证明](../problems/ehrenfeucht-partial-orders/paper/FiniteHeightPosetCoding.md)|
 |★★★★★|[Bazhenov 2021 §4](https://doi.org/10.33048/semi.2021.18.070)|closure代数 HKSS-complete，Boolean envelope保全维数、精确度谱和关系谱，双核；2026 Heyting定理明确归因。|[证明](../problems/closure-algebra-hkss-completeness/paper/ComputableBooleanEnvelope.md)|
-|★★★★★|[Pallen Open Q3](https://arxiv.org/html/2610.32522v1#S4)|最大非空Medvedev度指数Σ⁰₃完备，COF有限伤害，全部Q3。|[证明](../problems/medvedev-top-index-completeness/paper/RelaxedDNRPriorityReduction.md)|
-|★★★★★|[Tachtsis–Wajch Q11.2(1), Q11.5 WO](https://arxiv.org/html/2510.11935v1#S11)|PS₀(C)纯ZF相对独立性负模型；WO稠密无孤点P空间与不可数正则共尾度存在等价，Gitik WO否；独立两项。|[模型](../problems/choice-free-pspace-models/paper/PartitionChoiceFailsInZF.md)；[WO](../problems/choice-free-pspace-models/paper/WellOrderableCrowdedPspaceEquivalence.md)|
 |★★★★★|[Goranko §8.1](https://arxiv.org/html/2612.30836v1#S8.SS1)／[Saveliev 2013](https://people.dm.unipi.it/dinasso/ultracombinatorics/saveliev.pdf#page=29)|超滤扩张全部原子恒等式有限有序线性化充要判据、任意模型语义刻画；strong/weak分别；独立双核，全文更广FO未全答。|[证明](../problems/ultrafilter-stable-identities/paper/OrderedLinearizationCriterion.md)|
 |★★★★★|[Yago Open Problem 2](https://arxiv.org/html/2608.07780v3#S3)|超积嵌入直积的所有结构普适判据恰主超滤；大小≤κ时恰κ⁺完备，单序语言反例，P1部分不计。|[证明](../problems/ultrapower-direct-power-universal-criterion/paper/SharpUltrafilterCriterion.md)|
 |★★★★★|[Benediktsson–Macpherson–Adler §6 Grassmann（2026）](https://arxiv.org/html/2610.40054v1#S6)|固定域双大维Grassmann图完整极限、任意模型组件分类、ω稳定、MR ω、非monadic NIP；固定小维补充。独立方向1项。|[证明](../problems/grassmann-graph-limit-theory/paper/LimitModelsAndMorleyRank.md)|
@@ -127,7 +127,7 @@
 |★★★★|[López-Callejas–Navarro-Castillo Q7.4](https://arxiv.org/html/2604.14461v3#S7)|有限图 Fraïssé 秩增长 N(n)∼2ⁿ，且 2ⁿ−2≤N(n)≤2ⁿ−1，精确到一。|[证明](../problems/fraisse-rank/paper/GraphRankGrowth.md)|
 |★★★★|[López-Callejas–Navarro-Castillo Q7.2 后半子问](https://arxiv.org/html/2604.14461v3#S7)|强 amalgamation+FEP 不足以替代 free amalgamation；给出完全图和完全多部图的反例。前半“最弱条件”未解。|[证明](../problems/fraisse-rank/paper/StrongAmalgamationIsNotEnough.md)|
 
-## 三、相关的 7 项，不混入上面 119 项
+## 三、相关的 7 项，不混入上面 139 项
 
 - ★★★★★ [Nies，Tianyuan Workshop Problem 2.3](https://arxiv.org/pdf/2608.26628v2#page=4)（有效描述集合论/可计算性）：有效闭类的可计算成员构成要求的极大几乎不交族。[证明](../problems/tianyuan-recursive-mad/paper/EffectivelyClosedMAD.md)。
 - ★★★★★ [Bradley-Williams 等 Q4.7](https://arxiv.org/pdf/2311.07995#page=10)（模型论相邻的结构扩张/EPPA）：任意 n≥2 顶点图的 EPPA/coherent EPPA 见证规模上界 n·2^{n−2}，原上界减半，回答明确要求改进上界的问句；精确 EPPA 数未解。[证明](../adjacent-math/graph-eppa/paper/ParityValuationWitness.md)。
