@@ -9,11 +9,12 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
-|模型论／图极限|[Benediktsson–Macpherson–Adler §6 Hamming](https://arxiv.org/html/2610.40054v1#S6)|5|4|**完整候选方向，双核**：[Hamming三极限regimes理论及模型分类](problems/hamming-graph-limit-theory/paper/LimitModelsAndMorleyRank.md)，ω稳定、MR、monadic NIP完整；已知固定q=2稳定归因；Grassmann另开。|
+|模型论／图极限|[Benediktsson–Macpherson–Adler §6 Grassmann](https://arxiv.org/html/2610.40054v1#S6)|5|3|**完整候选方向，双核**：[固定域Grassmann图完整极限理论](problems/grassmann-graph-limit-theory/paper/LimitModelsAndMorleyRank.md)，全部组件由两个向量空间有限双线性编码；ω稳定、MR ω、非monadic NIP；固定小维等补充。|
+|模型论／图极限|[Benediktsson–Macpherson–Adler §6 Hamming](https://arxiv.org/html/2610.40054v1#S6)|5|4|**完整候选方向，双核**：[Hamming三极限regimes理论及模型分类](problems/hamming-graph-limit-theory/paper/LimitModelsAndMorleyRank.md)，ω稳定、MR、monadic NIP完整；已知固定q=2稳定归因；Grassmann下列亦完成。|
 |集合论／测度树理想|[Michalski–Rałowski–Żeberski P3 (APAL 2026)](https://arxiv.org/pdf/2405.13775v1#page=9)|5|4|**完整候选肯定**：[闭零测生成理想保持定理](problems/splitting-tree-null-sums/paper/ClosedNullGeneratedSumsPreserved.md)，conull+compact-positive全空间反证；同篇P1/P2/P3现已全答。|
-|集合论／树强迫|[Michalski–Rałowski–Żeberski P1 (APAL 2026)](https://arxiv.org/pdf/2405.13775v1#page=4)|5|4|**完整肯定候选**：[每个splitting树有保持所有有限meager和的子树](problems/splitting-tree-null-sums/paper/MeagerSumsPreserved.md)，Schilhan互generic性归因，KU与模2消去；P3未解。|
+|集合论／树强迫|[Michalski–Rałowski–Żeberski P1 (APAL 2026)](https://arxiv.org/pdf/2405.13775v1#page=4)|5|4|**完整肯定候选**：[每个splitting树有保持所有有限meager和的子树](problems/splitting-tree-null-sums/paper/MeagerSumsPreserved.md)，Schilhan互generic性归因，KU与模2消去；P3现亦完成。|
 |模型论／弱o-minimal理论|[Acosta等 Q4.5/Q4.16](https://arxiv.org/html/2610.03628v1#S4)|5|3|**两原编号完整候选否定，独立双核**：[exchange不足以控制割映射](problems/weak-o-minimal-exchange-cuts/paper/ExchangeDoesNotControlDefinableCuts.md)，QE的三排序有序Q向量构造单排序reduct交换；两类割反例、非field。|
-|集合论／树理想|[Michalski–Rałowski–Żeberski P2 (APAL 2026)](https://arxiv.org/pdf/2405.13775v1#page=7)|5|4|**完整候选否定解**：[null集与每splitting子树求和得全空间](problems/splitting-tree-null-sums/paper/NullSetAllSplittingSubtrees.md)，模2校验码构造，P1/P3未解。|
+|集合论／树理想|[Michalski–Rałowski–Żeberski P2 (APAL 2026)](https://arxiv.org/pdf/2405.13775v1#page=7)|5|4|**完整候选否定解**：[null集与每splitting子树求和得全空间](problems/splitting-tree-null-sums/paper/NullSetAllSplittingSubtrees.md)，模2校验码构造，P1/P3现亦完成。|
 |集合论／描述集合论|[Cieślak–Michalski P1 (2018)](https://arxiv.org/pdf/1907.08323v1#page=9)|4|4|**完整候选否定解**：[无projective universal set的无界Borel基理想](problems/universal-sets-unbounded-ideal-bases/paper/NoProjectiveUniversalSet.md)，字面无定义性限制；定义性强化版未证。|
 |拓扑代数／模型论邻接|[Bardyla–Elliott Q6.6](https://arxiv.org/html/2605.26906v1#S6)|5|3|**完整候选肯定解，独立双核**：[随机图property XX不扩展到顶J类](adjacent-math/random-graph-property-xx/paper/PropertyXXNotTopJ.md)，稠密Gδ泛型纤维+FIN连续归约。|
 |模型论／量词复杂度|[Hongyu Zhu Q8.4、Q8.5 (JSL 2026)](https://doi.org/10.1017/jsl.2026.10208)|5|4|**两个原编号完整候选肯定解，独立复核**：[纯图∃₂完备理论有无界类型](problems/bounded-graph-theory-unbounded-types/paper/PureGraphExistentialUniversalTheory.md)，单边关系、非森林三角块、Gaifman+有限局部代表、原back-and-forth树归因；Q8.1/8.2不计。|
@@ -660,3 +661,5 @@
 - 2026-12-28 01:52：d8c1bab P3同篇独立测度桥，三原问题均已答，严格台账289。
 
 - 2026-12-28 01:58：0616807 Hamming完整理论分类方向1，严格台账290。
+
+- 2026-12-28 02:03：9f83a46 Grassmann完整理论分类独立方向1，严格台账291。
