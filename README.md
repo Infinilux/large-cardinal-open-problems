@@ -24,7 +24,7 @@
 - [outward-compactness](problems/outward-compactness)
 - [set-theoretic-inevitability](problems/set-theoretic-inevitability)
 
-最近同步自 main：[`62da74e6fac8`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/62da74e6fac8533f73ad123cbaed878cff79f0a6)。
+最近同步自 main：[`d51ef8fbb0e0`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/d51ef8fbb0e0e66711f91e52f33ebc79db686c58)。
 
 ## 全仓库及其他分类
 
