@@ -336,6 +336,7 @@
         "adjacent-math/vector-metric-contractions",
         "adjacent-math/weighted-tree-decoration",
         "problems/banach-ideal-complexity",
+        "problems/caratheodory-sigma-algebras",
         "problems/convex-measure-chains",
         "problems/invariant-measure-inner-regularity",
         "problems/invariant-sigma-algebra-periodicity",
@@ -346,7 +347,7 @@
         "problems/sigma-subspace-closure",
         "problems/stone-perfect-measures"
       ],
-      "last_synced_main_commit": "cd71663cea343ed11d832e033895b60840b887d8"
+      "last_synced_main_commit": "8c5ffed88db315f027793197776612e361000aaa"
     },
     {
       "branch": "topics/algorithms-complexity",
