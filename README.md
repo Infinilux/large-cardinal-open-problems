@@ -1,21 +1,70 @@
-# 小题狂做 · Mathematical Open Problems & Proofs
+# 小题狂做｜图论、有限组合与极值问题
 
-## 中文介绍
+本分支是 `main` 的按领域筛选副本，保留完整的原始题目目录、证明、脚本和 Lean 代码（如有）。仅用于分类阅读，**不要将过滤后的分类分支反向合并到 main**；main 是全量研究记录和统一发布入口。
 
-本仓库是一份数学开放问题及其证明的研究集合，旨在从已发表的数学文献中筛选具有明确表述、值得研究的问题，并尝试给出严谨的证明、反例或可验证的部分结果。
+来源快照：[`c48b90077ce9`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/c48b90077ce95f50d03f8f0af924f956a2353744)。此分支当前收录 44 个主题条目；类别不等于研究完成状态。请以每个证明的精确范围和核验状态为准。完全候选解、部分结果和已有结果的独立复证均明确区分，未同行评审的候选证明不声称已获学界确认。
 
-研究范围以集合论、数学逻辑、大基数理论（包括 I0、rank-into-rank 与伊卡洛斯基数）为主，同时延伸至组合数学、格论、图论以及其他相关数学方向。每个问题保留独立的研究目录，收录原始问题与出处、纸面证明、相关引理、反例和可复现的 Lean 形式化代码（如适用）。
+## 本领域目录
 
-我们重视数学论证的完整性和可核查性，明确区分完整证明、条件归约、仍需核查的证明稿及尚未解决的问题。Lean 核验的范围以各问题目录中的记录为准，不以抽象引理的通过代替整个定理的形式化。研究成果会随进展持续更新。
+### adjacent-math
 
-来源与历史归属说明见 [PROVENANCE.md](PROVENANCE.md)。
+- [albertson-turan](adjacent-math/albertson-turan)
+- [applied-combinatorics-dowker](adjacent-math/applied-combinatorics-dowker)
+- [attacking-cop-ratios](adjacent-math/attacking-cop-ratios)
+- [branching-tree-burning](adjacent-math/branching-tree-burning)
+- [colorable-k-plane](adjacent-math/colorable-k-plane)
+- [connectivity-dimension](adjacent-math/connectivity-dimension)
+- [crossing-free-partitions](adjacent-math/crossing-free-partitions)
+- [degree-monotone-saturation](adjacent-math/degree-monotone-saturation)
+- [dominated-coloring](adjacent-math/dominated-coloring)
+- [eulerian-arborescences](adjacent-math/eulerian-arborescences)
+- [fault-tolerant-power-domination](adjacent-math/fault-tolerant-power-domination)
+- [graph-supported-excedances](adjacent-math/graph-supported-excedances)
+- [graphical-causality](adjacent-math/graphical-causality)
+- [grid-probabilistic-dimension](adjacent-math/grid-probabilistic-dimension)
+- [hypercube-graph-bootstrap](adjacent-math/hypercube-graph-bootstrap)
+- [invariant-spanning-trees](adjacent-math/invariant-spanning-trees)
+- [k-adjacency-single-join](adjacent-math/k-adjacency-single-join)
+- [lean](adjacent-math/lean)
+- [liminal-burning](adjacent-math/liminal-burning)
+- [line-all-even](adjacent-math/line-all-even)
+- [linkstones](adjacent-math/linkstones)
+- [list-rainbow-connection](adjacent-math/list-rainbow-connection)
+- [map-spanning-trees](adjacent-math/map-spanning-trees)
+- [open-orthogonality-coloring](adjacent-math/open-orthogonality-coloring)
+- [ore-subcubic-spanning](adjacent-math/ore-subcubic-spanning)
+- [outerplanar-screewidth](adjacent-math/outerplanar-screewidth)
+- [packing-total-coloring](adjacent-math/packing-total-coloring)
+- [parity-orientations](adjacent-math/parity-orientations)
+- [partition-graph-staircase](adjacent-math/partition-graph-staircase)
+- [pendant-hypergraph-independence](adjacent-math/pendant-hypergraph-independence)
+- [permutation-subset-orbits](adjacent-math/permutation-subset-orbits)
+- [priority-queue-layouts](adjacent-math/priority-queue-layouts)
+- [probabilistic-resolving-variance](adjacent-math/probabilistic-resolving-variance)
+- [proper-conflict-free-coloring](adjacent-math/proper-conflict-free-coloring)
+- [sharp-planar-scramble](adjacent-math/sharp-planar-scramble)
+- [SharpPlanarScramble.md](adjacent-math/SharpPlanarScramble.md)
+- [Simultaneous0120And0121.md](adjacent-math/Simultaneous0120And0121.md)
+- [strong-equistability](adjacent-math/strong-equistability)
+- [strong-lubell-2-plus-1](adjacent-math/strong-lubell-2-plus-1)
+- [strong-path-burning](adjacent-math/strong-path-burning)
+- [total-clique-isolation](adjacent-math/total-clique-isolation)
+- [tree-path-hypergraphs](adjacent-math/tree-path-hypergraphs)
+- [ulam-anticodes](adjacent-math/ulam-anticodes)
+- [wild-number](adjacent-math/wild-number)
 
-## English Introduction
+## 全仓库及其他分类
 
-This repository is a research collection of mathematical open problems and their proofs. Its goal is to identify precisely formulated, worthwhile questions from the mathematical literature and develop rigorous arguments, counterexamples, or verifiable partial results.
-
-The main focus is set theory, mathematical logic, and large-cardinal theory (including I0, rank-into-rank axioms, and Icarus sets), with additional work in combinatorics, lattice theory, graph theory, and related areas of mathematics. Each problem has its own directory containing source references, written arguments, supporting lemmas, counterexamples, and reproducible Lean formalizations where applicable.
-
-The collection prioritizes correctness, clarity, and verification. Complete proofs, conditional reductions, preliminary arguments awaiting review, and unresolved questions are distinguished explicitly. Lean verification is documented at the level actually checked; verification of an abstract lemma is not presented as a formalization of an entire theorem. The repository is updated as the research progresses.
-
-See [PROVENANCE.md](PROVENANCE.md) for source attribution and history.
+- [main 全量仓库](https://github.com/Infinilux/xiaoti-kuangzuo/tree/main)
+- [完整研究榜单](https://github.com/Infinilux/xiaoti-kuangzuo/blob/main/ResearchBacklog.zh.md)
+- [逐题计数台账](https://github.com/Infinilux/xiaoti-kuangzuo/blob/main/research-audits/2026-12-27-count-ledger.md)
+- [Dot 新成果台账](https://github.com/Infinilux/xiaoti-kuangzuo/blob/main/research-audits/Dot-2026-12-27.md)
+- [内模型、大基数与集合论地质学](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/inner-models)
+- [集合论、选择公理、强迫与基数不变量](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/set-theory)
+- [数理逻辑、模型论及可计算结构](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/logic-model-theory)
+- [描述集合论、Borel 与无穷组合](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/infinite-combinatorics)
+- [图论、有限组合与极值问题](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/graph-combinatorics)
+- [代数、群论、交换代数与数论](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/algebra-number-theory)
+- [几何、拓扑与分形](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/geometry-topology)
+- [分析、概率、动力系统与优化](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/analysis-probability)
+- [算法、计算复杂性与自动机](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/algorithms-complexity)
