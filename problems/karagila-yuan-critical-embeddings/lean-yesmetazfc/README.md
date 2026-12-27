@@ -50,7 +50,7 @@
 
 1. 在任意外部可数的预备模型中实现论文的 Easton 偏序、统一有限块支撑和群的内部编码，验证它们给出上述可定义支撑基。现有 [Easton.lean](KY/Easton.lean) 和 [Closure.lean](KY/Closure.lean) 中的外部条件运算与闭性计算不能直接当作模型内的编码定理。
 2. 在同一个对称模型中验证提升的目标包含、集合限制图、临界点、支撑作用和 Cohen 族。具体输入见 [`Geometry`](KY/FromLift.lean) 和 [`Realization`](KY/Assembly.lean)。[InternalTruth.lean](KY/InternalTruth.lean) 已处理模型内部认作公式的非标准编码，无须把它们译成外部有限语法。
-3. [Sentence.lean](KY/Sentence.lean) 的 `Target` 是单独给出的充分条件。它要求同一 κ 上的临界秩图、正规测度、可数分层、代表族的极小元条件及对所有内部临界秩图的遗漏性质。[globalMeaning](KY/Global.lean) 对任意具有源模型内集合限制图的临界初等映射和成员封闭的传递内目标，构造在整个目标外的 ω 序列。任意候选超幂都满足这些限制图条件这一点仍须对接。不能把这里的 `Target` 与另一个工程的 `PhiKY false` 直接视为定义相等。
+3. [Sentence.lean](KY/Sentence.lean) 的 `Target` 是单独给出的充分条件。它要求同一 κ 上的临界秩图、正规测度、可数分层、代表族的极小元条件及对所有内部临界秩图的遗漏性质。[globalMeaning](KY/Global.lean) 对任意具有源模型内集合限制图的临界初等映射和成员封闭的传递内目标，构造在整个目标外的 ω 序列。[`noClosedBelow`](KY/Definable.lean) 进一步证明，对可由源模型的一阶公式和任意有限个集合参数定义的坍塌后映射，限制图由 ZF 自动给出。它排除了所有这类临界初等映射的目标在 κ 的内部 Hartogs 数以下的相对闭性。这里测试的是源模型拥有的函数图，只要求各值分别落在目标里。仍需把具体超幂的坍塌表示与这个可定义性条件对接。不能把这里的 `Target` 与另一个工程的 `PhiKY false` 直接视为定义相等。
 4. [FiniteTransfer.lean](KY/FiniteTransfer.lean) 从 Hilbert 证明中抽取实际有限支持。[DenseTransfer.lean](KY/DenseTransfer.lean) 的 `requestIff` 给出源理论上逐片段推导与可数模型中稠密实现的等价。[Ready.lean](KY/Ready.lean) 中的 `PreparedRequests` 和 `semanticUpper` 分别给出预备理论之后的语法与语义证明任务。两条路线都还需要具体构造。
 
 ## 复核

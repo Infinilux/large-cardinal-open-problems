@@ -142,3 +142,7 @@ import KY
 #check KY.Guarded.conditionAfterTail
 #print axioms KY.Guarded.conditionFromLift
 #print axioms KY.Guarded.conditionAfterTail
+#check KY.noClosedBelow
+#print axioms KY.RealLift.restrictionGraphs
+#print axioms KY.definableGap
+#print axioms KY.noClosedBelow

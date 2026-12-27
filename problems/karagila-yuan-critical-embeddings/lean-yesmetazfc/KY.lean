@@ -3,6 +3,7 @@ import KY.Inner
 import KY.Closure
 import KY.SplitTransfer
 import KY.FromLift
+import KY.Definable
 
 /-! Main results for the paper. Read the inputs, in particular Lift and
 Action.Interpretation, before interpreting the scope of these statements. -/
