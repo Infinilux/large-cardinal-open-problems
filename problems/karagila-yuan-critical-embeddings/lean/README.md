@@ -15,6 +15,8 @@ This directory contains pieces of the paper proof in
 | §2 | `KYMahloStages.lean`, `KYNormalMeasureMahlo.lean`, `KYNormalizeMeasure.lean` | A measured κ has cofinal inaccessible non-Mahlo stages and is Mahlo; a Mahlo cut in the target excludes an active coordinate there |
 | §2 | `KYGroundGermClosure.lean`, `KYMahloReflection.lean`, `KYActualCriticalCut.lean` | Actual normal-ultrapower collapse and sequence graphs below κ⁺; the literal κ coordinate is absent, and the coordinate sets split exactly at κ |
 | §2 | `KYGroundTailDense.lean`, `KYGroundDirectTail.lean` | Ground ultrapower tail projection and exact dense-set enumeration under the stated cardinal bound; direct normal-diagonal closure for the reduced coordinate order |
+| §2 | `KYActualGroundConditionCodes.lean`, `KYGroundConditionCut.lean`, `KYActualLiftedFactorization.lean`, `KYGroundMatchedTail.lean` | Literal ground and lifted condition codes, exact product splitting at the critical point, and actual tail order and genericity under the listed projection/coding hypotheses |
+| §2 | `KYForcingContextTransport.lean`, `KYForcingContextReindex.lean` | Pure one-formula forcing transfer along an elementary ground map follows from matching exact context codes |
 | §2 | `KYDerivedSeedSet.lean` | Internal Separation applied to the amenable graph constructs the seed-positive subset of the internal power set |
 | §3 | `KYSeedUltrafilter.lean`, `KYSeedCountable.lean` | Relative complement decisions and internal countable completeness of the seed set from elementarity |
 | §3 | `GroundChoiceAtomic.lean`, `GroundLosChoice.lean` | Ground-coded choice and the resulting Łoś theorem on the exact W |
@@ -57,13 +59,15 @@ This directory contains pieces of the paper proof in
 | Foundation | `KYGroundCheckNames.lean`, `KYGroundNameAction.lean`, `KYGroundActionAdmission.lean` | Internal construction of arbitrary ground check-name codes and translated canonical names; `KYGroundSelectorRows.lean` forms each selector row from coded condition bits |
 | Foundation | `KYUniformGroundHS.lean`, `KYGroundForcingDefinability.lean`, `KYGroundForcingCuts.lean` | Exact pure ground formulas for admitted hereditarily symmetric names and full forcing; derives the Separation input |
 | Q4.2 | `KYSyntacticForcingModel.lean` | Countable term-quotient bridge with no external well-foundedness or transitivity; concrete forcing frame and target sentence remain to be instantiated |
+| Foundation | `KYGroundGenericity.lean`, `KYGroundBasicCodes.lean`, `KYGroundPowerCandidates.lean`, `KYConcreteGroundZF.lean`, `KYConcreteGroundOmega.lean` | Ground genericity implies the forcing truth obligations; ZF derives the Check, Pairing, Union, Power Set and Separation inputs |
+| Foundation | `KYGroundRankedCollection.lean`, `KYGroundReplacementInput.lean`, `KYConcreteGroundModelComplete.lean` | Actual ground rank bounds and image-name construction for Replacement; the symmetric model satisfies ZF from exact ground data and ordinary ground genericity |
+| §5 | `KYConcreteGroundAtomicIncidence.lean`, `KYGroundConcreteGuardAction.lean` | Obstruction from ordinary bit incidence; group guard-action tables built from exact coded context |
 | §6 | `KYMeasurePreservation.lean`, `KYClosedDecision.lean`, `KYCollapsePoset.lean` | κ-completeness preservation criteria, closure and short-sequence decisions, and concrete Lévy collapse forcing |
 
 In particular, a quotient over all ambient Lean functions would not
 establish the internal ultrapower in §3. The remaining model-level
 work includes instantiating both forcing and lifting on the particular
-measurable-ultrapower ground models, admitting the needed dense sets
-and name codes, discharging the hypotheses of the model-of-ZF theorem, and connecting the
+measurable-ultrapower ground models, identifying the actual transported action and support tables, admitting the specific construction names, and connecting the
 choice and obstruction conclusions in the same symmetric extension.
 
 Use Lean 4.36.0 and Mathlib v4.36.0
