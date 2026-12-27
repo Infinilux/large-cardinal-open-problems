@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|模型论／无穷逻辑|[Aubone–Dueñez–Iovino Q31](https://arxiv.org/html/2611.02247v5)|5|3|**完整候选肯定解，独立核查**：[有界Borel δ-Lipschitz函数由原始实值无穷逻辑句表示](problems/infinitary-real-logic/paper/QuantitativeAnalyticSeparation.md)，定量解析集分离+uniform syntactic bounds+Vaught变换，无ρ度量可分或取值间隔假设；作者12/25版本仍列开放。|
 |集合论／超滤半群|[Fernández-Bretón等 Q3.21](https://arxiv.org/pdf/2412.13499v2#page=22)|5|5|**完整候选肯定解**：[ρ_p(u+v)=ρ_p(v)+ρ_p(u)（通常序数加法）](problems/selective-ultrafilter-rank/paper/OrdinalAdditionFormula.md)，以原Cor3.17和rank最小性超限归纳，顺序不可交换；原Blass猜想未声称解决。|
 |自由群代数／无限模|[Bahturin–Olshanskii P5](https://arxiv.org/pdf/0901.0566#page=38)|5|3|**完整候选肯定解**：[自由群代数最大增长三角模，所有商剩余有限、简单截面一维](adjacent-math/maximal-growth-actions/paper/TriangularFreeGroupModules.md)，正密度树及Newton-Laurent基，原Theorem4全部五属性；最终正式全文访问受限。|
 |大基数／模型论|[Holy–Lücke–Müller Q7.4](https://arxiv.org/pdf/2402.15788v2#page=31)|4|4|**明文正式条件完整候选肯定解**：[强紧致性与outward compactness的形式naturality](problems/outward-compactness/paper/FormalStrongCompactnessMeasure.md)，仅按Def4.3；利用低参数条件的形式弱点，不宣称更强非正式naturality。|
@@ -433,3 +434,5 @@
 - 2026-12-27 08:46：上传 Bahturin–Olshanskii P5 ab10a30、Holy–Lücke–Müller Q7.4 52500b0（明文形式naturality，不主张更强哲学标准）、Digrazia等§6 5ef60e0（任意join和P4-sparse variable k算法合计1）、CCCG25 Q6 d0d9fb2（几何实数模型精确复杂度、bit限制）。加4，当前137项完整候选纸面答案、27项完整补充、1旧归档。发现既有解决 Chi–Pozdnyakov WRS-P007278、Perales–Sormani WRS-P005248、Xu–Xu MSS Jung Zenodo及Luminary，原题均未计。继续核对作者与优先权，部分和已知永不计。
 
 - 2026-12-27 08:49：Fernández-Bretón等Q3.21 完整序数和公式3129f0c，推论所有可数秩实现5c5a2fe，原文Cor3.17/Def3.9直接归纳，不重复主张原下界；同题计1。累计138项候选完整纸面答案、27项补充、1旧归档。
+
+- 2026-12-27 08:51：Aubone–Dueñez–Iovino Q31 fa60699 完整一般原语法表示，定量解析集分离和严格统一的先验语法界；v5/作者12-25版原题、定量分析和Vaught转译经独立核查，计1。累计139项候选完整纸面答案、27项补充、1旧归档。
