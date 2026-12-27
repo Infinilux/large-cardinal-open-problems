@@ -51,6 +51,7 @@
         "problems/gamified-katotov-tukey-zf",
         "problems/hajnal-products-without-choice",
         "problems/hartogs-lindenbaum-regular-spectrum",
+        "problems/katetov-ef-ideals",
         "problems/luzin-shiftability-nonlocally-compact",
         "problems/meager-additive-scheme",
         "problems/notaro-ladders",
@@ -67,7 +68,7 @@
         "problems/ultrafilter-selecting-number",
         "problems/weak-strong-ad-separation"
       ],
-      "last_synced_main_commit": "7b53e19669acc4c4bc486a93edb7cc8790bd32bb"
+      "last_synced_main_commit": "b547acff0798e87a767acd2989c789f0646942d3"
     },
     {
       "branch": "topics/logic-model-theory",
@@ -122,7 +123,7 @@
         "problems/uncountable-wadge-semilinearity",
         "problems/wadge-union-rank"
       ],
-      "last_synced_main_commit": "4b28b5051badf72204a6ba40fca48578c1f5f788"
+      "last_synced_main_commit": "89349f6fb96571cb46d6e6328f64ebd0d8e0452a"
     },
     {
       "branch": "topics/graph-combinatorics",
@@ -146,6 +147,7 @@
         "adjacent-math/graphical-causality",
         "adjacent-math/grid-probabilistic-dimension",
         "adjacent-math/hypercube-graph-bootstrap",
+        "adjacent-math/ilto-dichromatic-growth",
         "adjacent-math/invariant-spanning-trees",
         "adjacent-math/k-adjacency-single-join",
         "adjacent-math/lean",
@@ -175,7 +177,7 @@
         "adjacent-math/wild-number",
         "problems/uniform-cross-intersection-three"
       ],
-      "last_synced_main_commit": "642ee6ac281a61d2845b853b127f795dcdb0da0b"
+      "last_synced_main_commit": "60f31cb5f2dc673e173c7297db607cea172be2f0"
     },
     {
       "branch": "topics/algebra-number-theory",
