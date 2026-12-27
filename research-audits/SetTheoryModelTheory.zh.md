@@ -1,10 +1,10 @@
 # 集合论与模型论：完整候选答案清单
 
-更新：2026-12-28 03:04（UTC+8）。依据[逐题计数台账](2026-12-27-count-ledger.md)和[研究榜单](../ResearchBacklog.zh.md)。本次已合并核心范围 **129 项**（集合论、大基数、描述集合论及相关逻辑 101 项；模型论与计算模型论 28 项），另列紧密相邻的 7 项，不重复计入。这里“完整”指原论文全部问题或明文独立子问已取得完整候选纸面答案，未经过外部同行审阅；对全球优先权仍保留，已知先案、部分证明和条件归约不混入。
+更新：2026-12-28 03:07（UTC+8）。依据[逐题计数台账](2026-12-27-count-ledger.md)和[研究榜单](../ResearchBacklog.zh.md)。本次已合并核心范围 **132 项**（集合论、大基数、描述集合论及相关逻辑 104 项；模型论与计算模型论 28 项），另列紧密相邻的 7 项，不重复计入。这里“完整”指原论文全部问题或明文独立子问已取得完整候选纸面答案，未经过外部同行审阅；对全球优先权仍保留，已知先案、部分证明和条件归约不混入。
 
 已对[独立研究台账](Dot-2026-12-27.md)首轮逐题协调，仍待优先权或定义澄清的问题保留未计。
 
-## 一、集合论、大基数、描述集合论及交叉逻辑（101 项）
+## 一、集合论、大基数、描述集合论及交叉逻辑（104 项）
 
 |重要性|论文原问|结论及准确范围|证明|
 |---|---|---|
@@ -96,6 +96,8 @@
 
 |重要性|论文原问|结论及准确范围|证明|
 |---|---|---|---|
+|★★★★★|[Pallen Open Q3](https://arxiv.org/html/2610.32522v1#S4)|最大非空Medvedev度指数Σ⁰₃完备，COF有限伤害，全部Q3。|[证明](../problems/medvedev-top-index-completeness/paper/RelaxedDNRPriorityReduction.md)|
+|★★★★★|[Tachtsis–Wajch Q11.2(1), Q11.5 WO](https://arxiv.org/html/2510.11935v1#S11)|PS₀(C)纯ZF相对独立性负模型；WO稠密无孤点P空间与不可数正则共尾度存在等价，Gitik WO否；独立两项。|[模型](../problems/choice-free-pspace-models/paper/PartitionChoiceFailsInZF.md)；[WO](../problems/choice-free-pspace-models/paper/WellOrderableCrowdedPspaceEquivalence.md)|
 |★★★★★|[Goranko §8.1](https://arxiv.org/html/2612.30836v1#S8.SS1)／[Saveliev 2013](https://people.dm.unipi.it/dinasso/ultracombinatorics/saveliev.pdf#page=29)|超滤扩张全部原子恒等式有限有序线性化充要判据、任意模型语义刻画；strong/weak分别；独立双核，全文更广FO未全答。|[证明](../problems/ultrafilter-stable-identities/paper/OrderedLinearizationCriterion.md)|
 |★★★★★|[Yago Open Problem 2](https://arxiv.org/html/2608.07780v3#S3)|超积嵌入直积的所有结构普适判据恰主超滤；大小≤κ时恰κ⁺完备，单序语言反例，P1部分不计。|[证明](../problems/ultrapower-direct-power-universal-criterion/paper/SharpUltrafilterCriterion.md)|
 |★★★★★|[Benediktsson–Macpherson–Adler §6 Grassmann（2026）](https://arxiv.org/html/2610.40054v1#S6)|固定域双大维Grassmann图完整极限、任意模型组件分类、ω稳定、MR ω、非monadic NIP；固定小维补充。独立方向1项。|[证明](../problems/grassmann-graph-limit-theory/paper/LimitModelsAndMorleyRank.md)|
