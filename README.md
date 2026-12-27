@@ -37,7 +37,7 @@
 
 - [real-tree-weak-choice](adjacent-math/real-tree-weak-choice)
 
-最近同步自 main：[`8e9b676b778c`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/8e9b676b778c4c376cc9d50cf35b853d08561e34)。
+最近同步自 main：[`a5e31b47c6a6`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/a5e31b47c6a63d0b396fbbfa8efdeb7f0f946d3f)。
 
 ## 全仓库及其他分类
 
