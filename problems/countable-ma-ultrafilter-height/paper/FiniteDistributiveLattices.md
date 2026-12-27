@@ -124,8 +124,42 @@ Applying that theorem and Section 5 gives the asserted \(\mathbf{OF}(Z)\cong L\)
 
 Conversely, the paper's Theorem 3.8 already implies in ZFC that if \(\mathbf{OF}(Z)\) is a nonempty lattice, it is distributive. This yields the exact claimed relative classification. \(\square\)
 
+## 7. Sharpening the bound by the order dimension
+
+The same construction needs only \(\dim(P)-1\) measurable cardinals when \(P\ne\varnothing\). Here \(\dim(P)\) is the least number of linear orders whose intersection is \(P\). Adjoining a greatest element does not increase this number, since the new element can be placed last in every linear order. When \(P=\varnothing\), the one-element lattice is already covered without any measurable cardinal by Sections 1–6.
+
+Write \(d=\dim(P)\ge1\). Fix linear extensions realizing \(P^+\) and let \(r_i(p)\in\{1,\ldots,|P^+|\}\), \(i<d\), be the position of \(p\) in the \(i\)-th extension. Then
+\[
+p\le q\quad\Longleftrightarrow\quad
+r_i(p)\le r_i(q)\ \text{ for every }i<d.
+\]
+Choose \(\kappa_0=\omega<\kappa_1<\cdots<\kappa_{d-1}\) with \(\kappa_i\) measurable for \(i\ge1\), and ultrafilters as in Section 2.
+
+Replace the single isolated level of each \(T_i\) by a finite-depth ultrafilter tree
+\[
+T_i=\kappa_i^{\le N}\qquad(N=|P^+|).
+\]
+A subset is open if each of its nodes at depth less than \(N\) has a \(U_i\)-large set of immediate successors in the subset. Nodes of length \(N\) are isolated. As in the companion [ascending-order construction](AscendingOmegaPlusOne.md), the topology is Hausdorff with a clopen base: cones are clopen, and the subtree of all descendants of a node whose intermediate prefixes remain in a given open set is clopen and contained in that set. The finite-depth version allows these arguments verbatim at every nonleaf and needs no countable completeness for the first coordinate \(\kappa_0=\omega\).
+
+Let \(u_i\) be the empty-sequence root and \(E_{i,j}=\kappa_i^j\) for \(1\le j\le N\). The neighborhood trace at \(u_i\) on \(E_{i,j}\) is the finite Fubini power \(U_i^{(j)}\): forward inclusion follows by successor induction, and conversely one works backwards from a \(U_i^{(j)}\)-large subset of level \(j\), retaining at each preceding level the nodes with a \(U_i\)-large set of retained successors. After depth \(j\) retain every descendant through depth \(N\). This produces an open root neighborhood contained in the prescribed subset on level \(j\).
+
+For \(i\ge1\), these powers are \(\kappa_i\)-complete. In detail, suppose \(U_i^{(j)}\) is \(\kappa_i\)-complete and \(A_\xi\in U_i^{(j+1)}\) for \(\xi<\eta<\kappa_i\). Intersect the \(\eta\) outer-coordinate \(U_i\)-large sets on which each section of \(A_\xi\) is \(U_i^{(j)}\)-large. On the resulting \(U_i\)-large set, each intersection of the \(\eta\) sections remains large by induction. This proves \(\bigcap_{\xi<\eta}A_\xi\in U_i^{(j+1)}\). The base case is the original measure. Also every positive finite-depth level has cardinality \(\kappa_i\).
+
+In \(T=\prod_{i<d}T_i\), use \(z=(u_i)_{i<d}\) and replace the original layers by
+\[
+D_p=\prod_{i<d} E_{i,r_i(p)} \qquad(p\in P^+).
+\]
+Once again all these layers are pairwise disjoint, nonempty, and disjoint from \(z\), and every root neighborhood meets every layer. The layer trace is the rectangular product of the \(U_i^{(r_i(p))}\). The proof in Section 2 applies to these ultrafilters because their underlying sets still have cardinality \(\kappa_i\) and they have the same increasing completeness bounds. This rectangular product is therefore an ultrafilter. Moreover \(D_p\subseteq\operatorname{cl}_T D_q\) whenever \(p\le q\): in each coordinate a node of smaller depth is in the closure of every higher depth, by repeated use of its successor condition. The union of the layers with labels \(q\ge p\) is the intersection with \(Y=\bigcup D_p\) of the product of the open coordinate tails of depths at least \(r_i(p)\). Thus every canonical upset union is open. The neighborhood trace on \(Y\) is free with a clopen base, by separating any nonroot coordinate from its root.
+
+The entire finite-germ and interval argument of Sections 4–6 now applies without change. It yields the stronger bound
+\[
+\boxed{\quad\dim(P)-1\text{ measurable cardinals suffice if }P\ne\varnothing.\quad}
+\]
+The case \(d=1\) consists of finite chains and requires no measurable cardinal, as was already known from the source Theorem 4.8. The improvement matters for more general finite join-irreducible posets of small order dimension.
+
+
 ## Scope, dependencies and priority
 
-The necessary condition, realization of a free regular open filter interval, and ultrafilter product criterion are cited results from the source paper, not claimed here as new. The contribution is the layer construction indexed by the principal ideals of an arbitrary finite poset, rather than only the product-of-chains and two particular five-element examples in the paper. It provides a uniform sufficiency proof for every finite distributive lattice, with an explicit finite large-cardinal bound. It makes no claim about the necessity of that bound, about all lattices under ZFC alone (Problem 5.9), or about infinite well-ordered filter lattices (Problem 4.19).
+The necessary condition, realization of a free regular open filter interval, and ultrafilter product criterion are cited results from the source paper, not claimed here as new. The contribution is the layer construction indexed by the principal ideals of an arbitrary finite poset, rather than only the product-of-chains and two particular five-element examples in the paper. It provides a uniform sufficiency proof for every finite distributive lattice, with an explicit finite large-cardinal bound sharpened to one less than the order dimension of the nonempty join-irreducible poset. It makes no claim about the necessity of that bound, about all lattices under ZFC alone (Problem 5.9), or about infinite well-ordered filter lattices (Problem 4.19).
 
 Public indexed searches of the title, DOI, problem number, relevant author pages, Hexagon/aiXiv/Transoperability site queries, and WRS/repository records found no matching general finite-distributive realization. Such searches are provisional; they are not a guarantee of global novelty. This is a paper-proof candidate, not a Lean formalization or refereed result.
