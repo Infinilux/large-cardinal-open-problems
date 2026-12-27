@@ -39,7 +39,7 @@
 - [unit-square-surfaces](adjacent-math/unit-square-surfaces)
 - [wilker-properties](adjacent-math/wilker-properties)
 
-最近同步自 main：[7091e1f](https://github.com/Infinilux/xiaoti-kuangzuo/commit/7091e1f2ef5577f14b53bd9352d06ceaeb894659)
+最近同步自 main：[c632f98](https://github.com/Infinilux/xiaoti-kuangzuo/commit/c632f98021b860a11f45ec43b7a62184702bee54)
 
 ## 全仓库及其他分类
 
