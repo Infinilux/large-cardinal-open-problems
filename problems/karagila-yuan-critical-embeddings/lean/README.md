@@ -13,6 +13,8 @@ This directory contains pieces of the paper proof in
 | §3 | `ActualNameBridge.lean`, `RealizationOperations.lean`, `InternalFactorCollapse.lean` | Actual HS graph output, closure operations on realized codes, and the derived-measure transitive collapse under explicit coding/lift inputs |
 | §2 | `KYGroundUltrapowerCoding.lean` | Normal-measure seed and κ-sequence diagonal coding; internal powerset-subset coding in a germ quotient |
 | §2 | `KYMahloStages.lean`, `KYNormalMeasureMahlo.lean`, `KYNormalizeMeasure.lean` | A measured κ has cofinal inaccessible non-Mahlo stages and is Mahlo; a Mahlo cut in the target excludes an active coordinate there |
+| §2 | `KYGroundGermClosure.lean`, `KYMahloReflection.lean`, `KYActualCriticalCut.lean` | Actual normal-ultrapower collapse and sequence graphs below κ⁺; the literal κ coordinate is absent, and the coordinate sets split exactly at κ |
+| §2 | `KYGroundTailDense.lean`, `KYGroundDirectTail.lean` | Ground ultrapower tail projection and exact dense-set enumeration under the stated cardinal bound; direct normal-diagonal closure for the reduced coordinate order |
 | §2 | `KYDerivedSeedSet.lean` | Internal Separation applied to the amenable graph constructs the seed-positive subset of the internal power set |
 | §3 | `KYSeedUltrafilter.lean`, `KYSeedCountable.lean` | Relative complement decisions and internal countable completeness of the seed set from elementarity |
 | §3 | `GroundChoiceAtomic.lean`, `GroundLosChoice.lean` | Ground-coded choice and the resulting Łoś theorem on the exact W |
@@ -52,6 +54,9 @@ This directory contains pieces of the paper proof in
 | Foundation | `KYZFSchemas.lean`, `KYZFModel.lean` | Same actual W satisfies every sentence in the specified ZF presentation when the ground-admission and genericity contract is met |
 | Foundation | `KYReplacement.lean` | Replacement using the ground-admitted image name constructed from a small witness pool and its support orbit |
 | Foundation | `KYAtomicForcing.lean`, `KYFirstOrderForcing.lean`, `KYDescendantNames.lean` | Truth and symmetry on an admitted name pool; small hereditary descendant closure and name comprehension |
+| Foundation | `KYGroundCheckNames.lean`, `KYGroundNameAction.lean`, `KYGroundActionAdmission.lean` | Internal construction of arbitrary ground check-name codes and translated canonical names; `KYGroundSelectorRows.lean` forms each selector row from coded condition bits |
+| Foundation | `KYUniformGroundHS.lean`, `KYGroundForcingDefinability.lean`, `KYGroundForcingCuts.lean` | Exact pure ground formulas for admitted hereditarily symmetric names and full forcing; derives the Separation input |
+| Q4.2 | `KYSyntacticForcingModel.lean` | Countable term-quotient bridge with no external well-foundedness or transitivity; concrete forcing frame and target sentence remain to be instantiated |
 | §6 | `KYMeasurePreservation.lean`, `KYClosedDecision.lean`, `KYCollapsePoset.lean` | κ-completeness preservation criteria, closure and short-sequence decisions, and concrete Lévy collapse forcing |
 
 In particular, a quotient over all ambient Lean functions would not
