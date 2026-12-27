@@ -139,7 +139,7 @@ private theorem mem_underlying_pair {C : CodedGround P} (t a b : GroundType C) :
     · exact .inl (congrArg Subtype.val h)
     · exact .inr (congrArg Subtype.val h)
 
-private def pairAt {n : ℕ} (z a b : Fin n) : Formula n :=
+def pairAt {n : ℕ} (z a b : Fin n) : Formula n :=
   .ex (.ex (.and
     (Axioms.all (Axioms.equiv (.mem 0 2) (.eq 0 a.succ.succ.succ)))
     (.and
@@ -157,7 +157,7 @@ private theorem realize_pairAt {A : Type u} (R : A → A → Prop) {n : ℕ}
   simp only [pairAt, Axioms.realize_all, Axioms.realize_equiv, Axioms.realize_disj, realize]
   rfl
 
-private theorem ground_realize_pairAt (C : CodedGround P) (M : GroundModelZF C) {n : ℕ}
+theorem ground_realize_pairAt (C : CodedGround P) (M : GroundModelZF C) {n : ℕ}
     (z a b : Fin n) (ρ : Fin n → GroundType C) :
     realize GroundMem (pairAt z a b) ρ ↔ (ρ z).1 = ZFSet.pair (ρ a).1 (ρ b).1 := by
   rw [realize_pairAt]
