@@ -27,6 +27,7 @@
       "title": "集合论、选择公理、强迫与基数不变量",
       "initial_commit": "c18d3f2392f2be03eca686d7ba7ffbab841ca5e8",
       "entries": [
+        "adjacent-math/real-tree-weak-choice",
         "problems/basic-cohen-martin-axiom",
         "problems/bristol-free-ultrafilter",
         "problems/bristol-x-amorphous",
@@ -44,12 +45,13 @@
         "problems/shelah-ultrafilter-closed-forcing",
         "problems/star-rothberger-generalized-psi",
         "problems/strong-ad-families-ldf",
+        "problems/strong-density-like-ideal",
         "problems/tianyuan-recursive-mad",
         "problems/ultrafilter-exponentiation",
         "problems/ultrafilter-selecting-number",
-        "problems/weak-strong-ad-separation",
-        "adjacent-math/real-tree-weak-choice"
-      ]
+        "problems/weak-strong-ad-separation"
+      ],
+      "last_synced_main_commit": "3f2e5f2112c32c99d5dd355e01df5b95e199d1ea"
     },
     {
       "branch": "topics/logic-model-theory",
