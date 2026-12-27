@@ -1,6 +1,6 @@
 # The recognizable hull can fail even bounded Collection and Power Set
 
-**Status:** paper proof; candidate negative answer to the Collection part of an explicit question, with additional information on the axioms of the hull. No Lean claim.
+**Status:** paper proof; a ZFC-relative strengthening of an earlier announced negative answer to the Collection part of an explicit question, with additional axiom information. No Lean claim.
 
 **Source.** M. Carl, P. Schlicht and P. Welch, *Recognizable sets and Woodin cardinals: computation beyond the constructible universe*, Annals of Pure and Applied Logic 169 (2018), 312–332, [DOI 10.1016/j.apal.2017.12.007](https://doi.org/10.1016/j.apal.2017.12.007). In [the accepted manuscript, Question 5.2, p.19](https://research-information.bris.ac.uk/ws/portalfiles/portal/139035019/Recognizable_sets_and_Woodin_cardinals_20171203_.pdf#page=20), the authors ask which axioms hold in the recognizable hull \(\mathcal R\), in particular whether it always satisfies \(\Sigma_1\)-Collection. This was [arXiv:1512.06101v1, Question 5.7](https://arxiv.org/pdf/1512.06101v1#page=21). The accepted manuscript defines the ordinary recognizable hull as
 
@@ -9,7 +9,7 @@
 \tag{1}
 \]
 
-The authors mention a known failure of \(\Sigma_2\)-Replacement in a model with infinitely many measurable cardinals. This note gives a different counterexample with no large-cardinal hypothesis, already at the level of bounded Collection.
+The 2018 paper mentioned a known failure of \(\Sigma_2\)-Replacement in a model with infinitely many measurable cardinals. **Subsequent prior answer:** P. Schlicht's 20 November 2020 New York Set Theory Seminar [*The recognisable universe in the presence of measurable cardinals*](https://philippschlicht.github.io/slides/2020_New_York.pdf), slides 17–20, announces a nonadmissible recognizable universe in the least fine-structural model with infinitely many measurable cardinals (joint work with P. Welch, in preparation at that time); the preceding slide explicitly asserts \(\Sigma_1\)-Collection and Replacement on domains in \(V_\kappa\), where \(\kappa\) is the supremum of the measurables. Thus the bare negative answer to the admissibility/Collection problem was already publicly announced. Our different forcing construction requires no large-cardinal hypothesis and gives a specific \(\Delta_0\)-Collection failure with domain \(\omega\), together with the exact description of the hull, Power Set and \(\Sigma_1\)-Separation failures.
 
 ## 1. Result
 
@@ -27,7 +27,7 @@ The authors mention a known failure of \(\Sigma_2\)-Replacement in a model with 
 where any fixed ground ordering of each finite \(F\) is used for the tuple;
 * \(\mathcal R^M\) fails \(\Delta_0\)-Collection, Power Set, and even \(\Sigma_1\)-Separation.
 
-In particular the \(\Sigma_1\)-Collection question has a negative answer in relative consistency over ZFC. The theorem does not purport to classify every axiom holding in every recognizable hull.
+In particular the construction gives a negative answer to the \(\Sigma_1\)-Collection question in relative consistency over ZFC alone, strengthening the earlier large-cardinal example. The theorem does not purport to classify every axiom holding in every recognizable hull.
 
 ## 2. Free Suslin trees and the lottery product
 
@@ -156,7 +156,7 @@ A=\{i\in I:\mathcal R^M\models
 
 The matrix is bounded by exactly the same branch verification as above; the displayed defining predicate is \(\Sigma_1\). It holds for every active index because its recognizable branch is in the hull, and for no other index because no branch exists even in \(M\). Hence the hull would contain \(A\) if \(\Sigma_1\)-Separation held. This establishes that axiom's failure.
 
-The exact description (2) also shows that this hull satisfies Extensionality, Foundation, Empty Set, Pairing, Union, Infinity, \(\Delta_0\)-Separation, and that each of its sets admits a well-order in the hull. These follow from transitivity, the directedness of the finite-index extensions, bounded absoluteness and ZFC in each such extension. This is not a claim about the complete axiom theory of arbitrary recognizable hulls.
+The exact description (2) also shows, in agreement with the previously stated general basic-axiom results in Schlicht's 2020 talk (slide 11), that this hull satisfies Extensionality, Foundation, Empty Set, Pairing, Union, Infinity, \(\Delta_0\)-Separation, and that each of its sets admits a well-order in the hull. These follow from transitivity, the directedness of the finite-index extensions, bounded absoluteness and ZFC in each such extension. This is not a claim about the complete axiom theory of arbitrary recognizable hulls.
 
 ## 7. Comparison with the implicitly constructible universe
 
@@ -173,10 +173,10 @@ To see (7), choose a sufficiently large stage \(\mathrm{Imp}_\alpha^M\) containi
 
 Now, in the ZF model \(\mathrm{Imp}^M\), Separation applied to the ground set \(I\) and the formula stating existence of a cofinal branch of the indexed tree recovers the exact active set \(A\). The correctness follows from bounded absoluteness and the fact that every present branch is in \(\mathrm{Imp}^M\), whereas the absent trees have no branch even in \(M\). Replacement in \(\mathrm{Imp}^M\) then collects the unique branches as the sequence \((b_i:i\in A)\).
 
-This sequence together with \(A\) reconstructs the original generic filter for the full finite-support product: a condition belongs to the generic exactly when every one of its finitely many non-top entries is either off at an absent coordinate or the node of a selected coordinate lies on its corresponding branch. For the reverse direction of this criterion, each such entry is in its coordinate generic projection, and finitely many witnessing conditions of the full filter have a common stronger member; hence the condition itself is in the filter. All this is a Separation definition on the ground set \(\mathbb P\). Therefore \(G\in\mathrm{Imp}^M\), and the ZF inner-model property yields \(M=L[G]\subseteq\mathrm{Imp}^M\). The reverse inclusion and \(\mathrm{Imp}^M\subseteq\mathrm{HOD}^M\) are automatic. Strictness on the left of (7) follows from the power set, Collection, or real-set witnesses above. This is an additional comparison in our model, not a claim of a separate solution to the general axiomatization of \(\mathrm{Imp}\).
+This sequence together with \(A\) reconstructs the original generic filter for the full finite-support product: a condition belongs to the generic exactly when every one of its finitely many non-top entries is either off at an absent coordinate or the node of a selected coordinate lies on its corresponding branch. For the reverse direction of this criterion, each such entry is in its coordinate generic projection, and finitely many witnessing conditions of the full filter have a common stronger member; hence the condition itself is in the filter. All this is a Separation definition on the ground set \(\mathbb P\). Therefore \(G\in\mathrm{Imp}^M\), and the ZF inner-model property yields \(M=L[G]\subseteq\mathrm{Imp}^M\). The reverse inclusion and \(\mathrm{Imp}^M\subseteq\mathrm{HOD}^M\) are automatic. Strictness on the left of (7) follows from the power set, Collection, or real-set witnesses above. This is an additional comparison in our specific model, not a claim of a first separation of \(\mathcal R\) from \(\mathrm{Imp}\): Schlicht's 2020 talk already states \(\mathcal R\subseteq\mathrm{Imp}\) in general (slide 9) and the strict inclusion with \(\mathrm{Imp}=V\) in the infinitely-measurable model (slide 18).
 
 ## 8. Scope and prior results
 
 The construction uses only ZFC, by first passing to \(L\) and its free Suslin tree, and then taking the set forcing (3). The free-tree existence and the preservation arguments are classical. The added step is the finite-coordinate localization of any recognized code in a lottery product with the trivial alternatives, which yields the exact hull (2) and its small Collection and Separation failures.
 
-The claim concerns the explicitly asked \(\Sigma_1\)-Collection part of Question 5.2 in the peer-reviewed accepted manuscript (Question 5.7 in the earlier arXiv version), together with the additional axiom information established above. It is separate from the question about generic recognizability, and from the large-cardinal \(\Sigma_2\)-Replacement observation already given by the authors. Public bibliographic searches by paper ID, DOI, exact problem terms, author updates, WRS indexes and publicly indexed Hexagon/aiXiv entries did not locate an exact answer to this part. This is a candidate paper proof, not a guarantee of priority or peer review.
+The claim concerns a stronger ZFC-relative counterexample to the Collection part of Question 5.2 of the 2018 accepted manuscript (Question 5.7 in the earlier arXiv version), not a first negative answer: the nonadmissibility example announced by Schlicht in 2020 is acknowledged above. Unlike that example, the present construction has a failure of bounded Collection on the countable input domain \(\omega\); it also gives the exact finite-coordinate hull and a failure of \(\Sigma_1\)-Separation. It is separate from questions about generic recognizability. Public bibliographic searches, including the author's later seminar slides, WRS indexes and publicly indexed Hexagon/aiXiv entries, did not locate this stronger lottery-product construction. This is a candidate paper proof, not a guarantee of priority or peer review.
