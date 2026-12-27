@@ -1,8 +1,8 @@
-# 候选完整解的逐题计数台账（2026-12-27 09:58）
+# 候选完整解的逐题计数台账（2026-12-27 10:00）
 
 本表只统计目前有**原论文明确问题、猜想或独立明确子问**，有完整候选纸面答案，且在截至本次审计的检索中尚未找到直接既有答案的条目。不是证明全球第一次解决；也不宣称每篇预印本已同行评审。原文未编号但明确提出的问题可以计入，单纯自然推广、已有结果的再证、部分情形、条件归约均不纳入本表；原文中的明确子问按其确切范围计，不能把同一问的多篇证明重复计算。含原文笔误或自然范围解释的项目须保留注释。候选证明的数学正确性仍待外部审阅。
 
-表中共 **173 项**，按条目逐项加总，不再沿用每一轮历史增量累加得出的旧数字。下列不同子问共用同一论文时才会使数目大于论文的数量。来源文件均可通过原文链接或 [研究榜单](../ResearchBacklog.zh.md) 对应的证明文件进一步检查。
+表中共 **175 项**，按条目逐项加总，不再沿用每一轮历史增量累加得出的旧数字。下列不同子问共用同一论文时才会使数目大于论文的数量。来源文件均可通过原文链接或 [研究榜单](../ResearchBacklog.zh.md) 对应的证明文件进一步检查。
 
 |原论文/预印本/正式版|计数的确切问题或明确子问|项数|
 |---|---|---:|
@@ -124,7 +124,8 @@
 |[Eichfelder–Hoff §4](https://arxiv.org/pdf/2612.38536#page=28)|second explicit extended-coordinate framework and approximation direction|1|
 |[Wang Q7.8](https://arxiv.org/pdf/2610.09707v3#page=28)|Q7.8 all n, countable K, 0<s<n|1|
 |[Wang Q7.5](https://arxiv.org/pdf/2610.09707v3#page=27)|first explicit basis subquestion (both Hamel and transcendence)|1|
-|**合计**||**173**|
+|[Domokos Conjectures 7.1, 7.2](https://arxiv.org/pdf/2202.07002v3#page=11)|both explicit conjectures, all diagonalizable groups in source|2|
+|**合计**||**175**|
 
 说明：原 Chen Q1.4、Alvir 普通 Π₂ 指数、Kaygorodov Q2/Q3/Q7/C9/C10、复ℓ¹₂ DWC、Rand h5 及其他已知先案均未计入；Leonetti 同题两证明只计一次。Chen C3.3 只计低阶两项合为一个剩余猜想贡献，(1)(4) 不重复；原(2)的 Π/Π 笔误需按预期含义理解。Marcilon 最优指数属于开放定量改进方向，而非作者单列的明文编号问题；为更严格回应用户对正式问题的要求，保守放入补充。所有余下未解部分和子族补充不加入本表。
 
@@ -177,3 +178,5 @@ Nguyen–Doan 原文 §8 明确其九问来自作者研究过程，**并未宣�
 09:56：28d7bc8 Wang Q7.8 完整V=L各维数与可数实子域，紧独立种子P、四仿射零维编码与相对Π1_1选择；Q7.5其余及Q7.9未计。Kwela一般Fσδ问由Recław2012 Thm2及1991先案直接蕴含，排除；ICALP2026 Conj38 WRS-P002057先案排除。
 
 09:58：b9eb1f8 Wang Q7.5第一明确分问，Hamel及transcendence basis所有维数（含端点）保留perfect set；第二句subfields未解，2014 Vidnyánszky P5.8同推论不重复计。
+
+10:00：85baffb Domokos BLMS2023 Conj7.1/7.2 两独立猜想，模p稀疏关系格、Helly=1+rk、τ≤1+dim+rk且对每character group sharp，有限/torus旧案已归因，三个引用PDF 403审计范围明示。
