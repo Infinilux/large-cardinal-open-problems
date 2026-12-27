@@ -241,9 +241,10 @@
         "adjacent-math/tverberg-nerve-probability",
         "adjacent-math/unit-square-surfaces",
         "adjacent-math/wilker-properties",
-        "problems/affine-covering-number"
+        "problems/affine-covering-number",
+        "problems/sequential-fan-product-zf"
       ],
-      "last_synced_main_commit": "d79f6793b6dc4ae5c278cc9accd58551172ac65b"
+      "last_synced_main_commit": "33b9240205f12e6256c27ed45e5300247806066b"
     },
     {
       "branch": "topics/analysis-probability",
