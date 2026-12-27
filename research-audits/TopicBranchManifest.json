@@ -53,6 +53,7 @@
         "problems/coordinate-hit-ideal-forcing",
         "problems/countable-partition-wellorderable-closure",
         "problems/dense-set-katetov-independence",
+        "problems/doubly-ordered-dedekind-finite-cardinals",
         "problems/e-luzin-dominating-image",
         "problems/feferman-levy-poset-dichotomies",
         "problems/finitary-partition-no-finite-to-one",
@@ -92,7 +93,7 @@
         "problems/vector-space-mad-choice",
         "problems/weak-strong-ad-separation"
       ],
-      "last_synced_main_commit": "26e0c977550a61f236beedd6cb6f04bfffcace96"
+      "last_synced_main_commit": "17309eddc9598b378cc3746efcf5871537d1b1af"
     },
     {
       "branch": "topics/logic-model-theory",
