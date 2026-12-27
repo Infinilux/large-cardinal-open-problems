@@ -67,6 +67,7 @@ structure WIndexedUltra (V : GroundArena P) (H : ℕ → Subgroup G) (Γ : Set P
     (idx : I → ZFSet.{u}) (U : WType V (acceptable H) Γ) : Prop where
   proper : (∅ : ZFSet.{u}) ∉ U.val
   decide : ∀ A B : WType V (acceptable H) Γ,
+    (∀ z ∈ A.val, ∃ i, idx i = z) →
     (∀ z, z ∈ B.val ↔ (∃ i, idx i = z) ∧ z ∉ A.val) →
     A.val ∈ U.val ∨ B.val ∈ U.val
 
@@ -106,6 +107,11 @@ theorem some_ground_large_hit {V : GroundArena P} {top : P} (ht : top ∈ Γ)
     obtain ⟨i,_,hi⟩ := (actualSetName_val_exact ht idx
       (groundSlice (formulaSequence F.miss) n) z).mp hz
     exact ⟨i,hi⟩
+  have hsubsetHit (n : ℕ) (z : ZFSet.{u}) (hz : z ∈ (a n).val) :
+      ∃ i, idx i = z := by
+    obtain ⟨i,_,hi⟩ := (actualSetName_val_exact ht idx
+      (groundSlice (formulaSequence F.hit) n) z).mp hz
+    exact ⟨i,hi⟩
   have hcompl (n : ℕ) (z : ZFSet.{u}) :
       z ∈ (b n).val ↔ (∃ i, idx i = z) ∧ z ∉ (a n).val := by
     constructor
@@ -116,7 +122,7 @@ theorem some_ground_large_hit {V : GroundArena P} {top : P} (ht : top ∈ Γ)
       exact (missEval n i).mpr (fun hi => hz ((hitEval n i).mpr hi))
   by_contra h
   have hb (n : ℕ) : (b n).val ∈ U.val := by
-    rcases hU.decide (a n) (b n) (hcompl n) with hl|hl
+    rcases hU.decide (a n) (b n) (hsubsetHit n) (hcompl n) with hl|hl
     · exact (h ⟨n,hl⟩).elim
     · exact hl
   obtain ⟨L,hL,he⟩ := complete_uniform_actual_sequence V hH ht htop natIdx U hCC

@@ -12,7 +12,7 @@ actual evaluated membership chain supplies admitted descendants.
 * `ground_actual_u_choice` returns the domain and choice graph as
   values in that **same** W. Their admission and hereditary symmetry
   are witnessed by the concrete recursive names. The domain is in
-  the measure, and the graph is single-valued exactly on this domain
+  the measure (dichotomy is required only for subsets of the index carrier), and the graph is single-valued exactly on this domain
   and takes only allowed values.
 
 Ground-code closure is intentionally explicit. The hypotheses grant
