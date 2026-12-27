@@ -97,9 +97,12 @@
         "problems/abelian-group-automorphisms",
         "problems/back-and-forth-types",
         "problems/bounded-graph-theory-unbounded-types",
+        "problems/brouwer-code-constructive-comparisons",
         "problems/choiceless-sort-logic",
+        "problems/closure-algebra-hkss-completeness",
         "problems/cograph-jump",
         "problems/covering-logic-c3-basis",
+        "problems/ehrenfeucht-partial-orders",
         "problems/fraisse-rank",
         "problems/gappy-varieties",
         "problems/global-field-definability",
@@ -107,6 +110,7 @@
         "problems/hamming-graph-limit-theory",
         "problems/infinitary-real-logic",
         "problems/internal-algebraic-ehrenfeucht",
+        "problems/invariant-measure-forcing-conjectures",
         "problems/local-stability-finite-definitions",
         "problems/medvedev-top-index-completeness",
         "problems/mooney-foley-cohesive-products",
@@ -126,7 +130,7 @@
         "problems/weak-amalgamation-sop",
         "problems/weak-o-minimal-exchange-cuts"
       ],
-      "last_synced_main_commit": "e24abb735ab86945d10fdb692ec0f955f8f9b080"
+      "last_synced_main_commit": "d1ec4a836e08bf2309d7e06a8d9fd9f622d03c1d"
     },
     {
       "branch": "topics/infinite-combinatorics",
