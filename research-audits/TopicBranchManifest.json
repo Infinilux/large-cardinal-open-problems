@@ -47,6 +47,7 @@
         "problems/bounded-finite-to-one-division",
         "problems/bristol-free-ultrafilter",
         "problems/bristol-x-amorphous",
+        "problems/canjar-ultrafilter-quotient",
         "problems/ccc3-iteration-countable-choice",
         "problems/choice-free-infinite-tensor-basis",
         "problems/choice-free-integration",
@@ -100,7 +101,7 @@
         "problems/vector-space-mad-choice",
         "problems/weak-strong-ad-separation"
       ],
-      "last_synced_main_commit": "d53e690684dacef39191fd87fd73f55708e38358"
+      "last_synced_main_commit": "dd73dafefe7a8c3f4690b152834f820c760c34d9"
     },
     {
       "branch": "topics/logic-model-theory",
