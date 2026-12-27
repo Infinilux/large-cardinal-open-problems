@@ -1,0 +1,26 @@
+# Karagila–Yuan: Mathlib / YesMetaZFC handoff
+
+The Mathlib implementation lives here on `Infinilux/xiaoti-kuangzuo` main. It uses Lean 4.36.0 and Mathlib v4.36.0, commit `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. The two libraries need not be merged. This handoff is a statement-level interface, not a request to port finished modules.
+
+## Exact target
+
+The upper bound sought for Q4.2 is syntactic relative consistency:
+`Con(ZFC + there is a measurable cardinal) → Con(ZF + Φ)`.
+Here Φ is the claim that some κ admits a critical ultrapower embedding but does not admit a closed ultrapower embedding in the sense of the question. Our rank-segment formalization proves a different, stronger-at-the-segment-level obstruction: no W-coded elementary embedding of the relevant rank segment, fixing every ordinal below κ and moving κ, has a transitive target that is even relatively countably closed in W. Do not identify this rank-segment result automatically with global nonclosure in the paper: show the constructed sequence lies below the necessary rank cutoff, or reproduce the argument directly in the global target. See [Critical embeddings, §§2.3–4](https://arxiv.org/html/2401.02951v2#S4). The formal statement should identify the positive embedding as the constant-function diagonal of the *same model's* set-coded ultrapower, not just an arbitrary elementary embedding.
+
+## Checked components to reuse at the statement level
+
+- `KYActualForcingProduct.lean`, `KYActualSymmetricModels.lean`: exact full first-order forcing transport across the concrete typed product, paired evaluated symmetric ZF models, and their elementary lift, conditional on ordinary relative generics.
+- `KYActualHighGeneric.lean`, `KYActualProductSections.lean`: choice of the tail generic before the external head generic, and the actual product genericity when a head generic is supplied.
+- `KYActualSameWAmenability.lean`: the graph of any set restriction of the lift belongs to the same source W. The target values also lie in the source W.
+- `KYActualSeedMeasure.lean`, `KYActualSeedMeasureStrongLaws.lean`: derive the internal U from κ∈j(A), with actual nonprincipality, internal κ-completeness and normality.
+- `KYLiteralNegativeEndpoint.lean`, `KYActualSourceNegative.lean`: no relative countable closure for any critical elementary graph coded in the same W, with the high coordinate and the contradictory sequence constructed rather than supplied.
+- `KYActualBucketChoice.lean`, `KYPositiveOrdinalBuckets.lean`: U-choice and the rank-critical ultrapower construction, using actual supported buckets and their individual ground-coded ordinal enumerations rather than an ambient choice table.
+- `KYSyntacticForcingModel.lean`: term quotient and truth lemma usable over arbitrary externally countable *coded forcing frames*, not requiring an external well-founded name recursion. Its atomic hypotheses must still be proved for the actual internal model construction.
+- `KYTarskiFormation.lean`, `KYTarskiSyntaxBook.lean`, `KYUltrapowerSentence.lean`: internal truth-table and syntax machinery and the pure-membership positive witness kernel. Check exact quantifier domains, bounded closure, and full elementarity when matching the top-level sentence.
+
+## What not to treat as closed
+
+The current literal Mathlib construction uses ambient `ZFSet` for the source code universe, but a head filter meeting every dense set of that same universe cannot exist there for the actual atomless forcing. It is an external/relative input. See `KYActualGenericScope.lean`. A separate construction over an actually supplied transitive model is useful, but the existence of a countable transitive model does not follow from mere consistency.
+
+A useful division is to keep the concrete Mathlib calculations and have YesMetaZFC target the exact internal or syntactic forcing bridge. In an arbitrary countable model of ZFC + measurable, internal forcing names and ordinals need not be externally well-founded. The reusable goal is therefore a uniform translation of each required target formula, including pure standard clauses expressing the *model's internal* full syntax, and a derivation that the relevant condition forces the ZF schemas and Φ. The countable term model can then be used without assuming a transitive collapse of the original model. An equivalent externally verified Boolean-valued or finite-fragment syntactic proof is also acceptable, but the exact relative-consistency implication has not been proved by the current Mathlib modules.
