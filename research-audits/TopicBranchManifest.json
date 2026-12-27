@@ -45,6 +45,7 @@
         "problems/coordinate-hit-ideal-forcing",
         "problems/countable-partition-wellorderable-closure",
         "problems/e-luzin-dominating-image",
+        "problems/feferman-levy-poset-dichotomies",
         "problems/finite-partition-choice-principles",
         "problems/gamified-katotov-density-summable",
         "problems/gamified-katotov-random-solecki",
@@ -68,7 +69,7 @@
         "problems/ultrafilter-selecting-number",
         "problems/weak-strong-ad-separation"
       ],
-      "last_synced_main_commit": "b547acff0798e87a767acd2989c789f0646942d3"
+      "last_synced_main_commit": "98e0431f1f9561bfd6fcd81d1186ddafdc4d2cdb"
     },
     {
       "branch": "topics/logic-model-theory",
