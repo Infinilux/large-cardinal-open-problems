@@ -149,6 +149,7 @@
         "problems/coanalytic-bases-perfect-seeds",
         "problems/coanalytic-hamel-measure",
         "problems/continuous-hyperfiniteness",
+        "problems/countable-ramsey-algebra-spaces",
         "problems/dual-ideal-descriptive-complexity",
         "problems/generic-equivalence-uniformization",
         "problems/hausdorff-large-edge-hypergraph",
@@ -172,7 +173,7 @@
         "problems/universal-sets-unbounded-ideal-bases",
         "problems/wadge-union-rank"
       ],
-      "last_synced_main_commit": "141eaaeb3e8897a1e1cf15ecc35b4330cef93463"
+      "last_synced_main_commit": "30e4984b8461cb67d2cb0d1ac77e58e03d698d14"
     },
     {
       "branch": "topics/graph-combinatorics",
