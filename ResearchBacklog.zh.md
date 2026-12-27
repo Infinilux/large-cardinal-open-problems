@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|集合论／拓扑与大基数|[Chiozini–Csernák–Soukup P1.4](https://arxiv.org/pdf/2510.05754v3#page=5)|5|3|**完整相对独立性候选**：[V=L时sm≤2的平方sm≤ω；可测κ给平方sm≥κ](problems/suslin-line-cut-choose/paper/SquareMembershipRelativeIndependence.md)，若Con(ZFC+proper class measurables)则原全称独立。|
 |集合论／拓扑游戏|[Chiozini–Csernák–Soukup P7.4](https://arxiv.org/pdf/2510.05754v3#page=16)|5|3|**完整ZFC候选**：[任意Baire空间sm=max(ω,logκ)](problems/suslin-line-cut-choose/paper/StationaryBranchMembershipBaireSpaces.md)，平稳叶与闭树Fodor/club反射，不需GCH。|
 |集合论／拓扑游戏|[Chiozini–Csernák–Soukup P7.2](https://arxiv.org/pdf/2510.05754v3#page=16)|5|3|**完整候选**：[ω*的ps=sm=𝔠](problems/suslin-line-cut-choose/paper/CubeQuotientsAndStoneCechRemainder.md)，满射立方体不可约递归、奇偶染色。|
 |泛函分析／局部凸空间|[Gheysens 2017 P13](https://egg.epfl.ch/~gheysens/articles/gheysens_thesis_version_finale.pdf#page=165)|4|3|**完整候选肯定**：[原拓扑Krein而弱拓扑非Krein](problems/krein-property-weak-topology/paper/AtomicMackeyKreinCounterexample.md)，已知弱半明确归因，新增property(V)与Schur保证强紧集范数紧。|
