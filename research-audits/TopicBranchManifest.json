@@ -167,8 +167,10 @@
         "adjacent-math/total-clique-isolation",
         "adjacent-math/tree-path-hypergraphs",
         "adjacent-math/ulam-anticodes",
-        "adjacent-math/wild-number"
-      ]
+        "adjacent-math/wild-number",
+        "problems/uniform-cross-intersection-three"
+      ],
+      "last_synced_main_commit": "3d2570d460cb2c76d1d675bcc9d14703607637c1"
     },
     {
       "branch": "topics/algebra-number-theory",
