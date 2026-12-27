@@ -144,6 +144,7 @@
         "problems/infinite-three-star-factorization",
         "problems/list-reaping-number",
         "problems/measurable-list-edge-coloring",
+        "problems/minkowski-sigma-projective",
         "problems/rado-bilinear-bases",
         "problems/rainbow-block-arity-thresholds",
         "problems/ramsey-projections",
@@ -154,7 +155,7 @@
         "problems/universal-sets-unbounded-ideal-bases",
         "problems/wadge-union-rank"
       ],
-      "last_synced_main_commit": "a4cbb1e03f41e2f576befcc6c93e6b2a329a2589"
+      "last_synced_main_commit": "2f9ed89100dd1fadfdd17de19e05fd9687ca6abc"
     },
     {
       "branch": "topics/graph-combinatorics",
