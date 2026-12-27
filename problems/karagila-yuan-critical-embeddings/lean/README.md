@@ -19,6 +19,8 @@ This directory contains pieces of the paper proof in
 | §3 | `KYFactorZFSetBridge.lean`, `KYSetRestriction.lean` | Internal ultrapower’s transitive elementary target in the actual ZF-set universe and elementary restriction to a domain set |
 | §3 | `RankBuckets.lean` | Smallness of bounded rank pools and extraction of a uniform rank bound from the actual family graph name |
 | §3 | `ChoiceFormulas.lean`, `ChoicePool.lean` | Choice code predicates from atomic forcing, with a small child-closed pool constructed explicitly |
+| §3 | `KYWCodeOperations.lean` | Actual internal graph and subset closure derived from W satisfying ZF |
+| §3 | `KYActualPositive.lean`, `KYPositiveMathlibEmbedding.lean` | Positive elementary ultrapower and critical rank restriction for the actual W from the normalized internal seed and coded-witness inputs, in the same Mathlib embedding language and rank domain as the obstruction |
 | §3 | `KYInternalCriticalPoint.lean` | Critical point of internal ultrapower under the explicitly coded κ-completeness, normality and admitted-graph conditions |
 | §3 | `GroundChoiceSequences.lean`, `GroundActualChoice.lean`, `ActualLosBridge.lean` | Countable sequence as an actual W object, ground-admitted choice witnesses, and conversion to model-internal Łoś |
 | §4 | `KYLocalCohen.lean`, `KYEastonCohen.lean`, `KYRankGraph.lean` | Cardinal-bounded partial bits, Easton support, and transposition contradiction with explicit forcing-semantics inputs; choice graph rank bound |
@@ -27,14 +29,17 @@ This directory contains pieces of the paper proof in
 | §4 | `KYCohenNames.lean`, `KYCohenNoChoice.lean` | Actual Cohen row names and W-internal nonexistence of a choice graph, under ground name admission and the ordinary forcing genericity obligations |
 | §5 | `KYNestedImageNames.lean`, `KYConcreteGuardedGraph.lean`, `KYHighRow.lean`, `KYOrdinalAdmission.lean`, `KYConcreteCriticalObstruction.lean` | Actual graph computation discharges the translated branch; critical movement yields a high row; the check name follows from ground rank closure |
 | §5 | `KYConcreteRankNoClosure.lean`, `KYConcreteFinalAssembly.lean`, `KYConcreteHighCoordinate.lean`, `KYImageValueNames.lean` | Same-model assembly of concrete Cohen nonclosure, high-coordinate extraction, and exact forcing comprehension of a witness name, with stated graph semantics and ground-admission hypotheses |
+| §5 | `KYGroundOrbitReplacement.lean`, `KYGroundOrbitAdmission.lean`, `KYGroundNatCheckTable.lean` | Ground Separation and Replacement collect the exact orbit-sequence code from one uniform defining formula |
 | §5 | `KYCanonicalGraphs.lean`, `KYCanonicalRankInputs.lean` | Actual global Cohen family and canonical selectors, rank bounds and translated tail agreement |
 | §5 | `KYFinalRankSemantics.lean`, `KYFinalRankFormulas.lean`, `KYFinalRankNoClosure.lean`, `KYFinalRankTail.lean`, `KYFinalRankOrbit.lean` | Actual rank and graph language, high-coordinate elementarity, and nonclosure from the supported orbit sequence |
 | §5 | `UniformNameGluing.lean`, `HighCoordinateObstruction.lean`, `TailElementaryTransfer.lean` | Name restriction and orbit union, high-coordinate obstruction, and first-order transfer, with the tail formula supplied by `MembershipTailFormula.lean` |
 | §5 | `KYForcingNames.lean`, `KYActualNameGluing.lean` | Recursive valuation of extensional forcing names, transitivity of HS evaluations, and actual-name gluing |
 | Foundation | `KYGroundModel.lean` | Ground-admitted HS evaluation class and five basic internal ZF axioms under the specified ground code operations |
 | Foundation | `KYSeparation.lean`, `KYLosForcingBridge.lean`, `KYPowerSets.lean` | Separation for each formula, internal infinity and power set, from stated ground code operations |
+| Foundation | `KYMembershipLanguage.lean` | Full syntax and truth translation for the pure membership language, constructing actual Mathlib elementary embeddings |
 | Foundation | `KYHeadGeneric.lean`, `KYGroundModelCountabilityAudit.lean` | Head generic for externally countable dense codes, with no inference from countable first-order models to transitive grounds |
 | Foundation | `KYGroundCodeDischarge.lean` | Several ground-code operations from transitive ground ZF and precise definability/decoder hypotheses |
+| Foundation | `KYGroundRank.lean` | Ground rank closure derived from the same pure transitive ground ZF via internal Replacement and rank graph absoluteness |
 | Foundation | `KYGroundDescendants.lean`, `KYGroundHSFormula.lean` | Internal first-order descriptions of descendant names and hereditary symmetry from precise ground action and decoder data |
 | Foundation | `KYZFSchemas.lean`, `KYZFModel.lean` | Same actual W satisfies every sentence in the specified ZF presentation when the ground-admission and genericity contract is met |
 | Foundation | `KYReplacement.lean` | Replacement using the ground-admitted image name constructed from a small witness pool and its support orbit |
@@ -54,3 +59,7 @@ Compile `KYLocalCohen` before `KYEastonCohen` and
 `UniformNameGluing` before `HighCoordinateObstruction`, with the
 olean output directory on `LEAN_PATH`. Other imports are shown in each source.
 The source checks use `--trust=0 -DwarningAsError=true`.
+
+To check the directory from the pinned Mathlib checkout, run
+`lake env python /absolute/path/to/check.py`. The script builds in a
+temporary directory and uses strict flags for every Lean file.

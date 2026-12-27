@@ -1,0 +1,13 @@
+# Actual W: positive ultrapower endpoint
+
+`KYActualPositive.lean` joins the extant ground-name, seed, U-choice, Łoś and collapse modules. Its carrier is literally `KYGroundModel.WType` for the given ground arena and symmetric filter, rather than a second independent model.
+
+- `normalizedLift` trims the original lift's set code to its actual index set by the proved ground Separation schema. This matters: equality of traces on the index alone does not distinguish a true subset from a set containing extraneous elements.
+- `internalSeed` proves the proper-filter, upward-closure, intersection and complement laws for named (that is, W-coded) subsets, by elementary transfer of their bounded formulas and testing at the seed. `internalSeed_sameU` proves that actual membership in the W measure object is exactly large trace plus the genuine subset condition.
+- `positive_actualW` feeds the same measure into `derivedSeed_indexedUltra` and `derivedSeed_countablyComplete` (the latter only for graphs of actual W sequences), and then into `uChoice_groundData`. The resulting nontrivial elementary diagonal has a transitive ZFSet target, fixes every W ordinal below κ, and moves κ strictly upward. No independent ultrafilter laws, U-choice, normality, or named κ-completeness are assumed by this endpoint.
+- The factor sends a constant to the original lift of its value, and sends the admitted identity graph to the actual seed. The lower ordinal calculation is then by ordinal induction on the transitive collapse, not by an equality between `Set.Iio κ.ord : Type (u+1)` and the small forcing/name index type. The lift hypotheses are that it fixes W's lower ordinals and its seed is the actual κ in its transitive target.
+- `positive_restrict_to_rank` restricts via an admitted W set with the exact rank-bounded membership specification. Its domain is exactly the W objects of rank below κ+1, its target is the set of all members of the image of that rank object (not the pointwise range), and it retains elementarity, transitivity of the target set, and the critical-point conclusion.
+
+Inputs not established here include the concrete mixed-forcing amenable lift, the actual indexed measure object with its derived membership formula, correct ω/sequence application, admission of the ground choice tables and identity graph, ordinary Separation/Collection operations, and admission of the exact rank object. The module does not claim complete Q4.1 or that the collapse class/its restriction itself belongs to W.
+
+Verified with Lean 4.36.0, `--trust=0 -DwarningAsError=true`. The six printed dependencies use only `propext`, `Classical.choice`, `Quot.sound`.

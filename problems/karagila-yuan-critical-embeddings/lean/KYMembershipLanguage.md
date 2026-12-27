@@ -1,0 +1,11 @@
+# One pure membership language across the positive and negative endpoints
+
+`KYMembershipLanguage.lean` translates every constructor of Mathlib's bounded formulas for the exact pure membership language used by the obstruction module. Terms are variables, as the language has no function symbols. Relations have exactly arity two. Falsum is translated to existential self-inequality (false also in an empty structure), implication to negated conjunction with negated consequent, and universal quantification to negated existential quantification. The placement map explicitly turns Mathlib's appended bound variable into the prepended InternalLos variable while preserving every old slot.
+
+`realize_translateBounded` proves agreement of the actual two realizers for arbitrary actual membership subsets of Mathlib ZF sets. `exists_finite_translation` handles bounded formulas whose *available* free-variable type is arbitrary: the finitely many occurring names and the finitely many in-scope bound slots determine an explicit finite decoder. `elementaryEmbedding` then constructs Mathlib's actual pure-membership ElementaryEmbedding from full InternalLos elementarity, on the same structures and the same underlying map.
+
+`KYPositiveMathlibEmbedding.lean` identifies the positive nested rank subtype with the negative rank-subset type over the same evaluated W. Rank below the successor of the ordinal is exactly rank at most that ordinal, and the subtype equivalence preserves actual ZF values. The verified positive rank restriction therefore supplies the Mathlib-language embedding in the obstruction's type, with a transitive target, fixation of every lower ordinal, and a moved critical ordinal in its image ordinal.
+
+The language identification is not a proof that the positive embedding has a graph admitted in W's ground-coded arena, that its target is countably closed, or that the remaining measurable/forcing inputs are available. Those hypotheses do not follow from first-order elementarity and are not silently imported by this bridge. No conclusion about Q4.1 or Q4.2 is asserted by these modules.
+
+Both modules strictly checked in Lean 4.36.0 and pinned Mathlib v4.36.0 with `--trust=0 -DwarningAsError=true`. The audited bridge results use only `propext`, `Classical.choice`, and `Quot.sound`.
