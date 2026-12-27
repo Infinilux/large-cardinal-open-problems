@@ -9,6 +9,9 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|集合论／子域|[Kuba §2 Remark](https://arxiv.org/html/2612.24541v1)|4|5|**完整候选肯定解**：[ZFC全实定义域函数图为稠密复子域，且K∩R=Q](problems/evasive-fields/paper/TotalGraphField.md)，垂直线有理函数反射及超限递归；同篇非Liouville连续统先案Todorčević2010。|
+|模态逻辑／拓扑|[Gabelaia–Tognetti §5.3](https://arxiv.org/html/2612.34321v1#S5.SS3)|5|5|**完整候选解**：[universal modality下紧多面体类恰对全域面序满p-morphism闭合](problems/polyhedral-modal-definability/paper/UniversalModality.md)，细分提升保障任意剖分；reachability仍未解。|
+|图论／复杂性|[Hliněný–Málik ESA2026 §10](https://arxiv.org/html/2606.25988v3)|5|4|**完整两色子问候选解**：[full planar CFON2 NP-complete，二部平面最大度5锐阈值](adjacent-math/cfon-planar/paper/TwoColorComplexity.md)，原3色已有。|
 |离散几何／重构图|[Gómez-Galicia等 §6](https://arxiv.org/html/2612.34065v1#S6)|5|4|**两个明确问题完整候选解**：[immovable点数指数降为线性 k·ceil((d+1)/2)，径向图普遍连通维数≤3（d=1非空约定）](adjacent-math/crossing-free-partitions/paper/SimplexLiftAndRadialConnectivity.md)，k=4/5未解。另[不连通但无孤立顶点](adjacent-math/crossing-free-partitions/paper/DisconnectedWithoutIsolated.md)明确第三问完整肯定（原问无一般位置）。|
 |描述集合论|[Jackson–Kang Q2.22](https://arxiv.org/html/2612.23502v1#S2.SS3)|5|5|**完整候选否定解**：[Prüfer群全移位连续超有限](problems/continuous-hyperfiniteness/paper/PruferShift.md)，原不可能性可推广至任意非局部有限群。|
 |流计算／自动机|[Amarilli–Labbé–Paperman §6 常空间](https://arxiv.org/html/2602.13100v2#S6)|5|4|**明确常空间分支完整候选解**：[余数列内部换位判据及DFA NL-complete/NFA PSPACE-complete](adjacent-math/out-of-order-membership/paper/ConstantSpaceLanguages.md)，其余空间级别未全解。|
@@ -469,3 +472,5 @@
 - 2026-12-27 09:17：Gómez-Galicia等§6 31874619 两明确子问，累计147项候选完整答案、28项补充、1旧归档。
 
 - 2026-12-27 09:18：同篇第三问 dcb5f75，严格台账148项候选完整纸面答案、28补充、1旧归档。
+
+- 2026-12-27 09:23：90e455f、b8aa750、0942f54三完整独立子问；Prüfer全连续作用8d7e281同题强化。累计151项候选完整纸面答案、28补充、1旧归档。
