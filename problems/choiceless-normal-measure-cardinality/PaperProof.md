@@ -8,7 +8,7 @@ set of normal measures on a measurable cardinal in ZF. One explicit
 subquestion is whether that set must be well-orderable.
 
 **Answer to the well-orderability subquestion (relative consistency).**
-Assume the consistency of ZFC with a supercompact cardinal. Then it is
+Assume the consistency of ZFC with a measurable cardinal (as proved in Section 8; Sections 2--6 give the alternative supercompact proof). Then it is
 consistent with ZF that an uncountable measurable cardinal \(\kappa\)
 has a non-well-orderable set of normal measures, even though
 \(\mathcal P(\kappa)\) is well-orderable. More precisely, there are
@@ -422,3 +422,338 @@ stronger choiceless large-cardinal hypotheses, but no matching
 negative answer to this subquestion. This is a relative
 consistency candidate paper proof, not a claim of Lean or human
 peer-review verification.
+
+
+## 8. Strengthening: one measurable cardinal suffices
+
+The supercompact construction above can be replaced by the ordinary
+Kunen--Paris lifting construction. This also gives an exact
+cardinality statement in the choiceless universe.
+
+**Strengthened theorem.** Relative to the consistency of ZFC with
+a measurable cardinal, both versions in Section 1 can be obtained
+with
+\[
+ |\operatorname{NM}(\kappa)|=|\mathcal P(\mathcal P(\kappa))|
+ \quad\text{and}\quad |\mathcal P(\kappa)|=\kappa^+.
+ \tag{15}
+\]
+Here cardinal equality is an actual bijection in the ZF model;
+\(\operatorname{NM}(\kappa)\) denotes its set of normal measures
+on \(\kappa\). The consistency of this strengthened statement
+(including the well-orderability of \(\mathcal P(\kappa)\))
+is exactly that of ZFC with a measurable cardinal. This does not
+identify the consistency strength of Karagila's unrestricted question.
+
+### 8.1. An ordinary preparation and a uniformly splittable lift
+
+We use the classical Kunen--Paris forcing, precisely the iteration
+in Williams, [*Math655 Lecture Notes: Part 3*, Theorem 17, p. 7
+(2019)](https://juliakw.net/teaching/2019/math655/part3.pdf#page=7).
+The theorem's argument uses an Easton-support iteration, closure
+of the normal ultrapower extension under \(\kappa\)-sequences,
+and a binary splitting construction meeting \(\kappa^+\) many
+antichains of the tail. The extra feature needed here is that the
+tree of choices is a single ground set which can be evaluated
+on newer branches, and that distinct branches give distinct
+measures by a set-level decoding rule.
+
+Start in a ZFC universe \(V\) with a normal measure \(U\) on
+\(\kappa\). Arrange \(2^\kappa=\kappa^+=\theta\) by a
+\(<\kappa^+\)-closed collapse of the old cardinal \(2^\kappa\)
+to \(\kappa^+\). This adds no subsets of \(\kappa\)
+or length-\(\kappa\) sequences of their elements (encode the old
+subsets by ordinals), so the measure remains normal. Rename
+this universe \(V\), and take its normal ultrapower
+\(j:V\to M=\operatorname{Ult}(V,U)\).
+It is transitive and \(M^\kappa\subseteq M\) in \(V\);
+in particular \(M\) has the same \(\kappa^+\) as \(V\).
+Let \(P=P_\kappa\) be the Easton-support iteration of length
+\(\kappa\), adding \(\operatorname{Add}(\gamma^+,1)\) at
+each ground inaccessible \(\gamma<\kappa\), calculated in the
+intermediate extension \(V[G_\gamma]\). Other stages are
+trivial. This is an iteration, not a product of ground-model
+Cohen posets.
+
+At each nontrivial stage take a dense presentation using names
+for the graphs of partial binary functions, in a fixed set
+of nice names, with the preceding restriction forcing legality.
+Use this presentation throughout, including its image under
+\(j\). Inductively, for each inaccessible \(\delta\leq\kappa\)
+and \(\beta<\delta\), the presentation of \(P_\beta\) has
+size \(<\delta\) and elements of rank \(<\delta\):
+the names for an iterand at a stage \(\gamma<\delta\)
+are bounded by the power set of \(P_\gamma\times\gamma^+\times2\);
+at limits \(<\delta\) the bounds follow by inaccessibility.
+At an inaccessible \(\delta\) the support is bounded in
+\(\delta\), so \(P_\delta\) is the union of the smaller
+presentations. In particular \(P\subseteq V_\kappa\),
+\(|P|\leq\kappa\), and \(j(P)\) has size \(\leq j(\kappa)\)
+in \(M\). Every \(p\in P\) satisfies \(j(p)=p\).
+
+For the \(\kappa\)-chain condition, suppose
+\((p_\alpha)_{\alpha<\kappa}\) is an antichain. There is a
+club of \(\delta<\kappa\) with
+\(\operatorname{supp}(p_\alpha)\subseteq\delta\) for all
+\(\alpha<\delta\). On its stationary set of inaccessible
+members, \(p_\delta\restriction\delta\) belongs to some
+\(P_{\beta_\delta}\) with \(\beta_\delta<\delta\).
+Press down and thin by the fewer than \(\kappa\) possible
+conditions in that smaller poset, obtaining
+\(\delta_0<\delta_1\) with the same initial restriction.
+All the support of \(p_{\delta_0}\) is below \(\delta_1\).
+The conditions are compatible: retain \(p_{\delta_0}\)
+below \(\delta_1\), then the remaining names of
+\(p_{\delta_1}\); induction on the iteration coordinates
+shows this extends both. The union of the two supports
+is legal. This contradicts the antichain. Here the
+measurable \(\kappa\) is Mahlo.
+
+Let \(G\subseteq P\) be \(V\)-generic and \(W=V[G]\).
+The chain condition preserves \(\kappa,\theta\); the number
+of nice names for subsets of \(\kappa\) is at most
+\((2^\kappa)^V=\theta\), since \(|P|\leq\kappa\).
+Consequently
+\[
+ W\models 2^\kappa=\theta.
+ \tag{16}
+\]
+
+In \(M\) the iteration \(j(P)\) has its canonical initial
+factor \(P\) and a remaining iteration \(\dot Q\) from
+\(\kappa\) up to \(j(\kappa)\). This is the standard iteration
+factorization \(j(P)\simeq P*\dot Q\) from the Kunen--Paris
+argument. The initial presentation agrees literally below
+\(\kappa\), and \(j[G]\) is contained in each full generic
+whose initial part is \(G\). Write \(Q=\dot Q^G\) in
+\(M[G]\). Keep the actual iteration and its fixed factorization,
+rather than identifying forcing-equivalent posets as sets:
+for an \(M[G]\)-generic \(K\subseteq Q\) the factorization
+gives the corresponding \(M\)-generic \(H\subseteq j(P)\)
+with initial generic \(G\) and tail \(K\); conversely this
+\(H\) recovers \(K\). These operations are set operations
+using the fixed factorization and \(G\), also applicable in
+further extensions. Equivalently use the regular quotient
+of Boolean completions and recover the poset generics by
+inverse images under their dense maps.
+
+In \(M[G]\) the tail is \(<\theta\)-closed. At \(\kappa\)
+the iterand is \(\operatorname{Add}(\theta,1)^{M[G]}\);
+all later nontrivial iterands have at least this closure
+in their intermediate universes. For a descending sequence
+of length \(<\theta\), at each coordinate choose a name
+for a lower bound below the restriction already constructed;
+the union of \(<\theta\) supports is legal at each later
+inaccessible. Thus the usual iteration recursion proves
+closure. Every tail condition has incompatible extensions
+by splitting its first (Cohen) coordinate. Use this closed
+tail presentation when constructing conditions, and the fixed
+factor correspondence when recovering \(H\).
+
+Moreover \(M[G]^\kappa\subseteq M[G]\) in \(W\). For a
+sequence of length \(\kappa\) in \(W\) of elements of \(M[G]\),
+choose names from \(M\) for the values, in a bounded rank.
+Using a \(P\)-name for the resulting sequence of ground
+names (below a condition forcing the bounded-rank requirement),
+take maximal antichains deciding the chosen name at each
+index. The table over all indices has at most \(\kappa\)
+many pairs of conditions and names from \(M\), so the whole
+table belongs to \(M\) by \(M^\kappa\subseteq M\). Evaluation
+by \(G\) recovers the sequence in \(M[G]\). Shorter sequences
+are covered by padding. Hence descending sequences in \(W\)
+of length \(<\theta\) of conditions of \(Q\) have lower
+bounds in \(Q\). Also \(\theta\) is still the successor
+of \(\kappa\) in \(M[G]\).
+
+The tail has a dense presentation in \(M[G]\) of size at
+most \(j(\kappa)\), by transporting the quotient of the
+displayed \(j(P)\) presentation through the factorization.
+There are at most \(j(\theta)\) dense subsets of that
+presentation in \(M[G]\): since \(M\models 2^{j(\kappa)}
+=j(\theta)\), the preceding small forcing \(P\) admits at
+most this many nice names for subsets of \(j(\kappa)\).
+Such names are encoded by subsets of \(P\times j(\kappa)\)
+in \(M\). In \(V\) each ordinal \(<j(\theta)\) is represented
+in the ultrapower by a map \(\kappa\to\theta\). Since
+\(\theta^\kappa=(2^\kappa)^\kappa=\theta\), the ordinal
+\(j(\theta)\) has external cardinality at most \(\theta\),
+and the bound persists in \(W\).
+Thus in \(W\) enumerate by \(\theta\) many entries dense
+subsets \((D_\alpha)_{\alpha<\theta}\) of \(Q\) sufficient
+for \(M[G]\)-genericity: take downward closures of all dense
+sets of its fixed dense presentation in \(M[G]\). A filter
+meeting these meets every dense set of \(Q\) in \(M[G]\),
+since the downward closure of such a set restricts to
+a dense set of the presentation and the filter is upward closed.
+
+By choice in \(W\), construct a tree of conditions
+\[
+ (q_s:s\in (2^{<\theta})^W)
+ \tag{17}
+\]
+in \(Q\), with \(q_\varnothing\in D_0\). At successors split
+the predecessor into incompatible conditions then strengthen
+both to the dense set corresponding to their new level.
+At a limit level \(\alpha<\theta\), the predecessor chain
+for each node has length \(<\theta\) in \(W\); take a lower
+bound in \(Q\) and strengthen it to \(D_\alpha\).
+Hence \(s\subseteq t\) implies \(q_t\leq q_s\),
+siblings are incompatible, and \(q_s\in D_{\operatorname{lh}(s)}\).
+
+### 8.2. The same lift code works for all future branches
+
+Force over \(W\) with
+\[
+ \operatorname{Add}(\theta,I)=
+ \{p:p\text{ is a partial function }I\times\theta\to2,\
+                          |p|<\theta\},\qquad I=\theta,
+\]
+ordered by extension; write the full extension as \(W[J]\).
+It adds no ordinal sequences of length \(<\theta\).
+In particular it adds no subsets of \(\kappa\) or length-
+\(\kappa\) sequences of elements of \(\mathcal P(\kappa)\),
+which has a well-order in \(W\) by (16).
+
+For every \(x\subseteq\theta\) in \(W[J]\), not just a
+Cohen coordinate, every proper initial segment of its
+characteristic function belongs to \(W\). The tree (17)
+therefore defines the filter
+\[
+ K_x=\{q\in Q:\exists\alpha<\theta\
+                      q_{x\restriction\alpha}\leq q\}.
+\]
+It meets all \(D_\alpha\) and is \(M[G]\)-generic.
+Distinct \(x\) give distinct \(K_x\) by incompatible
+siblings. Let \(H_x\subseteq j(P)\) be the corresponding
+actual full generic from the fixed factorization in
+Section 8.1. Distinct \(x\) also give distinct \(H_x\)
+and \(j[G]\subseteq H_x\). The ordinary lifting criterion
+in the ZFC universe \(W[J]\) gives
+\[
+ j_x:W\longrightarrow M[H_x],\qquad
+ j_x(\tau^G)=j(\tau)^{H_x}.
+\]
+It has critical point \(\kappa\), extends the given ground
+ultrapower, and \(j_x(G)=H_x\).
+Define
+\[
+ U_x=\{a\in\mathcal P(\kappa)^W:\kappa\in j_x(a)\}.
+ \tag{18}
+\]
+The derived-measure proof gives normality for all relevant
+sequences and subsets in \(W\). They are exactly the same
+as those of \(W[J]\), so \(U_x\) is a normal measure in
+\(W[J]\).
+
+For injectivity choose \(x\ne y\) and an actual condition
+\(z\in j(P)\) lying in exactly one of \(H_x,H_y\).
+By the definition of the normal ultrapower,
+\(z=j(f)(\kappa)\) for a ground map \(f:\kappa\to P\):
+take a representative and modify it off the \(U\)-large
+set on which its values belong to \(P\).
+Put \(a_f=\{\xi<\kappa:f(\xi)\in G\}\in W\).
+Because the lifted embedding extends \(j\) and sends \(G\)
+to the actual iteration generic, elementarity gives
+\[
+ a_f\in U_x\ \Longleftrightarrow\
+ \kappa\in j_x(a_f)\ \Longleftrightarrow\
+ j(f)(\kappa)\in H_x.
+ \tag{19}
+\]
+The analogous equivalence for \(y\) distinguishes the measures.
+
+Importantly (18) has a definition using only set parameters
+in \(W\) and \(x\). In \(V\), fix the set of nice \(P\)-names
+for subsets of \(\kappa\) and form the table sending each
+such name \(\tau\) to \(j(\tau)\). This is a set of \(V\)
+because the ultrapower map is definable there from the
+fixed measure. In \(W\) choose once and for all for each
+\(a\subseteq\kappa\) a name \(\tau_a\) from the table with
+\(\tau_a^G=a\), and set \(T(a)=j(\tau_a)\).
+The entire set-function \(T\) belongs to \(W\). Now (18)
+is the formula
+\[
+ U_x=\{a\in\mathcal P(\kappa)^W:
+                      \kappa\in T(a)^{H_x}\}.
+ \tag{20}
+\]
+Set forcing-name evaluation is the usual recursion on a
+transitive closure, absolute between transitive ZF models
+containing the name and the filter. The constructions of
+\(K_x,H_x\) use only (17), \(G\), the fixed factor
+correspondence, and \(x\).
+
+### 8.3. Transfer to the symmetric models and exact cardinality
+
+Let \(N\) denote either corresponding symmetric model of
+Sections 4--6 between \(W\) and \(W[J]\), using either
+supports of size \(<\theta\) or finite supports for the
+column-permutation group. Every ground set belongs to \(N\),
+including (17), \(T\), and the fixed factor correspondence.
+For each \(x\subseteq\theta\) in \(N\), the sets
+\(K_x,H_x,U_x\) belong to \(N\) by Separation, Replacement,
+and the absolute evaluation just described. Normality is
+downward absolute, since all subsets of \(\kappa\) present in
+\(W[J]\) already belong to \(W\), and normality tests of \(N\)
+are tests in \(W[J]\). Thus (20) and Replacement give
+an injection in \(N\)
+\[
+ \mathcal P(\theta)^N\longrightarrow
+             \operatorname{NM}(\kappa)^N,\quad x\longmapsto U_x.
+\]
+The superscript denotes computation in \(N\), and (19)
+proves this graph injective. Conversely the ground bijection
+\(w:\theta\to\mathcal P(\kappa)^W\) gives the injection
+\(U\mapsto w^{-1}[U]\) in the opposite direction.
+Cantor--Bernstein in ZF proves (15).
+
+The set \(A=\{x_i:i\in I\}\) of coordinate Cohen subsets of
+\(\theta\) belongs to \(N\). Sections 4--6 apply with \(p\)
+the empty condition to show that \(A\) is not well-orderable
+in either version; with \(<\theta\)-sized supports it admits
+injections from all ordinals \(<\theta\) but not from
+\(\theta\), and with finite supports it is infinite
+Dedekind-finite. The restricted graph of (20) transfers
+these properties to the subfamily \(\{U_x:x\in A\}\).
+The same dependent-choice argument gives \(\mathrm{DC}_{<\theta}\)
+with \(<\theta\)-sized supports. The full set of normal
+measures is still linearly orderable via the ground well-order
+of \(\mathcal P(\kappa)\); no Dedekind-finiteness of the full
+set is claimed.
+
+### 8.4. Matching consistency lower bound for the strengthened theorem
+
+The additional hypothesis that \(\mathcal P(\kappa)\) is
+well-orderable yields a simple converse. Work in any ZF
+universe \(N\) with a nonprincipal \(\kappa\)-complete
+ultrafilter \(U\) on an uncountable cardinal \(\kappa\)
+and a bijection \(w:\lambda\to\mathcal P(\kappa)\) for an
+ordinal \(\lambda\). Code the two sets
+\[
+ \{(\xi,\alpha)\in\lambda\times\kappa:\alpha\in w(\xi)\}
+ \quad\text{and}\quad
+ \{\xi<\lambda:w(\xi)\in U\}
+\]
+as a single set of ordinals \(c\), including the ordinal
+parameters in the code. The inner model \(L[c]\) satisfies
+ZFC, contains \(w,U\), and has exactly all of \(N\)'s
+subsets of \(\kappa\) since every \(w(\xi)\) belongs to it.
+The ordinal \(\kappa\) is still an uncountable cardinal
+there, since a counterexample would also occur in \(N\).
+Nonprincipality and \(\kappa\)-completeness of \(U\) hold
+there: the tests in \(L[c]\) are also tests in \(N\) and
+their intersections and membership are absolute. Normality,
+if originally present, likewise persists. Thus \(L[c]\)
+has an ordinary measurable cardinal. This proves the
+claimed equiconsistency with ZFC plus a measurable cardinal
+for the strengthened assertion, not for the unrestricted
+original question.
+
+Kunen--Paris already gives the largest possible number of
+normal measures in ZFC. The new application here is
+evaluation on further branches of a fixed splitting tree,
+the set-level injectivity witness (19) and decoder (20),
+and their use in the symmetric model. Formula (15) is an
+internal ZF equality of cardinalities, not a count in a
+full ZFC extension. This strengthens the same answer and
+is not counted as another solved problem.
