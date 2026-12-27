@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|计算模型论／算术|[Duarte Maia JSL Q3](https://arxiv.org/html/2603.04599v1#S5)|5|3|**完整候选肯定**：[单二元关系与PA+真Π_n同域定义等价](problems/tennenbaum-definitional-binary/paper/SameDomainGraphReduction.md)，可计算非标准模型，二元涵三元；利用原文有限元结果。|
 |集合论／模型论强迫|[Ackerman等 C8.4](https://arxiv.org/html/2606.14675v1#S8)|5|3|**完整候选肯定，双核**：[真实κ-测度集中下Cohen与随机泛型双向互斥](problems/invariant-measure-forcing-conjectures/paper/MutualExclusionUnderConcentration.md)，集中推出有限类型可数，原子排除；C8.8普通测度部分不计。|
 |构造性逻辑／类型论序数|[Escardó v4 Q6.18、Remark6.5](https://arxiv.org/pdf/2609.10447v4#page=61)|5|3|**完整候选两个独立主问**：[三个断言分别蕴涵LPO](problems/brouwer-code-constructive-comparisons/paper/TwoComparisonsAndDiscretenessImplyLPO.md)，保守Q6.18整体计1，Remark6.5独立计1；构造性无排中律。|
 |模型论／测度强迫|[Ackerman–Freer–Golshani–Mirabi–Patel C8.1、8.6、8.7](https://arxiv.org/html/2606.14675v1#S8)|5|4|**三个完整候选、双核**：[Fraïssé塌缩／刚性反例、一般Borel分离](problems/invariant-measure-forcing-conjectures/paper/UnaryCounterexamplesAndExchangeableAverages.md)，有序互不交块交换性与强合并，正式发表2025原问。C8.2/8.3限制歧义不计。|
