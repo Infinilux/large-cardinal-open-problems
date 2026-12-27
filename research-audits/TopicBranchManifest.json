@@ -33,6 +33,7 @@
         "problems/bristol-x-amorphous",
         "problems/choice-free-integration",
         "problems/cofinitary-symmetric-group",
+        "problems/conditional-subseries-ideal",
         "problems/convex-bounding-cardinal",
         "problems/countable-partition-wellorderable-closure",
         "problems/e-luzin-dominating-image",
@@ -51,7 +52,7 @@
         "problems/ultrafilter-selecting-number",
         "problems/weak-strong-ad-separation"
       ],
-      "last_synced_main_commit": "3f2e5f2112c32c99d5dd355e01df5b95e199d1ea"
+      "last_synced_main_commit": "5ad5107404f0563c101198beb4f92e1fd1879c3a"
     },
     {
       "branch": "topics/logic-model-theory",
