@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|描述集合论／分形几何|[Wang Q7.9](https://arxiv.org/pdf/2610.09707v3#page=28)|5|4|**两明文类别完整候选分类**：[共解析Hamel与超越基的联合Hausdorff和packing维数组合](problems/coanalytic-hamel-measure/paper/JointHausdorffPackingDimensions.md) 恰0≤s≤t≤d、t>0；proper subrings未解。|
 |代数群／不变量|[Domokos Conj7.1/7.2](https://arxiv.org/pdf/2202.07002v3#page=11)|5|4|**两独立猜想完整候选肯定解**：[稀疏关系格证明Helly维数精确1+rk及分离不变量支持界1+dim+rk，所有character group sharp](adjacent-math/diagonalizable-helly/paper/SparseRelationLattices.md)。已归因有限群和torus旧结论。|
 |描述集合论／预几何|[Wang Q7.5](https://arxiv.org/pdf/2610.09707v3#page=27)|5|4|**第一明确分问完整候选解**：[任意维数Hamel及transcendence basis含完美子集](problems/coanalytic-hamel-measure/paper/PerfectSubsetsInBases.md)，代数独立紧种子各有限幂零维、代数闭包零维、选择定理；subfields第二问未解。|
 |描述集合论／实分析|[Wang Q7.8](https://arxiv.org/pdf/2610.09707v3#page=28)|5|4|**完整候选肯定解**：[V=L下任意所问维数及正有限Hausdorff测度的coanalytic Hamel基](problems/coanalytic-hamel-measure/paper/PositiveFiniteMeasure.md)，紧独立种子及四仿射编码。Q7.5其余和Q7.9不计。|
