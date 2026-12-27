@@ -1,9 +1,0 @@
-# Genuine names and uniform-support gluing for Karagila–Yuan
-
-* `KYForcingNames.lean` defines an indexed tree with actual forcing-condition labels on edges, then quotients by a bisimulation that matches labels and children without depending on enumeration or duplications. Names are equal exactly when they have the same immediate condition/name pairs. Any universe-small set of such pairs can be assembled into a name.
-* Evaluation recursively selects the edges whose conditions lie in the supplied set and returns a Mathlib `ZFSet`. The module verifies the membership equation, ground-check evaluation, group-translation equivariance, and the restriction equation for an upward-closed directed filter. These statements do not require genericity. The immediate-subname relation is well founded. Hereditary symmetry is defined from actual stabilizers and verified to persist under translation for conjugation-closed subgroup collections. Evaluated hereditarily symmetric names form a transitive class.
-* `KYActualNameGluing.lean` constructs the subgroup orbit-union of a restricted actual name. Every member of the gluing subgroup fixes the resulting name, and the construction preserves hereditary symmetry when the subgroup is allowed. The value is the intended one whenever active branches agree: this is a genuine hypothesis of `val_glue_of_active`, not a consequence asserted from symmetry alone.
-
-Neither module proves the forcing truth lemma, identifies this ambient interpretation with a generic symmetric extension of an arbitrary ground model, proves ZF in that extension, or resolves Karagila–Yuan Q4.1/4.2. Neither uses a postulated theorem about symmetric forcing.
-
-Verified in Lean 4.36.0 with Mathlib v4.36.0 using `--trust=0 -DwarningAsError=true`; compile `KYForcingNames` first for modular import. The audited declarations use only `propext`, `Classical.choice`, and `Quot.sound` (or a subset).
