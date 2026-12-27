@@ -95,10 +95,11 @@
         "problems/parafinite-congruence-complexity",
         "problems/polyhedral-modal-definability",
         "problems/pseudo-nilpotent-groups",
+        "problems/semilattice-leibniz-congruences",
         "problems/uv-space-products",
         "problems/weak-amalgamation-sop"
       ],
-      "last_synced_main_commit": "d657c36761c98749ae62053fe7e1b0c16486f8bd"
+      "last_synced_main_commit": "047923f5525340c1af1b384e454638421e8591bf"
     },
     {
       "branch": "topics/infinite-combinatorics",
