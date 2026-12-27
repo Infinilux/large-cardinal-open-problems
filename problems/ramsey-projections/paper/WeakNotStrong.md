@@ -27,3 +27,13 @@ This answers the literal Q5.24, including the given permission for A2-spaces wit
 ## Source and priority
 
 The PDF fixes the exact question numbers and definitions; v1 Nov9 2026, both authors' current research pages and the Dec1 seminar were checked. Actual WRS (12,446 papers), IIS, TR, Transoperability, Luminary indexes, and targeted author/title/ID/aiXiv/Hexagon/GitHub queries found no corresponding solution. The original Ellentuck axioms, projection-to-weak implication, and difference between monotone dense and merely weak projections are known and credited. Both are distinct explicit numbered questions and complete constructions. Bounded audit, external review pending.
+
+## 3. Stronger Q5.24 example: both tops and an ordinary projection
+
+The preceding counterexample is atomless but uses a target without a largest element and a weak map not dense in the other tag. Both restrictions can be removed simultaneously, at the expense of atoms in the target.
+
+Use R=[N]^∞ again. Let S={t,u,v} with u and v incomparable atoms below the greatest element t. Define s_0=∅ and s_n(x)=(x,n) for n≥1, with (x,n)≤fin(y,m) iff x≤y and n≤m, and ∅ below all approximations. This finite closed space satisfies A1–A2 immediately (finite approximation lower sets, infinite order equivalence and prefix compatibility); A3 at a nonempty approximation naming x has [a,A]={x} whenever x≤A and [depth_A(a),A]={A}, while at the empty approximation choose the usual refinement B. A4 at a nonempty approximation is a singleton choice, and at the empty approximation choose an atom below A. Thus it even satisfies A1–A4.
+
+Define f(A)=t when A contains infinitely many even and odd integers, f(A)=u when it has infinitely many even and only finitely many odd integers, and f(A)=v in the opposite case. This is monotone and onto. The projection lifting property holds by refining to an infinite subset of the requested parity when refining to an atom, and doing nothing for t. Hence f is an ordinary projection and in particular weak.
+
+There cannot be a continuous monotone cofinal g:R→S: cofinality and atomhood yield A,C with g(A)=u and g(C)=v. Continuity at A in the approximation topology gives a finite prefix a of A such that every B extending a maps to u. Choose an infinite tail C'⊂C above all elements of a, so monotonicity gives g(C')=v. Now B=a∪C' extends a, and C'⊂B gives v=g(C')≤g(B)=u, contradiction. Any strong projection is continuous by its induced-approximation definition, monotone, and cofinal. Thus none exists. This strengthens the same Q5.24 answer, not a third question.
