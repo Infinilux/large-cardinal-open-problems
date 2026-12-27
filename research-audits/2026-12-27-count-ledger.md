@@ -1,8 +1,8 @@
-# 候选完整解的逐题计数台账（2026-12-28 00:08）
+# 候选完整解的逐题计数台账（2026-12-28 00:12）
 
 本表只统计目前有**原论文明确问题、猜想或独立明确子问**，有完整候选纸面答案，且在截至本次审计的检索中尚未找到直接既有答案的条目。不是证明全球第一次解决；也不宣称每篇预印本已同行评审。原文未编号但明确提出的问题可以计入，单纯自然推广、已有结果的再证、部分情形、条件归约均不纳入本表；原文中的明确子问按其确切范围计，不能把同一问的多篇证明重复计算。含原文笔误或自然范围解释的项目须保留注释。候选证明的数学正确性仍待外部审阅。
 
-表中共 **189 项**，按条目逐项加总，不再沿用每一轮历史增量累加得出的旧数字。下列不同子问共用同一论文时才会使数目大于论文的数量。来源文件均可通过原文链接或 [研究榜单](../ResearchBacklog.zh.md) 对应的证明文件进一步检查。
+表中共 **190 项**，按条目逐项加总，不再沿用每一轮历史增量累加得出的旧数字。下列不同子问共用同一论文时才会使数目大于论文的数量。来源文件均可通过原文链接或 [研究榜单](../ResearchBacklog.zh.md) 对应的证明文件进一步检查。
 
 |原论文/预印本/正式版|计数的确切问题或明确子问|项数|
 |---|---|---:|
@@ -90,6 +90,7 @@
 |[López-Callejas–Navarro-Castillo Q7.4](https://arxiv.org/html/2604.14461v3#S7)|Q7.4 N(n)∼2^n，准确两侧仅差1|1|
 |[Amarilli–Labbé–Paperman ICALP2026 §5](https://arxiv.org/html/2602.13100v2#S5)|Prop5.3后明确固定交替块语言空间阶问题（合计一个）|1|
 |[Bahrke–Trang Q1](https://arxiv.org/html/2611.14366v1#S2)|Q1 AD+下可数共尾κ无wellorderable reaping family（ZF+AD足够）|1|
+|[Bahrke–Trang Q3](https://arxiv.org/html/2611.14366v1#S3)|no infinite maximal independent family on ordinals under AD without DC (paper's standing Dedekind-infinite assumption), arbitrary proper ideal|1|
 |[Amarilli–Labbé–Paperman ICALP2026 §6](https://arxiv.org/html/2602.13100v2#S6)|earliest answer是否增大空间复杂度，两个分离同计1|1|
 |[Bergman Q5.1](https://math.berkeley.edu/~gbergman/papers/prime_semigps.pdf#page=9)|Q5.1 所有bands存在Tarski prime; Q2.9 McKenzie 1968先案不计|1|
 |[Dagstuhl26122 §4.3](https://drops.dagstuhl.de/storage/04dagstuhl-reports/volume16/issue03/26122/DagRep.16.3.98/DagRep.16.3.98.pdf#page=13)|genus0明确variant单位方格面数偶|1|
@@ -134,7 +135,7 @@
 |[Ramanujan OP6.3(a,b)](https://arxiv.org/html/2612.32231v1#S6)|TAGED and local Presburger tree automata explicit target separation, together once|1|
 |[Di Giacomo et al WADS2025 §7](https://arxiv.org/pdf/2506.23943#page=15)|(iv) density; (v) chi-binding and clique complexity|3|
 |[Bojikian et al IPEC2026 §7](https://arxiv.org/html/2608.25530v1#S7)|weighted Set of Degrees MST by vertex cover|1|
-|**合计**||**189**|
+|**合计**||**190**|
 
 说明：原 Chen Q1.4、Alvir 普通 Π₂ 指数、Kaygorodov Q2/Q3/Q7/C9/C10、复ℓ¹₂ DWC、Rand h5 及其他已知先案均未计入；Leonetti 同题两证明只计一次。Chen C3.3 只计低阶两项合为一个剩余猜想贡献，(1)(4) 不重复；原(2)的 Π/Π 笔误需按预期含义理解。Marcilon 最优指数属于开放定量改进方向，而非作者单列的明文编号问题；为更严格回应用户对正式问题的要求，保守放入补充。所有余下未解部分和子族补充不加入本表。
 
@@ -200,3 +201,5 @@ Nguyen–Doan 原文 §8 明确其九问来自作者研究过程，**并未宣�
 2026-12-28 00:04：2fe165c Ramanujan P6.4，indexed-component duplication保全五种无界类，反转f规则使双组件严格同步，原D_k的strict =k不成立而存在结论成立；仅Def3.1的strict-switch变体，不声称2013带非消耗步模型。完整原明确问题计1，累计188项候选答案。检索未见直接公共先案，仍待同行核查。
 
 2026-12-28 00:08：363c1ad Ramanujan P6.3(a,b) TAGED及local PTA两明确target完全分离，同一word-copy witness合计1；existential global-cardinality MSO亦证，unrestricted MSO及(c)不计。累计189。
+
+2026-12-28 00:12：f0f98bd Bahrke–Trang Q3，任意序数上任意真理想的可数无限子族最大独立族在AD下不存在；签名纤维+完美几乎不交+有限赋值2^n计数，不用DC、forcing。普通ω/Fin已有先案，不重复计；Q1独立复核不重计。加1，累计190。6c04cb5 Q2 有界集合生成CDM⁺后段五类族存在，仅完整补充（已知SVC机制归因），不计原Q2，补充29。
