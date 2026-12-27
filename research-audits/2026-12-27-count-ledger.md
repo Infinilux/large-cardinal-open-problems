@@ -1,8 +1,8 @@
-# 候选完整解的逐题计数台账（2026-12-27 09:39）
+# 候选完整解的逐题计数台账（2026-12-27 09:44）
 
 本表只统计目前有**原论文明确问题、猜想或独立明确子问**，有完整候选纸面答案，且在截至本次审计的检索中尚未找到直接既有答案的条目。不是证明全球第一次解决；也不宣称每篇预印本已同行评审。原文未编号但明确提出的问题可以计入，单纯自然推广、已有结果的再证、部分情形、条件归约均不纳入本表；原文中的明确子问按其确切范围计，不能把同一问的多篇证明重复计算。含原文笔误或自然范围解释的项目须保留注释。候选证明的数学正确性仍待外部审阅。
 
-表中共 **166 项**，按条目逐项加总，不再沿用每一轮历史增量累加得出的旧数字。下列不同子问共用同一论文时才会使数目大于论文的数量。来源文件均可通过原文链接或 [研究榜单](../ResearchBacklog.zh.md) 对应的证明文件进一步检查。
+表中共 **168 项**，按条目逐项加总，不再沿用每一轮历史增量累加得出的旧数字。下列不同子问共用同一论文时才会使数目大于论文的数量。来源文件均可通过原文链接或 [研究榜单](../ResearchBacklog.zh.md) 对应的证明文件进一步检查。
 
 |原论文/预印本/正式版|计数的确切问题或明确子问|项数|
 |---|---|---:|
@@ -117,7 +117,9 @@
 |[Amarilli–Monet–Raphaël–Salvati §7/§8](https://arxiv.org/html/2510.08127v2#S8)|单个{1,?}正spaced seed、全uniform binary input计数#P-complete|1|
 |[Kim 2609.36394v4 Q8.12](https://arxiv.org/html/2609.36394v4#S8)|Q8.12 stable最小元素（Q8.11推论不计）；Q10.27 原定义straight pattern反例|2|
 |[Daans Documenta Math 2021 Q8.6](https://ems.press/content/serial-article-files/26638#page=18)|全局分式域的有限生成子环统一10个全称量词|1|
-|**合计**||**166**|
+|[Shahzamanian Open Problem 3.10](https://arxiv.org/html/2612.27017v1#S3.SS2)|Frobenius contracted monoid algebra但Iχ非理想（两构造同问）|1|
+|[Dupré la Tour–Lafond–Ndiaye ICALP2026 §5](https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/html/LIPIcs.ICALP.2026.83/LIPIcs.ICALP.2026.83.html#sec-5)|ordinary mim/sim/omim/Omim width精确affine操作（同方向计1，linear待核）|1|
+|**合计**||**168**|
 
 说明：原 Chen Q1.4、Alvir 普通 Π₂ 指数、Kaygorodov Q2/Q3/Q7/C9/C10、复ℓ¹₂ DWC、Rand h5 及其他已知先案均未计入；Leonetti 同题两证明只计一次。Chen C3.3 只计低阶两项合为一个剩余猜想贡献，(1)(4) 不重复；原(2)的 Π/Π 笔误需按预期含义理解。Marcilon 最优指数属于开放定量改进方向，而非作者单列的明文编号问题；为更严格回应用户对正式问题的要求，保守放入补充。所有余下未解部分和子族补充不加入本表。
 
@@ -158,3 +160,5 @@ Nguyen–Doan 原文 §8 明确其九问来自作者研究过程，**并未宣�
 09:38：Kim同源ebac832高元强化；Q10.27独立原问以稳定纯相等理论反例按literal定义否定，非空正负模式，无新增强假设。计1；Q8.11仍不重复。
 
 09:39：Daans Q8.6 ba201b0 用已知2024 10/3量词结果重组conductor补集，明确统一10量词，博士论文2022 Q7.4.8亦仍开。一般域Q8.7不解。
+
+09:44：Shahzamanian 9047620+0c51ddf Frobenius反例13/18元素同问；ICALP2026普通宽度 affine 8af6ce3/5eb9110，linear版本跨云split上界未证明不计。DDF Q8.26 4f258da 为2612.13457已知定理的直接推论，归因存档不计。
