@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|计算模型论／模态代数|[Bazhenov 2021 §4](https://doi.org/10.33048/semi.2021.18.070)|5|5|**完整候选肯定，双核**：[closure algebras HKSS-complete](problems/closure-algebra-hkss-completeness/paper/ComputableBooleanEnvelope.md)，有效Boolean envelope保精确度谱、关系谱及全部维数，2026 Heyting theorem桥接。|
 |数理逻辑／可计算性|[Pallen Open Q3](https://arxiv.org/html/2610.32522v1#S4)|5|3|**完整候选肯定**：[最大Medvedev度指数Σ⁰₃完备](problems/medvedev-top-index-completeness/paper/RelaxedDNRPriorityReduction.md)，COF到DNR松弛类有限伤害归约。Q2全一般度未解。|
 |集合论／无选择P空间|[Tachtsis–Wajch Q11.2(1)、11.5 WO](https://arxiv.org/html/2510.11935v1#S11)|5|4|**两个独立完整候选**：[PS₀(C)在ZF可失败](problems/choice-free-pspace-models/paper/PartitionChoiceFailsInZF.md)；[WO无孤点P空间 iff 存在不可数共尾度](problems/choice-free-pspace-models/paper/WellOrderableCrowdedPspaceEquivalence.md)，Gitik模型WO否定；非WO未解。|
 |集合论／无选择P空间|[Tachtsis–Wajch §11](https://arxiv.org/html/2510.11935v1#S11)|5|4|**核心完整候选：CUC⇔PS₀⇔PS₁**，[规范可数横截集](problems/choice-free-pspace-models/paper/CanonicalCountableTransversals.md)，局部精确充要，回答Q11.1/11.12/11.3(1)/11.4；[三置换模型](problems/choice-free-pspace-models/paper/ThreePermutationModelAnswers.md) 解Q11.11、11.2(2)(3)(4)，仅主定理+独立N53计2。|
