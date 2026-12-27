@@ -9,6 +9,9 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|自动机／性质测试|[Bathie–Fijalkow–Mascle ICALP2025 §7](https://arxiv.org/html/2504.19152v2#S7)|5|3|**两明确问题完整候选解**：[DFA trivial coNP、easy DP、hard NP-complete，二元字母](adjacent-math/regular-property-testing/paper/DeterministicClassification.md)；[普通编辑距离同三分刻画反例](adjacent-math/regular-property-testing/paper/EditDistanceCounterexample.md)，adaptive和edit一般新分类未解。|
+|离散几何／Tverberg|[Oliveros等 §5](https://arxiv.org/html/2310.08563v1#S5)|5|4|**概率方向精确候选答案**：[任意可d表示的nerve最佳一致指数m/r](adjacent-math/tverberg-nerve-probability/paper/SharpExponentialRate.md)，树/圈2/r，逐点配置精确概率及其他猜想未解。|
+|几何图论|[Goetze–Kaufmann–Terziadis GD2026 Q1](https://arxiv.org/html/2607.25682v1#S7)|4|5|**明确存在问完整肯定解**：[4-planar简单抽象图所有画法非2-colorable 2-planar](adjacent-math/colorable-k-plane/paper/FourPlanarSeparation.md)，更强3-planar变体未解。|
 |集合论／子域|[Kuba §2 Remark](https://arxiv.org/html/2612.24541v1)|4|5|**完整候选肯定解**：[ZFC全实定义域函数图为稠密复子域，且K∩R=Q](problems/evasive-fields/paper/TotalGraphField.md)，垂直线有理函数反射及超限递归；同篇非Liouville连续统先案Todorčević2010。|
 |模态逻辑／拓扑|[Gabelaia–Tognetti §5.3](https://arxiv.org/html/2612.34321v1#S5.SS3)|5|5|**完整候选解**：[universal modality下紧多面体类恰对全域面序满p-morphism闭合](problems/polyhedral-modal-definability/paper/UniversalModality.md)，细分提升保障任意剖分；reachability仍未解。|
 |图论／复杂性|[Hliněný–Málik ESA2026 §10](https://arxiv.org/html/2606.25988v3)|5|4|**完整两色子问候选解**：[full planar CFON2 NP-complete，二部平面最大度5锐阈值](adjacent-math/cfon-planar/paper/TwoColorComplexity.md)，原3色已有。|
@@ -474,3 +477,5 @@
 - 2026-12-27 09:18：同篇第三问 dcb5f75，严格台账148项候选完整纸面答案、28补充、1旧归档。
 
 - 2026-12-27 09:23：90e455f、b8aa750、0942f54三完整独立子问；Prüfer全连续作用8d7e281同题强化。累计151项候选完整纸面答案、28补充、1旧归档。
+
+- 2026-12-27 09:26：Bathie等 ce3ddff、08b9487；Oliveros等cf64cb5；Goetze等de8f002，4项。严格台账155项候选完整答案、28补充、1旧归档。WRS-P007830/007829已解决isometric tree hosts有关两原问，不计；Marchwicki2612.25562 Q4.8/5.1 TruReTuring 12/18先案不计。
