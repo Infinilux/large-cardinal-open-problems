@@ -1,8 +1,8 @@
-# 候选完整解的逐题计数台账（2026-12-28 03:04）
+# 候选完整解的逐题计数台账（2026-12-28 03:07）
 
 本表只统计目前有**原论文明确问题、猜想或独立明确子问**，有完整候选纸面答案，且在截至本次审计的检索中尚未找到直接既有答案的条目。不是证明全球第一次解决；也不宣称每篇预印本已同行评审。原文未编号但明确提出的问题可以计入，单纯自然推广、已有结果的再证、部分情形、条件归约均不纳入本表；原文中的明确子问按其确切范围计，不能把同一问的多篇证明重复计算。含原文笔误或自然范围解释的项目须保留注释。候选证明的数学正确性仍待外部审阅。
 
-本汇总台账已经逐项合并 **310 项**，按条目逐项加总，不再沿用每一轮历史增量累加得出的旧数字。下列不同子问共用同一论文时才会使数目大于论文的数量。**范围校正：** 另有协作者独立维护的 [新研究记录](Dot-2026-12-27.md) 含独立成果。本次已逐项过目全部81行，按严格原论文独立问口径协调合并；暂缓优先权或原文歧义的题目、MO独立题和补充仍另列，保留原记录及归属。310 是当前已核合并的完整候选数，不是历史上传篇数或世界首解数。来源文件均可通过原文链接或 [研究榜单](../ResearchBacklog.zh.md) 对应的证明文件进一步检查。
+本汇总台账已经逐项合并 **313 项**，按条目逐项加总，不再沿用每一轮历史增量累加得出的旧数字。下列不同子问共用同一论文时才会使数目大于论文的数量。**范围校正：** 另有协作者独立维护的 [新研究记录](Dot-2026-12-27.md) 含独立成果。本次已逐项过目全部81行，按严格原论文独立问口径协调合并；暂缓优先权或原文歧义的题目、MO独立题和补充仍另列，保留原记录及归属。313 是当前已核合并的完整候选数，不是历史上传篇数或世界首解数。来源文件均可通过原文链接或 [研究榜单](../ResearchBacklog.zh.md) 对应的证明文件进一步检查。
 
 |原论文/预印本/正式版|计数的确切问题或明确子问|项数|
 |---|---|---:|
@@ -221,8 +221,9 @@
 |[Bhattarai Q9.4](https://arxiv.org/html/2612.19556v1#S9)|明确c0及有限p的ℓp子问，推广任意可分空间；非可分常规反例不另计|1|
 |[Avilés–Rossetto Q4.2](https://arxiv.org/html/2610.16672v1#S4)|Q4.2|1|
 |[Hu Q25](https://arxiv.org/html/2610.00853v1#S8)|Q25全部有限与可数幂统一刻画，整体计1|1|
-|[Tachtsis–Wajch §11](https://arxiv.org/html/2510.11935v1#S11)|Q11.1／11.12统一主定理；Q11.2(4)独立N53结果（11.2(2)(3)、11.3(1)、11.4和11.11皆直接后果，不重复）|2|
-|**合计**||**310**|
+|[Tachtsis–Wajch §11](https://arxiv.org/html/2510.11935v1#S11)|Q11.1／11.12统一主定理；Q11.2(4)独立N53结果；Q11.2(1)纯ZF相对一致性；Q11.5 明文WO分支（一般分支未解；其余直接后果不重复）|4|
+|[Pallen Open Q3](https://arxiv.org/html/2610.32522v1#S4)|Q3 最大非空Medvedev度指数Σ⁰₃-complete|1|
+|**合计**||**313**|
 
 说明：原 Chen Q1.4、Alvir 普通 Π₂ 指数、Kaygorodov Q2/Q3/Q7/C9/C10、复ℓ¹₂ DWC、Rand h5 及其他已知先案均未计入；Leonetti 同题两证明只计一次。Chen C3.3 只计低阶两项合为一个剩余猜想贡献，(1)(4) 不重复；原(2)的 Π/Π 笔误需按预期含义理解。Marcilon 最优指数属于开放定量改进方向，而非作者单列的明文编号问题；为更严格回应用户对正式问题的要求，保守放入补充。所有余下未解部分和子族补充不加入本表。
 
@@ -371,3 +372,5 @@ Nguyen–Doan 原文 §8 明确其九问来自作者研究过程，**并未宣�
 02:58 审计：Hu Q25 [单调Cantor覆盖不变量](../problems/hattori-power-lindelofness/paper/MonotoneCantorCoverInvariant.md)，有限幂及ω幂统一充要，Kulesza先宣布even-to-odd已注明而不另计。
 
 03:04 审计：Tachtsis–Wajch [ZF 的局部充要定理](../problems/choice-free-pspace-models/paper/CanonicalCountableTransversals.md) 和[独立置换模型结果](../problems/choice-free-pspace-models/paper/ThreePermutationModelAnswers.md)，CUC⇔PS₀⇔PS₁，N53的PS₀(D)真。多个源编号已回答，但仅计两个实质独立结果；N1、N17及局部变型不重计。双核、WRS/TR查重，尚待外审。
+
+03:07 审计：Tachtsis–Wajch [PS₀(C)失效的纯ZF模型](../problems/choice-free-pspace-models/paper/PartitionChoiceFailsInZF.md)、[WO稠密无孤点P空间与不可数共尾度等价](../problems/choice-free-pspace-models/paper/WellOrderableCrowdedPspaceEquivalence.md)；旧FM模型构想已致谢，完整WO独立子问，不把一般问题视为全解。Pallen [最大非空Medvedev度指数Σ³完备](../problems/medvedev-top-index-completeness/paper/RelaxedDNRPriorityReduction.md)，COF有限伤害归约；上界原文已知。
