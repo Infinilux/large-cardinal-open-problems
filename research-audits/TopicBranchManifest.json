@@ -137,6 +137,7 @@
         "problems/infinitary-real-logic",
         "problems/internal-algebraic-ehrenfeucht",
         "problems/invariant-measure-forcing-conjectures",
+        "problems/local-modal-persistence",
         "problems/local-stability-finite-definitions",
         "problems/medvedev-top-index-completeness",
         "problems/mooney-foley-cohesive-products",
@@ -160,7 +161,7 @@
         "problems/weak-amalgamation-sop",
         "problems/weak-o-minimal-exchange-cuts"
       ],
-      "last_synced_main_commit": "61f7b11615733ca41f929318c248f9da223864f6"
+      "last_synced_main_commit": "848ac6de0b75f4470acc5aed785535c4f051971f"
     },
     {
       "branch": "topics/infinite-combinatorics",
@@ -204,7 +205,7 @@
         "problems/wadge-union-rank",
         "problems/z-ramsey-thin-ideal-positive"
       ],
-      "last_synced_main_commit": "f9527575f0eb82a74d77439605d65cae7137f6d5"
+      "last_synced_main_commit": "3714585bdc62a014784ccfdb57a52eaa466419f7"
     },
     {
       "branch": "topics/graph-combinatorics",
