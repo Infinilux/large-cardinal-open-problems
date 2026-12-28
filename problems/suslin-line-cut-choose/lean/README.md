@@ -28,3 +28,19 @@ After the first five modules, compile:
 12. AllBaireSpaceInvariants.lean
 
 The lower bound uses actual Ulam stationary splitting, Fodor's lemma, closed reflection, adaptive history recursion, and finite-length game obstruction. The upper bound uses explicit product queries. The complete twelve-module dependency chain was independently recompiled in a fresh directory under the same strict flags, exit 0; all four P7.4 audit endpoints have only standard axioms.
+
+## Problem 7.1: Suslin lines
+
+The [source Problem 7.1](https://arxiv.org/pdf/2510.05754v3#page=16) asks for both point separation and set membership numbers of a Suslin line. The exact endpoint `SuslinGames.problem71` proves both are omega_1, in fact for every nonempty densely linearly ordered space without endpoints, with its order topology, countable chain condition and nonseparability. Conditional order completeness, part of the usual Suslin line definition, is not needed.
+
+The proof builds an interval which is nowhere separable, proves countable distributivity of the interval argument for actual adaptive strategies of arbitrary countable ordinal length, constructs one fixed mixed target, and gives an explicit winning ray-query strategy at omega_1. It does not assume the desired bounds or Scott's pseudoweight theorem.
+
+After the first twelve modules, compile:
+13. SuslinIntervalFamilies.lean
+14. SuslinCountableDistributivity.lean
+15. SuslinAdaptiveGames.lean
+16. SuslinMixedTarget.lean
+17. SuslinSeparationUpper.lean
+18. SuslinLineInvariants.lean
+
+All eighteen modules were independently replayed in a fresh directory with --trust=0 -DwarningAsError=true, exit 0. All five P7.1 printed endpoints use only Lean standard axioms.
