@@ -12,5 +12,8 @@ Dependency order:
 - AmorphousLabelConnection (degenerate closure implies surjection is injection)
 - AmorphousPregeometry (actual pregeometry and degeneracy predicates)
 - AmorphousConclusion (precise endpoint with parameters paired inside the model)
+- AmorphousQ61Sentence (literal first-order sentence, derivation from ZF via completeness, finite-or-cofinite equivalence)
 
-Lean 4.36.0; YesMetaZFC revision fdf328e5e071457225cbe981b98f7091b7e341b5. An independent fresh-directory replay compiled all seven modules with `--trust=0 -DwarningAsError=true -t 0`, exit 0. Every printed endpoint uses only Lean standard axioms (propext, Classical.choice, Quot.sound or a subset). No sorry or added axiom. This establishes Question 6.1; no claim is made here to resolve Question 6.2 or reprove all of the source paper.
+Lean 4.36.0; YesMetaZFC revision fdf328e5e071457225cbe981b98f7091b7e341b5. An independent fresh-directory replay compiled all eight modules with `--trust=0 -DwarningAsError=true -t 0`, exit 0. Every printed endpoint uses only Lean standard axioms (propext, Classical.choice, Quot.sound or a subset). No sorry or added axiom. This establishes Question 6.1; no claim is made here to resolve Question 6.2 or reprove all of the source paper.
+
+The final stronger syntactic endpoint `HuMaoShen.q61_derives_ZF : Derives ZF q61Sentence` proves the actual object-language closed sentence in ZF, with no extra premises. The equivalent source definition of amorphousness (every subset is finite or cofinite) is verified in the same module.
