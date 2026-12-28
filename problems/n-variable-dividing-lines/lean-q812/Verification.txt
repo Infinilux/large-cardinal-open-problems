@@ -1,0 +1,16 @@
+RECHECK KimTreeRank
+RECHECK KimRankFormula
+'KimTreeInstability.rank_realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KimTreeInstability.treeRank_mono' does not depend on any axioms
+RECHECK KimRank
+'KimStableLeastElement.bad_configuration_unbounded_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+RECHECK KimRealization
+'KimStableLeastElement.rank_in_model_of_T' depends on axioms: [propext, Classical.choice, Quot.sound]
+RECHECK KimTreeInstability
+'KimTreeInstability.small_tree_many_branches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KimTreeInstability.tree_unstable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KimTreeInstability.compact_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KimTreeInstability.finite_assignment' depends on axioms: [propext, Classical.choice, Quot.sound]
+RECHECK KimQ812
+'KimStableLeastElement.excluded_is_unstable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KimStableLeastElement.question812' depends on axioms: [propext, Classical.choice, Quot.sound]
