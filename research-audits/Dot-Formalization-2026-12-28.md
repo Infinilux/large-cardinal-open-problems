@@ -206,6 +206,8 @@
 
 | Dialiatsis–Khomskii Q8.1(a) | `Raisonnier.question81a_actual`、`question81a_actual_linear`：原 Raisonnier 真实 Mathlib 滤子及无界增序枚举，与任意无界宽度稀疏有限块 slalom 刻画双向等价，interval 布尔串与零延拓等价、trivial iff countable 均证明；不计 (b)（四模块）。 | [ActualRaisonnierFilter.lean](../problems/raisonnier-sparse-slaloms/lean/ActualRaisonnierFilter.lean) / [246fe63](https://github.com/Infinilux/xiaoti-kuangzuo/commit/246fe63b4dbfd591fbf2a483a5ec3e862391e050) |
 
+| Venkataramani Q8.3 | `RainbowBlocks.question8_3_actual_group`、`question8_3_actual_all_pairs`：真实 2r-block FM 群与正常有限支持滤子，对所有 r≥3、2≤n<2r、m≥2，rainbow iff m<r；覆盖全部相邻元数严格分离，真实颜色图任意颜色对象，并非有限枚举。引用标准 FM 解释，未声称纯ZF 转移或 Q8.2（六模块）。 | [BlockPermutationModel.lean](../problems/rainbow-block-arity-thresholds/lean/BlockPermutationModel.lean) / [34edf76](https://github.com/Infinilux/xiaoti-kuangzuo/commit/34edf7695abb1b3a6b8e2ef5321dcf923c2717f0) |
+
 ## 复编环境与依赖
 
 - Lean **v4.36.0**，Mathlib 固定提交 `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`。从对应 Mathlib checkout 执行 `lake env lean -DwarningAsError=true /path/to/file.lean`。核验记录为单文件（含所需前置模块）独立复编，不代表整个仓库统一 CI。
@@ -308,3 +310,5 @@
 - Cipriani et al Q3.10: Lean 4.36.0 / Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842 fresh root strict all twelve modules exit0, all printed endpoints standard axioms only. Source https://arxiv.org/pdf/2512.09832v2#page=7. Actual native language semantics and finite rooted pattern WQO, canonical quotient, uniform definition, bounded-arity negative. Final SHA256 7694e5dedb963f3d1d3d8964ffdfa6c9e2193e712bb59a5f046b39c63013f210, source manifest 1dc9dba215a19b5542a9af27a6a81592d983e0e26c9c096084e766f22fcb4db4. Atomic commit f73e6e520de3964a90b4424050e70f944973a106, exact fourteen additions all byte-verified. Twelve new files, one original question.
 
 - Dialiatsis–Khomskii Q8.1(a): Lean 4.36.0 / Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842 fresh root strict four modules exit0, all audit endpoints standard axioms only. Source https://arxiv.org/pdf/2602.23340v2#page=18. Actual filter and slalom full characterization, not Q8.1(b). Final SHA256 010abfbad85d23fcb2b359291d93fb60bfa6effc35b45b1b4b55f7bc724f5173. Atomic commit 246fe63b4dbfd591fbf2a483a5ec3e862391e050, exact four additions byte-verified. Four new files, one independent subquestion.
+
+- Venkataramani Q8.3: Lean 4.36.0 / Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842 fresh root strict six modules exit0, all printed endpoints standard axioms only. Source https://arxiv.org/html/2607.22196v1#S8 and Remark 7.14, established FM interpretation §7.2; actual group/support/finite subset coloring and arbitrary color kernel fully proved, no ZFA construction theorem or atom-free transfer claim. Final SHA256 acaf904874ca89b4bb357b0ea7a8be6c4069b38066095e60509224a81eceef66. Atomic commit 34edf7695abb1b3a6b8e2ef5321dcf923c2717f0, eight additions all byte-verified. Six new files, one original question.
