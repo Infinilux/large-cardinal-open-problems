@@ -97,8 +97,13 @@ the checked old κ in the same symmetric ZF model.
 The ordinary extension's internal selector reduces short-graph
 ownership to an actual ground-owned function of checked child codes.
 The proof decides one selected code at each index, so it does not assume
-a small codomain. The end-submodel specialization and the final DC
-assembly are tracked separately.
+a small codomain. `ordinaryFilter_generic` verifies that retagging this same concrete
+filter yields the ordinary generic; no second generic is chosen.
+`ordinaryName_literalCheck` preserves literal ground names. The prepared
+ground also provides the required regular support floor, and
+`remark32Sentence` states the goals together in the pure membership
+language. The ordinary end inclusion and same-model DC are not yet
+assembled into the final result.
 
 The verified Q4.2 entry point is unchanged.
 
