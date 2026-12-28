@@ -279,3 +279,23 @@ P(κ)-restriction graph from a model-owned slice table and verify
 Foundation and Extensionality for the native ranked forcing names.
 The literal slice table and full lifted construction, as well as the
 whole Q4.2 relative-consistency statement, are not claimed here.
+
+### Q4.2: one ordinary preparatory quotient; only Replacement remains there
+
+The actual internal κ⁺ is now constructed by Hartogs rather than
+supplied. The literal preparatory condition set has both dense domain
+and dense range, and the same ordinary generic yields an actual
+surjection of the old κ⁺ onto the unchanged P(κ). The internal generic
+uses the real singleton action/name system and is chosen to meet all
+old dense sets. From the same quotient's ZF proof, Choice follows from
+the old well-order of constituent names by taking least preimages.
+
+The exact interface
+`sourcePreparation_of_ordinary_replacement` now reduces preparation
+from the original one-measurable source to forcing the standard
+Replacement schemas in this literal ordinary frame. This reduction
+uses verified Extensionality, Foundation, Empty Set, Pairing, Union,
+Infinity, Power Set and all standard Separation instances in that
+frame. It does not assume these eight axioms as additional model
+inputs. The missing Replacement construction and the distinct main
+symmetric construction still prevent a complete Q4.2 result.
