@@ -8,3 +8,9 @@ P7.4 complete twelve-module fresh independent replay in the README dependency or
 'BaireGames.closed_reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BaireGames.stationary_game_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BaireGames.successor_stationary_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+P7.1 complete eighteen-module fresh root replay in the README dependency order, --trust=0 -DwarningAsError=true, exit 0.
+'SuslinGames.problem71' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuslinGames.terminal_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuslinGames.countable_distributivity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuslinGames.mixed_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuslinGames.rayStrategy_wins' depends on axioms: [propext, Classical.choice, Quot.sound]
