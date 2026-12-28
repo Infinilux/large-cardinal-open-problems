@@ -14,7 +14,7 @@ It does not attempt to formalize the whole paper.
 | Theorem 2.7 | `KYOriginalRudinKeislerZF.theorem_2_7_owned`: the choice implication for an owned Rudin–Keisler map on any model ordinal, with model-owned least-fiber graphs. | No external well-foundedness or Choice inside the model is assumed. |
 | Corollaries 2.8–2.9 | `KYOriginalRudinKeislerSeed`: from the function representing the κ-cut, its pushforward is the derived normal measure; the choice implication and the elementary factor are checked. | This module takes the original representative of κ via its exact cut; it does not independently derive such a representative from every external ultrapower presentation. |
 | Theorem 3.1 | `KYOriginalSection3Complete.theorem_3_1_relative_consistency`: the single internal first-order sentence from one measurable cardinal, using the original Add(α,α) finite-row Easton construction. | The result is not limited to external standard-formula elementarity. |
-| Remark 3.2 | Literal restricted Easton closure, the negative U-choice argument for short supports, and an internal DC transfer from short function ownership. | The concrete proof of short function ownership, completeness of the enlarged support family, and final criticality/DC/no-U-choice assembly are not asserted. |
+| Remark 3.2 | The literal restricted Easton forcing and its λ-complete row-key support base are checked. The negative U-choice proof and the internal DC transfer are available. | The concrete short-function ownership proof and final criticality/DC/no-U-choice assembly are not asserted. |
 | Theorem 3.3 | `KYOriginal33OriginalComplete.theorem_3_3_relative_consistency_original`: the exact first-order conclusion from one measurable cardinal. | Uses the original Add(α,α) Dedekind-finite-row argument; the alternative uniform-support endpoint remains available. |
 | Q4.1/Q4.2 | See the precise endpoints and hypotheses below. | A conditional endpoint and a closed relative-consistency argument are not interchangeable. |
 
@@ -98,6 +98,28 @@ DC definition uses the full history at every step. The transfer proof
 uses short function graph ownership along an end extension from the
 outer ZF+AC model; it also gives countable choice when ω < λ.
 These statements are not the full same-model conclusion of Remark 3.2.
+
+The widened row-key support base is now constructed, not assumed:
+`KYRemark32OrdinalPack.ordinal_product_pack_below` handles every
+infinite internal cutoff, including successors. The proof first treats
+internal finite products, then uses Separation and Foundation to
+eliminate the least bad infinite initial ordinal. For a short owned
+family of short row-key supports, the least-occurrence map and regularity
+give an injection of their actual union into an ordinal below λ.
+Conjugation preserves that bound. The complete concrete support tables
+include the empty support, the single-row supports, compatibility and
+normality. The decision table can now be formed below a condition in
+the same generic; one-coordinate decision density is still an explicit
+hypothesis of this general bridge.
+
+`KYRemark32NativeSystem.OriginalAction.exists_actual_short_system`
+combines the actual group action and the complete short support base
+with closure of the restricted Easton conditions. The negative
+U-choice theorem applies to this same native system.
+
+The same ordinary quotient over the literal top condition satisfies
+ZF (via the generic construction over a countable source) and inherits
+Choice from the ground. No collapse-specific pool is required.
 
 The verified Q4.2 entry point is unchanged.
 
