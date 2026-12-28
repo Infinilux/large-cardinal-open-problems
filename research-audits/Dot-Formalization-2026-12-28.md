@@ -196,6 +196,8 @@
 
 | García §3（正规图、有限度图的共同反例） | `GarciaRegular.regular_graph_counterexample`：实际无限5正则纯图，一切有限参数和任意有限元组的真实 FO 可定义对应满足正有限纤维比例不变，但明确真实 FO 句子无有限图模型。未声称 cubic/全部度数/连通加强；两个重叠类别只计一题（十五模块）。 | [UnimodularNonpseudofiniteGraphs.lean](../problems/regular-graph-pseudofiniteness/lean/UnimodularNonpseudofiniteGraphs.lean) / [846d7d4](https://github.com/Infinilux/xiaoti-kuangzuo/commit/846d7d4f941d1f0a2cf2e3422ad4276e7780e109) |
 
+| Hu–Shen Q5.2（原题 ZF 可证性否答） | `FiniteDivision.FM.question5_2_actual`：真实有限层级的 FM 反例，n=2,k=16，加倍映射恰16纤维，原映射不存在16界、17界可实现；所有候选图和 HS 承诺完整。标准 FM 与 Jech–Sochor 有限秩移植为已知文献前提，非 Lean 内部重建纯 ZF 模型（六模块）。 | [FMActualStatement.lean](../problems/bounded-finite-to-one-division/lean/FMActualStatement.lean) / [0cb3d0c](https://github.com/Infinilux/xiaoti-kuangzuo/commit/0cb3d0c142f48a5c04ab8bf93983c01439b25928) |
+
 ## 复编环境与依赖
 
 - Lean **v4.36.0**，Mathlib 固定提交 `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`。从对应 Mathlib checkout 执行 `lake env lean -DwarningAsError=true /path/to/file.lean`。核验记录为单文件（含所需前置模块）独立复编，不代表整个仓库统一 CI。
@@ -288,3 +290,5 @@
 - García §3: Lean 4.36.0 / Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842 strict fresh root independent 15-module replay exit0, all printed endpoints standard axioms only, source https://arxiv.org/html/2612.15720v1#S3. Actual graph five-regular (no stronger cubic claim), real pure graph FO syntax all arities and parameters, finite group obstruction and definable count ratios. Final SHA256 08b4431e3c5b8273f2b684cedc32022810649fcca74c0b51c89c1532bd9d8db9. Atomic commit 846d7d4f941d1f0a2cf2e3422ad4276e7780e109, exact 16 additions remotely byte-verified. Count fifteen new Lean files, one overlapping original question.
 
 - Bardyla–Šupina–Zdomskyy P3.10 conditional classification: Lean 4.36.0 / Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842 fresh root strict all fifteen modules exit0, three final endpoints standard axioms. Source https://arxiv.org/pdf/2301.08704#page=8. Final SHA256 174ee33ff1127fbdb679ca330635b587f8439f44d4cdaf66ddb5ad472307e6ed; atomic commit 3bf6c122dcaef63b664208fa907771718e729547, seven added files byte-verified, eight previously counted modules reused. Record complete conditional paper proof, not an unconditional answer to P3.10.
+
+- Hu–Shen Q5.2: Lean 4.36.0 / Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842 fresh independent root strict six modules exit0, printed endpoints standard axioms only. Source https://arxiv.org/pdf/2407.10183v4#page=8 and source use of known Jech–Sochor Theorem 6.1, in Theorem 4.2. Actual full finite-rank FM construction and membership syntax checked; transfer up to rank7 uses established metatheorem, not claimed as Lean proof of metatheorem. Final SHA256 482adf82eda654c7debeeeb807c9db24a474d41ea59c3bea88962de18f4a814a. Atomic commit 0cb3d0c142f48a5c04ab8bf93983c01439b25928, exact nine additions all byte-verified. Six new modules, one source provability question.
