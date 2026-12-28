@@ -1,0 +1,2 @@
+Independent fresh strict replay of the eight already verified Hu–Mao–Shen dependency modules and all three WOAM modules, 11 total, with Lean 4.36.0 / YesMetaZFC fdf328e5e071457225cbe981b98f7091b7e341b5, --trust=0 -DwarningAsError=true -t 0, exit0.
+All printed endpoints standard axioms only, including q63_derives_ZF, question6_3_reflexive, wellorderable_iff_coded. The ZF branch is literature-derived; no claim to the ZFA branch or a new paper solution.
