@@ -34,7 +34,7 @@
 - [ufa-disambiguation](adjacent-math/ufa-disambiguation)
 - [upper-clique-transversal](adjacent-math/upper-clique-transversal)
 
-最近同步自 main：[`ec789f3`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/ec789f3887d67b7769e95b99db944e58dcf5a38e)。
+最近同步自 main：[`e102bd5581d4`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/e102bd5581d4f3fb223a7084ae9b2d63d7e12930)
 
 ## 全仓库及其他分类
 
