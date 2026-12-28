@@ -1,9 +1,9 @@
 name = "AmorphousProjectiveType"
-defaultTargets = ["AmorphousConclusion"]
+defaultTargets = ["AmorphousQ61Sentence"]
 
 [[lean_lib]]
-name = "AmorphousConclusion"
-roots = ["AmorphousProjective", "AmorphousDynamics", "AmorphousOrbitPE", "AmorphousLabels", "AmorphousLabelConnection", "AmorphousPregeometry", "AmorphousConclusion"]
+name = "AmorphousQ61Sentence"
+roots = ["AmorphousProjective", "AmorphousDynamics", "AmorphousOrbitPE", "AmorphousLabels", "AmorphousLabelConnection", "AmorphousPregeometry", "AmorphousConclusion", "AmorphousQ61Sentence"]
 
 [[require]]
 name = "YesMetaZFC"
