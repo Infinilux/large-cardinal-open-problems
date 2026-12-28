@@ -92,6 +92,8 @@
 
 | Kechris–Marks Problem 8.6（测度及 Baire 两子问） | `MeasurableListEdge.KechrisMarks_Problem_8_6, no_unordered_measurable_list, no_unordered_baire_list` | [Lean](../problems/measurable-list-edge-coloring/lean/MeasurableListEdge.lean) / [89fc19b](https://github.com/Infinilux/xiaoti-kuangzuo/commit/89fc19b7effdc57ebbea39052eb41005eb670d4f) |
 
+| Cieślak Q5.9 两个独立 ZFC 子问（σ-compact 理想、自然理想反例） | `LuzinShiftability.question59_compact, question59_natural`（不计尚未证的其它分问） | [Lean](../problems/luzin-shiftability-nonlocally-compact/lean/LuzinShiftability.lean) / [1d0ffef](https://github.com/Infinilux/xiaoti-kuangzuo/commit/1d0ffefc7e33df4cbb916dd51d302df46b31c801) |
+
 ## 复编环境与依赖
 
 - Lean **v4.36.0**，Mathlib 固定提交 `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`。从对应 Mathlib checkout 执行 `lake env lean -DwarningAsError=true /path/to/file.lean`。核验记录为单文件（含所需前置模块）独立复编，不代表整个仓库统一 CI。
