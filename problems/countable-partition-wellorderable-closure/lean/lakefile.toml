@@ -9,4 +9,4 @@ rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
 
 [[lean_lib]]
 name = "VenkataramaniQuestion10_2"
-roots = ["PartitionInvolutions", "PartitionBalanced", "PartitionTwoBalanced", "PartitionFibers", "PartitionRespecting", "PartitionNormalGeneration", "PartitionWellOrder", "PartitionSourceSemantics", "PartitionOrdinalBridge", "PartitionNormalFilter"]
+roots = ["PartitionInvolutions", "PartitionBalanced", "PartitionTwoBalanced", "PartitionFibers", "PartitionRespecting", "PartitionNormalGeneration", "PartitionWellOrder", "PartitionSourceSemantics", "PartitionOrdinalBridge", "PartitionNormalFilter", "PartitionCardinalSpectrum", "PartitionPools", "PartitionTargets", "PartitionRegroup", "PartitionUniformRefinement", "PartitionChoice", "PartitionChoicePositive", "PartitionChoiceNegative", "PartitionChoiceThreshold", "PartitionChoiceFMBridge"]
