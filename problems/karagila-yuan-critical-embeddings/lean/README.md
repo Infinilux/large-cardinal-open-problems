@@ -226,3 +226,31 @@ inside that model and derives the exact negative conclusion from the
 stated selector, cofinality, and bounded-tail facts. The remaining
 literal Easton inputs, positive construction and overall Q4.2 relative
 consistency endpoint are not asserted here.
+
+### Q4.2: actual internal histories, check names, and seed factors
+
+`KYSyntacticInternalHistory.internal_formula_history_recursion` gives
+a model-owned history for a finite-formula recursive rule in an arbitrary
+ZF model. The step rule's totality remains explicit. The four
+`KYPortableCheck*` modules construct and evaluate actual check names
+in the same ordinary generic quotient without an external well-founded
+ground. `KYPortableSliceRootEval` similarly reads arbitrary labelled
+admitted roots. These statements do not construct the entire forcing
+extension from the source theory.
+
+`KYSyntacticMeasuredSquare` constructs a ground-owned injection
+κ×κ → κ from the model's own complete nonprincipal measure.
+`KYSyntacticMeasuredPreservation` therefore preserves the very same
+normal measure from no-new-subsets at κ alone in a ZF end extension.
+`KYSyntacticSuccessorSmallness` extracts old injections d → κ below the
+old successor cardinal directly from the source formulas. For the
+actual preparatory collapse, proving no-new-subsets at κ in arbitrary
+models remains a separate obligation.
+
+`KYSyntacticSeedMeasure` and `KYSyntacticSeedFactor` prove the
+same-model derived measure and exact seed factor relations from an
+actual elementary lift with the stated internal restriction graph.
+`KYPortableSelectorOrbitNegative` connects the actual orbit construction
+to the exact negative clause with the stated literal source inputs.
+Neither the positive lift and its restriction graph nor the complete
+relative-consistency conclusion is asserted by these modules.
