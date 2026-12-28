@@ -76,6 +76,8 @@
 
 | Brendle–Parente Q5.3（CH 下随机布尔代数的非 Tukey 最大 UF） | `MeasureAlgebraCHNonmaximal.BrendleParente_Q5_3` | [Lean](../problems/random-algebra-tukey/lean/MeasureAlgebraCHNonmaximal.lean) / [7aae69e](https://github.com/Infinilux/xiaoti-kuangzuo/commit/7aae69e546ec1a3e5bafefa679b04638cabe9fb8) |
 
+| Michalski–Rałowski–Żeberski APAL P1 | `SplittingMeagerSums.problem1_meager_sums, simultaneous_avoidance` | [Lean](../problems/splitting-tree-null-sums/lean/SplittingMeagerSums.lean) / [cb5a234](https://github.com/Infinilux/xiaoti-kuangzuo/commit/cb5a234da197b340a170d1eb6d4bfade0c71c680) |
+
 ## 复编环境与依赖
 
 - Lean **v4.36.0**，Mathlib 固定提交 `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`。从对应 Mathlib checkout 执行 `lake env lean -DwarningAsError=true /path/to/file.lean`。核验记录为单文件（含所需前置模块）独立复编，不代表整个仓库统一 CI。
