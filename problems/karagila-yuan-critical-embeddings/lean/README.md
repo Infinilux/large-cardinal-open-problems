@@ -36,8 +36,30 @@ It does not attempt to formalize the whole paper.
   an owned rank-critical graph from the lift with elementarity for every
   external standard formula. Its full internal Tarski bridge is separate.
 
-These components do not yet establish the full original Theorems 3.1
-and 3.3. The Q4.2 entry point below is unchanged.
+The current formal scope is:
+
+- [KYOriginal33SemanticComplete.lean](KYOriginal33SemanticComplete.lean)
+  constructs a single model of ZF from syntactic consistency of ZFC
+  with a measurable cardinal. It verifies the rank witness and the
+  universal countable-nonclosure statement for all external standard
+  formulas. This is Theorem 3.3's semantic conclusion via the alternate
+  uniform-support construction. It is not a proof of its single internal
+  first-order sentence, nor a formalization of the published construction.
+  [KYOriginal33PureNegative.lean](KYOriginal33PureNegative.lean) now
+  discharges the internal-syntax negative clause, using literal Tarski
+  certificate adequacy. The positive internal Tarski certificate remains
+  to be constructed.
+- [KYOriginalExactSystem.lean](KYOriginalExactSystem.lean),
+  [KYOriginalPreparedHigh.lean](KYOriginalPreparedHigh.lean) and
+  [KYOriginalOrderFactor.lean](KYOriginalOrderFactor.lean) build the
+  original finite-row Add(α,α) symmetric system, show that the actual
+  source quotient satisfies ZF, and construct the owned high generic and
+  literal factor for the original system. Further lift adapters are
+  checked separately. This is not yet the same-model conclusion of 3.1;
+  the positive embedding and all-measures negative conclusion are not
+  asserted together here.
+
+The Q4.2 entry point below is unchanged.
 
 ## Q4.2: relative consistency
 
