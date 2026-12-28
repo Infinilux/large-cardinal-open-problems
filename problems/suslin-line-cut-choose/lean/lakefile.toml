@@ -1,6 +1,6 @@
 name = "stone_cech_cut_and_choose"
 version = "0.1.0"
-defaultTargets = ["StoneCechCutAndChoose"]
+defaultTargets = ["AllBaireSpaceInvariants"]
 
 [[require]]
 name = "mathlib"
@@ -8,5 +8,5 @@ git = "https://github.com/leanprover-community/mathlib4"
 rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
 
 [[lean_lib]]
-name = "StoneCechCutAndChoose"
-roots = ["IrreducibleCube", "CubeGameRecursion", "CubeParityTarget", "IndependentNaturalFamily", "StoneCechCutAndChoose"]
+name = "AllBaireSpaceInvariants"
+roots = ["IrreducibleCube", "CubeGameRecursion", "CubeParityTarget", "IndependentNaturalFamily", "StoneCechCutAndChoose", "StationarySplitting", "StationaryPrefixTree", "StationaryClosureClub", "StationaryClosedReflection", "StationaryBaireGameLower", "BaireGameGeneral", "AllBaireSpaceInvariants"]
