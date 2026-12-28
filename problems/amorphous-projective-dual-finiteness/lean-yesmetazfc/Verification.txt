@@ -3,3 +3,7 @@ AmorphousProjective, AmorphousDynamics, AmorphousOrbitPE, AmorphousLabels, Amorp
 'HuMaoShen.question6_1' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HuMaoShen.nonprojective_power_dually_dedekind_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HuMaoShen.degenerate_surjective_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+Additional module AmorphousQ61Sentence independently compiled in the same fresh root replay, exit 0.
+'HuMaoShen.amorphous_iff_finite_or_cofinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HuMaoShen.q61_models' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HuMaoShen.q61_derives_ZF' depends on axioms: [propext, Classical.choice, Quot.sound]
