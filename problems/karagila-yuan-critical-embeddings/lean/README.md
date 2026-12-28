@@ -19,6 +19,23 @@ It does not attempt to formalize the whole paper.
   an arbitrary model-owned rank embedding, once its row data are supplied.
   No extension of that embedding to the whole universe is assumed.
 
+- [KYOriginalSpectorOwned.lean](KYOriginalSpectorOwned.lean) and
+  [KYOriginalUChoiceSyntax.lean](KYOriginalUChoiceSyntax.lean) construct
+  the required fiber codes inside an arbitrary model of ZF and link the
+  equivalence to the pure choice formula for every owned ultrafilter,
+  without completeness or external well-foundedness.
+- [KYOriginalHighClosure.lean](KYOriginalHighClosure.lean) proves the
+  high tail's coded prefix closure for the original Add(α,α) pool.
+  The proof bounds each history's union below α, using regularity and
+  strong limit rather than the Q4.2 cutoff at α⁺.
+- [KYOriginal33LiteralRank.lean](KYOriginal33LiteralRank.lean) proves
+  the universal countable-nonclosure conclusion for arbitrary owned
+  rank-critical graphs in the concrete uniform-support W. This uses the
+  uniform-support construction, not the original finite-row filter.
+  [KYOriginal33RankPositive.lean](KYOriginal33RankPositive.lean) obtains
+  an owned rank-critical graph from the lift with elementarity for every
+  external standard formula. Its full internal Tarski bridge is separate.
+
 These components do not yet establish the full original Theorems 3.1
 and 3.3. The Q4.2 entry point below is unchanged.
 
