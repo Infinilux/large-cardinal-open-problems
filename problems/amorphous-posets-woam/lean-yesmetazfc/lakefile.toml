@@ -1,0 +1,15 @@
+name = "BanerjeeGopaulsinghWOAM"
+defaultTargets = ["WOAMPoset"]
+
+[[require]]
+name = "AmorphousProjectiveType"
+path = "../../amorphous-projective-dual-finiteness/lean-yesmetazfc"
+
+[[lean_lib]]
+name = "WOAMAntichain"
+
+[[lean_lib]]
+name = "WOAMCountableUnion"
+
+[[lean_lib]]
+name = "WOAMPoset"
