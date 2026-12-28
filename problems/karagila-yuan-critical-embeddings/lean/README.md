@@ -8,7 +8,7 @@ It does not attempt to formalize the whole paper.
 
 | Item | What is checked | What is not claimed |
 | --- | --- | --- |
-| §§2.1–2.3 | The native coded symmetric quotient satisfies ZF; the original finite-row Easton instance has the actual lifted embedding and owned restrictions. | A standalone re-formalization of the simplified lifting theorem for all symmetric systems in the paper's original presentation. |
+| §2.2, Theorem 2.3 | `simplified_lift_of_native_split` proves the elementary lift, target end copy and all owned restrictions for a generic native split system with a target-owned factor graph. | Arbitrary forcing presentations have not yet been transported into this native inclusion-order representation. The factor graph must be owned by the target. This is not the more general iterated lifting theorem cited in the paper. |
 | Theorem 2.5 | `KYOriginalSpectorOwned.spector_theorem_2_5_owned`: all four equivalences for every model-owned ultrafilter in an arbitrary model of ZF. | No well-foundedness or completeness assumption is used. |
 | Corollary 2.6 | `KYCor26Complete.corollary_2_6_relative_consistency`: U-choice and failure of countable choice in one ZF model, with κ still measurable. | The verified small forcing is a single Add(α,α) stage below κ with finite row support, not the first Cohen model. |
 | Theorem 2.7 | `KYOriginalRudinKeislerZF.theorem_2_7_owned`: the choice implication for an owned Rudin–Keisler map on any model ordinal, with model-owned least-fiber graphs. | No external well-foundedness or Choice inside the model is assumed. |
@@ -66,6 +66,19 @@ of enumerations for all supports in the symmetric model. The same
 quotient has an infinite Dedekind-finite row set, so countable choice
 fails. The closed first-order endpoint is checked in Lean 4.36.0 with
 `--trust=0 -DwarningAsError=true` and only the standard Lean axioms.
+
+Theorem 2.3's split-product construction is now checked without Easton
+forcing or a ground ultrapower for a native-coded symmetric system.
+The same given head and tail filters produce the target generic.
+The product factor is a model-owned graph, not necessarily a union map.
+The pullback of support subgroups gives an actual hereditary slicing
+map on names. The atomic comparison constructs all four target-owned
+dense decision sets and proves exact eventual equality after slicing.
+The resulting elementary lift has an end copy inside the head symmetric
+quotient, and every set-sized restriction is owned there. The represented
+ground class map is required to have its bounded graph restrictions,
+and the factor graph itself is required in the target. These are explicit
+interfaces in `KYSimplifiedLiftNativeComplete`.
 
 The verified Q4.2 entry point is unchanged.
 
