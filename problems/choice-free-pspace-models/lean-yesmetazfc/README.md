@@ -12,3 +12,7 @@ The proof constructs canonical countable transversals and their corresponding lo
 ## Reproduction
 
 Lean 4.36.0, YesMetaZFC `fdf328e5e071457225cbe981b98f7091b7e341b5`. First build `CanonicalPspace`, then `CanonicalPspaceVariants`; both were independently checked with `--trust=0 -DwarningAsError=true` and use only the three standard Lean axioms.
+
+## Question 11.5, well-orderable branch only
+
+`WellOrderableCrowdedPspace.lean` (imports `CanonicalPspace`) proves `question_11_5_WO` and the impossibility when all uncountable cardinals are singular. The non-well-orderable branch is not claimed resolved, and Gitik's published model is not itself constructed here. Both source files freshly replayed with strict flags and standard axioms only.
