@@ -48,7 +48,7 @@
 - [vector-metric-contractions](adjacent-math/vector-metric-contractions)
 - [weighted-tree-decoration](adjacent-math/weighted-tree-decoration)
 
-最近同步自 main：[920db67](https://github.com/Infinilux/xiaoti-kuangzuo/commit/920db67b3ca0fbf6413fa6e237b53cb619b7cd98)
+最近同步自 main：[`920db67b3ca0`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/920db67b3ca0fbf6413fa6e237b53cb619b7cd98)
 
 ## 全仓库及其他分类
 
