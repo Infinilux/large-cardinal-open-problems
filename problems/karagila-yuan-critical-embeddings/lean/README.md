@@ -25,16 +25,28 @@ tables by internal recursion; compare the lifted tables on the actual
 image assignments; then form the critical graph. The audit for both
 endpoints reports only `propext`, `Classical.choice`, and `Quot.sound`.
 
-For the literal proof of Theorem 3.3, the route to check remains distinct.
-In the original source, a fresh Cohen row at stage a can force its minimum
-to be each prescribed β < a. If that bounded assertion transfers to a stage
-above κ⁺ in a candidate target, it gives at least κ⁺ distinct rows in the
-ordinary extension. The missing formal steps are obtaining that high stage
-for an arbitrary candidate, constructing the owned batch conditions for all
-columns below β, and extracting a well-orderable family from the actual
-names with one common finite support. The uniform-support proof does not
-assume these missing facts.
+The original-construction route in Theorem 3.3 now has checked local steps,
+distinct from the complete alternate construction above:
 
+- `ExactSystem.owned_family_with_minima` constructs one actual family in the
+  original finite-row symmetric model. At each active stage a, each β < a is
+  the minimum of a row. The dense-set proof uses an owned batch of size β+1.
+- `original_rows_rank_transfer` places the incidence and stage sets in the
+  actual V_(κ+1) and transfers the minimum test along an arbitrary elementary
+  rank embedding, with no extension of the candidate to the whole universe.
+- `high_row_minimum_surjection` constructs an owned surjection onto any
+  selected ordinal stage in the image family. Selecting a stage above κ⁺,
+  counting the resulting rows in the ordinary extension, and verifying the
+  source Dedekind-finiteness obstruction remain separate.
+- `rank_critical_has_high_image_stage` obtains an image stage above the
+  ambient Hartogs of κ by bounded restriction and internal order-type
+  collapse in an arbitrary rank-critical target. The required source input
+  is that the active stages stay initial ordinals in the source symmetric
+  model; this is not supplied by the ordinal-transfer lemma itself.
+- `ordinal_bucket_omega_injection` extracts a W-owned countable injection
+  from an owned partial ordinal enumeration whose range is not finite in the
+  ordinary extension. It does not assert that the required large bucket
+  exists or that its partial enumeration is already constructed.
 
 The verified Q4.2 entry point is unchanged.
 
