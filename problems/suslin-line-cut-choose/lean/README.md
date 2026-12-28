@@ -13,3 +13,18 @@ Compile in this order with Lean 4.36.0 and Mathlib revision fc4f59e577feb1a49566
 5. StoneCechCutAndChoose.lean
 
 The independent strict replay compiled in a fresh output directory with --trust=0 -DwarningAsError=true. All three printed endpoints use only propext, Classical.choice, Quot.sound. This settles Problem 7.2, not the other open questions in the paper.
+
+## Problem 7.4: all Baire spaces
+
+The same paper's [Problem 7.4](https://arxiv.org/pdf/2510.05754v3#page=16) asks for the set-membership number for every Baire space. The exact endpoint `BaireGames.problem74` computes both numbers for the actual countable product of an arbitrary discrete alphabet A in the ambient set universe: for |A| > 1 both equal the initial ordinal of max(aleph_0, log_2 |A|), otherwise both are zero. This includes singular cardinals without cardinal-arithmetic assumptions.
+
+After the first five modules, compile:
+6. StationarySplitting.lean
+7. StationaryPrefixTree.lean
+8. StationaryClosureClub.lean
+9. StationaryClosedReflection.lean
+10. StationaryBaireGameLower.lean
+11. BaireGameGeneral.lean
+12. AllBaireSpaceInvariants.lean
+
+The lower bound uses actual Ulam stationary splitting, Fodor's lemma, closed reflection, adaptive history recursion, and finite-length game obstruction. The upper bound uses explicit product queries. The complete twelve-module dependency chain was independently recompiled in a fresh directory under the same strict flags, exit 0; all four P7.4 audit endpoints have only standard axioms.
