@@ -106,6 +106,8 @@
 
 | Shen Q5.1(1) / Hu–Shen Q5.1（同一题，任意 ZF 模型） | `Shen.Shen_Q5_1_actual, Shen_Q5_1, not_DI_of_partition_ff, closure_exists` | [Lean](../problems/finitary-partition-no-finite-to-one/lean-yesmetazfc/FinitePartition.lean) / [1ae6ffd](https://github.com/Infinilux/xiaoti-kuangzuo/commit/1ae6ffde77e27eaeaf0d5ae7a9bdc54e63e401ad) |
 
+| Aubone–Dueñez–Iovino Q31 | `QuantitativeRepresentation.question31, quantitative_analytic_separation, expr_transforms`（五模块共一原题） | [QuantitativeDiagramSeparation.lean](../problems/infinitary-real-logic/lean/QuantitativeDiagramSeparation.lean) / [CategoryTransforms.lean](../problems/infinitary-real-logic/lean/CategoryTransforms.lean) / [RealValuedStructures.lean](../problems/infinitary-real-logic/lean/RealValuedStructures.lean) / [OriginalInfinitarySyntax.lean](../problems/infinitary-real-logic/lean/OriginalInfinitarySyntax.lean) / [LipschitzLopezEscobar.lean](../problems/infinitary-real-logic/lean/LipschitzLopezEscobar.lean) / [4e4ec3b](https://github.com/Infinilux/xiaoti-kuangzuo/commit/4e4ec3b8504cddf5d2c9e6b654839026f5af6a39) |
+
 ## 复编环境与依赖
 
 - Lean **v4.36.0**，Mathlib 固定提交 `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`。从对应 Mathlib checkout 执行 `lake env lean -DwarningAsError=true /path/to/file.lean`。核验记录为单文件（含所需前置模块）独立复编，不代表整个仓库统一 CI。
@@ -119,3 +121,5 @@
 - Hamming 固定字母数 6 模块按顺序编译：`FixedAlphabetLimit` → `SimultaneousTypes` → `FixedAlphabetStability` → `FixedAlphabetMorley` → `FixedAlphabetMorleyLower` → `FixedAlphabetMonadic`，输出目录加入 `LEAN_PATH`；已从空依赖目录严证。原 thesis §7 明确参数 regime，本结果仅固定 q≥2 而 d→∞，其余不计。
 
 - `FinitePartition.lean` 使用同一固定 YesMetaZFC `fdf328e5e071457225cbe981b98f7091b7e341b5`，目录附独立 Lake 工程及复编说明。任意内部 ZF 模型，闭合全部必要引理，没有内在选择或标准 ω 假设。
+
+- Q31 五模块按顺序编译：`QuantitativeDiagramSeparation` → `CategoryTransforms` → `RealValuedStructures` → `OriginalInfinitarySyntax` → `LipschitzLopezEscobar`，输出目录加入 `LEAN_PATH`，全部严格复编。实际任意可数实值词汇（函数符与实值谓词）、原 approximate BF δ、原 L_{ω₁ω} 有统一有限语法界，未把解析分离或 Vaught 变换当公理。
