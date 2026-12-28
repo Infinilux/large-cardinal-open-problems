@@ -13,11 +13,17 @@ It does not attempt to formalize the whole paper.
 | Corollary 2.6 | Not asserted in this prefix. | The specific choice-failure model and its small-forcing measure preservation remain to be checked together. |
 | Theorem 2.7 | `KYOriginalRudinKeislerZF.theorem_2_7_owned`: the choice implication for an owned Rudin–Keisler map on any model ordinal, with model-owned least-fiber graphs. | No external well-foundedness or Choice inside the model is assumed. |
 | Corollaries 2.8–2.9 | `KYOriginalRudinKeislerSeed`: from the function representing the κ-cut, its pushforward is the derived normal measure; the choice implication and the elementary factor are checked. | This module takes the original representative of κ via its exact cut; it does not independently derive such a representative from every external ultrapower presentation. |
-| Theorem 3.1 | `KYOriginal31SemanticComplete.semantic_rank31_of_source_consistent`: actual original Add(α,α) finite-row Easton construction with the positive rank witness for every external standard formula and the exact negative clause in the same model. | The positive full internal syntax certificate is not yet asserted. |
+| Theorem 3.1 | `KYOriginalSection3Complete.theorem_3_1_relative_consistency`: the single internal first-order sentence from one measurable cardinal, using the original Add(α,α) finite-row Easton construction. | The result is not limited to external standard-formula elementarity. |
 | Remark 3.2 | Not asserted in this prefix. | No claim of formalizing the additional dependent-choice variation. |
-| Theorem 3.3 | `KYOriginal33SemanticComplete.semantic_rank33_of_source_consistent`: the external standard-formula statement with a checked bridge for the exact negative clause. | This is the alternate uniform-support argument, not the published Dedekind-finite-set route in the original Add(α,α) model. |
+| Theorem 3.3 | `KYOriginalSection3Complete.theorem_3_3_relative_consistency_uniform_support`: the exact first-order conclusion from one measurable cardinal. | This is the alternate uniform-support argument, not the published Dedekind-finite-set route in the original Add(α,α) model. |
 | Q4.1/Q4.2 | See the precise endpoints and hypotheses below. | A conditional endpoint and a closed relative-consistency argument are not interchangeable. |
 
+The exact §3 endpoints certify internal satisfaction in the same symmetric
+model even when its natural numbers are externally nonstandard. They
+construct native syntax and declaration sets, assignment pools, and truth
+tables by internal recursion; compare the lifted tables on the actual
+image assignments; then form the critical graph. The audit for both
+endpoints reports only `propext`, `Classical.choice`, and `Quot.sound`.
 
 For the literal proof of Theorem 3.3, the route to check remains distinct.
 In the original source, a fresh Cohen row at stage a can force its minimum
@@ -28,6 +34,7 @@ for an arbitrary candidate, constructing the owned batch conditions for all
 columns below β, and extracting a well-orderable family from the actual
 names with one common finite support. The uniform-support proof does not
 assume these missing facts.
+
 
 The verified Q4.2 entry point is unchanged.
 
