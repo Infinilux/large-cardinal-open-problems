@@ -20,6 +20,8 @@
 |---|---|---|
 | Bardyla–Šupina–Zdomskyy P3.10 | `FiniteOpenFilterLattices.problem310`：无条件必要性，充分性在至少非零 join-irreducibles 数量的可测基数假设下成立；全部自由开滤子实际拓扑构造。未完成 ZFC 无条件分类或更强 order-dimension 界；仅七个新增证明文件，不增加已完成原题计数。 | [FiniteDistributiveProblem310.lean](../problems/countable-ma-ultrafilter-height/lean/FiniteDistributiveProblem310.lean) / [3bf6c12](https://github.com/Infinilux/xiaoti-kuangzuo/commit/3bf6c122dcaef63b664208fa907771718e729547) |
 
+| Dialiatsis–Khomskii Q8.1(b)（仅 uniformity） | `Raisonnier.question81b_uniformity`：实际 Cardinal 最小不属于 R_u 的基数等于 Brendle unbounded evasion number；双向编码与最小值实现已严格证明。未解 add/cov/cof，三新增文件，整个 (b) 不计已完成原题。 | [RaisonnierUniformity.lean](../problems/raisonnier-sparse-slaloms/lean/RaisonnierUniformity.lean) / [9b9ab59](https://github.com/Infinilux/xiaoti-kuangzuo/commit/9b9ab5965fb5c9f5e6ac53dcf850732646f358bd) |
+
 ## 本轮新形式化
 
 
@@ -312,3 +314,5 @@
 - Dialiatsis–Khomskii Q8.1(a): Lean 4.36.0 / Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842 fresh root strict four modules exit0, all audit endpoints standard axioms only. Source https://arxiv.org/pdf/2602.23340v2#page=18. Actual filter and slalom full characterization, not Q8.1(b). Final SHA256 010abfbad85d23fcb2b359291d93fb60bfa6effc35b45b1b4b55f7bc724f5173. Atomic commit 246fe63b4dbfd591fbf2a483a5ec3e862391e050, exact four additions byte-verified. Four new files, one independent subquestion.
 
 - Venkataramani Q8.3: Lean 4.36.0 / Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842 fresh root strict six modules exit0, all printed endpoints standard axioms only. Source https://arxiv.org/html/2607.22196v1#S8 and Remark 7.14, established FM interpretation §7.2; actual group/support/finite subset coloring and arbitrary color kernel fully proved, no ZFA construction theorem or atom-free transfer claim. Final SHA256 acaf904874ca89b4bb357b0ea7a8be6c4069b38066095e60509224a81eceef66. Atomic commit 34edf7695abb1b3a6b8e2ef5321dcf923c2717f0, eight additions all byte-verified. Six new files, one original question.
+
+- Dialiatsis–Khomskii Q8.1(b) uniformity only: Lean 4.36.0 / Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842 fresh root strict seven modules exit0 (four reused, three new), printed endpoints standard axioms only. Source https://arxiv.org/pdf/2602.23340v2#page=18 and Brendle https://arxiv.org/pdf/math/9309204v1#page=13. Native Cardinal sInf and actual set size, common infinite-domain eventual evasion; no add/cov/cof claim. Final SHA256 ae114f3515837a0e756dc5526a7c5060defe987f14f219f84389db7d964fe6b9. Atomic commit 9b9ab5965fb5c9f5e6ac53dcf850732646f358bd, exact three additions remotely byte-verified. No increment of completed original question count for broad (b).
