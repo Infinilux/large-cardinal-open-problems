@@ -4,62 +4,32 @@ This directory formalizes the Q4.2 construction in
 [UniformSupportConstruction.md](../paper/UniformSupportConstruction.md).
 It does not attempt to formalize the whole paper.
 
-## Original paper, §§2–3: additional checked components
+## Paper prefix: verified coverage
 
-- [KYOriginalSpector.lean](KYOriginalSpector.lean) proves the four-way
-  Spector equivalence (Theorem 2.5) for an admitted-function quotient
-  with explicit base closure and fiber coding, without well-foundedness
-  of the quotient.
-- [KYOriginal33RankTransfer.lean](KYOriginal33RankTransfer.lean) proves
-  that the row tests needed for the countable-closure obstruction are
-  preserved by a rank-domain embedding, using transitivity of the
-  domain rather than assuming a global ultrapower.
-- [KYOriginal33RankOrbit.lean](KYOriginal33RankOrbit.lean) uses internal
-  Replacement to construct a countable graph obstructing closure for
-  an arbitrary model-owned rank embedding, once its row data are supplied.
-  No extension of that embedding to the whole universe is assumed.
+| Item | What is checked | What is not claimed |
+| --- | --- | --- |
+| §§2.1–2.3 | The native coded symmetric quotient satisfies ZF; the original finite-row Easton instance has the actual lifted embedding and owned restrictions. | A standalone re-formalization of the simplified lifting theorem for all symmetric systems in the paper's original presentation. |
+| Theorem 2.5 | `KYOriginalSpectorOwned.spector_theorem_2_5_owned`: all four equivalences for every model-owned ultrafilter in an arbitrary model of ZF. | No well-foundedness or completeness assumption is used. |
+| Corollary 2.6 | Not asserted in this prefix. | The specific choice-failure model and its small-forcing measure preservation remain to be checked together. |
+| Theorem 2.7 | `KYOriginalRudinKeislerZF.theorem_2_7_owned`: the choice implication for an owned Rudin–Keisler map on any model ordinal, with model-owned least-fiber graphs. | No external well-foundedness or Choice inside the model is assumed. |
+| Corollaries 2.8–2.9 | `KYOriginalRudinKeislerSeed`: from the function representing the κ-cut, its pushforward is the derived normal measure; the choice implication and the elementary factor are checked. | This module takes the original representative of κ via its exact cut; it does not independently derive such a representative from every external ultrapower presentation. |
+| Theorem 3.1 | `KYOriginal31SemanticComplete.semantic_rank31_of_source_consistent`: actual original Add(α,α) finite-row Easton construction with the positive rank witness for every external standard formula and the exact negative clause in the same model. | The positive full internal syntax certificate is not yet asserted. |
+| Remark 3.2 | Not asserted in this prefix. | No claim of formalizing the additional dependent-choice variation. |
+| Theorem 3.3 | `KYOriginal33SemanticComplete.semantic_rank33_of_source_consistent`: the external standard-formula statement with a checked bridge for the exact negative clause. | This is the alternate uniform-support argument, not the published Dedekind-finite-set route in the original Add(α,α) model. |
+| Q4.1/Q4.2 | See the precise endpoints and hypotheses below. | A conditional endpoint and a closed relative-consistency argument are not interchangeable. |
 
-- [KYOriginalSpectorOwned.lean](KYOriginalSpectorOwned.lean) and
-  [KYOriginalUChoiceSyntax.lean](KYOriginalUChoiceSyntax.lean) construct
-  the required fiber codes inside an arbitrary model of ZF and link the
-  equivalence to the pure choice formula for every owned ultrafilter,
-  without completeness or external well-foundedness.
-- [KYOriginalHighClosure.lean](KYOriginalHighClosure.lean) proves the
-  high tail's coded prefix closure for the original Add(α,α) pool.
-  The proof bounds each history's union below α, using regularity and
-  strong limit rather than the Q4.2 cutoff at α⁺.
-- [KYOriginal33LiteralRank.lean](KYOriginal33LiteralRank.lean) proves
-  the universal countable-nonclosure conclusion for arbitrary owned
-  rank-critical graphs in the concrete uniform-support W. This uses the
-  uniform-support construction, not the original finite-row filter.
-  [KYOriginal33RankPositive.lean](KYOriginal33RankPositive.lean) obtains
-  an owned rank-critical graph from the lift with elementarity for every
-  external standard formula. Its full internal Tarski bridge is separate.
 
-The current formal scope is:
+For the literal proof of Theorem 3.3, the route to check remains distinct.
+In the original source, a fresh Cohen row at stage a can force its minimum
+to be each prescribed β < a. If that bounded assertion transfers to a stage
+above κ⁺ in a candidate target, it gives at least κ⁺ distinct rows in the
+ordinary extension. The missing formal steps are obtaining that high stage
+for an arbitrary candidate, constructing the owned batch conditions for all
+columns below β, and extracting a well-orderable family from the actual
+names with one common finite support. The uniform-support proof does not
+assume these missing facts.
 
-- [KYOriginal33SemanticComplete.lean](KYOriginal33SemanticComplete.lean)
-  constructs a single model of ZF from syntactic consistency of ZFC
-  with a measurable cardinal. It verifies the rank witness and the
-  universal countable-nonclosure statement for all external standard
-  formulas. This is Theorem 3.3's semantic conclusion via the alternate
-  uniform-support construction. It is not a proof of its single internal
-  first-order sentence, nor a formalization of the published construction.
-  [KYOriginal33PureNegative.lean](KYOriginal33PureNegative.lean) now
-  discharges the internal-syntax negative clause, using literal Tarski
-  certificate adequacy. The positive internal Tarski certificate remains
-  to be constructed.
-- [KYOriginalExactSystem.lean](KYOriginalExactSystem.lean),
-  [KYOriginalPreparedHigh.lean](KYOriginalPreparedHigh.lean) and
-  [KYOriginalOrderFactor.lean](KYOriginalOrderFactor.lean) build the
-  original finite-row Add(α,α) symmetric system, show that the actual
-  source quotient satisfies ZF, and construct the owned high generic and
-  literal factor for the original system. Further lift adapters are
-  checked separately. This is not yet the same-model conclusion of 3.1;
-  the positive embedding and all-measures negative conclusion are not
-  asserted together here.
-
-The Q4.2 entry point below is unchanged.
+The verified Q4.2 entry point is unchanged.
 
 ## Q4.2: relative consistency
 
