@@ -7,3 +7,8 @@ Additional module AmorphousQ61Sentence independently compiled in the same fresh 
 'HuMaoShen.amorphous_iff_finite_or_cofinite' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HuMaoShen.q61_models' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HuMaoShen.q61_derives_ZF' depends on axioms: [propext, Classical.choice, Quot.sound]
+Q6.2: fresh independent root replay of all sixteen modules with --trust=0 -DwarningAsError=true -t 0, exit 0.
+'HuMaoShen.no_power_square_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HuMaoShen.question6_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HuMaoShen.q62_models' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HuMaoShen.q62_derives_ZF' depends on axioms: [propext, Classical.choice, Quot.sound]
