@@ -14,7 +14,7 @@ It does not attempt to formalize the whole paper.
 | Theorem 2.7 | `KYOriginalRudinKeislerZF.theorem_2_7_owned`: the choice implication for an owned Rudin–Keisler map on any model ordinal, with model-owned least-fiber graphs. | No external well-foundedness or Choice inside the model is assumed. |
 | Corollaries 2.8–2.9 | `KYOriginalRudinKeislerSeed`: from the function representing the κ-cut, its pushforward is the derived normal measure; the choice implication and the elementary factor are checked. | This module takes the original representative of κ via its exact cut; it does not independently derive such a representative from every external ultrapower presentation. |
 | Theorem 3.1 | `KYOriginalSection3Complete.theorem_3_1_relative_consistency`: the single internal first-order sentence from one measurable cardinal, using the original Add(α,α) finite-row Easton construction. | The result is not limited to external standard-formula elementarity. |
-| Remark 3.2 | Not asserted in this prefix. | No claim of formalizing the additional dependent-choice variation. |
+| Remark 3.2 | Literal restricted Easton closure, the negative U-choice argument for short supports, and an internal DC transfer from short function ownership. | The concrete proof of short function ownership, completeness of the enlarged support family, and final criticality/DC/no-U-choice assembly are not asserted. |
 | Theorem 3.3 | `KYOriginal33OriginalComplete.theorem_3_3_relative_consistency_original`: the exact first-order conclusion from one measurable cardinal. | Uses the original Add(α,α) Dedekind-finite-row argument; the alternative uniform-support endpoint remains available. |
 | Q4.1/Q4.2 | See the precise endpoints and hypotheses below. | A conditional endpoint and a closed relative-consistency argument are not interchangeable. |
 
@@ -79,6 +79,25 @@ quotient, and every set-sized restriction is owned there. The represented
 ground class map is required to have its bounded graph restrictions,
 and the factor graph itself is required in the target. These are explicit
 interfaces in `KYSimplifiedLiftNativeComplete`.
+
+Remark 3.2 has separate verified components. The restricted original
+Add(α,α) Easton pool (active α > λ) is constructed internally and is
+closed for model-owned descending ordinal histories of length < λ⁺.
+The short-support swap argument works for an actual stabilizer label
+that injects into an ordinal < λ: regularity of κ bounds its stages;
+a fresh row transposition then rules out U-choice for every complete
+measure U on the checked κ, in the given symmetric quotient.
+
+The short-decision-table modules use a single ground recursion to
+decide all the entries, then form the owned graph by Replacement.
+A coded family of HS names with a common support evaluates to an
+actual graph in that same native quotient. The dependency on an
+admissible one-coordinate decision predicate and on completeness of
+the enlarged support family is explicit. Separately, a first-order
+DC definition uses the full history at every step. The transfer proof
+uses short function graph ownership along an end extension from the
+outer ZF+AC model; it also gives countable choice when ω < λ.
+These statements are not the full same-model conclusion of Remark 3.2.
 
 The verified Q4.2 entry point is unchanged.
 
