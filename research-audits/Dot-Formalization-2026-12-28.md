@@ -66,6 +66,8 @@
 | Schneider Q7.4（含三色加强） | `question74, question74_three` | [Lean](../problems/horizontal-shift-continuous-coloring/lean/ContinuousHorizontalShiftColoring.lean) / [0a52de0](https://github.com/Infinilux/xiaoti-kuangzuo/commit/0a52de01dde396e024e5767f8dac46cbcf8414e1) |
 | Hart–van Mill P47（CH 下完整反例） | `problem47_under_CH, CH_selective` | [Lean](../problems/mutually-continuous-image-ultrafilters/lean/MutualContinuousImages.lean) / [672b040](https://github.com/Infinilux/xiaoti-kuangzuo/commit/672b04007e91e4c9859f4cc188138ef6bd4ff937) |
 
+| Teoh JSL §6 reduced-products | `universal_filter_iff, universal_filter_all_iff, universal_unary_filter_iff, predecessor_iff_finite_countably_complete` | [Lean](../problems/ramsey-algebra-reduced-products/lean/UniversalFilter.lean) / [8d98c63](https://github.com/Infinilux/xiaoti-kuangzuo/commit/8d98c6363e3330b3fa320ddfc63671af6f8b18fe) |
+
 ## 复编环境与依赖
 
 - Lean **v4.36.0**，Mathlib 固定提交 `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`。从对应 Mathlib checkout 执行 `lake env lean -DwarningAsError=true /path/to/file.lean`。核验记录为单文件（含所需前置模块）独立复编，不代表整个仓库统一 CI。
