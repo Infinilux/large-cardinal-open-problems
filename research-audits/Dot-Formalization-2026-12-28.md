@@ -14,6 +14,12 @@
 |---|---|---|
 | Banerjee–Gopaulsingh Q6.3 | `BanerjeeGopaulsingh.q63_derives_ZF : Derives ZF q63Sentence`：WOAM⇒CAC^{ℵ₀} 的已知文献导出 ZF 分支，真实模型内部关系、序列、有限/可数及实际良序性。未形式化 ZFA。三新增文件，复用已核八模块。 | [WOAMPoset.lean](../problems/amorphous-posets-woam/lean-yesmetazfc/WOAMPoset.lean) / [ffdb4e2](https://github.com/Infinilux/xiaoti-kuangzuo/commit/ffdb4e2f4b7f5fb707ada1e360f0b427f7d3a0de) |
 
+## 完整条件性纸面结果的形式化（不计无条件原题完结）
+
+| 原题 | 实际范围 | Lean 文件与提交 |
+|---|---|---|
+| Bardyla–Šupina–Zdomskyy P3.10 | `FiniteOpenFilterLattices.problem310`：无条件必要性，充分性在至少非零 join-irreducibles 数量的可测基数假设下成立；全部自由开滤子实际拓扑构造。未完成 ZFC 无条件分类或更强 order-dimension 界；仅七个新增证明文件，不增加已完成原题计数。 | [FiniteDistributiveProblem310.lean](../problems/countable-ma-ultrafilter-height/lean/FiniteDistributiveProblem310.lean) / [3bf6c12](https://github.com/Infinilux/xiaoti-kuangzuo/commit/3bf6c122dcaef63b664208fa907771718e729547) |
+
 ## 本轮新形式化
 
 
@@ -280,3 +286,5 @@
 - Venkataramani Q10.2: Lean 4.36.0 / Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842 strict fresh root independent 10-module replay exit0, all printed endpoints standard axioms only. Source https://arxiv.org/html/2610.29752v1#S10 and Fact 2.1; actual supported ordinal enumeration and actual partition model bridge relying on established Fact 2.1, not claimed to reconstruct background ZFA. Final SHA256 b4d1f067e585e45e297462313f52c824cb0af37a2b346e3207e6a6ddf6ff402c. Atomic commit 5143f1f7a2452ec712bdb3796f1aa3427f72d7cc, all 14 added files byte-verified. Count ten new Lean files, one original question.
 
 - García §3: Lean 4.36.0 / Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842 strict fresh root independent 15-module replay exit0, all printed endpoints standard axioms only, source https://arxiv.org/html/2612.15720v1#S3. Actual graph five-regular (no stronger cubic claim), real pure graph FO syntax all arities and parameters, finite group obstruction and definable count ratios. Final SHA256 08b4431e3c5b8273f2b684cedc32022810649fcca74c0b51c89c1532bd9d8db9. Atomic commit 846d7d4f941d1f0a2cf2e3422ad4276e7780e109, exact 16 additions remotely byte-verified. Count fifteen new Lean files, one overlapping original question.
+
+- Bardyla–Šupina–Zdomskyy P3.10 conditional classification: Lean 4.36.0 / Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842 fresh root strict all fifteen modules exit0, three final endpoints standard axioms. Source https://arxiv.org/pdf/2301.08704#page=8. Final SHA256 174ee33ff1127fbdb679ca330635b587f8439f44d4cdaf66ddb5ad472307e6ed; atomic commit 3bf6c122dcaef63b664208fa907771718e729547, seven added files byte-verified, eight previously counted modules reused. Record complete conditional paper proof, not an unconditional answer to P3.10.
