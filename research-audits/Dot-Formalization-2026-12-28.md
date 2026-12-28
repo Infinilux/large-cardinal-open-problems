@@ -104,6 +104,8 @@
 
 | Benediktsson–Macpherson–Adler §6 / thesis §7：Hamming 固定 q≥2、d→∞ 独立 regime | `fixed_q_limit, limitTheory_complete, fixed_q_model_classification, fixed_q_omega_stable, fixed_q_any_model_rank_omega, fixed_q_monadic_not_dependent`（只计此 regime，不计其他两个） | [FixedAlphabetLimit.lean](../problems/hamming-graph-limit-theory/lean/FixedAlphabetLimit.lean) / [SimultaneousTypes.lean](../problems/hamming-graph-limit-theory/lean/SimultaneousTypes.lean) / [FixedAlphabetStability.lean](../problems/hamming-graph-limit-theory/lean/FixedAlphabetStability.lean) / [FixedAlphabetMorley.lean](../problems/hamming-graph-limit-theory/lean/FixedAlphabetMorley.lean) / [FixedAlphabetMorleyLower.lean](../problems/hamming-graph-limit-theory/lean/FixedAlphabetMorleyLower.lean) / [FixedAlphabetMonadic.lean](../problems/hamming-graph-limit-theory/lean/FixedAlphabetMonadic.lean) / [6102838](https://github.com/Infinilux/xiaoti-kuangzuo/commit/6102838099e2954fb4e8fd39c648eaea7814f6e3) |
 
+| Shen Q5.1(1) / Hu–Shen Q5.1（同一题，任意 ZF 模型） | `Shen.Shen_Q5_1_actual, Shen_Q5_1, not_DI_of_partition_ff, closure_exists` | [Lean](../problems/finitary-partition-no-finite-to-one/lean-yesmetazfc/FinitePartition.lean) / [1ae6ffd](https://github.com/Infinilux/xiaoti-kuangzuo/commit/1ae6ffde77e27eaeaf0d5ae7a9bdc54e63e401ad) |
+
 ## 复编环境与依赖
 
 - Lean **v4.36.0**，Mathlib 固定提交 `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`。从对应 Mathlib checkout 执行 `lake env lean -DwarningAsError=true /path/to/file.lean`。核验记录为单文件（含所需前置模块）独立复编，不代表整个仓库统一 CI。
@@ -115,3 +117,5 @@
 - Iovino–Tall (2) 的四模块依赖按顺序编译 `.olean`：`RankedClopens` → `FiniteLocalGames` → `LocalTypeSemantics` → `OrdinalStableFiniteDefinitions`，将输出目录加入 `LEAN_PATH`；全部严格 `--trust=0 -DwarningAsError=true` 复编。采用等价显式 countable ranked clopen-algebra 构造，不形式化整篇论文。
 
 - Hamming 固定字母数 6 模块按顺序编译：`FixedAlphabetLimit` → `SimultaneousTypes` → `FixedAlphabetStability` → `FixedAlphabetMorley` → `FixedAlphabetMorleyLower` → `FixedAlphabetMonadic`，输出目录加入 `LEAN_PATH`；已从空依赖目录严证。原 thesis §7 明确参数 regime，本结果仅固定 q≥2 而 d→∞，其余不计。
+
+- `FinitePartition.lean` 使用同一固定 YesMetaZFC `fdf328e5e071457225cbe981b98f7091b7e341b5`，目录附独立 Lake 工程及复编说明。任意内部 ZF 模型，闭合全部必要引理，没有内在选择或标准 ω 假设。
