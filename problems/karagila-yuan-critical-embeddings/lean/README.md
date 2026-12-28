@@ -106,9 +106,11 @@ language. The two forcing relations agree on atomic equality and membership
 of the retagged names. `ordinary_eventualEq` and `ordinary_eventualMem`
 transport the witnessing conditions through the same generic, giving
 agreement in the term quotients on the image of the symmetric names.
-The remaining step is to show that an arbitrary ordinary member of a
-symmetric set also comes from a symmetric name, then assemble
-same-model DC.
+The concrete `ordinaryEndExtension` proves the end-submodel property:
+an arbitrary ordinary member of a symmetric set has a representative
+among the symmetric names. The inclusion preserves the interpretations
+of checked names. The short-function ownership and the final same-model
+DC conclusion are not asserted here.
 
 The verified Q4.2 entry point is unchanged.
 
