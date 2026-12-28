@@ -90,6 +90,8 @@
 
 | Uzcátegui Q8.13（Klinga–Nowik） | `ConditionalSubseriesIdeal.question813, weight_selection, finite_round, rounded_selection` | [Lean](../problems/conditional-subseries-ideal/lean/ConditionalSubseriesIdeal.lean) / [56e0f08](https://github.com/Infinilux/xiaoti-kuangzuo/commit/56e0f0890f3946edbced406a8bc06c392ab8ae05) |
 
+| Kechris–Marks Problem 8.6（测度及 Baire 两子问） | `MeasurableListEdge.KechrisMarks_Problem_8_6, no_unordered_measurable_list, no_unordered_baire_list` | [Lean](../problems/measurable-list-edge-coloring/lean/MeasurableListEdge.lean) / [89fc19b](https://github.com/Infinilux/xiaoti-kuangzuo/commit/89fc19b7effdc57ebbea39052eb41005eb670d4f) |
+
 ## 复编环境与依赖
 
 - Lean **v4.36.0**，Mathlib 固定提交 `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`。从对应 Mathlib checkout 执行 `lake env lean -DwarningAsError=true /path/to/file.lean`。核验记录为单文件（含所需前置模块）独立复编，不代表整个仓库统一 CI。
