@@ -7,3 +7,9 @@ The Lean definition of subfactor uses inclusion-maximal direct sum subsets of th
 Dependency order: SubfactorDefinitions, SquareTailDifferences, SquareTailPackings, SquareTailClassification, SquareTailProblem322.
 
 Lean 4.36.0 and Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842. All five modules passed a fresh independent strict replay with --trust=0 -DwarningAsError=true, exit 0. The endpoint uses only propext, Classical.choice, Quot.sound. No sorry or custom axiom.
+
+## Problem 3.2 — rational periodic closed intervals
+
+The same paper's Problem 3.2 asks for the lower and upper subindices of the union of rational closed intervals of radius 1/k around the integers, for each positive integer k. The exact endpoint `Subfactors.problem32` verifies the entire spectrum: {1} when k≤4, otherwise exactly the natural cardinalities m with m≥2, k≤4m and 2m<k. Hence the lower and upper endpoints are ceil(k/4) and floor((k−1)/2) when k≥5. Exact index stability is k≤6, which corrects the printed k=6 case of the source lemma. The argument uses the actual rational circle via fractional part and closed endpoint inequalities, and constructs equidistant packings for every attainable m.
+
+Four added modules in dependency order after the earlier five: RationalCirclePacking, RationalCircleGaps, RationalCircleEquallySpaced, RationalIntervalProblem32. The entire nine-module package compiled in an independent fresh output directory with --trust=0 -DwarningAsError=true, exit0. P3.2 and P3.22 endpoints each depend only on the standard three axioms.

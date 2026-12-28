@@ -1,9 +1,9 @@
 name = "HooshmandSubfactorSpectra"
-defaultTargets = ["SquareTailProblem322"]
+defaultTargets = ["RationalIntervalProblem32"]
 
 [[lean_lib]]
-name = "SquareTailProblem322"
-roots = ["SubfactorDefinitions", "SquareTailDifferences", "SquareTailPackings", "SquareTailClassification", "SquareTailProblem322"]
+name = "RationalIntervalProblem32"
+roots = ["SubfactorDefinitions", "SquareTailDifferences", "SquareTailPackings", "SquareTailClassification", "SquareTailProblem322", "RationalCirclePacking", "RationalCircleGaps", "RationalCircleEquallySpaced", "RationalIntervalProblem32"]
 
 [[require]]
 name = "mathlib"

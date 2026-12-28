@@ -1,0 +1,11 @@
+name = "SelectiveUltrafilterRank"
+defaultTargets = ["SelectiveRankSource"]
+
+[[lean_lib]]
+name = "SelectiveRankSource"
+roots = ["SelectiveLimits", "SelectiveHierarchy", "SelectiveRankAddition", "SelectiveRankSource"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
