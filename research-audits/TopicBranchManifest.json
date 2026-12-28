@@ -64,6 +64,7 @@
         "problems/e-luzin-dominating-image",
         "problems/feferman-levy-poset-dichotomies",
         "problems/finitary-partition-no-finite-to-one",
+        "problems/finite-chromatic-ideal",
         "problems/finite-partition-choice-principles",
         "problems/finitely-additive-almost-translation-invariance",
         "problems/free-ultrafilter-wellorderable-bases",
@@ -105,7 +106,7 @@
         "problems/weak-strong-ad-separation",
         "problems/well-splitting-almost-bounding"
       ],
-      "last_synced_main_commit": "33b486340d4b8a790846fe4c9b6257ae9da3b8c9"
+      "last_synced_main_commit": "fcf45e2b39817277fcf7a549c598aa8798847705"
     },
     {
       "branch": "topics/logic-model-theory",
@@ -116,6 +117,7 @@
         "adjacent-math/random-graph-commutative-width",
         "problems/abdul-quader-pa-lattices",
         "problems/abelian-group-automorphisms",
+        "problems/aps-parity-fixed-points",
         "problems/back-and-forth-types",
         "problems/borel-propositional-theories",
         "problems/bounded-graph-theory-unbounded-types",
@@ -158,7 +160,7 @@
         "problems/weak-amalgamation-sop",
         "problems/weak-o-minimal-exchange-cuts"
       ],
-      "last_synced_main_commit": "7d3bec7e0ff80c7ecc24e4d9a689c63456cf86a3"
+      "last_synced_main_commit": "61f7b11615733ca41f929318c248f9da223864f6"
     },
     {
       "branch": "topics/infinite-combinatorics",
@@ -302,7 +304,7 @@
         "problems/evasive-fields",
         "problems/hooshmand-subfactor-spectra"
       ],
-      "last_synced_main_commit": "f82825a88fe95b4e66783e1ead08dd6e6a96850d"
+      "last_synced_main_commit": "de879a5dbc739fa6025329f6ff0de6dd2408516b"
     },
     {
       "branch": "topics/geometry-topology",
@@ -417,7 +419,7 @@
         "adjacent-math/upper-clique-transversal",
         "problems/tree-admissible-matchings"
       ],
-      "last_synced_main_commit": "ec789f3887d67b7769e95b99db944e58dcf5a38e"
+      "last_synced_main_commit": "e102bd5581d4f3fb223a7084ae9b2d63d7e12930"
     }
   ]
 }
