@@ -140,6 +140,8 @@
 
 | Zhong–Tang–Zhao [Q4.3](https://arxiv.org/html/2612.37061v1#S4) | `CompactIdealCounterexample.question43_counterexample`：实际紧 Hausdorff 阿贝尔群、连续圆值特征和 proper analytic P 理想，所有点 I-收敛但非零支撑不在 I；完整否定原问。 | [Lean](../adjacent-math/statistically-characterized-subgroups/lean/BlockIdealQ43.lean) / [b0ab994](https://github.com/Infinilux/xiaoti-kuangzuo/commit/b0ab994e08b03e5ca0e36475f952b058408c4335) |
 
+| Tachtsis–Wajch [Q11.3(1) 与 Q11.4](https://arxiv.org/html/2510.11935v1#S11) （补充，不新增独立计数） | `question_11_3_1_iff`, `question_11_4_literal`: ω₁ 正则 iff 全不可数良序空间 P；CUC_DLO iff 全不可数线序空间 P，真实内部 ZF，Q11.3(2) 未解。 | [Lean](../problems/choice-free-pspace-models/lean-yesmetazfc/LocalizedPspace.lean) / [36f6c33](https://github.com/Infinilux/xiaoti-kuangzuo/commit/36f6c33539e30b8f02d74931521d7c416144edc3) |
+
 ## 复编环境与依赖
 
 - Lean **v4.36.0**，Mathlib 固定提交 `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`。从对应 Mathlib checkout 执行 `lake env lean -DwarningAsError=true /path/to/file.lean`。核验记录为单文件（含所需前置模块）独立复编，不代表整个仓库统一 CI。
@@ -186,3 +188,5 @@
 - Tachtsis–Wajch Q11.5 WO: Lean 4.36.0 / YesMetaZFC fdf328e5e071457225cbe981b98f7091b7e341b5. Fresh strict replay CanonicalPspace then WellOrderableCrowdedPspace exit 0; 6 final endpoints standard axioms; SHA b8856bcc975c707dd608bfef82c634d74d1144b9b3eceda3981fe4a5e660f55c, byte checked 59e55de9abd9c589828b8118f32a4015da8e7f00. Count only explicitly independent WO branch.
 
 - Zhong–Tang–Zhao Q4.3: Lean 4.36.0 / Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842. Root fresh strict three modules exit0; all endpoint axioms standard only. Actual Borel/analytic code and P-ideal directly proved, no Solecki premise. Package metadata SHA256SUMS and Verification, all remotely byte checked: 6304a53aa57799c94f8fcb771c7c089516f29bf1, cc66708b24fda6829466d8f770f990f05956e5a3, b0ab994e08b03e5ca0e36475f952b058408c4335, 3ee683550a2544d367d8374ff4408f4b6cd15452, 9d6bb2e76acca63c7457bffbe62df33a7aff1c5f, 37df70bdfd607d4e7d3438cc5fad37d3adb01153, af1f8009d5d4e57c97cd47a2c10976df545dd0a6, 57fb0c7d4fabf54e0fcfe8b8dcaf71bec65affe5.
+
+- Tachtsis–Wajch Q11.3(1)/Q11.4 supplement: Lean 4.36.0 / YesMetaZFC fdf328e5e071457225cbe981b98f7091b7e341b5, fresh root strict three modules CanonicalPspace, WellOrderableCrowdedPspace, LocalizedPspace passed. Seven additional endpoints only standard axioms. Source SHA256 c945e2fd66598c2805ccf23bb28ea7cb772add1fa07fb2746924ed3d700dcb4d; byte-checked commit 36f6c33539e30b8f02d74931521d7c416144edc3.
