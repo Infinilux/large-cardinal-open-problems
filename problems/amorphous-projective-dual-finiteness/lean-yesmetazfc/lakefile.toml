@@ -1,0 +1,11 @@
+name = "AmorphousProjectiveType"
+defaultTargets = ["AmorphousConclusion"]
+
+[[lean_lib]]
+name = "AmorphousConclusion"
+roots = ["AmorphousProjective", "AmorphousDynamics", "AmorphousOrbitPE", "AmorphousLabels", "AmorphousLabelConnection", "AmorphousPregeometry", "AmorphousConclusion"]
+
+[[require]]
+name = "YesMetaZFC"
+git = "https://github.com/lanxinge/YesMetaZFC.git"
+rev = "fdf328e5e071457225cbe981b98f7091b7e341b5"
