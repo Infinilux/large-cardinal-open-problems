@@ -3,3 +3,8 @@ All five modules compiled in dependency order with --trust=0 -DwarningAsError=tr
 'CubeGames.problem72' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CubeGames.smTarget_eq_continuum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CubeGames.below_continuum_no_membership' depends on axioms: [propext, Classical.choice, Quot.sound]
+P7.4 complete twelve-module fresh independent replay in the README dependency order, --trust=0 -DwarningAsError=true, exit 0.
+'BaireGames.problem74' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BaireGames.closed_reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BaireGames.stationary_game_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BaireGames.successor_stationary_split' depends on axioms: [propext, Classical.choice, Quot.sound]
