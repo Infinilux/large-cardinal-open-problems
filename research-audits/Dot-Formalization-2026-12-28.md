@@ -94,8 +94,10 @@
 
 | Cieślak Q5.9 两个独立 ZFC 子问（σ-compact 理想、自然理想反例） | `LuzinShiftability.question59_compact, question59_natural`（不计尚未证的其它分问） | [Lean](../problems/luzin-shiftability-nonlocally-compact/lean/LuzinShiftability.lean) / [1d0ffef](https://github.com/Infinilux/xiaoti-kuangzuo/commit/1d0ffefc7e33df4cbb916dd51d302df46b31c801) |
 
+| Cieślak Q5.9 两个 equality ideals 子问（CH） | `LuzinShiftability.question59_equality_CH_card, domega_ideal, iioe_ideal` | [Lean](../problems/luzin-shiftability-nonlocally-compact/lean/EqualityLuzinShiftability.lean) / [3dd89c2](https://github.com/Infinilux/xiaoti-kuangzuo/commit/3dd89c230c3430f03028271b78abc6f536643b2a) |
+
 ## 复编环境与依赖
 
 - Lean **v4.36.0**，Mathlib 固定提交 `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`。从对应 Mathlib checkout 执行 `lake env lean -DwarningAsError=true /path/to/file.lean`。核验记录为单文件（含所需前置模块）独立复编，不代表整个仓库统一 CI。
-- 有仓内依赖的文件：先对 `ClassicalCollapse.lean`、`LocalToGlobalSubmeasureSeparation.lean`、`WeakAntisymmetricKernelInvariant.lean`、`ExtremeWildNumbers.lean`、`SplittingMeagerSums.lean` 各自编译生成对应 `.olean`，将它们所在目录加入 `LEAN_PATH`，再分别检查 `DiamondFragments.lean`、`StrongDensityLike.lean`、`TwoTruncationsCounterexample.lean`、`EdgeCoverInteraction.lean`、`ClosedNullSplittingSums.lean`。不需要重做已验证的前置定理。
+- 有仓内依赖的文件：先对 `ClassicalCollapse.lean`、`LocalToGlobalSubmeasureSeparation.lean`、`WeakAntisymmetricKernelInvariant.lean`、`ExtremeWildNumbers.lean`、`SplittingMeagerSums.lean`、`LuzinShiftability.lean` 各自编译生成对应 `.olean`，将它们所在目录加入 `LEAN_PATH`，再分别检查 `DiamondFragments.lean`、`StrongDensityLike.lean`、`TwoTruncationsCounterexample.lean`、`EdgeCoverInteraction.lean`、`ClosedNullSplittingSums.lean`、`EqualityLuzinShiftability.lean`。不需要重做已验证的前置定理。
 - `NativeHODCountermodel.lean` 另使用固定 YesMetaZFC `fdf328e5e071457225cbe981b98f7091b7e341b5`；完整依赖、官方 Lean cache 的校验和与 `--trust=0` 复编命令写在文件头。该项为相对模型存在定理，不是无条件证明 ZF 一致性。
