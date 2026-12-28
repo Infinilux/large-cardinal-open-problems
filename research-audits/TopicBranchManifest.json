@@ -7,6 +7,7 @@
       "title": "内模型、大基数与集合论地质学",
       "initial_commit": "6de3bb163e7327af02be686c3b349a08cea7b70f",
       "entries": [
+        "problems/baby-measurability-rank-range",
         "problems/blurry-hod-leaps-gch",
         "problems/choiceless-normal-measure-cardinality",
         "problems/cody-pre-ramsey",
@@ -31,7 +32,7 @@
         "problems/side-by-side-sacks-mansfield-solovay",
         "problems/stable-core-non-idempotence"
       ],
-      "last_synced_main_commit": "4bdeb189222d310c47186e44b08f3050edbf754a"
+      "last_synced_main_commit": "88873eb0e330befb15b1622c65bb9f10a379a093"
     },
     {
       "branch": "topics/set-theory",
