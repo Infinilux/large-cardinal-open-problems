@@ -1,4 +1,5 @@
 import KYPortableBucketNativeChoice
+import KYSyntacticLiteralEastonNegative
 
 /-! The ordinal used by the original source is literally the checked
 ground κ, and the source's internal ω is one of its genuine members. -/
@@ -21,14 +22,11 @@ local notation "P" => Cond R nativeLanguage V
 local notation "B" => codeFrame R nativeLanguage V (native_code_laws R M S.Q S.G Ω S.Inc S.Act)
 local instance : Preorder P := codePreorder R nativeLanguage V (native_code_laws R M S.Q S.G Ω S.Inc S.Act)
 
-def ActualSource.checkName (a : A) : HSCode R nativeLanguage V :=
-  PortableBucket.bucketCheck R M S.Q S.G Ω S.Inc S.Act top Ω (ActualSource.bucketActions R M S) a
-
 theorem ActualSource.checkName_exact (a : A) :
     PortableCheck.Check R top (a : A) (ActualSource.checkName R M S a).val :=
   PortableCheck.literalCheck_exact R M S.Q S.G Ω S.Inc S.Act top
-    (ActualSource.bucketActions R M S).topCondition (ActualSource.bucketActions R M S).nonempty.choose
-    (ActualSource.bucketActions R M S).nonempty.choose_spec (ActualSource.bucketActions R M S).topFixed a
+    (ActualSource.orbitAction R M S).topCondition top
+    (InternalOmega.omega_inductive R M).1 (ActualSource.orbitAction R M S).topFixed a
 
 theorem ActualSource.checkValue_members (F : Set P) (hf : GenericOver (obligations B) F)
     (meet : PortableBucket.MeetsGround R M S.Q S.G Ω S.Inc S.Act F)

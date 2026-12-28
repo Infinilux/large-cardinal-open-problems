@@ -1,8 +1,26 @@
 # Lean formalization status
 
-This directory contains pieces of the paper proof in
+This directory formalizes the Q4.2 construction in
 [UniformSupportConstruction.md](../paper/UniformSupportConstruction.md).
-**A conditional whole-model theorem answering the mathematical construction in Q4.1 is checked. The nonvacuous forcing interpretation and Q4.2 relative-consistency statement are not complete.**
+It does not attempt to formalize the whole paper.
+
+## Q4.2: relative consistency
+
+The entry point is
+`KYGroundModel.Q42Composition.karagila_yuan_Q42_relative_consistency`
+in [KYPortableQ42Complete.lean](KYPortableQ42Complete.lean). It proves
+`SyntacticallyConsistent sourceTheory → SyntacticallyConsistent targetTheory`:
+from consistency of ZFC with a measurable cardinal, it gives consistency
+of ZF with the original sentence `PhiKY false`. In the same model of ZF,
+one uncountable cardinal is critical for a global ultrapower, but no such
+ultrapower at that cardinal has a relatively κ⁺-closed target.
+
+The theorem uses neither an assumed transitive ground model nor an assumed
+external forcing generic. The preparatory construction, literal Easton
+factor and same-model comparison are part of the proof. With the pinned
+Mathlib environment and Lean 4.36.0, check the dependency closure with
+`lake env python /path/to/this/directory/check.py KYPortableQ42Complete`.
+The endpoint uses only `propext`, `Classical.choice`, and `Quot.sound`.
 
 ### Q4.2: checked arbitrary-model components
 
@@ -22,9 +40,7 @@ ordinary measurable-cardinal input for the proper transitive prior-ground
 result. The collapse modules build the owned poset and prove its dense
 domain, dense range, closure, and same-powerset measure transfer.
 
-These components do not yet show that the preparatory forcing or the
-concrete symmetric forcing produces the required models from bare
-syntactic consistency.
+These components are combined with the concrete construction in the Q4.2 endpoint above.
 
 | Paper step | Lean entry point | Scope |
 | --- | --- | --- |
