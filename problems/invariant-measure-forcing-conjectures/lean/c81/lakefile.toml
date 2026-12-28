@@ -1,0 +1,11 @@
+name = "FraisseForcingSeparation"
+defaultTargets = ["C81Final"]
+
+[[lean_lib]]
+name = "C81Final"
+roots = ["C81Class", "C81Strong", "C81Delta", "C81Forcing", "C81Completion", "C81RO", "C81Final"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
