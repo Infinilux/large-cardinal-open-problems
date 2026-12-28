@@ -1,0 +1,17 @@
+# Invariant random generic unary structures need not be rigid (Conjecture 8.6)
+
+This package checks the counterexample in §2 of `paper/UnaryCounterexamplesAndExchangeableAverages.md` to Ackerman–Freer–Golshani–Mirabi–Patel, *Forcing with Invariant Measures*, Logica Universalis 19 (2025), 799–840, [Conjecture 8.6](https://arxiv.org/html/2606.14675v1#S8).
+
+The counterexample uses the class of all finite structures in a one-unary-predicate relational language, the countably infinite Fraïssé limit with two infinite color fibers, and the fair product probability on binary interpretations on the natural numbers. The formal endpoint `UnaryRandomCounterexample.conjecture86_counterexample` checks every structural and measure-theoretic premise of the counterexample and the strictly stronger failure of the conclusion for **every** total unary interpretation. This is a negative answer to the original rigidity conjecture, not a special case conditional on a new mathematical assumption.
+
+* `UnaryFraisse.lean` uses Mathlib's actual first-order structures, structural embeddings, equivalences, age, ultrahomogeneity and Fraïssé-limit definitions. It constructs the limit, proves its class is Fraïssé and nontrivial, and constructs an actual nonidentity structural automorphism in every infinite one-unary-predicate structure.
+* `UnaryStrong.lean` proves strong amalgamation with no extra identifications and labelled disjoint n-amalgamation for arbitrary finite families of compatible structures, using actual first-order embeddings into their finite union. For this language the compatibility condition on colors is exactly agreement of the structures on intersections (`rel_iff_color`).
+* `UnaryMeasure.lean` constructs the actual probability measure as `Measure.infinitePi` of fair Bernoulli measures, proves invariance under every permutation of the natural numbers, proves that both color fibers are infinite almost surely, and proves concentration on the actual Fraïssé limit via structural equivalences.
+* `UnaryC86.lean` proves exact pointwise nonrigidity, failure of rigidity with measure zero for the rigidity event, density of coordinate decisions in the positive measurable-set random-poset presentation, and consistency of the corresponding readout. Its final theorem combines all counterexample premises. The nonrigidity theorem applies to any random generic readout, since the interpreted structure is a total unary interpretation on the infinite underlying set.
+
+**Forcing scope.** This package does not construct set-theoretic forcing extensions or assert existence of external random generics inside Lean. Instead it eliminates the need for such machinery: arbitrary total unary structures (including those in a generic extension) are proved nonrigid by the elementary same-color transposition. The explicit positive-measurable-set coordinate-deciding readout is included to make the connection transparent. No other conjecture in §8 is claimed formalized by this package.
+
+## Verification
+
+Lean 4.36.0 with Mathlib commit `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`.
+With that toolchain and Mathlib available, run `lake build` or replay the files in the order `UnaryFraisse`, `UnaryStrong`, `UnaryMeasure`, `UnaryC86` in a clean output directory. The included strict replay uses `--trust=0 -DwarningAsError=true -t 0` and prints endpoint axioms. All endpoints depend only on `propext`, `Classical.choice`, and `Quot.sound`; no proof placeholders or custom axioms.
