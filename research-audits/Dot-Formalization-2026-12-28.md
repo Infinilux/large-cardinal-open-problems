@@ -108,6 +108,9 @@
 
 | Aubone–Dueñez–Iovino Q31 | `QuantitativeRepresentation.question31, quantitative_analytic_separation, expr_transforms`（五模块共一原题） | [QuantitativeDiagramSeparation.lean](../problems/infinitary-real-logic/lean/QuantitativeDiagramSeparation.lean) / [CategoryTransforms.lean](../problems/infinitary-real-logic/lean/CategoryTransforms.lean) / [RealValuedStructures.lean](../problems/infinitary-real-logic/lean/RealValuedStructures.lean) / [OriginalInfinitarySyntax.lean](../problems/infinitary-real-logic/lean/OriginalInfinitarySyntax.lean) / [LipschitzLopezEscobar.lean](../problems/infinitary-real-logic/lean/LipschitzLopezEscobar.lean) / [4e4ec3b](https://github.com/Infinilux/xiaoti-kuangzuo/commit/4e4ec3b8504cddf5d2c9e6b654839026f5af6a39) |
 
+| Benediktsson–Macpherson–Adler §6 / thesis §7：Hamming 固定 d≥1、q→∞ 独立 regime | `fixed_d_limit, fixed_d_model_classification, fixed_d_omega_stable, fixed_d_any_model_rank, fixed_d_any_model_sphere_rank, fixed_one_monadically_stable, fixed_d_not_monadic_dependent` | [FixedDimensionLimit.lean](../problems/hamming-graph-limit-theory/lean/FixedDimensionLimit.lean) / [FixedDimensionClassification.lean](../problems/hamming-graph-limit-theory/lean/FixedDimensionClassification.lean) / [FixedDimensionStability.lean](../problems/hamming-graph-limit-theory/lean/FixedDimensionStability.lean) / [FixedDimensionGeometry.lean](../problems/hamming-graph-limit-theory/lean/FixedDimensionGeometry.lean) / [FixedDimensionMorley.lean](../problems/hamming-graph-limit-theory/lean/FixedDimensionMorley.lean) / [FixedDimensionMonadic.lean](../problems/hamming-graph-limit-theory/lean/FixedDimensionMonadic.lean) / [793d9b7](https://github.com/Infinilux/xiaoti-kuangzuo/commit/793d9b769feac40fdd485e137d42a1ab0ed1f1a3) |
+| Hamming 固定 q 的球面秩补充（不新增题数） | `fixed_q_any_model_sphere_rank` | [Lean](../problems/hamming-graph-limit-theory/lean/FixedAlphabetSphere.lean) / [f9452eb](https://github.com/Infinilux/xiaoti-kuangzuo/commit/f9452eba47ab263f047abf754cb98beb66280f70) |
+
 ## 复编环境与依赖
 
 - Lean **v4.36.0**，Mathlib 固定提交 `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`。从对应 Mathlib checkout 执行 `lake env lean -DwarningAsError=true /path/to/file.lean`。核验记录为单文件（含所需前置模块）独立复编，不代表整个仓库统一 CI。
@@ -123,3 +126,5 @@
 - `FinitePartition.lean` 使用同一固定 YesMetaZFC `fdf328e5e071457225cbe981b98f7091b7e341b5`，目录附独立 Lake 工程及复编说明。任意内部 ZF 模型，闭合全部必要引理，没有内在选择或标准 ω 假设。
 
 - Q31 五模块按顺序编译：`QuantitativeDiagramSeparation` → `CategoryTransforms` → `RealValuedStructures` → `OriginalInfinitarySyntax` → `LipschitzLopezEscobar`，输出目录加入 `LEAN_PATH`，全部严格复编。实际任意可数实值词汇（函数符与实值谓词）、原 approximate BF δ、原 L_{ω₁ω} 有统一有限语法界，未把解析分离或 Vaught 变换当公理。
+
+- Hamming 固定维数六模块依赖已推的固定字母数模块；顺序 `FixedDimensionLimit` → `FixedDimensionClassification` → `FixedDimensionStability` → `FixedDimensionGeometry` → `FixedDimensionMorley` → `FixedDimensionMonadic`，`FixedAlphabetSphere` 另依赖原固定 q 模块，可最后编译。严格复编所有七个文件。固定 q、固定 d 两 regime 各计一次；双参数增长仍未完成。
