@@ -1,0 +1,64 @@
+RECHECK PAConsistencyComparison
+'FFL.FirstOrder.Arithmetic.HamkinsStonestrom.ce_code_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.HamkinsStonestrom.adjoin_neg_consistency' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FFL.FirstOrder.Arithmetic.HamkinsStonestrom.negative_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.HamkinsStonestrom.comparison_for_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FFL.FirstOrder.Arithmetic.HamkinsStonestrom.consistency_comparison_for_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+RECHECK FreezeComparison
+'FFL.FirstOrder.Arithmetic.HamkinsStonestrom.adjoin_consistency' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FFL.FirstOrder.Arithmetic.HamkinsStonestrom.consistency_of_imp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FFL.FirstOrder.Arithmetic.HamkinsStonestrom.unprovable_cross_comparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+RECHECK FreezeCode
+'FFL.FirstOrder.Arithmetic.HamkinsStonestrom.proofComparison_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FFL.FirstOrder.Arithmetic.HamkinsStonestrom.fixedTest_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.HamkinsStonestrom.fixedTest_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.HamkinsStonestrom.cmpCode_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+RECHECK FreezeMatrix
+'FFL.FirstOrder.Arithmetic.HamkinsStonestrom.cert_yes_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.HamkinsStonestrom.cert_no_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+RECHECK FreezeEvent
+'FFL.FirstOrder.Arithmetic.HamkinsStonestrom.machine_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.HamkinsStonestrom.first_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+RECHECK FreezeColor
+'FFL.FirstOrder.Arithmetic.HamkinsStonestrom.finite_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.HamkinsStonestrom.finite_color' depends on axioms: [propext, Classical.choice, Quot.sound]
+RECHECK FreezeModel
+'FFL.FirstOrder.Arithmetic.HamkinsStonestrom.no_standard_good' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+RECHECK FreezeOrder
+'FFL.FirstOrder.Arithmetic.HamkinsStonestrom.true_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.HamkinsStonestrom.proof_from_comparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+RECHECK FreezeRealization
+'FFL.FirstOrder.Arithmetic.HamkinsStonestrom.realization_of_matrix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+RECHECK FreezeRepresentation
+'FFL.FirstOrder.Arithmetic.HamkinsStonestrom.edge_matrix_of_re' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+RECHECK HamkinsStonestrom
+'FFL.FirstOrder.Arithmetic.HamkinsStonestrom.ce_preorder_universality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FFL.FirstOrder.Arithmetic.HamkinsStonestrom.provable_witness_search' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FFL.FirstOrder.Arithmetic.HamkinsStonestrom.question9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.HamkinsStonestrom.question13' depends on axioms: [propext, Classical.choice, Quot.sound]
