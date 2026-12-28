@@ -144,6 +144,8 @@
 
 | Cieślak [Q5.5](https://arxiv.org/html/2609.28669v1#S5) | `ELuzin.question55_CH_eventual`、`question55_CH`: CH 下真实 Cantor E-Luzin 集、全空间 Borel 映射限制连续、最终及逐点支配像；相对 CH 否定原题，不声称 ZFC 无条件或独立性。 | [Lean](../problems/e-luzin-dominating-image/lean/ELuzinDominatingContinuousImage.lean) / [f073444](https://github.com/Infinilux/xiaoti-kuangzuo/commit/f0734445b0acd9d5f35c8676514e8285f0cc75a8) |
 
+| Costa–Traetta §4，原题 k=3 | `ThreeStarFactorization.original_S3_factorization`：可数完全图全部边恰分配给一个因子，每个因子实际同构于三个可数无限星的不交并（七模块）。 | [StarIso.lean](../problems/infinite-three-star-factorization/lean/StarIso.lean) / [7a8aab9](https://github.com/Infinilux/xiaoti-kuangzuo/commit/7a8aab980855145ea89dc9c3e3833841e2c23f1e) |
+
 ## 复编环境与依赖
 
 - Lean **v4.36.0**，Mathlib 固定提交 `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`。从对应 Mathlib checkout 执行 `lake env lean -DwarningAsError=true /path/to/file.lean`。核验记录为单文件（含所需前置模块）独立复编，不代表整个仓库统一 CI。
@@ -194,3 +196,5 @@
 - Tachtsis–Wajch Q11.3(1)/Q11.4 supplement: Lean 4.36.0 / YesMetaZFC fdf328e5e071457225cbe981b98f7091b7e341b5, fresh root strict three modules CanonicalPspace, WellOrderableCrowdedPspace, LocalizedPspace passed. Seven additional endpoints only standard axioms. Source SHA256 c945e2fd66598c2805ccf23bb28ea7cb772add1fa07fb2746924ed3d700dcb4d; byte-checked commit 36f6c33539e30b8f02d74931521d7c416144edc3.
 
 - Cieślak Q5.5: Lean 4.36.0 / Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842. Root fresh strict five modules (CantorFatSets, ExitTimeCones, PositiveClosures, CHConstruction, ELuzinDominatingContinuousImage) exit0, all standard axioms. Actual CH premise only; final SHA f68eae843d22f31a06dd0e05038a1e901772c42fd4d4c3e8c34f1803d805274e, all remote bytes checked commits 99905ee6fd73ff1c503b746f6477a9af556a5226, 23394da4e6fe4f36d86a18ae135d537247694579, e803346ade9a8c9d107547147d6ef3106dacc46f, e6abf5c7182fa198983a6548963f158cfbd48b38, f0734445b0acd9d5f35c8676514e8285f0cc75a8.
+
+- Costa–Traetta §4 k=3: Lean 4.36.0 / Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842. Root fresh strict replay of StarTree, StarRoutes, StarLong, StarMultiplicity, StarShift, StarFinal, StarIso all exit0 (--trust=0 -DwarningAsError=true -t 0), all 13 printed endpoints standard axioms only. Source problem https://arxiv.org/pdf/2103.11992#page=13. SHA256 StarIso e0c534722571656fcdadbd362620c7d53125aeb6987c087529b025f48b46899d; all remote bytes checked: 7ab8e67509d90f0a186d6b87994aa4244bcf8651, 0f59677c6911389f1264faf19751aacddc767103, 17ab2a7a03be3e0a387449e14f5dfb16e61c27a3, ebb268437de2756456314a4ab2ccd31454b38c20, 7c3dafca0888749a38b226c9d9122d1c4526be7a, 4e56baa34a9636033e5dda1ed6e4fd254f9ca1c5, 7a8aab980855145ea89dc9c3e3833841e2c23f1e, 80129404db5547958fd7dd41115e62c13e77f8e7, 2063fe5fa2ac497a21e0bc65a94107075ed6b8c6, 806ba5926afb5b14bd9c6503d19ffb5a2399e2ba, 8a6b6e7e2c13e84ea2a07531a3e9b2557757dbe1, 1079694075e4511b60978e69ee7847472004adfe.
