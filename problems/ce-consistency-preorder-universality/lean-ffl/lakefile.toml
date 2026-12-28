@@ -1,0 +1,11 @@
+name = "HamkinsStonestrom"
+defaultTargets = ["HamkinsStonestrom"]
+
+[[lean_lib]]
+name = "HamkinsStonestrom"
+roots = ["PAConsistencyComparison", "FreezeComparison", "FreezeCode", "FreezeMatrix", "FreezeEvent", "FreezeColor", "FreezeModel", "FreezeOrder", "FreezeRepresentation", "FreezeRealization", "HamkinsStonestrom"]
+
+[[require]]
+name = "Foundation"
+git = "https://github.com/FormalizedFormalLogic/Foundation"
+rev = "74a3056a1ec1bb40d93adc8c238aed5bfbf18895"
