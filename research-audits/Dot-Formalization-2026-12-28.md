@@ -82,6 +82,8 @@
 
 | Michalski–Rałowski–Żeberski APAL P3 | `ClosedNullSplittingSums.problem3_closed_null_sums, conull_sum_meager` | [Lean](../problems/splitting-tree-null-sums/lean/ClosedNullSplittingSums.lean) / [db431cd](https://github.com/Infinilux/xiaoti-kuangzuo/commit/db431cd8f422a74a686745d027a1abca35e4eba3) |
 
+| Ferrer–Hernández-Muñoz–Hernández-Paricio Q5.22 | `WeakSplitCoproduct.coproduct_weak_split, coproduct_universal, continuous_coproduct_pointed` | [Lean](../adjacent-math/weak-split-extensions/lean/CoproductSections.lean) / [b187d3f](https://github.com/Infinilux/xiaoti-kuangzuo/commit/b187d3f09a0553af23cacfdf0cc7708c44776a2f) |
+
 ## 复编环境与依赖
 
 - Lean **v4.36.0**，Mathlib 固定提交 `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`。从对应 Mathlib checkout 执行 `lake env lean -DwarningAsError=true /path/to/file.lean`。核验记录为单文件（含所需前置模块）独立复编，不代表整个仓库统一 CI。
