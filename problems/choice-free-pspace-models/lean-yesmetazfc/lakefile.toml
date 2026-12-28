@@ -1,5 +1,5 @@
 name = "TachtsisWajchPspace"
-defaultTargets = ["CanonicalPspaceVariants"]
+defaultTargets = ["CanonicalPspaceVariants", "WellOrderableCrowdedPspace"]
 
 [[require]]
 name = "YesMetaZFC"
