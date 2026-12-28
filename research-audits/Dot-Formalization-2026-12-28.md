@@ -202,6 +202,8 @@
 
 | Elekes–Pálfy Q14.9（ZFC+CH 反例） | `CantorCube.question14_9`：所有基数 Cantor cube universal Baire 测试与可数 cube 测试无条件等价；CH 下实际 Sierpiński 集及紧 Hausdorff Stone 空间反例否定普遍等价，双核。未声称每个 ZFC 模型均有反例或无条件 Q14.3（四模块）。 | [CompactBaireCounterexample.lean](../problems/cantor-cube-universal-baire/lean/CompactBaireCounterexample.lean) / [216acb6](https://github.com/Infinilux/xiaoti-kuangzuo/commit/216acb6e07e2271a74461c75e05f8425c63b67f4) |
 
+| Cipriani–Fokina–Harrison-Trainor–Ko–Rossegger Q3.10 | `CographJump.question310`：真实 P4-free graph 的可数无重复规范关系族、原始 native Πinf₁ 一致定义，全部 Πinf₁ 在扩张变 Σinf₁；任意有界元数族不足。有限 rooted cograph WQO、实际图分解、必要有限基和直接退化等价均自证（十二模块）。 | [CographCanonical.lean](../problems/cograph-jump/lean/CographCanonical.lean) / [f73e6e5](https://github.com/Infinilux/xiaoti-kuangzuo/commit/f73e6e520de3964a90b4424050e70f944973a106) |
+
 ## 复编环境与依赖
 
 - Lean **v4.36.0**，Mathlib 固定提交 `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`。从对应 Mathlib checkout 执行 `lake env lean -DwarningAsError=true /path/to/file.lean`。核验记录为单文件（含所需前置模块）独立复编，不代表整个仓库统一 CI。
@@ -300,3 +302,5 @@
 - Venkataramani Q10.3 first independently stated question: Lean 4.36.0 / Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842 fresh root strict 20 modules exit0 (10 new, 10 shared with Q10.2), final endpoints standard axioms only. Source https://arxiv.org/html/2610.29752v1#S10 and standard FM Fact 2.1. Final SHA256 6eb111c2798318f1d1fa44bfe12bbf432555427bcde8f8b73910a4558bd61db4, atomic commit 7f292a40bfa7698ff15a67dd44163e5942d194a7, exact twelve additions plus known lakefile roots update, all byte-verified. Ten new Lean files, one independent first question; no claim DC second question.
 
 - Elekes–Pálfy Q14.9: Lean 4.36.0 / Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842 fresh root strict four modules exit0, all final endpoints standard axioms only, Nanoda 35006 declarations zero errors. Source https://arxiv.org/pdf/2610.36265v2#page=49. CH explicit hypothesis, actual compact witness, unconditional cube factorization reduction; no unconditional ZFC counterexample or Q14.3 claim. Final SHA256 5ac6d9bdb2b89dc6630d3084c59fb9130672852feaf099917c806e433cf6aa0f. Atomic commit 216acb6e07e2271a74461c75e05f8425c63b67f4, five additions all byte-verified. Four new modules, one original universal equivalence refuted in CH.
+
+- Cipriani et al Q3.10: Lean 4.36.0 / Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842 fresh root strict all twelve modules exit0, all printed endpoints standard axioms only. Source https://arxiv.org/pdf/2512.09832v2#page=7. Actual native language semantics and finite rooted pattern WQO, canonical quotient, uniform definition, bounded-arity negative. Final SHA256 7694e5dedb963f3d1d3d8964ffdfa6c9e2193e712bb59a5f046b39c63013f210, source manifest 1dc9dba215a19b5542a9af27a6a81592d983e0e26c9c096084e766f22fcb4db4. Atomic commit f73e6e520de3964a90b4424050e70f944973a106, exact fourteen additions all byte-verified. Twelve new files, one original question.
