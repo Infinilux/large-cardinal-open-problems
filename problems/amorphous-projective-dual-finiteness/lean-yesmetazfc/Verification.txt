@@ -1,0 +1,5 @@
+Fresh independent strict root replay, Lean 4.36.0, YesMetaZFC fdf328e5e071457225cbe981b98f7091b7e341b5.
+AmorphousProjective, AmorphousDynamics, AmorphousOrbitPE, AmorphousLabels, AmorphousLabelConnection, AmorphousPregeometry, AmorphousConclusion: all exit 0 with --trust=0 -DwarningAsError=true -t 0.
+'HuMaoShen.question6_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HuMaoShen.nonprojective_power_dually_dedekind_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HuMaoShen.degenerate_surjective_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
