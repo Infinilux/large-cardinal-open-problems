@@ -48,6 +48,28 @@ distinct from the complete alternate construction above:
   ordinary extension. It does not assert that the required large bucket
   exists or that its partial enumeration is already constructed.
 
+Additional checks for the original §3.3 route:
+
+- `ExactSystem.actual_successor_cardinal` identifies the checked ground κ⁺
+  as the actual successor cardinal of κ in the original symmetric model.
+  A ground-owned deciding graph rules out a new collapse; no preservation
+  premise or ordinary-extension inference is used. This does **not** assert
+  preservation of each smaller active stage.
+- `original33_candidate_has_high_surjection` integrates bounded high-stage
+  selection and the row-minimum surjection for the actual candidate rank
+  embedding. It still takes initiality of the old active stages in the
+  symmetric model. The floor-tail closure for an arbitrary active cutoff
+  is verified separately, toward that remaining preservation.
+- The actual support indices inject into κ in the ground model, and the
+  ground-owned table of ordinal enumeration names has verified individual
+  evaluation rules. The deciding-triple cardinal argument and the
+  ordinal-bucket finite/infinite alternative are checked independently.
+  The forced covering and finite-support obstruction must still be joined.
+- `closed_target_row_has_no_owned_omega` transfers the bounded
+  Dedekind-finiteness test to arbitrary image rows and rules out an
+  ambient countable injection under countable closure. The source
+  Dedekind-finiteness test for the literal rows is a separate premise.
+
 The verified Q4.2 entry point is unchanged.
 
 ## Q4.2: relative consistency
