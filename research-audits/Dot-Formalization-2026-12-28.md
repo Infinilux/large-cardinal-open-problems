@@ -51,3 +51,10 @@
 | Goranko §8.1 与 Saveliev 2013 原子恒等式同方向（计一次） | `OrderedLinearization.Atom.valid_ultra_iff_sequence_test; stable_iff_bounded_alignment; saveliev_conjecture` | [Lean](../problems/ultrafilter-stable-identities/lean/OrderedLinearization.lean) / [1c307a3](https://github.com/Infinilux/xiaoti-kuangzuo/commit/1c307a30d2acfbaad7b4f6ac79761ec424fad4ad) |
 | Fuchs–Gitman–Hamkins Q4.12 | `HamkinsNative.q412_native_from_zf; vl_vhod; q412_native_from_model（相对模型存在，下游 YesMetaZFC 固定版本，--trust=0）` | [Lean](../problems/internal-algebraic-ehrenfeucht/lean/NativeHODCountermodel.lean) / [d1dc76a](https://github.com/Infinilux/xiaoti-kuangzuo/commit/d1dc76a3367fd9ee88a44c5fabcc81df4414a1ca) |
 | Simons Workshop P6.4 | `LeastSquaresEquioscillation.problem_6_4_discrete; problem_6_4_continuous` | [Lean](../adjacent-math/simons-matrix-questions/lean/LeastSquaresEquioscillation.lean) / [9cdce1a](https://github.com/Infinilux/xiaoti-kuangzuo/commit/9cdce1a03cc46f8329c7770b5e54b961da316a03) |
+
+
+## 复编环境与依赖
+
+- Lean **v4.36.0**，Mathlib 固定提交 `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`。从对应 Mathlib checkout 执行 `lake env lean -DwarningAsError=true /path/to/file.lean`。核验记录为单文件（含所需前置模块）独立复编，不代表整个仓库统一 CI。
+- 有仓内依赖的文件：先对 `ClassicalCollapse.lean`、`LocalToGlobalSubmeasureSeparation.lean`、`WeakAntisymmetricKernelInvariant.lean` 各自编译生成对应 `.olean`，将它们所在目录加入 `LEAN_PATH`，再分别检查 `DiamondFragments.lean`、`StrongDensityLike.lean`、`TwoTruncationsCounterexample.lean`。不需要重做已验证的前置定理。
+- `NativeHODCountermodel.lean` 另使用固定 YesMetaZFC `fdf328e5e071457225cbe981b98f7091b7e341b5`；完整依赖、官方 Lean cache 的校验和与 `--trust=0` 复编命令写在文件头。该项为相对模型存在定理，不是无条件证明 ZF 一致性。
