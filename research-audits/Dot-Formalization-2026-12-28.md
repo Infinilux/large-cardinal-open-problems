@@ -96,6 +96,8 @@
 
 | Cieślak Q5.9 两个 equality ideals 子问（CH） | `LuzinShiftability.question59_equality_CH_card, domega_ideal, iioe_ideal` | [Lean](../problems/luzin-shiftability-nonlocally-compact/lean/EqualityLuzinShiftability.lean) / [3dd89c2](https://github.com/Infinilux/xiaoti-kuangzuo/commit/3dd89c230c3430f03028271b78abc6f536643b2a) |
 
+| Avilés–Rossetto Q4.2 | `TightQuotient.AvilesRossetto_Question_4_2, tight_whole, kernel_P, quotient_rel, no_long_chain` | [Lean](../problems/boolean-tightly-filtered-quotients/lean/CompleteQuotientsNeedNotRetract.lean) / [307fb00](https://github.com/Infinilux/xiaoti-kuangzuo/commit/307fb00601d60542cfb613cff745ac8bd6af0b6f) |
+
 ## 复编环境与依赖
 
 - Lean **v4.36.0**，Mathlib 固定提交 `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`。从对应 Mathlib checkout 执行 `lake env lean -DwarningAsError=true /path/to/file.lean`。核验记录为单文件（含所需前置模块）独立复编，不代表整个仓库统一 CI。
