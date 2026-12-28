@@ -68,6 +68,8 @@
 
 | Teoh JSL §6 reduced-products | `universal_filter_iff, universal_filter_all_iff, universal_unary_filter_iff, predecessor_iff_finite_countably_complete` | [Lean](../problems/ramsey-algebra-reduced-products/lean/UniversalFilter.lean) / [8d98c63](https://github.com/Infinilux/xiaoti-kuangzuo/commit/8d98c6363e3330b3fa320ddfc63671af6f8b18fe) |
 
+| Kraszewski JSL Cor.2.6 后问题（CH 反例） | `problem_counterexample_CH, Kraszewski_counterexample_CH` | [Lean](../problems/productive-ideal-weak-fubini-cofinality/lean/ProductiveIdealCofinality.lean) / [f53db1e](https://github.com/Infinilux/xiaoti-kuangzuo/commit/f53db1e1eecfa224105b7dc78022cf5422727b7c) |
+
 ## 复编环境与依赖
 
 - Lean **v4.36.0**，Mathlib 固定提交 `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`。从对应 Mathlib checkout 执行 `lake env lean -DwarningAsError=true /path/to/file.lean`。核验记录为单文件（含所需前置模块）独立复编，不代表整个仓库统一 CI。
