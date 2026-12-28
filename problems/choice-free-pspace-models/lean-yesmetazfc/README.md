@@ -1,0 +1,14 @@
+# Tachtsis–Wajch Questions 11.1 and 11.12
+
+Source: [Constructing crowded Hausdorff P-spaces in set theory without the axiom of choice, §11](https://arxiv.org/html/2510.11935v1#S11).
+
+These two modules use native, model-owned sets in an arbitrary model of ZF (YesMetaZFC). The final theorems are:
+
+- `TachtsisWajch.question_11_1_all`: CUC implies PS0 and all displayed alternatives PS0(I), PS0(II), PS0(C).
+- `TachtsisWajch.question_11_12`: CUC, PS0 and PS1 are equivalent. The previously established directions in Theorem 7.4 are credited to the original authors; the reverse directions are consequences of the new CUC implication.
+
+The proof constructs canonical countable transversals and their corresponding local P-space criterion. No choice axiom is assumed inside the object model. The two question numbers are covered by one unified new answer, not counted twice.
+
+## Reproduction
+
+Lean 4.36.0, YesMetaZFC `fdf328e5e071457225cbe981b98f7091b7e341b5`. First build `CanonicalPspace`, then `CanonicalPspaceVariants`; both were independently checked with `--trust=0 -DwarningAsError=true` and use only the three standard Lean axioms.
