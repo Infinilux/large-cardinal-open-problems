@@ -10,4 +10,27 @@
 
 ## 本轮新形式化
 
-等待各独立问题完成核验后逐项追加。
+
+
+
+### 逐题严格核验的提交
+
+以下各文件均通过 Lean 4.36.0 `-DwarningAsError=true`、退出码 0，主定理 `#print axioms` 仅依赖 Lean 标准公理（propext、Classical.choice、Quot.sound 的子集），无 `sorryAx` 或自定义公理。记录的是独立文件验证，不声称全仓 CI 已通过。P6.31 已在上表记录，不重复列入。
+
+| 原题或独立子问 | 核验定理 | Lean 文件与提交 |
+|---|---|---|
+| Khan C3 §8(c) | `C3Basis.boxT_redundant; same_theorems; same_consequences` | [Lean](../problems/covering-logic-c3-basis/lean/BoxTRedundant.lean) / [84bb079](https://github.com/Infinilux/xiaoti-kuangzuo/commit/84bb079108d516dc6e25b5cd604f59b70bec1281) |
+| Bergman Q5.1 | `PrimeBand.tarski_prime` | [Lean](../adjacent-math/prime-semigroups/lean/PrimeBand.lean) / [de879a5](https://github.com/Infinilux/xiaoti-kuangzuo/commit/de879a5dbc739fa6025329f6ff0de6dd2408516b) |
+| Berry–Héam–Jecker §7 | `strict_decomposition_requires_infinite_factors` | [Lean](../adjacent-math/finite-language-decomposition/lean/InfiniteFactors.lean) / [e102bd5](https://github.com/Infinilux/xiaoti-kuangzuo/commit/e102bd5581d4f3fb223a7084ae9b2d63d7e12930) |
+| Kumasaka–Kurahashi P7.13(2),(3) | `APSParity.MeetAPS.problem_7_13_2, problem_7_13_3（仅明确子问 2、3）` | [Lean](../problems/aps-parity-fixed-points/lean/APSParity.lean) / [61f7b11](https://github.com/Infinilux/xiaoti-kuangzuo/commit/61f7b11615733ca41f929318c248f9da223864f6) |
+| Sobota–Żuchowski Q8.4 | `LocalToGlobalSubmeasureSeparation.question_8_4` | [Lean](../problems/finite-chromatic-ideal/lean/LocalToGlobalSubmeasureSeparation.lean) / [fcf45e2](https://github.com/Infinilux/xiaoti-kuangzuo/commit/fcf45e2b39817277fcf7a549c598aa8798847705) |
+| Teoh §5–6 | `ProperSubalgebras.teoh_counterexample` | [Lean](../problems/ramsey-algebra-proper-subalgebras/lean/ProperSubalgebras.lean) / [3714585](https://github.com/Infinilux/xiaoti-kuangzuo/commit/3714585bdc62a014784ccfdb57a52eaa466419f7) |
+| Sato P3.10 | `SatoLocalPersistence.problem_3_10_countermodel` | [Lean](../problems/local-modal-persistence/lean/LocalPersistence.lean) / [848ac6d](https://github.com/Infinilux/xiaoti-kuangzuo/commit/848ac6de0b75f4470acc5aed785535c4f051971f) |
+| Yago OP2 | `Yago.allEmbedsHigher_iff_principal; boundedCriterion_complete` | [Lean](../problems/ultrapower-direct-power-universal-criterion/lean/SharpUltrafilterCriterion.lean) / [ef5e9bd](https://github.com/Infinilux/xiaoti-kuangzuo/commit/ef5e9bd8e9e613cf5f5e65dade46de1e44ba5525) |
+| López-Callejas–Navarro-Castillo Q7.2 第二问 | `CompleteGraphsNoRankProperty.q7_2_counterexample` | [Lean](../problems/fraisse-rank/lean/CompleteGraphsNoRankProperty.lean) / [a4abd64](https://github.com/Infinilux/xiaoti-kuangzuo/commit/a4abd6464e3801d8317e2bbb22bfca6bd1952f4c) |
+| Baglini–Šobot P6.1 | `UltrafilterExponentiation.problem_6_1` | [Lean](../problems/ultrafilter-exponentiation/lean/Problem61.lean) / [4c6cfb9](https://github.com/Infinilux/xiaoti-kuangzuo/commit/4c6cfb95470dda061b0ceab1c42a8882a1b2d994) |
+| Shahzamanian P3.10 | `FrobeniusNonideal.problem_3_10_counterexample; explicit_nontrivial_character; Iχ_source_definition` | [Lean](../adjacent-math/finite-monoid-determinant/lean/FrobeniusNonideal.lean) / [d459596](https://github.com/Infinilux/xiaoti-kuangzuo/commit/d459596cfeba0e1236d14c4e4c5ee173959ba584) |
+| Schembecker Q9 | `NoCofinitaryRepresentation.question_9` | [Lean](../problems/cofinitary-symmetric-group/lean/NoCofinitaryRepresentation.lean) / [89e46b8](https://github.com/Infinilux/xiaoti-kuangzuo/commit/89e46b8c006e3e3479e8dacdb97a1d51ee26023d) |
+| Baglini–Šobot P6.2 | `UltrafilterExponentiation62.problem_6_2_full` | [Lean](../problems/ultrafilter-exponentiation/lean/Problem62.lean) / [845f827](https://github.com/Infinilux/xiaoti-kuangzuo/commit/845f8279ed1b7287c257a157342065f40a5bd36e) |
+| Sato Q6.30 | `SatoDiamondFragments.problem_6_30; fragment_eq_iff; fragment_iK_iff` | [Lean](../problems/classical-modal-collapse/lean/DiamondFragments.lean) / [98db361](https://github.com/Infinilux/xiaoti-kuangzuo/commit/98db361e768bf25d7b50c6756e54410367fae13b) |
+| Cardona–Mejía–Rivera-Madrid Q3.10 | `MeagerAdditiveScheme.question_3_10_as_stated; all_equivalent` | [Lean](../problems/meager-additive-scheme/lean/TukeyEquivalence.lean) / [698d6d2](https://github.com/Infinilux/xiaoti-kuangzuo/commit/698d6d2587b5b26289657b3d65d2a1b1ab8623b8) |
