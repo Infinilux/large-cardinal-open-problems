@@ -112,6 +112,14 @@ elementarity of the owned rank embedding into one pure first-order
 conclusion. No choice principle is assumed inside the symmetric
 quotient and no additional consistency assumption has been introduced.
 
+The parameter-preserving theorem
+`KYGroundModel.Q42Composition.remark32_at_regular_floor` instead starts with a
+specified regular λ of the prepared ground, with ω < λ < κ. It proves the
+open formula `remark32At` of the actual checked λ and κ in one symmetric ZF
+model. The existential closure is definitionally the previous sentence.
+This statement requires regularity of λ in the ground; it does not assert
+a separate regularity-preservation result.
+
 The verified Q4.2 entry point is unchanged.
 
 ## Q4.2: relative consistency
