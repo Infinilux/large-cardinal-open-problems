@@ -56,6 +56,9 @@
 | Ikegami–Viale Q1 第一问 / Khomskii Q3.53 第一问（同一问计一次） | `UncountableWadge.question1_first_clause; explicit_nonsemilinearity` | [Lean](../problems/uncountable-wadge-semilinearity/lean/UniversalBaireWadgeSemilinearity.lean) / [b52cf1a](https://github.com/Infinilux/xiaoti-kuangzuo/commit/b52cf1a68f8010ecec969309688eebb61fece2a7) |
 | Ashtab–Fernández-Bretón Q5.2(1) | `AlmostTranslationInvariant.question5_2_1_exact; exists_rightZero_pair` | [Lean](../problems/finitely-additive-almost-translation-invariance/lean/AlmostTranslationInvariant.lean) / [b1b2aaa](https://github.com/Infinilux/xiaoti-kuangzuo/commit/b1b2aaa5c68f328e211263841e598ba069fde50a) |
 
+| Filipów–Kowitz–Kwela AML Q1.2 Ramsey 分问，JSL Q7.8 differential 分问 | `VanDerWaerdenRamsey.question1_2_literal; question7_8_differential; finite_color_ramsey` | [Lean](../problems/van-der-waerden-ramsey-nonreduction/lean/VanDerWaerdenRamsey.lean) / [d36c2eb](https://github.com/Infinilux/xiaoti-kuangzuo/commit/d36c2ebf7e570906f55d77c44164b279c7e92b3c) |
+| Elliott–Levine Q5.2 | `RadoEndomorphismWidth.problem_5_2; extension_property; commutative_width_le_three` | [Lean](../adjacent-math/random-graph-commutative-width/lean/RadoEndomorphismWidth.lean) / [f913d31](https://github.com/Infinilux/xiaoti-kuangzuo/commit/f913d318f3c7996f039fb1c035489d5b6070afa8) |
+
 ## 复编环境与依赖
 
 - Lean **v4.36.0**，Mathlib 固定提交 `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`。从对应 Mathlib checkout 执行 `lake env lean -DwarningAsError=true /path/to/file.lean`。核验记录为单文件（含所需前置模块）独立复编，不代表整个仓库统一 CI。
