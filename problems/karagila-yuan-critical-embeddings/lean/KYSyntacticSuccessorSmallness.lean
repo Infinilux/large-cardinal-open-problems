@@ -115,18 +115,18 @@ theorem least_coded_initial_type {d : A} (hd : CodedOrdinal R d) :
 
 theorem smaller_bijection_at_coded_successor {bound k a d : A}
     (h : CodedSuccessorCard R M bound k a) (hd : R d a) :
-    ∃ β F, sub R β k ∧ CodedBijection R M β d F := by
+    ∃ β F, sub R β k ∧ CodedInitial R M β ∧ CodedBijection R M β d F := by
   have ha := h.2.1.1
   have hk := CodedOrdinal.member R M ha h.2.2.1
   obtain ⟨β,F,hβd,hβ,hF⟩ := least_coded_initial_type R M (CodedOrdinal.member R M ha hd)
   have hβa : R β a := hβd.elim (fun e => e.symm ▸ hd) (fun ht => ha.1 β d ht hd)
   exact ⟨β,F,CodedOrdinal.sub_of_not_mem R M hβ.1 hk
-    (fun hkb => h.2.2.2 β hβa ⟨hβ,hkb⟩),hF⟩
+    (fun hkb => h.2.2.2 β hβa ⟨hβ,hkb⟩),hβ,hF⟩
 
 theorem smallness_below_coded_successor {bound k a d : A}
     (h : CodedSuccessorCard R M bound k a) (hd : R d a) :
     ∃ F, CodedInjection R M d k F := by
-  obtain ⟨β,F,hβ,hF⟩ := smaller_bijection_at_coded_successor R M h hd
+  obtain ⟨β,F,hβ,_,hF⟩ := smaller_bijection_at_coded_successor R M h hd
   obtain ⟨G,hG⟩ := coded_inverse_onto_window R M hF.toCodedInjection hF.onto
   exact ⟨G,hG.sub_codomain R M hβ⟩
 

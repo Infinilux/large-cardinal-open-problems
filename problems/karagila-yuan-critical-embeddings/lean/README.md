@@ -254,3 +254,28 @@ actual elementary lift with the stated internal restriction graph.
 to the exact negative clause with the stated literal source inputs.
 Neither the positive lift and its restriction graph nor the complete
 relative-consistency conclusion is asserted by these modules.
+
+### Q4.2: prepared-theory obligations in arbitrary models
+
+`KYPortableNormalizeMeasure.source_models_normal` derives an actual
+normal measure at the same measurable κ from the exact source theory
+in any first-order model. `KYSyntacticCollapseReady` builds and
+internally well-orders the literal collapse conditions, and proves the
+required closure for model-owned descending histories. The ordinary
+check-name quotient preserves P(κ) by the checked decision/trace
+argument of `KYSyntacticCollapseCheckedPowerset`, conditional on
+the ordinary generic, its native code/ground-dense meeting interfaces,
+and the explicit target-model/embedding inputs.
+
+`KYSyntacticSuccessorPreservation` proves that the old κ⁺ stays κ⁺
+when no subsets of κ are added. `KYSyntacticCollapseBijection`
+recovers the exact `normalGCHSentence` from an actual generic
+surjection onto P(κ), under the stated end-extension and no-new-subset
+conditions. Establishing the ordinary extension and its surjection
+from the constructed native frame is distinct from that implication.
+
+The new slice and forcing modules build the actual internal
+P(κ)-restriction graph from a model-owned slice table and verify
+Foundation and Extensionality for the native ranked forcing names.
+The literal slice table and full lifted construction, as well as the
+whole Q4.2 relative-consistency statement, are not claimed here.
