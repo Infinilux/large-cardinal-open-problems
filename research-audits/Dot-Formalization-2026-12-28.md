@@ -84,6 +84,8 @@
 
 | Ferrer–Hernández-Muñoz–Hernández-Paricio Q5.22 | `WeakSplitCoproduct.coproduct_weak_split, coproduct_universal, continuous_coproduct_pointed` | [Lean](../adjacent-math/weak-split-extensions/lean/CoproductSections.lean) / [b187d3f](https://github.com/Infinilux/xiaoti-kuangzuo/commit/b187d3f09a0553af23cacfdf0cc7708c44776a2f) |
 
+| Corona-García–Fernández-Bretón–Ramos-García Q6.6 | `ThinIdealPositive.question66, central_FS, homogeneous_cubes, cubes_not_thinIdeal` | [Lean](../problems/z-ramsey-thin-ideal-positive/lean/ThinIdealPositive.lean) / [20b9573](https://github.com/Infinilux/xiaoti-kuangzuo/commit/20b95732e14eb782436e64c330965ce65efaefb2) |
+
 ## 复编环境与依赖
 
 - Lean **v4.36.0**，Mathlib 固定提交 `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`。从对应 Mathlib checkout 执行 `lake env lean -DwarningAsError=true /path/to/file.lean`。核验记录为单文件（含所需前置模块）独立复编，不代表整个仓库统一 CI。
