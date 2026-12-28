@@ -204,6 +204,8 @@
 
 | Cipriani–Fokina–Harrison-Trainor–Ko–Rossegger Q3.10 | `CographJump.question310`：真实 P4-free graph 的可数无重复规范关系族、原始 native Πinf₁ 一致定义，全部 Πinf₁ 在扩张变 Σinf₁；任意有界元数族不足。有限 rooted cograph WQO、实际图分解、必要有限基和直接退化等价均自证（十二模块）。 | [CographCanonical.lean](../problems/cograph-jump/lean/CographCanonical.lean) / [f73e6e5](https://github.com/Infinilux/xiaoti-kuangzuo/commit/f73e6e520de3964a90b4424050e70f944973a106) |
 
+| Dialiatsis–Khomskii Q8.1(a) | `Raisonnier.question81a_actual`、`question81a_actual_linear`：原 Raisonnier 真实 Mathlib 滤子及无界增序枚举，与任意无界宽度稀疏有限块 slalom 刻画双向等价，interval 布尔串与零延拓等价、trivial iff countable 均证明；不计 (b)（四模块）。 | [ActualRaisonnierFilter.lean](../problems/raisonnier-sparse-slaloms/lean/ActualRaisonnierFilter.lean) / [246fe63](https://github.com/Infinilux/xiaoti-kuangzuo/commit/246fe63b4dbfd591fbf2a483a5ec3e862391e050) |
+
 ## 复编环境与依赖
 
 - Lean **v4.36.0**，Mathlib 固定提交 `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`。从对应 Mathlib checkout 执行 `lake env lean -DwarningAsError=true /path/to/file.lean`。核验记录为单文件（含所需前置模块）独立复编，不代表整个仓库统一 CI。
@@ -304,3 +306,5 @@
 - Elekes–Pálfy Q14.9: Lean 4.36.0 / Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842 fresh root strict four modules exit0, all final endpoints standard axioms only, Nanoda 35006 declarations zero errors. Source https://arxiv.org/pdf/2610.36265v2#page=49. CH explicit hypothesis, actual compact witness, unconditional cube factorization reduction; no unconditional ZFC counterexample or Q14.3 claim. Final SHA256 5ac6d9bdb2b89dc6630d3084c59fb9130672852feaf099917c806e433cf6aa0f. Atomic commit 216acb6e07e2271a74461c75e05f8425c63b67f4, five additions all byte-verified. Four new modules, one original universal equivalence refuted in CH.
 
 - Cipriani et al Q3.10: Lean 4.36.0 / Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842 fresh root strict all twelve modules exit0, all printed endpoints standard axioms only. Source https://arxiv.org/pdf/2512.09832v2#page=7. Actual native language semantics and finite rooted pattern WQO, canonical quotient, uniform definition, bounded-arity negative. Final SHA256 7694e5dedb963f3d1d3d8964ffdfa6c9e2193e712bb59a5f046b39c63013f210, source manifest 1dc9dba215a19b5542a9af27a6a81592d983e0e26c9c096084e766f22fcb4db4. Atomic commit f73e6e520de3964a90b4424050e70f944973a106, exact fourteen additions all byte-verified. Twelve new files, one original question.
+
+- Dialiatsis–Khomskii Q8.1(a): Lean 4.36.0 / Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842 fresh root strict four modules exit0, all audit endpoints standard axioms only. Source https://arxiv.org/pdf/2602.23340v2#page=18. Actual filter and slalom full characterization, not Q8.1(b). Final SHA256 010abfbad85d23fcb2b359291d93fb60bfa6effc35b45b1b4b55f7bc724f5173. Atomic commit 246fe63b4dbfd591fbf2a483a5ec3e862391e050, exact four additions byte-verified. Four new files, one independent subquestion.
