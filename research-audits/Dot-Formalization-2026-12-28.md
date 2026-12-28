@@ -100,6 +100,8 @@
 
 | Tachtsis JSL Remark 5.10 两问（任意 ZF 内部模型；Miller 已知覆盖性质的推论） | `Tachtsis_Remark_5_10_family, Tachtsis_Remark_5_10_real_family, Miller_model_family_consequence` | [Lean](../problems/free-ultrafilter-wellorderable-bases/lean-yesmetazfc/WellOrderableUltrafilterNoIteratedCountableCover.lean) / [7932951](https://github.com/Infinilux/xiaoti-kuangzuo/commit/79329517d53320a320437e0f8f3e19ac4bb0ffd2) |
 
+| Iovino–Tall §10 (2) | `LocalStability.problem2, mainElementary, generic_double_limit, not_finite_approx`（四模块共一原题） | [RankedClopens.lean](../problems/local-stability-finite-definitions/lean/RankedClopens.lean) / [FiniteLocalGames.lean](../problems/local-stability-finite-definitions/lean/FiniteLocalGames.lean) / [LocalTypeSemantics.lean](../problems/local-stability-finite-definitions/lean/LocalTypeSemantics.lean) / [OrdinalStableFiniteDefinitions.lean](../problems/local-stability-finite-definitions/lean/OrdinalStableFiniteDefinitions.lean) / [a3ca1f4](https://github.com/Infinilux/xiaoti-kuangzuo/commit/a3ca1f4c975e4b679b1103a977f0126f99ca94bf) |
+
 ## 复编环境与依赖
 
 - Lean **v4.36.0**，Mathlib 固定提交 `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`。从对应 Mathlib checkout 执行 `lake env lean -DwarningAsError=true /path/to/file.lean`。核验记录为单文件（含所需前置模块）独立复编，不代表整个仓库统一 CI。
@@ -107,3 +109,5 @@
 - `NativeHODCountermodel.lean` 另使用固定 YesMetaZFC `fdf328e5e071457225cbe981b98f7091b7e341b5`；完整依赖、官方 Lean cache 的校验和与 `--trust=0` 复编命令写在文件头。该项为相对模型存在定理，不是无条件证明 ZF 一致性。
 
 - `WellOrderableUltrafilterNoIteratedCountableCover.lean` 使用相同固定 YesMetaZFC `fdf328e5e071457225cbe981b98f7091b7e341b5`，目录附 `lakefile.toml`、`lean-toolchain` 和复编说明，实测 214 项由源码构建及严格内核复编通过。内部模型只假定 ZF；实数按 P(ω) 编码，另有真实内部注入传递定理；Miller 的已知模型覆盖性质不重新构造。
+
+- Iovino–Tall (2) 的四模块依赖按顺序编译 `.olean`：`RankedClopens` → `FiniteLocalGames` → `LocalTypeSemantics` → `OrdinalStableFiniteDefinitions`，将输出目录加入 `LEAN_PATH`；全部严格 `--trust=0 -DwarningAsError=true` 复编。采用等价显式 countable ranked clopen-algebra 构造，不形式化整篇论文。
