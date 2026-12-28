@@ -61,6 +61,8 @@
 
 | Benhamou Remark4.7 后较强 conjecture | `NonGalvinFilters.benhamou_conjecture; stationary_blocks; exists_eventuallyDifferent`（不计已有 Q5.4 字面先案） | [Lean](../problems/non-galvin-club-filters/lean/NonGalvinFilters.lean) / [f53adc8](https://github.com/Infinilux/xiaoti-kuangzuo/commit/f53adc8aa093218f7a57cab18fcc35444f7b7085) |
 
+| Alvarez–López-Martínez P6.1(a) | `EndographStrongSensitivity.problem_6_1a_literal; sourceZadeh_closed; zadeh_sup_value` | [Lean](../adjacent-math/fuzzy-dynamics/lean/EndographStrongSensitivity.lean) / [63d1b5d](https://github.com/Infinilux/xiaoti-kuangzuo/commit/63d1b5d527b90a7899fab16c13090bd463e5bbed) |
+
 ## 复编环境与依赖
 
 - Lean **v4.36.0**，Mathlib 固定提交 `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`。从对应 Mathlib checkout 执行 `lake env lean -DwarningAsError=true /path/to/file.lean`。核验记录为单文件（含所需前置模块）独立复编，不代表整个仓库统一 CI。
