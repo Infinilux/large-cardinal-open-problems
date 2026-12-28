@@ -198,6 +198,8 @@
 
 | Hu–Shen Q5.2（原题 ZF 可证性否答） | `FiniteDivision.FM.question5_2_actual`：真实有限层级的 FM 反例，n=2,k=16，加倍映射恰16纤维，原映射不存在16界、17界可实现；所有候选图和 HS 承诺完整。标准 FM 与 Jech–Sochor 有限秩移植为已知文献前提，非 Lean 内部重建纯 ZF 模型（六模块）。 | [FMActualStatement.lean](../problems/bounded-finite-to-one-division/lean/FMActualStatement.lean) / [0cb3d0c](https://github.com/Infinilux/xiaoti-kuangzuo/commit/0cb3d0c142f48a5c04ab8bf93983c01439b25928) |
 
+| Venkataramani Q10.3 第一独立分问 | `Venkataramani.question10_3_first_actual`：任意无限支持界 θ<κ 的真实 partition FM 模型 AC_WO 成立当且仅当 κ<ℵ_{θ⁺}，不需正则；真实分块、序数枚举、支持选择图及反例。引用原文 Fact2.1 的标准 FM 语义，未声称重建 ZFA，第二 DC 问不计（十新增模块）。 | [PartitionChoiceFMBridge.lean](../problems/countable-partition-wellorderable-closure/lean/PartitionChoiceFMBridge.lean) / [7f292a4](https://github.com/Infinilux/xiaoti-kuangzuo/commit/7f292a40bfa7698ff15a67dd44163e5942d194a7) |
+
 ## 复编环境与依赖
 
 - Lean **v4.36.0**，Mathlib 固定提交 `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`。从对应 Mathlib checkout 执行 `lake env lean -DwarningAsError=true /path/to/file.lean`。核验记录为单文件（含所需前置模块）独立复编，不代表整个仓库统一 CI。
@@ -292,3 +294,5 @@
 - Bardyla–Šupina–Zdomskyy P3.10 conditional classification: Lean 4.36.0 / Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842 fresh root strict all fifteen modules exit0, three final endpoints standard axioms. Source https://arxiv.org/pdf/2301.08704#page=8. Final SHA256 174ee33ff1127fbdb679ca330635b587f8439f44d4cdaf66ddb5ad472307e6ed; atomic commit 3bf6c122dcaef63b664208fa907771718e729547, seven added files byte-verified, eight previously counted modules reused. Record complete conditional paper proof, not an unconditional answer to P3.10.
 
 - Hu–Shen Q5.2: Lean 4.36.0 / Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842 fresh independent root strict six modules exit0, printed endpoints standard axioms only. Source https://arxiv.org/pdf/2407.10183v4#page=8 and source use of known Jech–Sochor Theorem 6.1, in Theorem 4.2. Actual full finite-rank FM construction and membership syntax checked; transfer up to rank7 uses established metatheorem, not claimed as Lean proof of metatheorem. Final SHA256 482adf82eda654c7debeeeb807c9db24a474d41ea59c3bea88962de18f4a814a. Atomic commit 0cb3d0c142f48a5c04ab8bf93983c01439b25928, exact nine additions all byte-verified. Six new modules, one source provability question.
+
+- Venkataramani Q10.3 first independently stated question: Lean 4.36.0 / Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842 fresh root strict 20 modules exit0 (10 new, 10 shared with Q10.2), final endpoints standard axioms only. Source https://arxiv.org/html/2610.29752v1#S10 and standard FM Fact 2.1. Final SHA256 6eb111c2798318f1d1fa44bfe12bbf432555427bcde8f8b73910a4558bd61db4, atomic commit 7f292a40bfa7698ff15a67dd44163e5942d194a7, exact twelve additions plus known lakefile roots update, all byte-verified. Ten new Lean files, one independent first question; no claim DC second question.
