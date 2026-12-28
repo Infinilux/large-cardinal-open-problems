@@ -98,8 +98,12 @@
 
 | Avilés–Rossetto Q4.2 | `TightQuotient.AvilesRossetto_Question_4_2, tight_whole, kernel_P, quotient_rel, no_long_chain` | [Lean](../problems/boolean-tightly-filtered-quotients/lean/CompleteQuotientsNeedNotRetract.lean) / [307fb00](https://github.com/Infinilux/xiaoti-kuangzuo/commit/307fb00601d60542cfb613cff745ac8bd6af0b6f) |
 
+| Tachtsis JSL Remark 5.10 两问（任意 ZF 内部模型；Miller 已知覆盖性质的推论） | `Tachtsis_Remark_5_10_family, Tachtsis_Remark_5_10_real_family, Miller_model_family_consequence` | [Lean](../problems/free-ultrafilter-wellorderable-bases/lean-yesmetazfc/WellOrderableUltrafilterNoIteratedCountableCover.lean) / [7932951](https://github.com/Infinilux/xiaoti-kuangzuo/commit/79329517d53320a320437e0f8f3e19ac4bb0ffd2) |
+
 ## 复编环境与依赖
 
 - Lean **v4.36.0**，Mathlib 固定提交 `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`。从对应 Mathlib checkout 执行 `lake env lean -DwarningAsError=true /path/to/file.lean`。核验记录为单文件（含所需前置模块）独立复编，不代表整个仓库统一 CI。
 - 有仓内依赖的文件：先对 `ClassicalCollapse.lean`、`LocalToGlobalSubmeasureSeparation.lean`、`WeakAntisymmetricKernelInvariant.lean`、`ExtremeWildNumbers.lean`、`SplittingMeagerSums.lean`、`LuzinShiftability.lean` 各自编译生成对应 `.olean`，将它们所在目录加入 `LEAN_PATH`，再分别检查 `DiamondFragments.lean`、`StrongDensityLike.lean`、`TwoTruncationsCounterexample.lean`、`EdgeCoverInteraction.lean`、`ClosedNullSplittingSums.lean`、`EqualityLuzinShiftability.lean`。不需要重做已验证的前置定理。
 - `NativeHODCountermodel.lean` 另使用固定 YesMetaZFC `fdf328e5e071457225cbe981b98f7091b7e341b5`；完整依赖、官方 Lean cache 的校验和与 `--trust=0` 复编命令写在文件头。该项为相对模型存在定理，不是无条件证明 ZF 一致性。
+
+- `WellOrderableUltrafilterNoIteratedCountableCover.lean` 使用相同固定 YesMetaZFC `fdf328e5e071457225cbe981b98f7091b7e341b5`，目录附 `lakefile.toml`、`lean-toolchain` 和复编说明，实测 214 项由源码构建及严格内核复编通过。内部模型只假定 ZF；实数按 P(ω) 编码，另有真实内部注入传递定理；Miller 的已知模型覆盖性质不重新构造。
