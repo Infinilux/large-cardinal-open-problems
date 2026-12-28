@@ -78,8 +78,10 @@
 
 | Michalski–Rałowski–Żeberski APAL P1 | `SplittingMeagerSums.problem1_meager_sums, simultaneous_avoidance` | [Lean](../problems/splitting-tree-null-sums/lean/SplittingMeagerSums.lean) / [cb5a234](https://github.com/Infinilux/xiaoti-kuangzuo/commit/cb5a234da197b340a170d1eb6d4bfade0c71c680) |
 
+| Anders–Foster-Greenwood–Garcia–Krawzik Q7.8 | `exists_wild_omitting_vertex_iff, all_covers_wild_iff, wild_iff_connected_quotient_colors, ideal_iff_forest_maximum_partition, edge_cover_size_attained` | [Lean](../adjacent-math/wild-number/lean/EdgeCoverInteraction.lean) / [7c5c4c1](https://github.com/Infinilux/xiaoti-kuangzuo/commit/7c5c4c135805a16ae5a7074d03a25a1d722133cd) |
+
 ## 复编环境与依赖
 
 - Lean **v4.36.0**，Mathlib 固定提交 `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`。从对应 Mathlib checkout 执行 `lake env lean -DwarningAsError=true /path/to/file.lean`。核验记录为单文件（含所需前置模块）独立复编，不代表整个仓库统一 CI。
-- 有仓内依赖的文件：先对 `ClassicalCollapse.lean`、`LocalToGlobalSubmeasureSeparation.lean`、`WeakAntisymmetricKernelInvariant.lean` 各自编译生成对应 `.olean`，将它们所在目录加入 `LEAN_PATH`，再分别检查 `DiamondFragments.lean`、`StrongDensityLike.lean`、`TwoTruncationsCounterexample.lean`。不需要重做已验证的前置定理。
+- 有仓内依赖的文件：先对 `ClassicalCollapse.lean`、`LocalToGlobalSubmeasureSeparation.lean`、`WeakAntisymmetricKernelInvariant.lean`、`ExtremeWildNumbers.lean` 各自编译生成对应 `.olean`，将它们所在目录加入 `LEAN_PATH`，再分别检查 `DiamondFragments.lean`、`StrongDensityLike.lean`、`TwoTruncationsCounterexample.lean`、`EdgeCoverInteraction.lean`。不需要重做已验证的前置定理。
 - `NativeHODCountermodel.lean` 另使用固定 YesMetaZFC `fdf328e5e071457225cbe981b98f7091b7e341b5`；完整依赖、官方 Lean cache 的校验和与 `--trust=0` 复编命令写在文件头。该项为相对模型存在定理，不是无条件证明 ZF 一致性。
