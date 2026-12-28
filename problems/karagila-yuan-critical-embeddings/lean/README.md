@@ -204,3 +204,25 @@ in the ordinary generic quotient, from the stated root-label and atomic
 code hypotheses. This is not yet the full symmetric-model obstruction
 or the forced target sentence. The exact Q4.2 relative consistency
 statement remains unfinished.
+
+### Q4.2: preparatory collapse and internal orbit construction
+
+`KYPriorCollapseNoNewSubsets.evaluated_subset_owned_native` proves that
+the literal preparatory collapse adds no subsets of κ in the supplied
+transitive-ground presentation. The proof decides every membership bit
+with a ground-coded descending history and obtains the actual old
+subset by Separation. This is not the corresponding arbitrary-model
+forcing theorem. `KYSyntacticMeasurePreservation` supplies the distinct
+arbitrary-model preservation direction: in a ZF end extension with no
+new subsets of κ and its square, the ground's same normal complete
+measure is still normal and complete. The proof recovers internally
+coded short families via their old incidence graphs.
+
+The portable name-move and orbit modules construct the actual
+hereditarily symmetric orbit and its value in one generic quotient,
+under the explicit native action and canonical-selector inputs.
+`KYFiniteOrbitReplacement` assembles the bounded orbit by Replacement
+inside that model and derives the exact negative conclusion from the
+stated selector, cofinality, and bounded-tail facts. The remaining
+literal Easton inputs, positive construction and overall Q4.2 relative
+consistency endpoint are not asserted here.
