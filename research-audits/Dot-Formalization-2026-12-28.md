@@ -111,6 +111,8 @@
 | Benediktsson–Macpherson–Adler §6 / thesis §7：Hamming 固定 d≥1、q→∞ 独立 regime | `fixed_d_limit, fixed_d_model_classification, fixed_d_omega_stable, fixed_d_any_model_rank, fixed_d_any_model_sphere_rank, fixed_one_monadically_stable, fixed_d_not_monadic_dependent` | [FixedDimensionLimit.lean](../problems/hamming-graph-limit-theory/lean/FixedDimensionLimit.lean) / [FixedDimensionClassification.lean](../problems/hamming-graph-limit-theory/lean/FixedDimensionClassification.lean) / [FixedDimensionStability.lean](../problems/hamming-graph-limit-theory/lean/FixedDimensionStability.lean) / [FixedDimensionGeometry.lean](../problems/hamming-graph-limit-theory/lean/FixedDimensionGeometry.lean) / [FixedDimensionMorley.lean](../problems/hamming-graph-limit-theory/lean/FixedDimensionMorley.lean) / [FixedDimensionMonadic.lean](../problems/hamming-graph-limit-theory/lean/FixedDimensionMonadic.lean) / [793d9b7](https://github.com/Infinilux/xiaoti-kuangzuo/commit/793d9b769feac40fdd485e137d42a1ab0ed1f1a3) |
 | Hamming 固定 q 的球面秩补充（不新增题数） | `fixed_q_any_model_sphere_rank` | [Lean](../problems/hamming-graph-limit-theory/lean/FixedAlphabetSphere.lean) / [f9452eb](https://github.com/Infinilux/xiaoti-kuangzuo/commit/f9452eba47ab263f047abf754cb98beb66280f70) |
 
+| Boney–Osinski [Q4.7](https://arxiv.org/html/2505.15574v1#S4) | `HugeOmission.question4_7`：原文指定 λ、星号指标、普通一阶单型省略 ⇔ 细正规 κ 完备测度（原文 Fact 4.3 前的等价 huge 定义；不重证经典嵌入等价） | [Lean](../problems/huge-type-omission/lean/FirstOrderHugeCompactness.lean) / [42012b9](https://github.com/Infinilux/xiaoti-kuangzuo/commit/42012b97da1e0daa3cd15f62abefd04c2eaf6489) |
+
 ## 复编环境与依赖
 
 - Lean **v4.36.0**，Mathlib 固定提交 `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`。从对应 Mathlib checkout 执行 `lake env lean -DwarningAsError=true /path/to/file.lean`。核验记录为单文件（含所需前置模块）独立复编，不代表整个仓库统一 CI。
@@ -128,3 +130,5 @@
 - Q31 五模块按顺序编译：`QuantitativeDiagramSeparation` → `CategoryTransforms` → `RealValuedStructures` → `OriginalInfinitarySyntax` → `LipschitzLopezEscobar`，输出目录加入 `LEAN_PATH`，全部严格复编。实际任意可数实值词汇（函数符与实值谓词）、原 approximate BF δ、原 L_{ω₁ω} 有统一有限语法界，未把解析分离或 Vaught 变换当公理。
 
 - Hamming 固定维数六模块依赖已推的固定字母数模块；顺序 `FixedDimensionLimit` → `FixedDimensionClassification` → `FixedDimensionStability` → `FixedDimensionGeometry` → `FixedDimensionMorley` → `FixedDimensionMonadic`，`FixedAlphabetSphere` 另依赖原固定 q 模块，可最后编译。严格复编所有七个文件。固定 q、固定 d 两 regime 各计一次；双参数增长仍未完成。
+
+- Boney–Osinski Q4.7: Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`, Lean 4.36.0; root independent strict compile `--trust=0 -DwarningAsError=true` exit 0; axioms [propext, Classical.choice, Quot.sound]; agent additionally exported via leanexport and checked 6948 declarations with nanoda_bin 0.4.17 (exit 0). SHA256 `cf7143b81c02152eb111f3c39e0663845d02ec3872a5fd244577ed436b625b12`. Remote bytes verified.
