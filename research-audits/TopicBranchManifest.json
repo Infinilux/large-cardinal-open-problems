@@ -106,7 +106,7 @@
         "problems/weak-strong-ad-separation",
         "problems/well-splitting-almost-bounding"
       ],
-      "last_synced_main_commit": "fcf45e2b39817277fcf7a549c598aa8798847705"
+      "last_synced_main_commit": "4c6cfb95470dda061b0ceab1c42a8882a1b2d994"
     },
     {
       "branch": "topics/logic-model-theory",
@@ -123,6 +123,7 @@
         "problems/bounded-graph-theory-unbounded-types",
         "problems/brouwer-code-constructive-comparisons",
         "problems/choiceless-sort-logic",
+        "problems/classical-modal-collapse",
         "problems/closure-algebra-hkss-completeness",
         "problems/cograph-jump",
         "problems/continuish-function-characterization",
@@ -161,7 +162,7 @@
         "problems/weak-amalgamation-sop",
         "problems/weak-o-minimal-exchange-cuts"
       ],
-      "last_synced_main_commit": "848ac6de0b75f4470acc5aed785535c4f051971f"
+      "last_synced_main_commit": "a4abd6464e3801d8317e2bbb22bfca6bd1952f4c"
     },
     {
       "branch": "topics/infinite-combinatorics",
