@@ -1,0 +1,5 @@
+Independent fresh root replay, Lean 4.36.0, mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842.
+All five modules compiled in dependency order with --trust=0 -DwarningAsError=true, exit code 0.
+'CubeGames.problem72' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubeGames.smTarget_eq_continuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubeGames.below_continuum_no_membership' depends on axioms: [propext, Classical.choice, Quot.sound]
