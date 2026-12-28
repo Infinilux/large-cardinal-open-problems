@@ -14,7 +14,7 @@ It does not attempt to formalize the whole paper.
 | Theorem 2.7 | `KYOriginalRudinKeislerZF.theorem_2_7_owned`: the choice implication for an owned Rudin–Keisler map on any model ordinal, with model-owned least-fiber graphs. | No external well-foundedness or Choice inside the model is assumed. |
 | Corollaries 2.8–2.9 | `KYOriginalRudinKeislerSeed`: from the function representing the κ-cut, its pushforward is the derived normal measure; the choice implication and the elementary factor are checked. | This module takes the original representative of κ via its exact cut; it does not independently derive such a representative from every external ultrapower presentation. |
 | Theorem 3.1 | `KYOriginalSection3Complete.theorem_3_1_relative_consistency`: the single internal first-order sentence from one measurable cardinal, using the original Add(α,α) finite-row Easton construction. | The result is not limited to external standard-formula elementarity. |
-| Remark 3.2 | The concrete short-support critical lift is verified, and the ordinary selector recovers a short graph of candidate names in the ground. The symmetric model owns the evaluated graph of a supported selector. | The ordinary inclusion and concrete DC assembly are not asserted here. |
+| Remark 3.2 | `remark32_relative_consistency`: from consistency of ZFC plus a measurable cardinal, one symmetric ZF model has a rank-critical κ, DC below an ordinal λ with ω < λ < κ, and no measure on κ admits U-choice. | λ is selected from the prepared ground's inaccessible stages for the existential theorem. The local DC argument works for every regular floor in the stated range. |
 | Theorem 3.3 | `KYOriginal33OriginalComplete.theorem_3_3_relative_consistency_original`: the exact first-order conclusion from one measurable cardinal. | Uses the original Add(α,α) Dedekind-finite-row argument; the alternative uniform-support endpoint remains available. |
 | Q4.1/Q4.2 | See the precise endpoints and hypotheses below. | A conditional endpoint and a closed relative-consistency argument are not interchangeable. |
 
@@ -94,23 +94,23 @@ the paired projection and the source-supported interpretation of each
 target name. The literal critical cut then gives a `NativeRankLift` at
 the checked old κ in the same symmetric ZF model.
 
-The ordinary extension's internal selector reduces short-graph
-ownership to an actual ground-owned function of checked child codes.
-The proof decides one selected code at each index, so it does not assume
-a small codomain. `ordinaryFilter_generic` verifies that retagging this same concrete
-filter yields the ordinary generic; no second generic is chosen.
-`ordinaryName_literalCheck` preserves literal ground names. The prepared
-ground also provides the required regular support floor, and
-`remark32Sentence` states the goals together in the pure membership
-language. The two forcing relations agree on atomic equality and membership
-of the retagged names. `ordinary_eventualEq` and `ordinary_eventualMem`
-transport the witnessing conditions through the same generic, giving
-agreement in the term quotients on the image of the symmetric names.
-The concrete `ordinaryEndExtension` proves the end-submodel property:
-an arbitrary ordinary member of a symmetric set has a representative
-among the symmetric names. The inclusion preserves the interpretations
-of checked names. The short-function ownership and the final same-model
-DC conclusion are not asserted here.
+The ordinary extension uses the same filter. The symmetric model is
+an end submodel of that extension, with the same interpretations of
+checked names. Given a short ordinary function into a symmetric set,
+ordinary Choice selects one ground child-name code at each index.
+Each selected code is decided in the closed forcing; the full selection
+graph belongs to the ground. Its names have a common short support,
+so their evaluated graph belongs to the same symmetric model.
+The model-theoretic proof then gives full-history DC below the checked
+λ, and countable choice when ω < λ. At the checked κ the fresh-row
+swap still excludes U-choice for every complete measure.
+
+`KYGroundModel.Q42Composition.remark32_relative_consistency` chooses λ strictly
+between ω and κ from an active inaccessible stage of the prepared
+ground. It combines the above statements and internal Tarski
+elementarity of the owned rank embedding into one pure first-order
+conclusion. No choice principle is assumed inside the symmetric
+quotient and no additional consistency assumption has been introduced.
 
 The verified Q4.2 entry point is unchanged.
 
