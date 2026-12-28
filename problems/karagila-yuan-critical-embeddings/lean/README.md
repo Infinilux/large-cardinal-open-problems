@@ -317,3 +317,13 @@ symmetric construction still prevent a complete Q4.2 result.
 `KYPortableSameHeadAmenable` supplies the elementary quotient lift and an actual owned graph on bounded sets for the exact same head generic, given the displayed literal context, condition-image, and action/projection hypotheses. `KYPortableTailTargetEquality` derives the paired name comparison from target-owned genericity. The tail generic and GCH enumeration constructions give separate checked interfaces for the actual tail comparison. `KYPortableBucketSequence` constructs the entire source bucket sequence on the internal naturals. `KYPortableBucketChoice` proves the pure U-choice clause whenever those buckets have the displayed internal cover and enumeration properties.
 
 The remaining task is to instantiate the outstanding main-forcing data and derive both precise clauses in the very same symmetric model. These modules do not assert the final relative-consistency implication.
+
+### Q4.2: internal omega buckets, actual high-tail closure, and factor geometry
+
+`KYPortableBucketNativeChoice` proves the exact `choiceAt` sentence in the same actual symmetric model, by the original uniform-block-support proof. It constructs the family of buckets on the model's internal omega and the actual ordinal enumeration of each bucket. It does not assume Choice in the symmetric extension.
+
+`KYPortableSameHeadNativeSystemDiagonal` proves the literal group-action projection needed for the lift, using the source group's actual bounded supports. `KYPortableTailQuotientEnd` makes the sliced target an end substructure of the same source quotient. `KYPortableDerivedFactor` uses an owned image graph of the lift to prove internal well-foundedness of every bounded derived ultrapower chart, and `KYPortablePositiveCertificate` assembles the pure positive candidate prerequisites when the measure and its U-choice clause are supplied.
+
+`KYPortableActualChartSeed` identifies the actual normal identity seed with the old measurable, and `KYPortableTailShortRanges` proves genuine ownership of histories of length below the source successor cardinal. `KYPortableActualHighClosure` constructs the actual union lower bound of a target-owned high-tail descending history using the literal stage-size and cutoff clauses. The exact stage, successor, and regular cutoff tables, and the source/target comparison at the measured cardinal, are separately verified.
+
+These are still components of the main forcing argument. The final literal factorization, high generic over the actual target, and assembly of the positive and negative clauses are not asserted complete here.
