@@ -102,8 +102,13 @@ filter yields the ordinary generic; no second generic is chosen.
 `ordinaryName_literalCheck` preserves literal ground names. The prepared
 ground also provides the required regular support floor, and
 `remark32Sentence` states the goals together in the pure membership
-language. The ordinary end inclusion and same-model DC are not yet
-assembled into the final result.
+language. The two forcing relations agree on atomic equality and membership
+of the retagged names. `ordinary_eventualEq` and `ordinary_eventualMem`
+transport the witnessing conditions through the same generic, giving
+agreement in the term quotients on the image of the symmetric names.
+The remaining step is to show that an arbitrary ordinary member of a
+symmetric set also comes from a symmetric name, then assemble
+same-model DC.
 
 The verified Q4.2 entry point is unchanged.
 

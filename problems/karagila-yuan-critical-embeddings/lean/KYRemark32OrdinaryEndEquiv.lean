@@ -35,6 +35,16 @@ private def retagSubtype {T : Type u} {s t : T → Prop}
   left_inv _ := rfl
   right_inv _ := rfl
 
+private theorem retagSubtype_val {T : Type u} {s t : T → Prop}
+    (f : ∀ x, s x → t x) (g : ∀ x, t x → s x)
+    (p : {x // s x}) : (retagSubtype f g p).val = p.val :=
+  Eq.refl p.val
+
+private theorem retagSubtype_symm_val {T : Type u} {s t : T → Prop}
+    (f : ∀ x, s x → t x) (g : ∀ x, t x → s x)
+    (p : {x // t x}) : ((retagSubtype f g).symm p).val = p.val :=
+  Eq.refl p.val
+
 private theorem retagSubtype_order {T : Type u} {s t : T → Prop}
     (f : ∀ x, s x → t x) (g : ∀ x, t x → s x)
     (rel : T → T → Prop) (le₀ : {x // s x} → {x // s x} → Prop)
@@ -69,6 +79,22 @@ def ordinaryConditionEquiv : P₀ ≃ P₁ :=
   retagSubtype
     (fun x h => native_condition_complete R M Q G I Inc Act ⟨x,h⟩)
     (fun x h => native_condition_complete R M Q G₁ I₁ C₁ A₁ ⟨x,h⟩)
+
+theorem ordinaryConditionEquiv_val (p : P₀) :
+    ((ordinaryConditionEquiv R M Q G I Inc Act) p).val = p.val :=
+  @retagSubtype_val A
+    (fun x => realize R nativeLanguage.condition (extend x v))
+    (fun x => realize R nativeLanguage.condition (extend x w))
+    (fun x h => native_condition_complete R M Q G I Inc Act ⟨x,h⟩)
+    (fun x h => native_condition_complete R M Q G₁ I₁ C₁ A₁ ⟨x,h⟩) p
+
+theorem ordinaryConditionEquiv_symm_val (p : P₁) :
+    ((ordinaryConditionEquiv R M Q G I Inc Act).symm p).val = p.val :=
+  @retagSubtype_symm_val A
+    (fun x => realize R nativeLanguage.condition (extend x v))
+    (fun x => realize R nativeLanguage.condition (extend x w))
+    (fun x h => native_condition_complete R M Q G I Inc Act ⟨x,h⟩)
+    (fun x h => native_condition_complete R M Q G₁ I₁ C₁ A₁ ⟨x,h⟩) p
 
 theorem ordinaryConditionEquiv_order (p q : P₀) :
     Extends R nativeLanguage w (ordinaryConditionEquiv R M Q G I Inc Act p)
