@@ -299,3 +299,11 @@ Infinity, Power Set and all standard Separation instances in that
 frame. It does not assume these eight axioms as additional model
 inputs. The missing Replacement construction and the distinct main
 symmetric construction still prevent a complete Q4.2 result.
+
+### Q4.2: completed preparatory transfer; literal symmetric quotient
+
+`KYSyntacticNativeZF` now proves every ZF axiom in the native hereditary-symmetry quotient under the stated actual condition-action and support interfaces. `KYPortableNativeActualZF` supplies the required name-rank bound from the source ZF itself. It can use an already given generic that meets the source-owned dense sets, or produce such a generic for a countable source; it does not assume that the quotient satisfies ZF. `KYPortableOrdinaryReplacement` specializes the Replacement construction to the preliminary trivial action and instantiates it with the same internal rank bound. `KYPortableQ42Prepared.sourcePreparation` is now proved for every countable model of the source theory, with no assumption that the source is externally well-founded. `relative_Con_of_prepared_forcing` leaves only the separate main symmetric-forcing transfer as an input.
+
+`KYSyntacticLiteralEastonStagePacks` constructs the literal condition pool and proves the required sparse extensions and compatible unions using the actual strongly inaccessible stage bounds. `KYPortableCohenOrbitNegative` proves the literal same-model no-successor-closure implication with its stated group, orbit and arbitrary candidate-ultrapower inputs. `KYPortableTailEventual` compares the genuine recursive atoms of the same head generic and its literal product with the chosen tail, under the explicitly stated tail-decision and atom-interpretation inputs.
+
+`KYPortableExactQ42Target` combines the positive witness and the universal negative clause on the same cardinal, in a single model, in the existing sentence `PhiKY false`. The inputs to this final combination have not yet all been supplied. In particular, this batch does **not** prove the unconditional relative-consistency implication in Q4.2.
