@@ -53,6 +53,9 @@
 | Simons Workshop P6.4 | `LeastSquaresEquioscillation.problem_6_4_discrete; problem_6_4_continuous` | [Lean](../adjacent-math/simons-matrix-questions/lean/LeastSquaresEquioscillation.lean) / [9cdce1a](https://github.com/Infinilux/xiaoti-kuangzuo/commit/9cdce1a03cc46f8329c7770b5e54b961da316a03) |
 
 
+| Ikegami–Viale Q1 第一问 / Khomskii Q3.53 第一问（同一问计一次） | `UncountableWadge.question1_first_clause; explicit_nonsemilinearity` | [Lean](../problems/uncountable-wadge-semilinearity/lean/UniversalBaireWadgeSemilinearity.lean) / [b52cf1a](https://github.com/Infinilux/xiaoti-kuangzuo/commit/b52cf1a68f8010ecec969309688eebb61fece2a7) |
+| Ashtab–Fernández-Bretón Q5.2(1) | `AlmostTranslationInvariant.question5_2_1_exact; exists_rightZero_pair` | [Lean](../problems/finitely-additive-almost-translation-invariance/lean/AlmostTranslationInvariant.lean) / [b1b2aaa](https://github.com/Infinilux/xiaoti-kuangzuo/commit/b1b2aaa5c68f328e211263841e598ba069fde50a) |
+
 ## 复编环境与依赖
 
 - Lean **v4.36.0**，Mathlib 固定提交 `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`。从对应 Mathlib checkout 执行 `lake env lean -DwarningAsError=true /path/to/file.lean`。核验记录为单文件（含所需前置模块）独立复编，不代表整个仓库统一 CI。
