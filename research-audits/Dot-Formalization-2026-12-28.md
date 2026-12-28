@@ -113,6 +113,8 @@
 
 | Boney–Osinski [Q4.7](https://arxiv.org/html/2505.15574v1#S4) | `HugeOmission.question4_7`：原文指定 λ、星号指标、普通一阶单型省略 ⇔ 细正规 κ 完备测度（原文 Fact 4.3 前的等价 huge 定义；不重证经典嵌入等价） | [Lean](../problems/huge-type-omission/lean/FirstOrderHugeCompactness.lean) / [42012b9](https://github.com/Infinilux/xiaoti-kuangzuo/commit/42012b97da1e0daa3cd15f62abefd04c2eaf6489) |
 
+| Carroy–Levine–Notaro [Q4.6](https://arxiv.org/html/2507.17503v1#S4) | `HomogeneousEntanglement.question46`: CH ⇒ actual real subset of cardinal ℵ₁, all finite entanglement patterns, subspace/order topology and transitive autohomeomorphisms; all 9 source modules | [Lean](../problems/homogeneous-entangled-orders/lean/Question46.lean) / [62daaf2](https://github.com/Infinilux/xiaoti-kuangzuo/commit/62daaf21e07bdfa1c5ca79f0a8ffd76d47b6b9b8) |
+
 ## 复编环境与依赖
 
 - Lean **v4.36.0**，Mathlib 固定提交 `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`。从对应 Mathlib checkout 执行 `lake env lean -DwarningAsError=true /path/to/file.lean`。核验记录为单文件（含所需前置模块）独立复编，不代表整个仓库统一 CI。
@@ -132,3 +134,5 @@
 - Hamming 固定维数六模块依赖已推的固定字母数模块；顺序 `FixedDimensionLimit` → `FixedDimensionClassification` → `FixedDimensionStability` → `FixedDimensionGeometry` → `FixedDimensionMorley` → `FixedDimensionMonadic`，`FixedAlphabetSphere` 另依赖原固定 q 模块，可最后编译。严格复编所有七个文件。固定 q、固定 d 两 regime 各计一次；双参数增长仍未完成。
 
 - Boney–Osinski Q4.7: Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`, Lean 4.36.0; root independent strict compile `--trust=0 -DwarningAsError=true` exit 0; axioms [propext, Classical.choice, Quot.sound]; agent additionally exported via leanexport and checked 6948 declarations with nanoda_bin 0.4.17 (exit 0). SHA256 `cf7143b81c02152eb111f3c39e0663845d02ec3872a5fd244577ed436b625b12`. Remote bytes verified.
+
+- Carroy–Levine–Notaro Q4.6: Lean 4.36.0 and Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842. Fresh independent `--trust=0 -DwarningAsError=true` build of CantorPrefix, CantorMixing, GenericMixing, GenericRequirements, CHGenericSequence, DeltaSystem, EntangledFamily, HomogeneousTopology, Question46 returned 0; only [propext, Classical.choice, Quot.sound]. Actual CH premise, not a consistency assertion. Commits 0445852035be12550208890c7e4bc5054de72fe8, 998fb9565a3707febc8e93b7491605fd56b92b87, e4f6f3ea11ab58caf7836d5d5591c2270647b542, 49978903b203a0fa76d0680c6bf0fd990735df6e, 5da145d1191ae2b063898892a6fd52c4393e50ce, 857f9060bf162e3744e451b17bc42f70c679f49b, effdde224d8e2759d3912930da13463f26fee94b, 070beacb4d40cc6b83ef81b4d453f783dad14686, 62daaf21e07bdfa1c5ca79f0a8ffd76d47b6b9b8; all source bytes remotely verified. Final file SHA256 bf08902d6f54ac58421e6d0199cc3886722e2f442f962fa9a42a3c2366ed390e.
