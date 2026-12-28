@@ -4,6 +4,8 @@
 
 来源快照：[`c48b90077ce9`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/c48b90077ce95f50d03f8f0af924f956a2353744)。此分支当前收录 33 个主题条目；类别不等于研究完成状态。请以每个证明的精确范围和核验状态为准。完全候选解、部分结果和已有结果的独立复证均明确区分，未同行评审的候选证明不声称已获学界确认。
 
+最近同步自 main：[`de879a5dbc73`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/de879a5dbc739fa6025329f6ff0de6dd2408516b)
+
 ## 本领域目录
 
 ### problems
