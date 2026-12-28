@@ -74,6 +74,8 @@
 
 | Anders–Foster-Greenwood–Garcia–Krawzik Q7.1, Q7.2（有限连通简单图） | `wild_one_iff, wild_max_iff_all, color_independent_surjections_iff_tree_or_cycle` | [Lean](../adjacent-math/wild-number/lean/ExtremeWildNumbers.lean) / [857559e](https://github.com/Infinilux/xiaoti-kuangzuo/commit/857559e80dd2731a7cbcf150b31f8dd6f69a0715) |
 
+| Brendle–Parente Q5.3（CH 下随机布尔代数的非 Tukey 最大 UF） | `MeasureAlgebraCHNonmaximal.BrendleParente_Q5_3` | [Lean](../problems/random-algebra-tukey/lean/MeasureAlgebraCHNonmaximal.lean) / [7aae69e](https://github.com/Infinilux/xiaoti-kuangzuo/commit/7aae69e546ec1a3e5bafefa679b04638cabe9fb8) |
+
 ## 复编环境与依赖
 
 - Lean **v4.36.0**，Mathlib 固定提交 `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`。从对应 Mathlib checkout 执行 `lake env lean -DwarningAsError=true /path/to/file.lean`。核验记录为单文件（含所需前置模块）独立复编，不代表整个仓库统一 CI。
