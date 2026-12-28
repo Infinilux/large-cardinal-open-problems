@@ -88,6 +88,8 @@
 
 | Yung FM P8.2 | `ArbitraryVectorMAD.Yung_Problem_8_2_real, eventually_different, predictor_avoidance` | [Lean](../problems/arbitrary-vector-mad-nonmeager/lean/ArbitraryVectorMAD.lean) / [0268460](https://github.com/Infinilux/xiaoti-kuangzuo/commit/026846025eb7ff9b156f364e72b45281d7cdb06b) |
 
+| Uzcátegui Q8.13（Klinga–Nowik） | `ConditionalSubseriesIdeal.question813, weight_selection, finite_round, rounded_selection` | [Lean](../problems/conditional-subseries-ideal/lean/ConditionalSubseriesIdeal.lean) / [56e0f08](https://github.com/Infinilux/xiaoti-kuangzuo/commit/56e0f0890f3946edbced406a8bc06c392ab8ae05) |
+
 ## 复编环境与依赖
 
 - Lean **v4.36.0**，Mathlib 固定提交 `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`。从对应 Mathlib checkout 执行 `lake env lean -DwarningAsError=true /path/to/file.lean`。核验记录为单文件（含所需前置模块）独立复编，不代表整个仓库统一 CI。
