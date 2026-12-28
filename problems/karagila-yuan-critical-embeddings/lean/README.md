@@ -15,7 +15,7 @@ It does not attempt to formalize the whole paper.
 | Corollaries 2.8–2.9 | `KYOriginalRudinKeislerSeed`: from the function representing the κ-cut, its pushforward is the derived normal measure; the choice implication and the elementary factor are checked. | This module takes the original representative of κ via its exact cut; it does not independently derive such a representative from every external ultrapower presentation. |
 | Theorem 3.1 | `KYOriginalSection3Complete.theorem_3_1_relative_consistency`: the single internal first-order sentence from one measurable cardinal, using the original Add(α,α) finite-row Easton construction. | The result is not limited to external standard-formula elementarity. |
 | Remark 3.2 | Not asserted in this prefix. | No claim of formalizing the additional dependent-choice variation. |
-| Theorem 3.3 | `KYOriginalSection3Complete.theorem_3_3_relative_consistency_uniform_support`: the exact first-order conclusion from one measurable cardinal. | This is the alternate uniform-support argument, not the published Dedekind-finite-set route in the original Add(α,α) model. |
+| Theorem 3.3 | `KYOriginal33OriginalComplete.theorem_3_3_relative_consistency_original`: the exact first-order conclusion from one measurable cardinal. | Uses the original Add(α,α) Dedekind-finite-row argument; the alternative uniform-support endpoint remains available. |
 | Q4.1/Q4.2 | See the precise endpoints and hypotheses below. | A conditional endpoint and a closed relative-consistency argument are not interchangeable. |
 
 The exact §3 endpoints certify internal satisfaction in the same symmetric
@@ -25,50 +25,34 @@ tables by internal recursion; compare the lifted tables on the actual
 image assignments; then form the critical graph. The audit for both
 endpoints reports only `propext`, `Classical.choice`, and `Quot.sound`.
 
-The original-construction route in Theorem 3.3 now has checked local steps,
-distinct from the complete alternate construction above:
+Original Theorem 3.3 uses the same literal Add(α,α) finite-row Easton
+symmetric model as Theorem 3.1.
 
-- `ExactSystem.owned_family_with_minima` constructs one actual family in the
-  original finite-row symmetric model. At each active stage a, each β < a is
-  the minimum of a row. The dense-set proof uses an owned batch of size β+1.
-- `original_rows_rank_transfer` places the incidence and stage sets in the
-  actual V_(κ+1) and transfers the minimum test along an arbitrary elementary
-  rank embedding, with no extension of the candidate to the whole universe.
-- `high_row_minimum_surjection` constructs an owned surjection onto any
-  selected ordinal stage in the image family. Selecting a stage above κ⁺,
-  counting the resulting rows in the ordinary extension, and verifying the
-  source Dedekind-finiteness obstruction remain separate.
-- `rank_critical_has_high_image_stage` obtains an image stage above the
-  ambient Hartogs of κ by bounded restriction and internal order-type
-  collapse in an arbitrary rank-critical target. The required source input
-  is that the active stages stay initial ordinals in the source symmetric
-  model; this is not supplied by the ordinal-transfer lemma itself.
-- `ordinal_bucket_omega_injection` extracts a W-owned countable injection
-  from an owned partial ordinal enumeration whose range is not finite in the
-  ordinary extension. It does not assert that the required large bucket
-  exists or that its partial enumeration is already constructed.
-
-Additional checks for the original §3.3 route:
-
-- `ExactSystem.actual_successor_cardinal` identifies the checked ground κ⁺
-  as the actual successor cardinal of κ in the original symmetric model.
-  A ground-owned deciding graph rules out a new collapse; no preservation
-  premise or ordinary-extension inference is used. This does **not** assert
-  preservation of each smaller active stage.
-- `original33_candidate_has_high_surjection` integrates bounded high-stage
-  selection and the row-minimum surjection for the actual candidate rank
-  embedding. It still takes initiality of the old active stages in the
-  symmetric model. The floor-tail closure for an arbitrary active cutoff
-  is verified separately, toward that remaining preservation.
-- The actual support indices inject into κ in the ground model, and the
-  ground-owned table of ordinal enumeration names has verified individual
-  evaluation rules. The deciding-triple cardinal argument and the
-  ordinal-bucket finite/infinite alternative are checked independently.
-  The forced covering and finite-support obstruction must still be joined.
-- `closed_target_row_has_no_owned_omega` transfers the bounded
-  Dedekind-finiteness test to arbitrary image rows and rules out an
-  ambient countable injection under countable closure. The source
-  Dedekind-finiteness test for the literal rows is a separate premise.
+- `ExactSystem.actual_successor_cardinal` and
+  `ExactSystem.all_actual_active_stages_initial` prove, in that model,
+  preservation of κ⁺ and of every active stage. The second result uses a
+  least active floor, a short head, and an owned descent on the closed tail.
+- `ExactSystem.owned_family_with_minima_and_reads` constructs the exact row
+  incidence family, with a witness of every minimum β < α at active α.
+- `original33_candidate_has_high_surjection` transfers this family on
+  V_(κ+1) and derives a surjection from a subset of an image row onto an
+  ordinal above the true κ⁺.
+- `ExactSystem.actual_dedekind_image_cannot_cover` checks the original
+  deciding-triple counting obstruction: a Dedekind-finite domain cannot
+  cover the checked old κ⁺. The enumeration and counting are done in the
+  ground model; no choice for the rows is postulated in the symmetric model.
+- `ExactSystem.original_row_no_omega` proves that every literal source
+  row set is Dedekind finite. A local transposition forces every value
+  of a hypothetical ω-injection to lie on its finite support. An owned
+  graph numbers the protected rows, and internal finite pigeonhole applies.
+- `ExactSystem.negative_original_rank33` combines these results with
+  the transfer of the source row test under arbitrary rank-critical
+  candidates. Countable closure would make the image row Dedekind finite
+  in the ambient symmetric model, contradicting the high-stage surjection.
+- `theorem_3_3_relative_consistency_original` assembles both sides with
+  the original lift at the checked κ, then proves the same internal
+  first-order conclusion using the native truth-table witnesses. No
+  alternate uniform-support model is used for this endpoint.
 
 The verified Q4.2 entry point is unchanged.
 
