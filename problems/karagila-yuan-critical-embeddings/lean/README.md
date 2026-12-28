@@ -4,6 +4,24 @@ This directory formalizes the Q4.2 construction in
 [UniformSupportConstruction.md](../paper/UniformSupportConstruction.md).
 It does not attempt to formalize the whole paper.
 
+## Original paper, §§2–3: additional checked components
+
+- [KYOriginalSpector.lean](KYOriginalSpector.lean) proves the four-way
+  Spector equivalence (Theorem 2.5) for an admitted-function quotient
+  with explicit base closure and fiber coding, without well-foundedness
+  of the quotient.
+- [KYOriginal33RankTransfer.lean](KYOriginal33RankTransfer.lean) proves
+  that the row tests needed for the countable-closure obstruction are
+  preserved by a rank-domain embedding, using transitivity of the
+  domain rather than assuming a global ultrapower.
+- [KYOriginal33RankOrbit.lean](KYOriginal33RankOrbit.lean) uses internal
+  Replacement to construct a countable graph obstructing closure for
+  an arbitrary model-owned rank embedding, once its row data are supplied.
+  No extension of that embedding to the whole universe is assumed.
+
+These components do not yet establish the full original Theorems 3.1
+and 3.3. The Q4.2 entry point below is unchanged.
+
 ## Q4.2: relative consistency
 
 The entry point is
