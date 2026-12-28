@@ -142,6 +142,8 @@
 
 | Tachtsis–Wajch [Q11.3(1) 与 Q11.4](https://arxiv.org/html/2510.11935v1#S11) （补充，不新增独立计数） | `question_11_3_1_iff`, `question_11_4_literal`: ω₁ 正则 iff 全不可数良序空间 P；CUC_DLO iff 全不可数线序空间 P，真实内部 ZF，Q11.3(2) 未解。 | [Lean](../problems/choice-free-pspace-models/lean-yesmetazfc/LocalizedPspace.lean) / [36f6c33](https://github.com/Infinilux/xiaoti-kuangzuo/commit/36f6c33539e30b8f02d74931521d7c416144edc3) |
 
+| Cieślak [Q5.5](https://arxiv.org/html/2609.28669v1#S5) | `ELuzin.question55_CH_eventual`、`question55_CH`: CH 下真实 Cantor E-Luzin 集、全空间 Borel 映射限制连续、最终及逐点支配像；相对 CH 否定原题，不声称 ZFC 无条件或独立性。 | [Lean](../problems/e-luzin-dominating-image/lean/ELuzinDominatingContinuousImage.lean) / [f073444](https://github.com/Infinilux/xiaoti-kuangzuo/commit/f0734445b0acd9d5f35c8676514e8285f0cc75a8) |
+
 ## 复编环境与依赖
 
 - Lean **v4.36.0**，Mathlib 固定提交 `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`。从对应 Mathlib checkout 执行 `lake env lean -DwarningAsError=true /path/to/file.lean`。核验记录为单文件（含所需前置模块）独立复编，不代表整个仓库统一 CI。
@@ -190,3 +192,5 @@
 - Zhong–Tang–Zhao Q4.3: Lean 4.36.0 / Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842. Root fresh strict three modules exit0; all endpoint axioms standard only. Actual Borel/analytic code and P-ideal directly proved, no Solecki premise. Package metadata SHA256SUMS and Verification, all remotely byte checked: 6304a53aa57799c94f8fcb771c7c089516f29bf1, cc66708b24fda6829466d8f770f990f05956e5a3, b0ab994e08b03e5ca0e36475f952b058408c4335, 3ee683550a2544d367d8374ff4408f4b6cd15452, 9d6bb2e76acca63c7457bffbe62df33a7aff1c5f, 37df70bdfd607d4e7d3438cc5fad37d3adb01153, af1f8009d5d4e57c97cd47a2c10976df545dd0a6, 57fb0c7d4fabf54e0fcfe8b8dcaf71bec65affe5.
 
 - Tachtsis–Wajch Q11.3(1)/Q11.4 supplement: Lean 4.36.0 / YesMetaZFC fdf328e5e071457225cbe981b98f7091b7e341b5, fresh root strict three modules CanonicalPspace, WellOrderableCrowdedPspace, LocalizedPspace passed. Seven additional endpoints only standard axioms. Source SHA256 c945e2fd66598c2805ccf23bb28ea7cb772add1fa07fb2746924ed3d700dcb4d; byte-checked commit 36f6c33539e30b8f02d74931521d7c416144edc3.
+
+- Cieślak Q5.5: Lean 4.36.0 / Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842. Root fresh strict five modules (CantorFatSets, ExitTimeCones, PositiveClosures, CHConstruction, ELuzinDominatingContinuousImage) exit0, all standard axioms. Actual CH premise only; final SHA f68eae843d22f31a06dd0e05038a1e901772c42fd4d4c3e8c34f1803d805274e, all remote bytes checked commits 99905ee6fd73ff1c503b746f6477a9af556a5226, 23394da4e6fe4f36d86a18ae135d537247694579, e803346ade9a8c9d107547147d6ef3106dacc46f, e6abf5c7182fa198983a6548963f158cfbd48b38, f0734445b0acd9d5f35c8676514e8285f0cc75a8.
