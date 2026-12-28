@@ -8,6 +8,12 @@
 |---|---|---|---|
 | Sato [arXiv:2608.29708v2 P6.31](https://arxiv.org/pdf/2608.29708v2#page=40) | 其他协作者；全称 Ax⊆六个可选模态公理，实际 Hilbert 证明系统的 CK+Ax+EM 与 K 等价，当且仅当包含 N◇ 及 FS2/wCD/CD 至少一个；`SatoClassicalCollapse.problem_6_31`。原文定义与文件陈述相符。 | [ClassicalCollapse.lean](../problems/classical-modal-collapse/lean/ClassicalCollapse.lean) [976431e](https://github.com/Infinilux/xiaoti-kuangzuo/commit/976431efaec89f77cffab1591a571728d99674cc) | 取不可变提交文件逐字节，本地独立 Lean 4.36.0 `-DwarningAsError=true` exit 0；公理 [propext, Classical.choice, Quot.sound]；无 sorry/admit。 |
 
+## 已知文献导出答案的新增形式化（不计新解决原题）
+
+| 原题 | 实际范围 | Lean 文件与提交 |
+|---|---|---|
+| Banerjee–Gopaulsingh Q6.3 | `BanerjeeGopaulsingh.q63_derives_ZF : Derives ZF q63Sentence`：WOAM⇒CAC^{ℵ₀} 的已知文献导出 ZF 分支，真实模型内部关系、序列、有限/可数及实际良序性。未形式化 ZFA。三新增文件，复用已核八模块。 | [WOAMPoset.lean](../problems/amorphous-posets-woam/lean-yesmetazfc/WOAMPoset.lean) / [ffdb4e2](https://github.com/Infinilux/xiaoti-kuangzuo/commit/ffdb4e2f4b7f5fb707ada1e360f0b427f7d3a0de) |
+
 ## 本轮新形式化
 
 
@@ -230,3 +236,5 @@
 - Ackerman–Freer–Golshani–Mirabi–Patel C8.1: Lean 4.36.0 / Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842. Fresh independent root replay seven modules exit0 (--trust=0 -DwarningAsError=true -t 0), all 17 printed endpoints standard axioms only; actual source-order RO(P) constructed, no equivalence assumption. https://arxiv.org/html/2606.14675v1#S8. Final SHA256 f3a72de448642e5c1fbf55a76aa3b9482ab7b263de115c58e31a556b712cdb2f; byte-verified commits: 1c8bcc1dd4b848eb158013bdfb1b542d8fd96f6a, 4835b6b84f303e7136736338b064753c0660089d, 9b7cc622aba9b6f1e29fd01c3bab07cf09616854, 48d5dd296094e9d42fb8d3f6c1b72fc4b0302387, 83663b2849a011e183870183f499c17c9f9a583f, 35213d50fcfba9c30b38172a3560d3451c062a85, 3f47a1a35e2eee324b295c2b6790d5aca15ea209, 9ab8a1efdab7029519f2c495e71c6ee753a6348c, b2363f41b4607deec317ee6441b4312d8e297969, 143e4c1f229d424ffd4eeb755cb9d014c72db113, 2b9fa9c8aa44a53c92a7eba4119c4d68bed43b64, ce3da782b7dee1bd1c2c837a63ac9dfc1230c15a.
 
 - Alam–Chandra P4.25: Lean 4.36.0 / Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842. Fresh root replay five modules strict exit0, five audit endpoints standard axioms. The original universal implication is refuted under the two local GCH equations, exact hypotheses and actual topology checked; no unconditional ZFC counterexample asserted. Source https://arxiv.org/html/2611.40859v1#S4. Final SHA256 04d476ef9cf1a8ac2730aff8eaae595e1678e5d7a76224cb384181a74bbc948c; byte-verified commits: 61c74e74eb66ad030e0b68823d5a5bfd8eb62ad9, fd1aaa750f874f301c81487b54d6a2a1f8a87757, 2a54adf5d94ad7314a7e0ef36d2c38cf1f9cedd7, 772c871414d8f578aaaf2d4e1c008a8dd8930272, 30a68fed0dd8f82324830c6c147d1d5a7e6a9801, 015ef0e27dec7078066cea5129afacbd52f13f1d, 0ed9f9f1156090db6ff957376e0c8495c78bc6d9, 534eac809ac82e6534a941e7f9343ba29510da28, 91f4e16ff1df440943b06690d5ce60e6ac9adab0, 688af30a684dc8cc7025c4d47d79162102d7cb79.
+
+- Banerjee–Gopaulsingh Q6.3 (literature-derived ZF branch only; not counted as new paper answer): Lean 4.36.0 / YesMetaZFC fdf328e5e071457225cbe981b98f7091b7e341b5. Root fresh strict eleven modules (eight existing, three new) exit0, all printed endpoints standard axioms. Source https://arxiv.org/html/2211.05665v4#S6. Final SHA256 d0b6130caeaeaf844ad799ad99369d8eab50108fcb967fa80c1eec94c159d8d4; byte-verified: 046a1e8e1b208a9924da11fc205657a09c403a83, 8385184a59ec122af3b52c1e9f9a67994cef2081, ffdb4e2f4b7f5fb707ada1e360f0b427f7d3a0de, 2e7c4890f25025f9bf586c401907aada974e9295, 37a8a4787fdd2432a4d12e8c840cce6dcab48551, 1aa643b15bfe91b0af3cb16aa68810a23829b8d8, 7280aa688d38654650d55e2265e7aef8a48a3da8, c03aa6be61161d30535850c63453df8dd668d77f.
