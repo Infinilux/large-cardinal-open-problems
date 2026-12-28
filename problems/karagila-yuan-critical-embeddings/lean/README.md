@@ -185,3 +185,22 @@ the preparatory forcing must yield local GCH while preserving the
 measured cardinal, and the actual symmetric forcing must produce the
 positive and negative conclusions in the same model over an arbitrary
 countable prepared ground.
+
+### Q4.2: internal well-order types and finite-row names
+
+`KYSyntacticInternalOrderType` constructs the ordinal and its ordered
+comparison graph inside an arbitrary first-order ZF model, using
+internal Foundation, Separation, and Replacement. It does not use
+external well-foundedness. In
+`KYSyntacticCardinalPreservationInternal` the order-type premise is now
+discharged: if an end extension adds no subsets of the measured
+ordinal and the old shorter squares inject into it by ground-owned
+maps, the extension cannot create a new shorter bijection to the old
+cardinal. The preparatory forcing still has to establish these inputs.
+
+`KYFiniteOrbitNameGuard` and `KYFiniteOrbitEvaluation` check the actual
+hereditary-symmetry guard of the finite-row orbit root and its evaluation
+in the ordinary generic quotient, from the stated root-label and atomic
+code hypotheses. This is not yet the full symmetric-model obstruction
+or the forced target sentence. The exact Q4.2 relative consistency
+statement remains unfinished.
