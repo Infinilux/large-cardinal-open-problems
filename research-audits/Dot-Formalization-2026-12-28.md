@@ -86,6 +86,8 @@
 
 | Corona-García–Fernández-Bretón–Ramos-García Q6.6 | `ThinIdealPositive.question66, central_FS, homogeneous_cubes, cubes_not_thinIdeal` | [Lean](../problems/z-ramsey-thin-ideal-positive/lean/ThinIdealPositive.lean) / [20b9573](https://github.com/Infinilux/xiaoti-kuangzuo/commit/20b95732e14eb782436e64c330965ce65efaefb2) |
 
+| Yung FM P8.2 | `ArbitraryVectorMAD.Yung_Problem_8_2_real, eventually_different, predictor_avoidance` | [Lean](../problems/arbitrary-vector-mad-nonmeager/lean/ArbitraryVectorMAD.lean) / [0268460](https://github.com/Infinilux/xiaoti-kuangzuo/commit/026846025eb7ff9b156f364e72b45281d7cdb06b) |
+
 ## 复编环境与依赖
 
 - Lean **v4.36.0**，Mathlib 固定提交 `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`。从对应 Mathlib checkout 执行 `lake env lean -DwarningAsError=true /path/to/file.lean`。核验记录为单文件（含所需前置模块）独立复编，不代表整个仓库统一 CI。
