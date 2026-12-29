@@ -209,6 +209,7 @@
         "problems/bienvenu-sparse-intersectivity",
         "problems/borel-line-graphs",
         "problems/borel-two-edge-weighting-complexity",
+        "problems/bounded-finitely-periodic-free-extension",
         "problems/cantor-cube-universal-baire",
         "problems/classical-form-ramsey-degrees",
         "problems/coanalytic-bases-perfect-seeds",
@@ -247,7 +248,7 @@
         "problems/wadge-union-rank",
         "problems/z-ramsey-thin-ideal-positive"
       ],
-      "last_synced_main_commit": "0a9f1e76ed9f5b9ec77f1b190d54edcc82f02638"
+      "last_synced_main_commit": "240be888587e885f3ce8a0c7dcc37d2f39d94da2"
     },
     {
       "branch": "topics/graph-combinatorics",
