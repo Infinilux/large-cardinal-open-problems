@@ -24,6 +24,7 @@
         "problems/definable-ordinal-pair-partition-failure",
         "problems/delta-logic-missing-reals",
         "problems/determinacy-reaping",
+        "problems/determinacy-supercompact-measure-los-failure",
         "problems/dimonte-iannella-luecke-perfect-sets",
         "problems/dimonte-icarus",
         "problems/dimonte-ld",
@@ -74,7 +75,7 @@
         "problems/uniform-two-colour-class-ramsey",
         "problems/weakly-critical-rank-local-compactness"
       ],
-      "last_synced_main_commit": "4d44e2a7ece212e5d2d6b346401a6d06dabfd32b"
+      "last_synced_main_commit": "38718c6fe3138527f5eff50eee6bd94280b26f83"
     },
     {
       "branch": "topics/set-theory",
