@@ -189,6 +189,7 @@
         "problems/nation-paolini-free-lattice-rigidity",
         "problems/one-variable-commutativity",
         "problems/optimal-scott-sentences",
+        "problems/pai-nonminimal-indiscernible-type",
         "problems/parafinite-congruence-complexity",
         "problems/polyhedral-modal-definability",
         "problems/product-nice-structures",
@@ -205,7 +206,7 @@
         "problems/weak-amalgamation-sop",
         "problems/weak-o-minimal-exchange-cuts"
       ],
-      "last_synced_main_commit": "272cb7c288327d2e6a03d9c79645481ff65d079d"
+      "last_synced_main_commit": "4d67aa9cd8d83f991e3f9c33e773c993ff1ffd55"
     },
     {
       "branch": "topics/infinite-combinatorics",
