@@ -147,9 +147,10 @@
         "problems/weak-strong-ad-separation",
         "problems/well-splitting-almost-bounding",
         "problems/wide-tree-noncohen-specialization",
-        "problems/wob-ultrafilter-countable-choice-filter-extension"
+        "problems/wob-ultrafilter-countable-choice-filter-extension",
+        "problems/zf-order-product-cancellation"
       ],
-      "last_synced_main_commit": "a51af25106f536901c482f5abf5732e8b619ce10"
+      "last_synced_main_commit": "50f7614268bfad37c2319c4b76fe368eb4c05b36"
     },
     {
       "branch": "topics/logic-model-theory",
