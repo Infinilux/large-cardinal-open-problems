@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|大基数|HLN 2017 预印本 Q11.2：κ-superineffability 向 L 下绝对|4.3|3.4|[历史来源补充定理](problems/superineffability-downward-constructible/PaperProof.md)：独审通过；期刊版本删去该问题，当前开放状态不明，不计解决数量。|
 |大基数|Holy–Lücke–Njegomir (APAL 2019) Q8.2：强基数的小嵌入刻画|4.6|3.2|[完整候选纸面解](problems/strong-cardinal-small-embedding/PaperProof.md)：捕获有限种子迹族与前驱，构造良基超积；独立数学审计通过，未同行评议或 Lean 验证。|
 |大基数／强迫|Carmody 2026 Q28（arXiv v2 Open Q3）|4.4|3.6|[具体肯定构造](problems/extendibility-target-soft-killing/PaperProof.md)：0<η<κ 的目标谱精确截断，最小目标给 η 到 η+29 的区间；任意 η 与精确邻级未解，不计全解|
 |大基数|Holy–Lücke–Njegomir APAL 2019 Q8.1 / Cody 2021 §8|4.3|3.4|[完整候选小嵌入刻画](problems/ramsey-small-embedding-seed-traces/PaperProof.md)：移动种子、嵌套迹捕获、最小种子自动正规化；推广至普通 Ramsey 理想，同一题计一次|
