@@ -61,6 +61,7 @@
         "problems/boolean-tightly-filtered-quotients",
         "problems/bounded-borel-partition-independence",
         "problems/bounded-finite-to-one-division",
+        "problems/bpi-rainbow-ramsey-separation",
         "problems/bristol-free-ultrafilter",
         "problems/bristol-x-amorphous",
         "problems/canjar-ultrafilter-quotient",
@@ -123,7 +124,7 @@
         "problems/weak-strong-ad-separation",
         "problems/well-splitting-almost-bounding"
       ],
-      "last_synced_main_commit": "4f3ad5d35387db70d387e0a892b60fda2c0cccd0"
+      "last_synced_main_commit": "2606b673b756ec4605c61de6076f754c1e7c05ea"
     },
     {
       "branch": "topics/logic-model-theory",
