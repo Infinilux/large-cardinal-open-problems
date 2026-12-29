@@ -2,11 +2,13 @@
 
 本分支是 `main` 的按领域筛选副本，保留完整的原始题目目录、证明、脚本和 Lean 代码（如有）。仅用于分类阅读，**不要将过滤后的分类分支反向合并到 main**；main 是全量研究记录和统一发布入口。
 
-来源快照：[`c48b90077ce9`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/c48b90077ce95f50d03f8f0af924f956a2353744)。此分支当前收录 96 个主题条目；类别不等于研究完成状态。请以每个证明的精确范围和核验状态为准。完全候选解、部分结果和已有结果的独立复证均明确区分，未同行评审的候选证明不声称已获学界确认。
+来源快照：[`c48b90077ce9`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/c48b90077ce95f50d03f8f0af924f956a2353744)。此分支当前收录 97 个主题条目；类别不等于研究完成状态。请以每个证明的精确范围和核验状态为准。完全候选解、部分结果和已有结果的独立复证均明确区分，未同行评审的候选证明不声称已获学界确认。
 
 ## 本领域目录
 
 ### problems
+
+- [Guzmán–Navarro Q33：ZF+DC 下理想二分的不可达精确一致性强度](problems/solovay-ideal-dichotomies-inaccessible/PaperProof.md) ([main](https://github.com/Infinilux/xiaoti-kuangzuo/commit/e54041d916e4889c0d4ffd3180f78725ce175965))
 
 - [Kowalczyk–Zapletal Q1.5 部分：所有 analytic P-ideals 的完整分类及任意理想 P⁺ 必要条件](problems/boolean-balanced-summable-ideals/PaperProof.md) ([main](https://github.com/Infinilux/xiaoti-kuangzuo/commit/624defbdb116f4b7c69bd38089b331cc8ffa7352))
 
