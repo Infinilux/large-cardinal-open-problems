@@ -16,6 +16,7 @@
         "problems/choiceless-normal-measure-cardinality",
         "problems/cody-pre-ramsey",
         "problems/compact-cardinal-consistency-strength",
+        "problems/constructible-reflecting-ordinals-collapse",
         "problems/delta-logic-missing-reals",
         "problems/determinacy-reaping",
         "problems/dimonte-iannella-luecke-perfect-sets",
@@ -47,7 +48,7 @@
         "problems/strong-compactness-in-ultrafilter-hod",
         "problems/successor-supercompact-dense-ideal"
       ],
-      "last_synced_main_commit": "7bdeca8733ac65f3694bbe92c39ea3294c940f39"
+      "last_synced_main_commit": "eff019955afcc653d52191b2244ce601e66da66a"
     },
     {
       "branch": "topics/set-theory",
