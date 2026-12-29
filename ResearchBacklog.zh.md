@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|大基数|Benhamou–Zhang JLMS 2024 Q6.1（预印本 Q5.1）：高阶平稳性与弱紧致分离|4.5|3.2|[范围性完整定理](problems/cohen-transfinite-diagonal-stationarity/PaperProof.md)：Cohen 强迫保持任意序数阶≤κ 对角平稳性，证明精确可能集判据；原题字面弱不可达分支成立，但强不可达目标和普通分支未解，不计全解。|
 |大基数一致性强度／对称模型|Usuba arXiv:2401.04871v1 Q4.7：ℵω 强极限且首个无均匀超滤子基数|4.4|3.4|[完整相对一致性肯定](problems/strong-limit-first-uniform-ultrafilter-gap/PaperProof.md)：仅 ZFC 一致性，保基数对称扩张与 Donder 定理；独立审计通过。 [推广至任意不可数极限基数](problems/strong-limit-first-uniform-ultrafilter-gap/paper/AllLimitCardinals.md)（不另计）|
 |决定性／大基数|Chan–Jackson–Trang 2024 最新作者稿 Q8.1(ii)（旧 Q6.1(ii)）：AD⁺ 下超紧致测度的 Łoś 定理|4.7|3.3|[完整相对一致性否定](problems/determinacy-supercompact-measure-los-failure/PaperProof.md)：ω² 个 Woodin 基数给 L(R,μ)，唯一正常细测度、恒等传递因子、DC 和良基性仍不保证 Łoś；独审通过，其余子问未解。|
 |大基数|Benhamou–Thei–Weltsch arXiv:2605.09161v2 Q6.2：大型 Prikry 投影是否必奇异化后继|4.5|3.8|[完整相对一致性反例](problems/prikry-projection-large-density/PaperProof.md)：单个超紧致基数充分，密度≥κ⁺⁺且后继保持正则；独审通过，无 GCH 假设的原题，未声称 GCH 加强版。|
