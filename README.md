@@ -2,11 +2,13 @@
 
 本分支是 `main` 的按领域筛选副本，保留完整的原始题目目录、证明、脚本和 Lean 代码（如有）。仅用于分类阅读，**不要将过滤后的分类分支反向合并到 main**；main 是全量研究记录和统一发布入口。
 
-来源快照：[`c48b90077ce9`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/c48b90077ce95f50d03f8f0af924f956a2353744)。此分支当前收录 73 个主题条目；类别不等于研究完成状态。请以每个证明的精确范围和核验状态为准。完全候选解、部分结果和已有结果的独立复证均明确区分，未同行评审的候选证明不声称已获学界确认。
+来源快照：[`c48b90077ce9`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/c48b90077ce95f50d03f8f0af924f956a2353744)。此分支当前收录 74 个主题条目；类别不等于研究完成状态。请以每个证明的精确范围和核验状态为准。完全候选解、部分结果和已有结果的独立复证均明确区分，未同行评审的候选证明不声称已获学界确认。
 
 ## 本领域目录
 
 ### problems
+
+- [I2 推出无限下降二叉 Mitchell 树（明确方向）](problems/rank-to-rank-decreasing-binary-mitchell-tree/PaperProof.md) ([main a9bbb92](https://github.com/Infinilux/xiaoti-kuangzuo/commit/a9bbb929ac5cf96d049cceb1a30d747387471a67))
 
 - [虚拟二阶 LST 基数的精确刻画：BDGM Q4.33](problems/virtual-lst-almost-remarkable/PaperProof.md) ([main 43a2c37](https://github.com/Infinilux/xiaoti-kuangzuo/commit/43a2c37ba2804ecdddc2d0f193bed23cf37477fe))
 
