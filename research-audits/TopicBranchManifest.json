@@ -46,7 +46,7 @@
         "problems/strong-compactness-in-ultrafilter-hod",
         "problems/successor-supercompact-dense-ideal"
       ],
-      "last_synced_main_commit": "b97d80f4c6baab2a6c3264bd4eba365aa4adedd2"
+      "last_synced_main_commit": "ffd267cdb2875051d168b08897df1d3481e0af00"
     },
     {
       "branch": "topics/set-theory",
@@ -225,7 +225,7 @@
         "problems/wadge-union-rank",
         "problems/z-ramsey-thin-ideal-positive"
       ],
-      "last_synced_main_commit": "24d6c9815147fdf17d00e640ad8a8f755335909a"
+      "last_synced_main_commit": "0a9f1e76ed9f5b9ec77f1b190d54edcc82f02638"
     },
     {
       "branch": "topics/graph-combinatorics",
