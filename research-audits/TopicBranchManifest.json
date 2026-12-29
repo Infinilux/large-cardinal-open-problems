@@ -18,6 +18,7 @@
         "problems/dimonte-iannella-luecke-perfect-sets",
         "problems/dimonte-icarus",
         "problems/dimonte-ld",
+        "problems/dko-q44-rank-berkeley-strength",
         "problems/extendible-pi1-almost-disjoint-families",
         "problems/goldberg-q5-1",
         "problems/goldberg-q5-2",
@@ -39,7 +40,7 @@
         "problems/strong-compactness-in-ultrafilter-hod",
         "problems/successor-supercompact-dense-ideal"
       ],
-      "last_synced_main_commit": "a8f392c9c0a319ef9db5e9f3c50cbf31ccb35710"
+      "last_synced_main_commit": "e92ed8686a79228672036592abbabfacd073ecd7"
     },
     {
       "branch": "topics/set-theory",
