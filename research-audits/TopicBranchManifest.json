@@ -183,9 +183,10 @@
         "problems/well-splitting-almost-bounding",
         "problems/wide-tree-noncohen-specialization",
         "problems/wob-ultrafilter-countable-choice-filter-extension",
-        "problems/zf-order-product-cancellation"
+        "problems/zf-order-product-cancellation",
+        "problems/goldstern-c-sets"
       ],
-      "last_synced_main_commit": "f55b04ec1422dfb3e6ea75ed188e2417a850c2d2"
+      "last_synced_main_commit": "941339ab9f2f6c98f3f6f42fc74dd0e9e22d1faa"
     },
     {
       "branch": "topics/logic-model-theory",
