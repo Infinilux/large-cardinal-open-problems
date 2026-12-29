@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|大基数／PCF|Lücke JLMS 2025 Q7.1|4.3|3.1|[部分进展：高阶 weakly shrewd 的首个幂次跳跃只能落在 cofinality ω 的 aleph-fixed point cov/pp 间隙](problems/lucke-weakly-shrewd-pcf-obstruction/PaperProof.md)；一般题未解、不计完整|
 |大基数／强迫|Usuba 2209.12144v5 Q3.12（NDJFL 2025）|4.7|3.4|[完整候选肯定解](problems/simultaneous-generic-extendibility/PaperProof.md)：两个 virtually extendible 足以强迫 ω₁ 和 ω₂ 同时 generically extendible；subcomplete lifting 保持 ω₁|
 |大基数／强迫|Benhamou–Goldberg arXiv:2611.30821v1 Q3.6；兼 Q3.4 原上下文|4.5|3.8|[完整候选否定解 Q3.6](problems/supercompact-prikry-projections-local-gch/PaperProof.md)：仅 2^κ=κ⁺，任意 fine κ-complete U 而非仅 normal；移除 ♦；Q3.4 无算术限制的宽泛版本未断言，不另计；§5 推广到原 <κ-diagonally distributive 全类|
 |大基数／强迫|Benhamou–Goldberg arXiv:2611.30821v1 Q4.21|4.6|3.5|[完整候选肯定解](problems/supercompact-prikry-stationary-preservation/PaperProof.md)：只需旧 κ⁺ 在中间模型共尾数不可数，即保持原来集中于 cf<κ 的平稳集；不需分配性或正则性|
