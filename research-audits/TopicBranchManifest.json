@@ -33,6 +33,7 @@
         "problems/downward-complete-ineffability-weak-ramsey",
         "problems/extendibility-target-soft-killing",
         "problems/extendible-pi1-almost-disjoint-families",
+        "problems/garti-singular-jonsson-omission-threshold",
         "problems/gitman-nielsen-full-gvp-nonmahlo-q62",
         "problems/gitman-nielsen-virtual-hierarchy-q61",
         "problems/goldberg-q5-1",
@@ -87,7 +88,7 @@
         "problems/weak-remarkability-hod-erdos",
         "problems/weakly-critical-rank-local-compactness"
       ],
-      "last_synced_main_commit": "79d6d383e8aef555f9960a391e3bbb8482260cb6"
+      "last_synced_main_commit": "d15cffe36f638f37115b4e9b9322593c697fdf56"
     },
     {
       "branch": "topics/set-theory",
