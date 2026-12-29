@@ -1,6 +1,6 @@
 # Boolean balance of all summable ideals in the Solovay model
 
-**Status:** Complete candidate classification for the subclass of summable ideals, not a solution of the entire Question 1.5. No Lean verification or independent peer review.
+**Status:** Complete candidate classification for the summable subclass and a general negative theorem for every non-Fσ analytic P-ideal; not a solution of the entire Question 1.5. No Lean verification or independent peer review.
 
 **Source:** Kowalczyk–Zapletal, *More on the Boolean Prime Ideal Theorem*, [arXiv:2607.16747v1, Question 1.5 and Theorems 3.1, 4.1](https://arxiv.org/pdf/2607.16747v1), July 2026. Question 1.5 asks for a characterization of ideals whose ultrafilter theory is balanced in the Solovay model. Section 4 gives particular negative examples, but does not list summable ideals. We settle this subclass, including the nontall summable ideals, using the authors' negative criterion.
 
@@ -49,6 +49,50 @@ If the summable ideal is tall, then \(w(n)\to0\): otherwise an infinite set whos
 
 ## Scope and relation to the published criteria
 
-The construction uses the row/column method of source Example 4.3, but requires summably small intersection weights, obtained by dividing infinitely much small-atom mass into large grids of almost equal weight. It is not enough to have intersection selectors of uniformly bounded size, since summable ideals do not in general contain all such selectors. The negative argument also applies to any analytic ideal on \(\omega\) having a restriction isomorphic to a non-countably-generated summable ideal (extend \(f_0,f_1\) by the empty set outside that restriction). The other analytic ideals in Question 1.5, and Questions 1.3, 1.4 and 2.7, remain unresolved by this proof.
+The construction uses the row/column method of source Example 4.3, but requires summably small intersection weights, obtained by dividing infinitely much small-atom mass into large grids of almost equal weight. It is not enough to have intersection selectors of uniformly bounded size, since summable ideals do not in general contain all such selectors. The negative argument also applies to any analytic ideal on \(\omega\) having a restriction isomorphic to a non-countably-generated summable ideal (extend \(f_0,f_1\) by the empty set outside that restriction). Section 3 below handles an additional, much larger class. The other analytic ideals in Question 1.5, and Questions 1.3, 1.4 and 2.7, are not addressed by the summable proof alone.
 
 A targeted search of the exact paper number, authors and summable-ideal balance terminology located no same classification; older results on Ramsey-ultrafilter balanced forcing are different from balance of the canonical **propositional theory**. This is a bounded literature check and is not certified priority. The source's Example 4.3 and Theorems 3.1, 4.1 are expressly credited.
+
+
+## 3. All analytic P-ideals which are not Fσ
+
+**Theorem 2.** Every analytic P-ideal which is not Fσ has an imbalanced ultrafilter theory in the Solovay model. In fact, there is a single continuous map \(f:2^\omega\to 2^\omega\) such that
+\[
+ f(x)\cap f(y)\notin I\quad\Longleftrightarrow\quad x\ E_0\ y,
+ \tag{3.1}
+\]
+where \(E_0\) denotes eventual equality of binary sequences. This is a substantially larger subclass of Question 1.5, not an answer for arbitrary ideals.
+
+Use the submeasure representation \(I=\operatorname{Exh}(\phi)\) of [Solecki, *Analytic ideals and their applications*, Theorem 3.1, APAL 99 (1999), 51–72](https://doi.org/10.1016/S0168-0072(98)00051-7). Here \(\phi\) is a lower semicontinuous submeasure finite on singletons, and \(a\in I\) iff \(\|a\|_\phi=\inf_m\phi(a\setminus m)=0\). The argument below is in ZF+DC given a code for this representation. For an analytic P-ideal of the Solovay model such a code is available: both the assertion that its analytic code describes an ideal and the P-property of that code are \(\Pi^1_2\) (for the P-property, quantify universally over coded sequences of members together with their analytic membership witnesses, then existentially over a pseudounion and its membership witness). Work in the ZFC inner model \(\mathrm{HOD}_r\) for a real parameter \(r\) containing the analytic code; the properties descend by Shoenfield absoluteness. Apply Solecki there and lift the equality of the analytic ideal and the Borel Exh code, again a \(\Pi^1_2\) statement. Alternatively this representation can be assumed as an explicit input without this inner-model step. We do not appeal to any uniform Borel choice of representations.
+
+We first observe that for every \(\epsilon>0\) there is an \(a\notin I\) with \(\phi(a)<\epsilon\). If not, some positive threshold \(\epsilon\) would ensure
+\[
+ a\in I\quad\Longleftrightarrow\quad
+ \exists m\ \phi(a\setminus m)\le\epsilon/2 .
+\]
+The implication from right to left uses the positivity threshold and invariance of Exh under finite modifications; the converse is the definition of Exh. Each set on the right at fixed \(m\) is closed by lower semicontinuity, giving an Fσ representation, contrary to the hypothesis.
+
+Choose \(a_n\notin I\) with \(\phi(a_n)<2^{-n-1}\), and choose a positive real \(\eta_n<\|a_n\|_\phi\). Countable choice suffices. Enumerate the countable set \(\omega\times 2^{<\omega}\) in order type \(\omega\). For every \((n,t)\) in that order choose a finite set \(b_{n,t}\subset a_n\), disjoint from all previously selected sets, with \(\phi(b_{n,t})\ge\eta_n\). Indeed the union of the earlier selected sets is finite; after deleting that finite set from \(a_n\), the remaining submeasure is still greater than \(\eta_n\), and lower semicontinuity supplies a finite witness. One may take the first witness in a fixed enumeration of finite sets. The \(b_{n,t}\) are pairwise disjoint even when the original \(a_n\) overlap.
+
+For \(x\in2^\omega\) put \(x^{(n)}(k)=x(n+k)\) and define
+\[
+ f(x)=\bigcup_{n<\omega}\ \bigcup_{t\subseteq x^{(n)}} b_{n,t}.
+\]
+For a given integer in a block \(b_{n,t}\), membership depends only on the coordinates of \(x\) from \(n\) through \(n+|t|-1\); an integer outside all blocks is never selected. Thus \(f\) is continuous.
+
+If \(xE_0 y\), there is \(n\) with \(x^{(n)}=y^{(n)}\). Then their intersection contains infinitely many disjoint blocks \(b_{n,t}\) of submeasure at least \(\eta_n\). Beyond every finite cutoff one of these blocks survives intact, so the intersection has tail norm at least \(\eta_n>0\).
+
+If \(x\) and \(y\) are not eventually equal, their tails in each row are different and share only finitely many initial segments. Their intersection, restricted to any fixed row \(n\), is consequently finite. For any \(N<\omega\) the part of this intersection outside the first \(N\) rows is contained in \(\bigcup_{n\ge N}a_n\). Lower semicontinuity and subadditivity imply countable subadditivity: apply finite subadditivity to finite pieces and then take the increasing limit of finite unions. Hence its submeasure is at most \(\sum_{n\ge N}2^{-n-1}=2^{-N}\). Removing finitely many points to eliminate the intersection's first \(N\) rows, and letting \(N\) increase, proves that the intersection is in Exh. This proves (3.1).
+
+Now use \(Y_0=Y_1=2^\omega\), \(f_0=f_1=f\) in Kowalczyk–Zapletal Theorem 4.1. Condition (1) holds because \(E_0\) is meager in the product. For condition (2), fix any \(z\subseteq\omega\). If both
+\[
+ A_0=\{x:f(x)\setminus z\in I\},\qquad
+ A_1=\{x:f(x)\cap z\in I\}
+\]
+were nonmeager, these Borel sets would be comeager in two nonempty basic cylinders \([u_0],[u_1]\). Shrink the cylinders to arrange \(|u_0|=|u_1|\). The homeomorphism between them that changes the initial prefix \(u_0\) to \(u_1\) and leaves the entire remaining tail unchanged maps \(A_0\cap[u_0]\) to a comeager subset of \([u_1]\). Thus there are \(x\in A_0\), \(y\in A_1\) with \(xE_0y\). But
+\[
+ f(x)\cap f(y)\ \subseteq\ (f(x)\setminus z)\cup(f(y)\cap z)\in I,
+\]
+contradicting (3.1). At least one of \(A_0,A_1\) must therefore be meager. The source's criterion proves imbalance. \(\square\)
+
+This construction includes all non-Fσ generalized density ideals as well as the non-Fσ analytic P-ideals with no generalized density representation. It does not use a density-like submeasure or a disjoint-support representation. Crucial to the proof is the availability of *arbitrarily small positive sets*, rather than merely small atoms. For the remaining Fσ P-ideal case, Theorem 1 above covers all summable ideals, but the argument for Theorem 2 cannot simply be extended: if an ideal admits a positive lower bound on the submeasure of every nonmember, the small positive rows do not exist. A new argument is needed there. All results are candidate paper proofs; the full original question is not marked solved.
