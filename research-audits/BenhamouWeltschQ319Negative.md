@@ -24,6 +24,8 @@ Fix $I\in[\lambda^+]^{\kappa^+}$. By regularity of $\lambda^+$, $I$ is contained
 
 ## 2. A seed matrix for the measure
 
+We adapt the trace-matrix construction used in Benhamou–Weltsch, Theorem 3.18, where the argument is attributed to Gabriel Goldberg. The improvement at the lower threshold uses the initial-segment disjointification in §1.
+
 Assume in this section also that $\kappa$ is uncountable and strongly inaccessible (as it is in the forcing model below). Let $U$ be any normal fine ultrafilter on $P_\kappa(\lambda)$. Even with just the literal fineness and diagonal intersection clauses, $U$ is countably complete: the diagonal intersection of the fineness sets for $n+1$ at the indices $n<\omega$, intersected with the fineness set for $0$, concentrates on the $x$ containing $\omega$. For a countable sequence of members of $U$, put those members at the indices $n<\omega$ in another diagonal intersection; on this measure-one set the diagonal is the full intersection. Fill unused indices with the whole space in both diagonals. Thus the ultrapower $j:V\to M$ is well founded and is taken transitive. Write $a=[\operatorname{id}]_U=j[\lambda]$ and $\eta=\sup(a)$. The seed equality follows from fineness and normality. It also yields $M^\lambda\subseteq M$: for a sequence of representatives $(g_\xi)_{\xi<\lambda}$ of elements of $M$, the function sending $x$ to $(g_\xi(x))_{\xi\in x}$ (with domain $x$) represents in $M$ the desired sequence indexed by $a$; compose with the increasing enumeration of $a$. These facts need not assume the critical point is exactly $\kappa$. We also have $\lambda<j(\kappa)$. The latter also follows because $a\in (P_{j(\kappa)}(j(\lambda)))^M$ has order type $\lambda$.
 
 The following family belongs to $M$:
