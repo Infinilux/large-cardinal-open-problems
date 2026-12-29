@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|二阶集合论|Enayat–Hamkins 正式 Remark 3.8：可定义序数类分割原理|4.7|3.0|[完整候选肯定解](problems/definable-ordinal-pair-partition-failure/PaperProof.md)，统一无参数 Ord 二染色，在任意 ZF 模型不存在带参数可定义的同色真类；无需 AC 或 V=HOD(p)。|
 |描述集合论/基数不变量|Mejak–Schrittesser Q4.7：极大有限周期群是否最终有界|4.2|3.5|[完整纸面否定解](problems/bounded-finitely-periodic-free-extension/PaperProof.md)，自由积扩张且最小极大群大小 ≥ b；Borel 存在问题不在结论内。|
 |强迫公理|Cox–Fuchs Q8.2 首问：SC-DSRP(ω₂)+CH 不推出 BSCFA(ω₂)|4.2|3.5|[完整纸面相容性证明](problems/subcomplete-dsrp-unrestricted-separation/PaperProof.md)：补齐原文大小限制缺口，旧文曾预告结论，不计首次宣告；全局及 ∞-SC 未解。|
 |大基数|Benhamou–Gitman Q9.3：Jech ineffability ⇒ Π¹₂-indescribability|4.5|3.0|[纸面候选完全肯定解](problems/jech-ineffability-pi12-indescribability/PaperProof.md)，原文 κ、λ 正则且 λ^{<κ}=λ；不声称 Abe 等价。|
