@@ -104,7 +104,7 @@ Since \(S_\delta\) is stationary on \([\delta]^{<\mu}\), \(N\cap[\delta]^{<\mu}\
 
 ## 6. Localized ideal characterizations (supplement)
 
-The same method gives a precise trace-by-trace strengthening. Let \(S\subseteq S^\lambda_\mu\) be arbitrary, and let \(\chi\geq\lambda\) be regular. For \(N\in[H(\chi)]^\mu\) with \(N\cap\lambda=\delta\in S\), say that \(N\) is \(\lambda\)-IA (respectively \(\lambda\)-IC) when, in Definition 5.1 of Jakob, the ordinal domain is replaced with \(\delta\); the witnesses and their proper initial segments must belong to \(N\) as in that definition. At \(\chi=\lambda\) these are exactly On-IA and On-IC.
+The same method gives a precise trace-by-trace strengthening. Let \(S\subseteq S^\lambda_\mu\) be arbitrary, and let \(\chi\geq\lambda\) be regular. For \(N\in[H(\chi)]^\mu\) with \(N\cap\lambda=\delta\in S\), say that \(N\) is \(\lambda\)-IA (respectively \(\lambda\)-IC) when, in Definition 5.1 of Jakob, the ordinal domain is replaced with \(\delta\); the small members of the witnessing club (for IC) or the proper initial segments of the witnessing sequence (for IA) must belong to \(N\), as in that definition. At \(\chi=\lambda\) these are exactly On-IA and On-IC.
 
 **Theorem C.** The following equivalences hold in ZFC without cardinal arithmetic assumptions:
 
