@@ -64,6 +64,7 @@
       "initial_commit": "c18d3f2392f2be03eca686d7ba7ffbab841ca5e8",
       "entries": [
         "adjacent-math/real-tree-weak-choice",
+        "problems/ad-only-henle-measure-preservation",
         "problems/amorphous-posets-woam",
         "problems/amorphous-projective-dual-finiteness",
         "problems/arbitrary-vector-mad-nonmeager",
@@ -146,7 +147,7 @@
         "problems/wide-tree-noncohen-specialization",
         "problems/wob-ultrafilter-countable-choice-filter-extension"
       ],
-      "last_synced_main_commit": "3541284388f65b8b578d0783a1560f22a0409d09"
+      "last_synced_main_commit": "9aa52d7c8bfac2ff70ef2925b082e9de1e95d168"
     },
     {
       "branch": "topics/logic-model-theory",
