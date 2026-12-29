@@ -81,6 +81,7 @@
         "problems/strong-limit-first-uniform-ultrafilter-gap",
         "problems/successor-supercompact-dense-ideal",
         "problems/super-n-huge-global-gch-preservation",
+        "problems/supercompact-galvin-cohen-counterexample",
         "problems/supercompact-prikry-projections-local-gch",
         "problems/supercompact-prikry-stationary-preservation",
         "problems/superineffability-downward-constructible",
@@ -91,7 +92,7 @@
         "problems/weakly-critical-rank-local-compactness",
         "problems/woodin-limit-strong-compactness-identity-crisis"
       ],
-      "last_synced_main_commit": "7a5a99e5b9445d4d2d273577dfc285cabbab533e"
+      "last_synced_main_commit": "701188fca5a0b7c300498964f34dd329f8d3f846"
     },
     {
       "branch": "topics/set-theory",
