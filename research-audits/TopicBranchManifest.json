@@ -53,9 +53,10 @@
         "problems/slim-kurepa-consistency-strength",
         "problems/stable-core-non-idempotence",
         "problems/strong-compactness-in-ultrafilter-hod",
-        "problems/successor-supercompact-dense-ideal"
+        "problems/successor-supercompact-dense-ideal",
+        "problems/uniform-two-colour-class-ramsey"
       ],
-      "last_synced_main_commit": "6c4c8e3c7a7e3bf5efa0d5445bba7b716a7acb9c"
+      "last_synced_main_commit": "a9a1cda4f1446e15dfe3bdc896efc59ae163deed"
     },
     {
       "branch": "topics/set-theory",
