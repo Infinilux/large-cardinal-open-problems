@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|大基数／强迫|Benhamou–Goldberg arXiv:2611.30821v1 Q4.21|4.6|3.5|[完整候选肯定解](problems/supercompact-prikry-stationary-preservation/PaperProof.md)：只需旧 κ⁺ 在中间模型共尾数不可数，即保持原来集中于 cf<κ 的平稳集；不需分配性或正则性|
 |大基数／决定性|Chan 2026 JLMS §4：ω₁上的 ω²-Magidor 滤子|4.2|3.3|[部分进展：ZF 完备性障碍，AD+DC_R 否定存在性](problems/chan-magidor-filter-completeness/PaperProof.md)；AD-only 原题未解，不计完整开问题|
 |大基数／ZF 无穷逻辑|CHEESE 2022 Q1 逻辑紧致性独立分问|4.2|3.4|[完整候选刻画：weakly critical 等价于强不可达及秩局部紧致性](problems/weakly-critical-rank-local-compactness/PaperProof.md)；限定 rank-coded 逻辑和局部模型，树性质分问未解。|
 |大基数／无穷逻辑|Feller–Holy Q29(1)|4.4|3.7|[完整 ZFC 否定候选：ℵω₁ 不可能 (ω₁,ℵω₁)-compact](problems/compact-cardinal-consistency-strength/paper/LeastLocalCompactCofinality.md)；最小局部紧致基数余终数大于连续统。|
