@@ -2,11 +2,13 @@
 
 本分支是 `main` 的按领域筛选副本，保留完整的原始题目目录、证明、脚本和 Lean 代码（如有）。仅用于分类阅读，**不要将过滤后的分类分支反向合并到 main**；main 是全量研究记录和统一发布入口。
 
-来源快照：[`c48b90077ce9`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/c48b90077ce95f50d03f8f0af924f956a2353744)。此分支当前收录 103 个主题条目；类别不等于研究完成状态。请以每个证明的精确范围和核验状态为准。完全候选解、部分结果和已有结果的独立复证均明确区分，未同行评审的候选证明不声称已获学界确认。
+来源快照：[`c48b90077ce9`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/c48b90077ce95f50d03f8f0af924f956a2353744)。此分支当前收录 104 个主题条目；类别不等于研究完成状态。请以每个证明的精确范围和核验状态为准。完全候选解、部分结果和已有结果的独立复证均明确区分，未同行评审的候选证明不声称已获学界确认。
 
 ## 本领域目录
 
 ### problems
+
+- [Goto Q6.1(1)：KT(ℵ₁) 推出 non(M)=cov(N)=c^exists=ℵ₁](problems/keisler-omega1-uniform-slalom/PaperProof.md) ([main 41b52a1](https://github.com/Infinilux/xiaoti-kuangzuo/commit/41b52a1d995257bc53bd0d12e4abcb5ccc9c9243))
 
 - [Casarosa Q6.1 后续主定理：无系数群基数限制的高阶导出极限](problems/derived-limits-arbitrary-coefficients/PaperProof.md) ([main b8395cc](https://github.com/Infinilux/xiaoti-kuangzuo/commit/b8395cca5de5400ba2f23d0b331d969e1ef87fb9))
 
