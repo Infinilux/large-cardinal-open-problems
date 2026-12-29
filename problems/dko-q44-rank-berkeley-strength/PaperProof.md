@@ -1,0 +1,65 @@
+# Weak extendibility with no extendibles: the exact strength of unrestricted second-order chain compactness
+
+**Problem.** Hope Duncan, Asaf Karagila and Jonathan Osinski, [*Characterising large cardinals via compactness in ZF*, arXiv:2612.26418v1](https://arxiv.org/pdf/2612.26418), Question 4.4, pp. 7–8. They ask whether plain second-order logic can be \(\kappa\)-chain compact at some cardinal while failing \(\lambda\)-compactness at every cardinal, in their choiceless sense. We use their definitions; this is not the rank-type-restricted compactness of their Corollary 4.9.
+
+**Candidate theorem (paper proof; not machine-checked).** The following theories are equiconsistent:
+
+1. ZF + there is a rank-Berkeley cardinal.
+2. ZF + there is a weakly extendible cardinal and there are no extendible cardinals.
+3. The theory in Question 4.4.
+
+In fact (2) entails in the *same universe* that there is a rank-Berkeley cardinal of countable cofinality strictly above any given weakly extendible cardinal. In the interpretation of (2) obtained from (1), weakly extendible cardinals are unbounded below the preserved rank-Berkeley cardinal. No weak choice, class embedding, VP or global sequence of witnesses is assumed.
+
+## Conventions
+
+A cardinal \(\kappa\) is weakly extendible if for each \(a>\kappa\) there are \(b\) and an elementary \(j:V_a\to V_b\) with critical point \(\kappa\). Extendibility adds \(j(\kappa)>a\). A cardinal \(\rho\) is rank-Berkeley if every \(\xi<\rho<z\) admits an elementary \(i:V_z\to V_z\) fixing \(\rho\) with \(\xi<\mathrm{crit}(i)<\rho\). These are the definitions on p. 3 of the source (the word "weakly extendible" is used differently in some literature). DKO's Propositions 4.2 and 4.3, specifically their assertions about *least* cardinals for plain second-order logic, give the equivalence of (2) and (3) in ZF. We do not assert a pointwise characterization at every cardinal for the finitary logic.
+
+Some recurring rank facts: let \(V_t\) be so high that for every \(a<t\) we have \(a+\omega+\omega<t\). Its rank hierarchy and satisfaction for any of its set-rank structures are absolute; graphs of self-embeddings of \(V_a\), their elementary-embedding tests, and their parameter codes also occur below \(t\). The indicated closure of ordinal height is expressible internally, for example by requiring a limit ordinal above each ordinal (twice, or iterate finitely); it holds in arbitrarily high ranks and transfers to the target of an elementary embedding. More precisely the property "above every ordinal there are two larger limit ordinals" suffices. If \(j:V_t\to V_u\) is elementary between such ranks, \(u\ge t\) since \(j\) is strictly increasing on ordinals and \(j(a)\ge a\). For every \(a<t\), relativization of each formula to the set \(V_a\) gives \(j\restriction V_a:V_a\to V_{j(a)}\) elementary. This uses the fullness of the actual rank segments, not surjectivity of \(j\).
+
+## Upper bound
+
+**Lemma 1.** If \(\rho\) is rank-Berkeley, weakly extendible cardinals are unbounded in \(\rho\).
+
+Fix \(\xi<\rho\). If no cardinal in \((\xi,\rho)\) is weakly extendible, assign to each such cardinal \(\gamma\) its least height \(a_\gamma>\gamma\) at which it admits no weak extendibility witness; Replacement bounds these heights. Choose a height \(t\) with the rank closure just described above the bound and above \(\rho\), and a \(\rho\)-witness \(j:V_t\to V_t\). Its critical point \(\gamma\) belongs to \((\xi,\rho)\) and is a cardinal. Indeed a surjection from a smaller ordinal onto \(\gamma\) would be fixed pointwise in its values but would have image \(j(\gamma)>\gamma\) after applying \(j\). Restrict at \(a_\gamma\) to contradict its definition.
+
+**Lemma 2.** An extendible cardinal implies unboundedly many \(h\) such that \(V_h\models\mathrm{ZF}\).
+
+For an extendible \(\kappa\), any sufficiently tall witnessing embedding fixes \(V_\kappa\) pointwise (induct on rank below its critical point). Hence no \(f:V_\xi\to\kappa\), \(\xi<\kappa\), is cofinal: taking a domain containing \(f\), elementarity makes \(j(f):V_\xi\to j(\kappa)\) cofinal, although every value is \(f(x)<\kappa\). The same boundedness holds for a map on \(a\in V_\kappa\), by extension to a containing level. The critical point is an uncountable limit ordinal: \(\omega\) and successor operations are fixed below it. Consequently \(V_\kappa\models\mathrm{ZF}\). For Replacement, for an internally defined functional relation on a set \(a\in V_\kappa\), form in the universe the map taking each input to the rank of its unique output, using satisfaction for the set \(V_\kappa\); its range is bounded in \(\kappa\), so the output set belongs to \(V_\kappa\). The other ZF axioms follow directly from rank closure. This reasoning works uniformly for formula codes.
+
+Given any \(d\), use extendibility at \(a>d,\kappa+\omega+\omega\) of the above closure type, obtaining \(j:V_a\to V_b\) with \(j(\kappa)>a\). Source and target correctly compute satisfaction for their set ranks, so \(V_{j(\kappa)}\models\mathrm{ZF}\). This proves the lemma.
+
+Start with a universe of (1), with rank-Berkeley \(\rho\). If there is no \(h>\rho\) with \(V_h\models\mathrm{ZF}\), keep this universe. Otherwise pass to \(M=V_h\) for the least such \(h>\rho\). Then \(M\) still sees \(\rho\) as rank-Berkeley: for every \(z<h\) all required rank self-embedding graphs and their correctness tests are present. Also, \(M\) has no rank \(V_d\models\mathrm{ZF}\) above \(\rho\), by minimality and absoluteness. In either case Lemma 2 precludes an extendible, and Lemma 1 yields weakly extendible cardinals cofinal in \(\rho\). The test \(V_h\models\mathrm{ZF}\) is first-order definable using satisfaction for the *set* \(V_h\) and the recursive ZF axiom predicate, not a truth predicate for the universe. The argument is internal to each model; in the second case its rank structure is the required model (with standard external axioms true there as well). This proves the upper relative consistency bound.
+
+## Lower bound
+
+Work in a universe of (2) and fix one weakly extendible \(\kappa\).
+
+**An obstruction function.** For each ordinal \(v\), let \(b(v)>v\) be the first \(a>v\) for which there is no elementary \(k:V_a\to V_d\) with critical point \(v\) and \(k(v)>a\). This exists: for cardinals it follows from absence of extendibles; for noncardinals pick a sufficiently tall \(a\) containing a bijection with a smaller ordinal, which rules out such a critical point. Define the nondecreasing, strictly inflationary ordinal function
+\[
+B(v)=\sup\{b(w)+1:w\le v\}+1,
+\qquad s_0=\kappa,\quad s_{n+1}=B(s_n),\quad L=\sup_{n<\omega}s_n .
+\]
+
+**Bounded correctness before the embedding is chosen.** For all ranks of the above closure type beyond one ordinal \(\Gamma>L\), their calculations of \(b(v),B(v)\) are the true ones for every \(v\le L\). To see this, first bound all \(b(v),B(v)\) for \(v\le L\). For every pair \(v\le L,\ v<a<b(v)\), also bound the least rank height containing some witnessing graph, its target, and its elementary-embedding verification. These least heights form a set by Replacement, without selecting even one graph per pair. After increasing \(\Gamma\) above these bounds, every smaller good height is seen to be good, and no embedding can appear at a globally bad height: any local candidate gives a genuine embedding by satisfaction absoluteness for the two set ranks. This also proves the claim for \(B\), since the initial interval of indices in its supremum is absolute.
+
+Make \(\Gamma\) large enough for a second purpose. For every \(m\le L\) and \(c<m\), if there exists \(z>m\) with no elementary self-embedding of \(V_z\) fixing \(m\) and having critical point strictly between \(c\) and \(m\), bound the *least* such \(z\). Again these ordinal bounds form a set. In every rank of the stated closure type above the enlarged bound, the following is true: if \(m\le L\) has an offending pair \((c,z)\), its lexicographically least such pair (first minimize \(c\), then \(z\)) is calculated correctly. Indeed for every \(z\) in the rank, the set-rank self-embedding test is absolute, since all possible graphs and satisfaction relations for \(V_z\) are already there; thus there are no spurious local failures near the top. Furthermore genuine failures at some height for \(c\) are witnessed below the bound, so none are missed.
+
+**A common fixed bound.** Choose one sufficiently high rank \(V_t\) of the stated type, \(t>\Gamma\), and by weak extendibility take \(j:V_t\to V_u\) with critical point \(\kappa\). Both its source and its target satisfy the bounded correctness assertions. The restriction of \(j\) to \(V_{b(\kappa)}\) shows \(j(\kappa)\le b(\kappa)\), or else the very first obstruction would have a witness. We prove \(j(s_n)\le s_{n+1}\) by induction. It holds at \(0\); if it holds at \(n\), then \(j(s_n)\le s_{n+1}<L\). By elementarity, bounded correctness on *both* sides, and monotonicity,
+\[
+j(s_{n+1})=j(B(s_n))=B(j(s_n))\le B(s_{n+1})=s_{n+2}.
+\]
+Since \(j(s_n)\ge s_n\) and \(j\) preserves suprema of \(\omega\)-sequences in its domain, \(j(L)=L\). The sequence \(\langle s_n:n<\omega\rangle\) and its supremum computation belong to \(V_t\).
+
+**An actual rank-Berkeley cardinal.** Let \(\kappa_0=\kappa,\ \kappa_{n+1}=j(\kappa_n)\), and \(m=\sup_n\kappa_n\). These iterates are all defined and below \(L\): \(j(L)=L\) and the ordinal action of \(j\) is strictly increasing. They strictly increase, hence \(m\le L\) has cofinality \(\omega\) and \(m>\kappa\). They are cardinals: cardinality for ordinals below \(L\) is absolute in both high ranks, so this follows inductively from elementarity. Thus \(m\) is a cardinal. The orbit sequence, although constructed externally to \(V_t\) using \(j\), has rank below \(L+\omega+\omega<t\); it is a member of \(V_t\). Its image is the tail sequence, giving \(j(m)=m\). No ordinal in \([\kappa,m)\) is fixed: for \(\kappa_n\le a<\kappa_{n+1}\), \(j(a)\ge\kappa_{n+1}>a\).
+
+If \(m\) were not rank-Berkeley, let \((c,z)\) be its least offending pair as above. It is the same unique pair defined from \(m\) in both \(V_t\) and \(V_u\). Because \(j(m)=m\), both \(j(c)=c\) and \(j(z)=z\). The former implies \(c<\kappa\), since \(c<m\). The latter ensures that \(j\restriction V_z:V_z\to V_z\) is elementary. This restriction fixes \(m\), and its critical point is \(\kappa\in(c,m)\), contradicting the choice of \(z\). This proves (1) directly in the universe of (2), including the stated cofinality and location, completing the equiconsistency.
+
+## Scope and credit
+
+The forward and backward directions are asymmetric: existence of a rank-Berkeley cardinal gives an interpretation of the separation, while the separation gives an actual rank-Berkeley cardinal *in the same universe*. This does not prove outright consistency in ZF, derive a contradiction from a Berkeley cardinal, or entail that VP holds in the one-rank-Berkeley upper-bound model. No large-cardinal consistency claim stronger than the relative one is made.
+
+The source itself gives the logic-to-large-cardinal equivalences and attributes a related *proper-class* calibration with VP to M. S. Mohammd. The least-counterexample restriction at the first fixed point is a known technique: compare [Mohammd, *Berkeley Cardinals and Vopěnka’s Principle*, Theorem 6.7 and Corollary 6.8](https://arxiv.org/pdf/2404.10455) and [G. Goldberg, *Choiceless cardinals and the continuum problem*, §6](https://math.berkeley.edu/~goldberg/Papers/ChoicelessCardinalsContinuum.pdf). Mohammd obtains unboundedly many rank-Berkeley cardinals from a Vopěnka scheme and bounded suitable extendibles, using correctness in the Vopěnka argument. The distinguishing lower-bound step here is the bounded obstruction function producing a common fixed interval from a *single weakly extendible cardinal*, without any VP scheme or globally correct target assumption. Restriction and cardinal-critical-point arguments are standard. DKO themselves discuss the known ZFC reduction using Kunen inconsistency and explicitly leave their unrestricted question open after giving a rank-type-specific consistency result.
+
+Prior-art status: public-source searches using the exact question, paper identifier, and phrases “weakly extendible”, “rank-Berkeley”, and “chain compact” located the above related results, not this same statement. Existing repository entries identified for this paper address different questions. No claim of exhaustive search or priority.
+
+**Review update (29 December 2026).** Independently checked against DKO §2, Propositions 4.2–4.3 and Question 4.4. A second AI mathematical reviewer audited the bounded-correctness estimates, iteration and rank-truncation arguments and found no gap. Targeted public/Hexagon-index searches and exact GitHub searches for the paper, Question 4.4 and the two cardinal notions returned no matching proof; direct complete Hexagon/WRS catalog access was unavailable. This is not certified novelty or human peer review.
