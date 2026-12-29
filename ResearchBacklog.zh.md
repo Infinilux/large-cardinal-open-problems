@@ -9,7 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
-|大基数|Cai–Tsaprounis [NYJM 2019 Q3.17 首个独立分支](https://nyjm.albany.edu/j/2019/25-9p.pdf#page=20)|4.4|3.5|[完整候选肯定](problems/cn-global-superstrong-gch-preservation/PaperProof.md)：经典全局 GCH 强迫保持每个 C⁽ⁿ⁾-globally superstrong 基数，包含奇异目标；秩有界反射避免复杂度提升，独立纸证核验。Ultrastrong 分支未解。|
+|大基数|Cai–Tsaprounis [NYJM 2019 Q3.17 两分支](https://nyjm.albany.edu/j/2019/25-9p.pdf#page=20)|4.7|3.5|[第一分支](problems/cn-global-superstrong-gch-preservation/PaperProof.md)＋[第二分支](problems/cn-global-superstrong-gch-preservation/UltrastrongPreservation.md)：均完整候选肯定，经典全局 GCH 保持每个 C⁽ⁿ⁾-globally superstrong 与 C⁽ⁿ⁾-ultrastrong，奇异目标／小目标皆处理，不假设 C⁽ⁿ⁾-extendibility；独立纸证核验，原题只计一次。|
 |大基数|Garti [arXiv:2610.34189v1 Q1.6](https://arxiv.org/pdf/2610.34189v1#page=8)|4.2|4.0|[完整候选肯定](problems/garti-singular-jonsson-omission-threshold/PaperProof.md)：一可测相对一致性；非 Jónsson 正则 μ 的可测极限上精确 α_J=μ⁺，包含 cf λ=ω₂ 加强。Prikry 经典结果归功；独立复核通过，Q1.7 未解。|
 |大基数／外紧致|Holy–Lücke–Müller Q7.3 第一独立子问，arXiv2402.15788v2|4.5|4.0|[完整候选相对一致性负解](problems/outward-global-superstrong-nonmonotone/PaperProof.md)：用局部可延拓性、Cai–Tsaprounis Th3.8 与哥德尔第二不完备性，存在全局超强 μ 但 μ⁺ 非 Ψgss-large 的模型；另有最小传递秩模型条件反例。第二个奇异最小值子问未解。|
 |大基数／UA|Kaplan APAL 2026 arXiv2512.12835v1 §3 p11 显式猜想|4.5|4.0|[完整候选正解及加强](problems/kaplan-ordinary-ketonen-filter-obstruction/PaperProof.md)：Z 甚至无有限交性质，从有限正规迭代中内部普通超滤子的正规测度迹推出 κ 完备；原 Weak UA 模型也分离普通 Ketonen 与 Lipschitz。原稿确切命题核查，期刊全文暂未开放，尚需同行审阅。|
