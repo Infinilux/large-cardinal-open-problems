@@ -55,6 +55,7 @@
         "problems/schlutzenberg-definable-maximal-independent-family",
         "problems/set-theoretic-inevitability",
         "problems/side-by-side-sacks-mansfield-solovay",
+        "problems/simultaneous-generic-extendibility",
         "problems/slim-kurepa-consistency-strength",
         "problems/stable-core-non-idempotence",
         "problems/strong-compactness-in-ultrafilter-hod",
@@ -65,7 +66,7 @@
         "problems/uniform-two-colour-class-ramsey",
         "problems/weakly-critical-rank-local-compactness"
       ],
-      "last_synced_main_commit": "c0749bde0686bac824ca88b4027361ab7db82c69"
+      "last_synced_main_commit": "bb9f05bae9e17047a0074338704ad826a858276c"
     },
     {
       "branch": "topics/set-theory",
