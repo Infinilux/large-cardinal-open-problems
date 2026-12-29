@@ -178,6 +178,7 @@
         "problems/shelah-ultrafilter-closed-forcing",
         "problems/slaman-independent-gauge-profiles",
         "problems/solovay-filter-ideal-ccp-equivalence",
+        "problems/solovay-ideal-dichotomies-inaccessible",
         "problems/square-surjection-all-partitions",
         "problems/srp-nondense-udsr-separation",
         "problems/star-rothberger-generalized-psi",
@@ -201,7 +202,7 @@
         "problems/zero-density-splitting-reaping",
         "problems/zf-order-product-cancellation"
       ],
-      "last_synced_main_commit": "b07fd8a97937b1cdbfa5c515fcf1c0b918101830"
+      "last_synced_main_commit": "e54041d916e4889c0d4ffd3180f78725ce175965"
     },
     {
       "branch": "topics/logic-model-theory",
