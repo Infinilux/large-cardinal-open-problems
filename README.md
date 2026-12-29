@@ -2,11 +2,13 @@
 
 本分支是 `main` 的按领域筛选副本，保留完整的原始题目目录、证明、脚本和 Lean 代码（如有）。仅用于分类阅读，**不要将过滤后的分类分支反向合并到 main**；main 是全量研究记录和统一发布入口。
 
-来源快照：[`c48b90077ce9`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/c48b90077ce95f50d03f8f0af924f956a2353744)。此分支当前收录 43 个主题条目；类别不等于研究完成状态。请以每个证明的精确范围和核验状态为准。完全候选解、部分结果和已有结果的独立复证均明确区分，未同行评审的候选证明不声称已获学界确认。
+来源快照：[`c48b90077ce9`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/c48b90077ce95f50d03f8f0af924f956a2353744)。此分支当前收录 44 个主题条目；类别不等于研究完成状态。请以每个证明的精确范围和核验状态为准。完全候选解、部分结果和已有结果的独立复证均明确区分，未同行评审的候选证明不声称已获学界确认。
 
 ## 本领域目录
 
 ### problems
+
+- [Benhamou–Gitman Q9.3: Jech ineffability implies Π¹₂-indescribability](problems/jech-ineffability-pi12-indescribability/PaperProof.md) ([main 2dd3e5b](https://github.com/Infinilux/xiaoti-kuangzuo/commit/2dd3e5b2499726fa2320eec5ae4fe6a5affa00db))
 
 - [Aguilera–Switzer Conjecture 7.3：Sacks 迭代反例](problems/sacks-iteration-reflecting-ordinals/PaperProof.md) ([main 原证明](https://github.com/Infinilux/xiaoti-kuangzuo/blob/69073f8730625b8b9e050112aa090ff05dc685a4/problems/sacks-iteration-reflecting-ordinals/PaperProof.md))
 - [Aguilera–Switzer Q7.2：保持 ω₁ 的反射序数增加](problems/reflecting-ordinals-ccc-increase/PaperProof.md) ([main 原证明](https://github.com/Infinilux/xiaoti-kuangzuo/blob/8f92818dab30a81b85c319e1ddae08855b9456df/problems/reflecting-ordinals-ccc-increase/PaperProof.md))
