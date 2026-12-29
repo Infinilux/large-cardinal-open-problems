@@ -230,6 +230,7 @@
         "problems/list-reaping-number",
         "problems/measurable-list-edge-coloring",
         "problems/minkowski-sigma-projective",
+        "problems/narrow-subsystems-walk-trees",
         "problems/nonergodic-shift-density",
         "problems/rado-bilinear-bases",
         "problems/rainbow-block-arity-thresholds",
@@ -248,7 +249,7 @@
         "problems/wadge-union-rank",
         "problems/z-ramsey-thin-ideal-positive"
       ],
-      "last_synced_main_commit": "240be888587e885f3ce8a0c7dcc37d2f39d94da2"
+      "last_synced_main_commit": "826ca2b76fb72f19cf2a6e2cd916999368d79e3e"
     },
     {
       "branch": "topics/graph-combinatorics",
