@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|大基数|Holy–Lücke–Njegomir (APAL 2019) Q8.2：强基数的小嵌入刻画|4.6|3.2|[完整候选纸面解](problems/strong-cardinal-small-embedding/PaperProof.md)：捕获有限种子迹族与前驱，构造良基超积；独立数学审计通过，未同行评议或 Lean 验证。|
 |大基数／强迫|Carmody 2026 Q28（arXiv v2 Open Q3）|4.4|3.6|[具体肯定构造](problems/extendibility-target-soft-killing/PaperProof.md)：0<η<κ 的目标谱精确截断，最小目标给 η 到 η+29 的区间；任意 η 与精确邻级未解，不计全解|
 |大基数|Holy–Lücke–Njegomir APAL 2019 Q8.1 / Cody 2021 §8|4.3|3.4|[完整候选小嵌入刻画](problems/ramsey-small-embedding-seed-traces/PaperProof.md)：移动种子、嵌套迹捕获、最小种子自动正规化；推广至普通 Ramsey 理想，同一题计一次|
 |大基数／PCF|Lücke JLMS 2025 Q7.1|4.3|3.1|[部分进展：高阶 weakly shrewd 的首个幂次跳跃只能落在 cofinality ω 的 aleph-fixed point cov/pp 间隙](problems/lucke-weakly-shrewd-pcf-obstruction/PaperProof.md)；一般题未解、不计完整|
