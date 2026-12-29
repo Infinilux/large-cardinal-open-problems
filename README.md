@@ -105,3 +105,5 @@
 - [Barrera–Dimonte–Müller：Woodin 内模型下界（同题加强）](problems/bdm-generalized-psp-mitchell-order/WoodinLowerBound.md)
 
 最新同步：[b97d80f](https://github.com/Infinilux/xiaoti-kuangzuo/commit/b97d80f4c6baab2a6c3264bd4eba365aa4adedd2)。
+
+BDM 强下界附录（历史 Q6.1(2)(3)）：[ffd267c](https://github.com/Infinilux/xiaoti-kuangzuo/commit/ffd267cdb2875051d168b08897df1d3481e0af00)。
