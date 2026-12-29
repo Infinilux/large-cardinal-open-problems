@@ -31,3 +31,16 @@ lake env lean --trust=0 -DwarningAsError=true KM7AmorphousExactSupplement.lean
 All three commands passed on 2026-12-29. The third module prints 12 axiom audits, all standard `propext`, `Classical.choice`, `Quot.sound` only (or a subset). It constructs the actual cell orbit, common empty top, preserved named cells, concrete finite floors, common support comparison, entire measure-set classification via `exactListByKaplan`, and the first-order consistency statement `consistency_amorphous_from_classified_ground`.
 
 **Boundary:** the complete symmetric-model deduction is verified conditional on the source's precise Kaplan upper classification on the prepared ZFC projected floors, encoded as `PreparedFloorClassification`. Not an axiom; an explicit theorem premise. The referenced results to discharge are Kaplan [Theorem 0.2(2)](https://arxiv.org/pdf/2507.20466v2) and preparation of a countable unique-normal-measure ground. In particular the initial Cohen factor, Hamkins gap forcing, and unique ground measure must not be silently omitted. This is not yet the unconditional measurable-cardinal relative-consistency theorem for the entire normal-measure set. The DC/co-small generalization remains open in Lean.
+
+## Fourth supplement: internally countable/co-countable average
+
+[KM7CountableAmorphous.lean](KM7CountableAmorphous.lean), 662 lines, SHA-256 `05c4de4bdbdca930ae8bc0bc98fc0698ed7f59f13e418c0a547b0d50e690b830`, main [3aa052d](https://github.com/Infinilux/xiaoti-kuangzuo/commit/3aa052d3fde69f845ec1ec971ba8d5689d51c016). Ten axiom audits, all standard only. Internal DC and countability give the ordinal-image lemma, countable union, cocountable averaging, normality and conditional exact-list theorem. The model and family hypotheses are explicit.
+
+## Fifth supplement: actual countable-support model satisfies ZF+DC
+
+[KM7CountableSupportDC.lean](KM7CountableSupportDC.lean), 852 lines, SHA-256 `7e90a9a45eb4767cbaadfd19dc9466c52e312f8650f3e8cd8701ced7b63232cb`, main [5d21339](https://github.com/Infinilux/xiaoti-kuangzuo/commit/5d213397bbe757b149a1f694c6cee14a98c396ac). Copy both new modules into the extracted package, then run:
+```sh
+lake env lean --trust=0 -DwarningAsError=true -o .lake/build/lib/lean/KM7CountableAmorphous.olean KM7CountableAmorphous.lean
+lake env lean --trust=0 -DwarningAsError=true KM7CountableSupportDC.lean
+```
+Strict checks passed 2026-12-29. All ten printed audits standard only. `kaplanCountableBasis`, `kaplanOmegaClosed`, `countableCommonSupport`, `hsSequence`, `hsClosedUnderSequence` and `hsDC` derive actual internal sequence closure and DC using ground-internal selection of names, distributivity, internal ideal closure and a common support. `kaplanCountableHS_satisfiesZFDC` discharges closure for the actual Kaplan forcing; `kaplanCountableModel_from_prepared` constructs the resulting model from the countable prepared ZFC ground. No ambient Lean Nat sequence is used in place of the model's ω. **Remaining DC-specific gap:** construct the uncountable measure orbit and prove small/co-small classification on that model, plus actual upper floor classification. The entire bounty is not yet unconditionally verified.
