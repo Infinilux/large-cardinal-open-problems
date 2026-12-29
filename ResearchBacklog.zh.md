@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|决定性/描述集合论|Crone–Fishman–Jackson Q21/Q23（arXiv Q21/Q22）|4.5|3.5|[完整纸面候选分类](problems/continuous-onto-invariant-determinacy-classification/PaperProof.md)，全部连续满射编码的决定性等价于全 Γ-决定性或商可数；一般 Borel 等价与合理点类子移位。正式 Q22 固定编码未解，Q24 仅推论。|
 |无穷组合/Tukey 序|Benhamou–Jakob Conj 4.4：理想支持积是否 Tukey 上确界|4.4|3.5|[完整 ZFC 候选反例](problems/countable-support-tukey-supremum-counterexample/PaperProof.md)，任意不可数集的可数支持 ω 积严格高于各局部积和支持理想的实际上确界。|
 |无穷组合/基数不变量|Garti Q3.2（期刊 Q12）：Galvin 坏族在 μ 处不能达到是否一致|4.3|4.0|[完整 ZFC 纸面否定解](problems/galvin-failure-short-cofinality-closure/PaperProof.md)，尾部截断给一般滤子短共尾闭合；不否定 cf(gp)=ω₁ 的一致性。|
 |决定性/强迫|Garti Q2.4（期刊 Q10a,b）：Henle 强迫保留 ω_{ω+1} 可测性|4.5|2.5|[完整纸面候选肯定解](problems/ad-only-henle-measure-preservation/PaperProof.md)，任意 ZF+AD 地面无需 DC 或 V=L(R)，ω-club 正规超滤子；AHJ 2000 AD+DC 旧结果明确归功。|
