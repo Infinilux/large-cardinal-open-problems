@@ -94,6 +94,7 @@
         "problems/ground-filter-hurewicz-product",
         "problems/hajnal-products-without-choice",
         "problems/hartogs-lindenbaum-regular-spectrum",
+        "problems/ineffable-localization-extremes",
         "problems/katetov-ef-ideals",
         "problems/kunen-paris-maximal-tukey-free-family",
         "problems/laver-ultrafilters-random-model",
@@ -133,7 +134,7 @@
         "problems/well-splitting-almost-bounding",
         "problems/wide-tree-noncohen-specialization"
       ],
-      "last_synced_main_commit": "63d94ea14b8cb83eb0783d9a0f303b784c94aaea"
+      "last_synced_main_commit": "8c0194d220012505e3c67c29a3eac38318782987"
     },
     {
       "branch": "topics/logic-model-theory",
