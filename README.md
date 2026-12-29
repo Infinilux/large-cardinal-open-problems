@@ -2,11 +2,13 @@
 
 本分支是 `main` 的按领域筛选副本，保留完整的原始题目目录、证明、脚本和 Lean 代码（如有）。仅用于分类阅读，**不要将过滤后的分类分支反向合并到 main**；main 是全量研究记录和统一发布入口。
 
-来源快照：[`c48b90077ce9`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/c48b90077ce95f50d03f8f0af924f956a2353744)。此分支当前收录 77 个主题条目；类别不等于研究完成状态。请以每个证明的精确范围和核验状态为准。完全候选解、部分结果和已有结果的独立复证均明确区分，未同行评审的候选证明不声称已获学界确认。
+来源快照：[`c48b90077ce9`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/c48b90077ce95f50d03f8f0af924f956a2353744)。此分支当前收录 78 个主题条目；类别不等于研究完成状态。请以每个证明的精确范围和核验状态为准。完全候选解、部分结果和已有结果的独立复证均明确区分，未同行评审的候选证明不声称已获学界确认。
 
 ## 本领域目录
 
 ### problems
+
+- [I2 推出任意可数偏序可为诱导 Mitchell 关系：Q5.1/Q5.2](problems/rank-to-rank-universal-countable-mitchell-posets/PaperProof.md) ([main 8885d7e](https://github.com/Infinilux/xiaoti-kuangzuo/commit/8885d7e3465d8cbb30edef64ef2a8b4dc5208794))
 
 - [Kaplan 的普通 Ketonen 滤子猜想：有限正规迭代对角交](problems/kaplan-ordinary-ketonen-filter-obstruction/PaperProof.md) ([main 952f6fe](https://github.com/Infinilux/xiaoti-kuangzuo/commit/952f6fe5da27ab3d095f187bdcd8d9a5e8bb800a))
 
