@@ -94,6 +94,7 @@
         "problems/gamified-katotov-density-summable",
         "problems/gamified-katotov-random-solecki",
         "problems/gamified-katotov-tukey-zf",
+        "problems/garti-shelah-ground-relative-diamond",
         "problems/goodman-cfa-all-without-zero-sharp",
         "problems/ground-filter-hurewicz-product",
         "problems/hajnal-products-without-choice",
@@ -142,7 +143,7 @@
         "problems/wide-tree-noncohen-specialization",
         "problems/wob-ultrafilter-countable-choice-filter-extension"
       ],
-      "last_synced_main_commit": "ef10247092af98b19ae25d8ed3a147c49a04fd5d"
+      "last_synced_main_commit": "3541284388f65b8b578d0783a1560f22a0409d09"
     },
     {
       "branch": "topics/logic-model-theory",
