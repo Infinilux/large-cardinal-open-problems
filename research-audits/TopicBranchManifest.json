@@ -7,6 +7,7 @@
       "title": "内模型、大基数与集合论地质学",
       "initial_commit": "6de3bb163e7327af02be686c3b349a08cea7b70f",
       "entries": [
+        "problems/aleph-omega-sigma1-undefinability",
         "problems/baby-measurability-rank-range",
         "problems/blurry-hod-leaps-gch",
         "problems/choiceless-normal-measure-cardinality",
@@ -33,7 +34,7 @@
         "problems/slim-kurepa-consistency-strength",
         "problems/stable-core-non-idempotence"
       ],
-      "last_synced_main_commit": "2358ef570d78283125fdee6f7847bc65af8649ec"
+      "last_synced_main_commit": "a437dcca096b1ca1675d43853faaad0f85540667"
     },
     {
       "branch": "topics/set-theory",
