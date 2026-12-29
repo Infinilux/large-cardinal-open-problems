@@ -26,6 +26,7 @@
         "problems/goldberg-q5-1",
         "problems/goldberg-q5-2",
         "problems/huge-type-omission",
+        "problems/ikegami-trang-q62-singular-theta-countable-cof",
         "problems/iterated-hod-grounds",
         "problems/karagila-yuan-critical-embeddings",
         "problems/mantle-hod-leapfrogging",
@@ -43,7 +44,7 @@
         "problems/strong-compactness-in-ultrafilter-hod",
         "problems/successor-supercompact-dense-ideal"
       ],
-      "last_synced_main_commit": "6e4952ada277dbb6d0481fddb3fe8b9611228ea3"
+      "last_synced_main_commit": "d68af9b22eb12a750a1317c83e353336d0f3825e"
     },
     {
       "branch": "topics/set-theory",
