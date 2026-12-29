@@ -26,6 +26,7 @@
         "problems/dimonte-icarus",
         "problems/dimonte-ld",
         "problems/dko-q44-rank-berkeley-strength",
+        "problems/downward-complete-ineffability-weak-ramsey",
         "problems/extendible-pi1-almost-disjoint-families",
         "problems/gitman-nielsen-full-gvp-nonmahlo-q62",
         "problems/gitman-nielsen-virtual-hierarchy-q61",
@@ -56,7 +57,7 @@
         "problems/successor-supercompact-dense-ideal",
         "problems/uniform-two-colour-class-ramsey"
       ],
-      "last_synced_main_commit": "2fb369212223b44a3ba98b0b75a24fb296b75fc0"
+      "last_synced_main_commit": "38c0f1e1e67e4ce5e17d074e5c9b89ea852e717b"
     },
     {
       "branch": "topics/set-theory",
