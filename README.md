@@ -47,7 +47,7 @@
 - [iterated-hod-grounds](problems/iterated-hod-grounds)
 - [karagila-yuan-critical-embeddings](problems/karagila-yuan-critical-embeddings)
 - [outward-compactness](problems/outward-compactness)
-- [set-theoretic-inevitability](problems/set-theoretic-inevitability)
+- [set-theoretic-inevitability](problems/set-theoretic-inevitability) — [PSP correction (prior credited)](problems/set-theoretic-inevitability/paper/InevitablePerfectClassProperty.md)
 
 - [slim-kurepa-consistency-strength](problems/slim-kurepa-consistency-strength)
 
