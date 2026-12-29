@@ -9,6 +9,7 @@
       "entries": [
         "problems/aleph-omega-sigma1-undefinability",
         "problems/baby-measurability-rank-range",
+        "problems/bdm-generalized-psp-mitchell-order",
         "problems/benhamou-goldberg-magidor-maximal-lifts",
         "problems/bilinsky-gitik-measurable-nonnormal-local-choice",
         "problems/blurry-hod-leaps-gch",
@@ -45,7 +46,7 @@
         "problems/strong-compactness-in-ultrafilter-hod",
         "problems/successor-supercompact-dense-ideal"
       ],
-      "last_synced_main_commit": "4a0604c0329d62663c298ef5b2acec3504920de9"
+      "last_synced_main_commit": "a03a5ec069094affb7ae1f76bbed0a08ffeff648"
     },
     {
       "branch": "topics/set-theory",
