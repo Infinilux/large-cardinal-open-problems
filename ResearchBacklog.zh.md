@@ -9,7 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
-|描述集合论／强迫|Müller–Schlicht–Schrittesser–Weinert [Q8.3](https://arxiv.org/pdf/1811.06489v5#page=27)|4.2|4.1|[完整 ZFC 否定候选](problems/nonergodic-shift-density/paper/BorelNonmeasurableTreeForcing.md)：有限层图选择保留所有旧私有迹的细拓扑稠密性，并固定下一列为可数迹；固定 Σ⁰₄ 集合在每个条件中正反均非 I-small。原 §4.3 proper Miller 反例是先前独立问题，本次确答 8.3。另第5节证明任意树强迫所有 Δ⁰₄ 集可测，Σ⁰₄ 为最早反例；可测族为 σ-代数 iff I* 为 σ-理想。|
+|描述集合论／强迫|Müller–Schlicht–Schrittesser–Weinert [Q8.3](https://arxiv.org/pdf/1811.06489v5#page=27)|4.2|4.1|[完整 ZFC 否定候选](problems/nonergodic-shift-density/paper/BorelNonmeasurableTreeForcing.md)：有限层图选择保留所有旧私有迹的细拓扑稠密性，并固定下一列为可数迹；固定 Σ⁰₄ 集合在每个条件中正反均非 I-small。原 §4.3 proper Miller 反例是先前独立问题，本次确答 8.3。另第5节证明任意树强迫所有 Δ⁰₄ 集可测，Σ⁰₄ 为最早反例；可测族为 σ-代数 iff I* 为 σ-理想；第6节进一步给解析树条件族（未证不相容关系解析）。|
 |集合论／导出极限|Casarosa [Q6.1](https://pmc.ncbi.nlm.nih.gov/articles/PMC12881080/#Sec15)|4.3|4.2|[主定理全范围补证，原问题部分](problems/derived-limits-arbitrary-coefficients/PaperProof.md)：固定非零 G→Q/Z，保持小像非平凡的归纳，用小像猜平凡化，完全去掉 Thm4.11 及随后一致性结果的群大小限制；仅 R(n,G) 的原 Lemma4.9 仍未全解，其直接上界放宽为 2^ℵₙ。|
 |集合论／实分析|Elekes–Keleti [Q4.6](https://arxiv.org/pdf/1406.0701v2#page=8)|4.2|4.2|[完整相对否定候选](problems/positive-real-borel-semiring-partitions/PaperProof.md)：CPA 棱柱游戏给紧块超越基，以导子的逐块首个非零值及符号构造 ω₁ 个 Fσ 加乘闭正实数块，c=ω₂。原棱柱引理和非 Borel 导子方法已归功。 另[Q4.3 projective 变体与 Q4.6 独立证明](problems/positive-real-borel-semiring-partitions/ProjectivePartition.md)：Schilhan 可定义基，全部类 Borel 且全局关系 projective；analytic 变体未解。|
 |无穷组合／描述集合论|Berlow–Hou [Q5.2](https://arxiv.org/pdf/2508.18559v1#page=11)|4.2|4.0|[部分候选](problems/rank-one-borel-polychromatic-shapes/PaperProof.md)：一维任意形状对每个作用的精确周期因子判据；普遍算法归属已有 SFT 结果；非平铺形状 {0,1,2,4} 阈值 2，3 色 iff 3 周期因子。Q5.3 Hexagon 2612.02536 已先有，不重复计数。|
