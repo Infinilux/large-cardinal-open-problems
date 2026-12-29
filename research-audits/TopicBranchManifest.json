@@ -67,6 +67,7 @@
         "problems/stable-core-non-idempotence",
         "problems/strong-cardinal-small-embedding",
         "problems/strong-compactness-in-ultrafilter-hod",
+        "problems/strong-limit-first-uniform-ultrafilter-gap",
         "problems/successor-supercompact-dense-ideal",
         "problems/supercompact-prikry-projections-local-gch",
         "problems/supercompact-prikry-stationary-preservation",
@@ -75,7 +76,7 @@
         "problems/uniform-two-colour-class-ramsey",
         "problems/weakly-critical-rank-local-compactness"
       ],
-      "last_synced_main_commit": "38718c6fe3138527f5eff50eee6bd94280b26f83"
+      "last_synced_main_commit": "71dffc7f045ce539068b2dd01a4673b2f838cb5f"
     },
     {
       "branch": "topics/set-theory",
