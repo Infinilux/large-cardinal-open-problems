@@ -77,3 +77,5 @@
 - [几何、拓扑与分形](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/geometry-topology)
 - [分析、概率、动力系统与优化](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/analysis-probability)
 - [算法、计算复杂性与自动机](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/algorithms-complexity)
+
+最新同步：[DKO 猜想 6.5（ZF 下秩索引有限层 sort logic 的紧致性刻画）](https://github.com/Infinilux/xiaoti-kuangzuo/commit/0acf29f8146e6d2bb5ddd09b56db2a47cfd5cd99)，原有主题目录内新增候选证明，不增加主题条目数。
