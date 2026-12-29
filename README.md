@@ -8,7 +8,7 @@
 
 ### problems
 
-- [Elekes–Keleti Q4.6：正实数可分为 ω₁ 个 Fσ 加乘半环](problems/positive-real-borel-semiring-partitions/PaperProof.md) ([main 6f7df7a](https://github.com/Infinilux/xiaoti-kuangzuo/commit/6f7df7a69d10fa7a19dc78bf46915b95ed2a9a49))
+- [Elekes–Keleti Q4.6：正实数可分为 ω₁ 个 Fσ 加乘半环](problems/positive-real-borel-semiring-partitions/PaperProof.md) ([main 6f7df7a](https://github.com/Infinilux/xiaoti-kuangzuo/commit/6f7df7a69d10fa7a19dc78bf46915b95ed2a9a49))；[projective 变体](problems/positive-real-borel-semiring-partitions/ProjectivePartition.md)
 
 - [Duncan Q3：与低秩选择失败共存的独立模态开关](problems/choice-compatible-modal-switches/PaperProof.md) ([main a087f46](https://github.com/Infinilux/xiaoti-kuangzuo/commit/a087f46107aad33e0ab733f900e289de4e086d9a))
 
