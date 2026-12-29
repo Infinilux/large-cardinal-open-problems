@@ -4,6 +4,8 @@
 
 ## The forcing lemma
 
+The Cohen/club factorization and distributivity of the quotient are established ingredients. See Philipp Schlicht, [*Perfect subsets of generalized Baire spaces and long games*](https://arxiv.org/pdf/1703.10148#page=6), §1.3, Lemma 1.22 and Remark 1.23 (with the opposite naming of the two stationary sides), and Schlicht–Sziráki, [*The open dihypergraph dichotomy for generalized Baire spaces and its applications*](https://arxiv.org/html/2301.13274#S4.SS3.SSS2), Remark 4.3.4 in the current revision. We give a direct proof using end-extension conditions. The application below combines this known factorization with the cardinal preparations and the formula with an old stationary-set parameter.
+
 **Lemma.** Let κ be regular uncountable and κ^{<κ}=κ. Let G be generic for P = 2^{<κ}, ordered by extension, and let S = {α<κ : (∪G)(α)=1}. In V[G], the forcing R = CU(κ∖S) of nonempty closed bounded subsets of κ∖S, ordered by end-extension, has size κ, is <κ-distributive, and forces S to be nonstationary. In V[G], S is stationary. Moreover, in V the iteration P∗Ṙ has a <κ-directed closed dense suborder of size κ and is forcing equivalent to P.
 
 **Stationarity in the intermediate extension.** Let p₀ force that Ċ is a club in κ. Recursively choose δₙ>dom(pₙ) and pₙ₊₁≤pₙ forcing δₙ∈Ċ, extending further to have dom(pₙ₊₁)>δₙ. (The domain of pₙ is an ordinal.) Let δ=supₙδₙ. By interleaving, dom(∪ₙpₙ)=δ, so the bit at δ has not been set. The extension (∪ₙpₙ)∪{(δ,1)} forces δ∈Ċ by closedness and δ∈S by its new bit. The same proof with 0 proves stationarity of the complement. In particular κ∖S is unbounded. This argument works for every condition forcing any given name to be club.
