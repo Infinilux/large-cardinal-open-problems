@@ -2,11 +2,13 @@
 
 本分支是 `main` 的按领域筛选副本，保留完整的原始题目目录、证明、脚本和 Lean 代码（如有）。仅用于分类阅读，**不要将过滤后的分类分支反向合并到 main**；main 是全量研究记录和统一发布入口。
 
-来源快照：[`c48b90077ce9`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/c48b90077ce95f50d03f8f0af924f956a2353744)。此分支当前收录 52 个主题条目；类别不等于研究完成状态。请以每个证明的精确范围和核验状态为准。完全候选解、部分结果和已有结果的独立复证均明确区分，未同行评审的候选证明不声称已获学界确认。
+来源快照：[`c48b90077ce9`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/c48b90077ce95f50d03f8f0af924f956a2353744)。此分支当前收录 53 个主题条目；类别不等于研究完成状态。请以每个证明的精确范围和核验状态为准。完全候选解、部分结果和已有结果的独立复证均明确区分，未同行评审的候选证明不声称已获学界确认。
 
 ## 本领域目录
 
 ### problems
+
+- [Sakai–Torres Q4.13 strong-Mahlo case: finite Menas lifting](problems/menas-finite-higher-stationarity-coding-range/PaperProof.md) ([main 7001591](https://github.com/Infinilux/xiaoti-kuangzuo/commit/700159143b79a79e9fda789fc5ca56ab019a01b7))
 
 - [Magidor–Väänänen §4 Q1: measurability in C²(ω)](problems/magidor-vaananen-countable-second-order-measurability/PaperProof.md) ([main bb4e16a](https://github.com/Infinilux/xiaoti-kuangzuo/commit/bb4e16ac279faba32e0510cbf03208554aaf9a38))
 
