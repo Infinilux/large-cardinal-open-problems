@@ -20,6 +20,7 @@
         "problems/class-fodor-definable-constructible",
         "problems/cn-global-superstrong-gch-preservation",
         "problems/cody-pre-ramsey",
+        "problems/cohen-mantle-omega1-mantle-equality",
         "problems/cohen-transfinite-diagonal-stationarity",
         "problems/compact-cardinal-consistency-strength",
         "problems/constructible-reflecting-ordinals-collapse",
@@ -94,7 +95,7 @@
         "problems/weakly-normal-tukey-top-from-huge",
         "problems/woodin-limit-strong-compactness-identity-crisis"
       ],
-      "last_synced_main_commit": "c86f898c395811d34dfffe726f27833b21d8cd55"
+      "last_synced_main_commit": "525ab0bc205198cba548557e75a5d9596a22c5df"
     },
     {
       "branch": "topics/set-theory",
