@@ -87,9 +87,10 @@
         "problems/uniform-two-colour-class-ramsey",
         "problems/virtual-lst-almost-remarkable",
         "problems/weak-remarkability-hod-erdos",
-        "problems/weakly-critical-rank-local-compactness"
+        "problems/weakly-critical-rank-local-compactness",
+        "problems/woodin-limit-strong-compactness-identity-crisis"
       ],
-      "last_synced_main_commit": "e78a18b289cd037dbc8ec3c9addc1129b4667530"
+      "last_synced_main_commit": "69e0b5a6764551d83c4f6e628594b633039588bc"
     },
     {
       "branch": "topics/set-theory",
