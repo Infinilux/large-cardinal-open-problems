@@ -55,6 +55,7 @@
         "problems/outward-compactness",
         "problems/prikry-predistributivity-cardinal-arithmetic",
         "problems/prikry-projection-large-density",
+        "problems/pseudo-model-adjacent-level-separation",
         "problems/ramsey-small-embedding-seed-traces",
         "problems/ramsey-uniformization-theta-threshold",
         "problems/recognizable-closure-below-hod",
@@ -78,7 +79,7 @@
         "problems/uniform-two-colour-class-ramsey",
         "problems/weakly-critical-rank-local-compactness"
       ],
-      "last_synced_main_commit": "6e9500d7af94e591b2645131b5f5299bc2960873"
+      "last_synced_main_commit": "f2192eb4002e95a9d1963a777d7e713fd151313a"
     },
     {
       "branch": "topics/set-theory",
