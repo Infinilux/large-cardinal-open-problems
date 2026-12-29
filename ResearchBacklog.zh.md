@@ -9,7 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
-|集合论/基数不变量|Farkas–Klausner–Lischka [JSL 2025 Q E、Q F](https://arxiv.org/pdf/2304.09698#page=13)|4.2|4.0|[完整肯定（E）与四重相对否定（F）](problems/zero-density-splitting-reaping/paper/PaperProof.md)：任意参数含端点的 null ideal Tukey 归约，Reap^⊥≤ₜReap₀；经典 r<s 模型同时给 s₀<s≤d、b≤r<r₀。独立编号两问；纸证待外审。|
+|集合论/基数不变量|Farkas–Klausner–Lischka [JSL 2025 Q E、Q F](https://arxiv.org/pdf/2304.09698#page=13)|4.2|4.0|[独立补充、已有先案（E/F，不计新解）](problems/zero-density-splitting-reaping/paper/PaperProof.md)：任意参数含端点的 null ideal Tukey 归约，Reap^⊥≤ₜReap₀；经典 r<s 模型同时给 s₀<s≤d、b≤r<r₀。Valderrama [Cor2.5/2.7](https://arxiv.org/pdf/2506.21059#page=3) 已解两问，保留直接归约。|
 |大基数|Hamkins [arXiv:math/0211419v1 Q10 首个独立问](https://arxiv.org/pdf/math/0211419v1#page=15)|4.4|3.8|[完整相对否定候选](problems/hamkins-laver-nonmeasurable-domain/PaperProof.md)：高 Mitchell 阶纯测度模型存在全可测 Laver diamond，却没有非可测序数域 Laver witness；域条件至少需要 2^κ 个 rank0 正规测度，模型仅有一个。弱紧第二问未解。|
 |大基数/局部集合论|Tzouvaras [AML 2014，arXiv:2303.15287v1 Q5.5](https://arxiv.org/pdf/2303.15287v1#page=22)|4.2|3.6|[完整相对否定候选](problems/local-zfc-strongly-critical-constructible/PaperProof.md)：一个弱紧基数即构造 LZFC+V=L+strongly critical model，不能删除 Tall Model Axiom；Q5.8 有旧先案，未计。|
 |内模型|Lietz [arXiv:2403.09015v1 Q3.23](https://arxiv.org/pdf/2403.09015v1#page=13) 显式第二等式|4.3|4.0|[完整候选肯定](problems/cohen-mantle-omega1-mantle-equality/PaperProof.md)：所有 ZFC 宇宙 M_C=M_ω₁，任何塌缩小地基为两个 Cohen 地基的交；原构造 N 在所有序数集合上也与地幔相同。未证整个 N 相等。|
