@@ -6,7 +6,7 @@ Victoria Gitman, Joel David Hamkins and Asaf Karagila, *Kelley–Morse set theor
 
 This note uses the numbered question from arXiv v2 and the corresponding open accepted manuscript on the author's site. The final publisher metadata and DOI have been checked; the full journal version was not accessed.
 
-> **Extension, 30 December 2026.** Section 5 gives a paper characterization for arbitrary models of ZF. In the original setting it separates the bounded conclusion, which holds under 0#, from the fixed infinite cardinal range principles, which all fail. This is one question and one supplemental argument, pending external review.
+> **Extension, 30 December 2026.** Section 5 gives a paper characterization for arbitrary models of ZF. In the original setting it separates the bounded conclusion, which holds under 0#, from the fixed infinite cardinal range principles, which all fail. Sections 6–7 add a choice equivalence and elementary extensions separating the range principles. The supplements concern the same question and await external review.
 
 ## 1. Definitions and plan
 
@@ -170,6 +170,78 @@ The argument with $S_*$ and $b$ already disproves class $\omega$-Fodor in every 
 In contrast, **under the hypothesis of Question 25 the bounded class Fodor principle holds in $(L,\mathrm{Def}(L))$**. For each fixed tuple $p\in L$ choose an uncountable V-cardinal $\kappa$ large enough to have the tuple in $L_\kappa$. By the [Silver indiscernible consequences of 0#, Jech, Chapter 18, Theorem 18.1(i) and the discussion following (18.3)](https://fa.ewi.tudelft.nl/~hart/onderwijs/set_theory/Jech/18-large_cardinals_and_L.pdf#page=2), $L_\kappa\prec L$. Indeed these levels form an elementary chain with union L. Each ordinal uniquely definable over L from p lies below $\kappa$. The positive argument for (3) applies directly to this fixed bound and an arbitrary proposed counterexample. Equivalently, take a club definition witnessing avoidance for the single bound $\kappa$. Its formula index i must give an unbounded $H_i$, since a least strict bound for $H_i$ would be p-definable and above $\kappa$. This application requires no satisfaction predicate for the proper class L.
 
 [Theorem 23 and footnote 6 of Gitman–Hamkins–Karagila](https://arxiv.org/pdf/1904.04190v2#page=17) concern expansions of countable recursively saturated models, specifying definable classes when a global well-order is definable. [Enayat's Theorems A and B](https://arxiv.org/pdf/2001.09243v5#page=3) concern comprehension and choice in expansions. The equivalences above concern Fodor principles for precisely the first-order definable classes of the given model. They make no assertion that arbitrary class expansions of that same model have those properties.
+
+## 6. Choice for definable classes
+
+The choice implication of [Gitman–Hamkins–Karagila, Theorem 7](https://arxiv.org/pdf/1904.04190v2#page=7) admits a converse in this setting. Use their [class choice convention](https://arxiv.org/pdf/1904.04190v2#page=5). The witness to choice is one class whose slices give the requested classes. In the $\Sigma^1_1$ scheme allow an existential block of class quantifiers followed by a first-order matrix, including set and class parameters.
+
+**Proposition.** For $M\models\mathsf{ZFC}$ with exactly $\mathrm{Def}(M)$ as classes and an infinite cardinal $\lambda$ of $M$, the following are equivalent.
+
+* The class $\lambda$-Fodor principle.
+* $\mathrm{CC}_\lambda(\Pi^0_2)$.
+* $\mathrm{CC}_\lambda(\Sigma^1_1)$.
+
+If $M$ has a definable global well-order, the full class Fodor principle is likewise equivalent to $\mathrm{CC}(\Pi^0_2)$ and to $\mathrm{CC}(\Sigma^1_1)$ with arbitrary class domains.
+
+**Proof.** The quoted theorem gives the implication from the smaller choice scheme to Fodor. To prove the converse, suppose every index $a$ has the required class witnesses. Include any existentially quantified auxiliary classes among the witnesses, so the test on the tuple is first order. Substitute the fixed definitions of all class parameters. List the possible standard definitions of a witness tuple with a single set parameter $z$ (tuples can be tagged). For each standard index $i$ of this list the assertion $B_i(a,z,p)$ that the indicated definition succeeds is first order by substitution, with the fixed parameters collected in $p$.
+
+If no finite list sufficed for all $a$, the type requiring $a$ to be in the index domain and $\neg\exists z\,B_i(a,z,p)$ for each standard $i$ would be finitely realizable. This type is computably listed as in §5. For the domain $\lambda$ use §5(2), and for an arbitrary class domain use §5(1). Either yields a realization, contrary to existence of the witnesses. Thus a fixed finite list suffices.
+
+Use the first successful definition at each index. On $\lambda$, form the set of all successful parameters of least rank at each index by Separation and Replacement, then use set choice on this set-indexed family. On arbitrary domains use the definable global order to choose from each such nonempty set. The finite disjunction giving the chosen slices is now a single definition with set parameters. Retain the requested components. This proves the proposition. $\square$
+
+We will also use §§5–6 with finitely many additional predicate symbols in the language, assuming ZFC with Separation and Replacement in that language. Take definability, recursive types, and the axiom test in §5 in this same finite language. At each rank restrict the predicates to the corresponding powers of the rank segment. Their restrictions are sets by Separation. The comparison of two smaller rank structures in the reflection proof uses identical restricted predicates. Both the list of axioms and the syntactic substitutions remain effective. This verifies the same arguments for this version.
+
+## 7. Prescribing the first failing cardinal
+
+[Gitman–Hamkins–Karagila, Theorems 17 and 18](https://arxiv.org/pdf/1904.04190v2#page=14) give separations in KM by changing the classes and keeping the sets of a countable model of KM with class choice. Here is a different model-theoretic conclusion for the definable classes in Question 25. It permits the sets to grow by elementary extension and specifies both the cardinal bound and the bounded principle at once.
+
+**Theorem.** Let $A$ be any countable model of ZFC and let $\kappa$ be any infinite regular cardinal in $A$. There are countable elementary extensions $M^-,M^+$ of $A$ such that, using exactly the first-order definable classes with set parameters in each model,
+
+1. the class $\lambda$-Fodor principle holds for every infinite cardinal $\lambda<\kappa$ and fails for every cardinal $\lambda\ge\kappa$,
+2. $\mathrm{CC}_\lambda(\Sigma^1_1)$ holds at all the smaller infinite cardinals and even $\mathrm{CC}_\kappa(\Pi^0_2)$ fails,
+3. bounded class Fodor fails in $M^-$ and holds in $M^+$.
+
+There is also a countable elementary extension for which every set-cardinal range principle holds but bounded class Fodor fails. In particular all these examples can have $V=L$ if $A$ does. All cardinal comparisons are internal. The counterexamples are allowed stationary domains, as in Definition 1 of the original paper.
+
+Regularity is necessary for a first failing infinite cardinal. At a singular $\kappa$ first press down the index of a strict upper bound for the function value along a fixed shorter cofinal sequence. On the resulting stationary subclass the values lie in a fixed ordinal $<\kappa$. Coding those values into a smaller cardinal and applying its principle gives a stationary fiber. In the case of a finite bound one may equally use the smaller range $\omega$.
+
+### One common ambient model
+
+Choose a countable recursively saturated elementary extension $N$ of $A$ containing a parameter $p$ coding a function on its naturals whose values at standard integers enumerate the original $A$ externally. To arrange this, first use compactness with the elementary diagram, prescribing the value at each standard numeral separately. Each finite prescription can be filled out by a constant default value. Then take a countable recursively saturated elementary extension by the usual elementary chain construction, realizing all finitely realizable recursive types over finite parameter tuples of the previous stage at each step. This works in either of the finite languages just described.
+
+For a finite tuple $q$ in $N$ write $D(q)$ for the external set of ordinals individually definable over $N$ from $q$ by standard formulas. Put $q_0=(p,\kappa)$ and form the external initial segments
+
+$$
+I=\{\xi\in\kappa^N:\xi<\eta\text{ for some }\eta\in D(q_0)\cap\kappa^N\},
+\qquad
+J=\{\xi\in\mathrm{Ord}^N:\xi<\eta\text{ for some }\eta\in D(q_0)\}.
+$$
+
+Here $\kappa^N$ denotes the elements of the named ordinal in $N$. Neither defining family has a last member, by successor closure. The plan is to construct $M\prec N$ containing $q_0$ with $M\cap\kappa^N=I$. For every $\lambda<\kappa$ of $M$ this retains **all** elements of $\lambda^N$. Consequently a recursive type over parameters of $M$ finitely realized below $\lambda$ is realized there by saturation of $N$ and elementarity. At $\kappa$ the opposite conclusion holds. Ask for an element of $\kappa$ strictly above every ordinal below $\kappa$ uniquely defined from $q_0$. For each formula use a conditional assertion if it defines such an ordinal. This computably listed type is finitely realizable, but $D(q_0)\cap\kappa^N$ is cofinal in the cut. All these individually defined values belong to $M$ by elementarity. Thus §5 gives exactly the stated range behavior, since a counterexample into $\kappa$ also works into any larger cardinal. Section 6 then applies to choice.
+
+### Preserving the cut while adding parameters
+
+Build $M$ as the union of increasing finite tuples $q$ extending $q_0$, maintaining
+
+$$D(q)\cap\kappa^N\subseteq I.$$
+
+For the minus construction maintain also $D(q)\subseteq J$. The following steps justify the construction without a definable Skolem order.
+
+* **Add any desired $\xi\in I$.** Choose a $q_0$-definable $\eta<\kappa$ above $\xi$. For any fixed standard definition from $q$ and one extra argument below $\eta$, the outputs which are uniquely defined ordinals below $\kappa$ have a strict bound below $\kappa$ by Replacement and regularity in $N$. The least strict bound, with zero for the empty set, is $q$-definable. This places the output at $\xi$ in $I$. For arbitrary ordinal outputs there is likewise a $q$-definable strict ordinal bound by Replacement, giving preservation of $J$ in the minus construction.
+
+* **Add a witness to any true $\exists v\,\psi(v,q)$.** List effectively all formulas defining partial ordinal values from $(v,q)$, making each into a total function $f_i(v,q)$ by using zero when there is no unique ordinal value. For every standard $n$ require $v$ to witness $\psi$ and its first $n$ values to be the lexicographically least tuple attainable on such witnesses. These are ordinary first-order requirements obtained by finite substitution. Minima exist by successively minimizing each ordinal over the remaining nonempty definable class. The minimizing tuples agree on prefixes. This recursive list is finitely realizable, so saturation in $N$ supplies a single witness meeting all the requirements. Each ordinal definable from the enlarged tuple is now individually definable from $q$ by one finite minimization. This step preserves both bounds.
+
+* **For the plus construction, add a high ordinal $c$.** Require $c$ to be strictly above every member of $D(q)$ by the same list of conditional formulas as before. This time list all functions $g_i(c,q)$ given by definitions of ordinals **below** $\kappa$, with default zero. For each standard $n$ require that the first $n$ values form the lexicographically least tuple whose fiber among the ordinals is unbounded. Each such tuple exists. Indeed a definable unbounded class partitioned by a definable map into a set has an unbounded fiber, since otherwise Replacement would bound all fibers together. Applied within a selected fiber, this also shows that the least tuples agree on prefixes. Every finite part of the requirements can therefore be met on an unbounded class above the finitely many indicated ordinals. By recursive saturation take one $c$ meeting them all. Each $g_i(c,q)$ is $q$-definable by a fixed finite minimization, so the cut at $\kappa$ is preserved while $c$ exceeds every ordinal definable from the previous tuple.
+
+All lists here are external lists of standard formulas. Their finite minimization clauses are computably produced without a truth predicate for $N$. The recursion uses no internal enumeration of a definable closure.
+
+Interleave an external enumeration of $I$ with all existential witness requests on tuples entered so far, scheduling each request eventually. In the plus construction interleave the third step cofinally often. By the Tarski–Vaught test the resulting submodel $M$ is elementary in $N$. It contains $A$ since it contains $p$ and every standard numeral. Hence $A\prec M$, and the cut equality follows from the first step and the invariant. In the minus case $D(q_0)$ is cofinal in $\mathrm{Ord}^M$ since every entered ordinal lies in $J$. In the plus case every finite tuple is included before some high-ordinal step, and elementarity makes the ordinal added at that step a bound for all its individually definable ordinals in $M$. The two bounded-principle conclusions follow from §5(3).
+
+### All set ranges, and the consistency comparison
+
+For all set ranges together take instead the union of the rank segments $V_\eta^N$ for $\eta\in D(q_0)$. This is an external union of domains, containing $q_0$ and $A$. For any fixed existential formula and parameters in one such segment, finite reflection gives a larger segment reflecting the formula. Its least suitable height above $\eta$ is definable from $q_0$ by using the fixed reflection formula. Thus the union is elementary in $N$. It retains all elements of each of its sets, so the previous saturation argument works for every set-cardinal range. Its ordinals still have $D(q_0)$ cofinal. This proves the theorem. $\square$
+
+With a definable global well-order these are GBC models using just $\mathrm{Def}(M)$. For arbitrary $A$ the assertions about pure definability above do not presuppose such an order. If GBC is desired over an arbitrary first-order theory, apply the construction in the expanded language with one predicate for a global well-order and take classes definable in that language. One can start with a countable expansion of $A$ satisfying the expanded schemes, as in the [proof of Fuchs–Gitman–Hamkins, Lemma 2, pp. 5–6](https://victoriagitman.github.io/files/incomparableOmega1LikeModels.pdf#page=5). Alternatively, [Gitman–Hamkins–Karagila, Corollary 24](https://arxiv.org/pdf/1904.04190v2#page=17) and compactness give such an expansion of an elementary extension by taking the elementary diagram of $A$ and retaining a global well-order predicate. The construction preserves this expanded first-order theory. Hence the indicated GBC separations are conservative over ZFC for first-order sentences, with the hypothesis of an infinite regular cardinal for the named $\kappa$ in the specified-range versions. This is a result for GBC. It gives no reduction in the strength required for the original authors' KM extensions with unchanged sets.
 
 ## Literature and source check
 
