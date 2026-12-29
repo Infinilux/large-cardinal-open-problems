@@ -124,9 +124,10 @@
         "problems/upwards-homogeneity-limits",
         "problems/vector-space-mad-choice",
         "problems/weak-strong-ad-separation",
-        "problems/well-splitting-almost-bounding"
+        "problems/well-splitting-almost-bounding",
+        "problems/wide-tree-noncohen-specialization"
       ],
-      "last_synced_main_commit": "1c121312a4d8cc275b2dda5feae26a66a457aa29"
+      "last_synced_main_commit": "e454f7b0f28c05eee9be69a9c4774a0efc190772"
     },
     {
       "branch": "topics/logic-model-theory",
