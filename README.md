@@ -2,12 +2,13 @@
 
 本分支是 `main` 的按领域筛选副本，保留完整的原始题目目录、证明、脚本和 Lean 代码（如有）。仅用于分类阅读，**不要将过滤后的分类分支反向合并到 main**；main 是全量研究记录和统一发布入口。
 
-来源快照：[`c48b90077ce9`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/c48b90077ce95f50d03f8f0af924f956a2353744)。此分支当前收录 77 个主题条目；类别不等于研究完成状态。请以每个证明的精确范围和核验状态为准。完全候选解、部分结果和已有结果的独立复证均明确区分，未同行评审的候选证明不声称已获学界确认。
+来源快照：[`c48b90077ce9`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/c48b90077ce95f50d03f8f0af924f956a2353744)。此分支当前收录 78 个主题条目；类别不等于研究完成状态。请以每个证明的精确范围和核验状态为准。完全候选解、部分结果和已有结果的独立复证均明确区分，未同行评审的候选证明不声称已获学界确认。
 
 ## 本领域目录
 
 ### problems
 
+- [Lücke–Schlicht–Weinert Q1.3.10(2)：三元分支类型与可测性分离](problems/triple-branching-partition-without-measure/PaperProof.md) ([main 原证明](https://github.com/Infinilux/xiaoti-kuangzuo/blob/52c2ee951b990408081470d8726c29f627fc8591/problems/triple-branching-partition-without-measure/PaperProof.md))
 - [Benhamou–Switzer Q3.14：ineffable 基数的 localization 不变量](problems/ineffable-localization-extremes/PaperProof.md) ([main 原证明](https://github.com/Infinilux/xiaoti-kuangzuo/blob/8c0194d220012505e3c67c29a3eac38318782987/problems/ineffable-localization-extremes/PaperProof.md))
 - [Lücke–Schlicht–Weinert Q5.0.2：不可数 Blass 分支类型反例](problems/uncountable-blass-branching-type-obstruction/PaperProof.md) ([main 原证明](https://github.com/Infinilux/xiaoti-kuangzuo/blob/63d94ea14b8cb83eb0783d9a0f303b784c94aaea/problems/uncountable-blass-branching-type-obstruction/PaperProof.md))
 - [Benhamou–Dobrinen Q9.3：Kunen–Paris 模型的最大 Tukey 自由族](problems/kunen-paris-maximal-tukey-free-family/PaperProof.md) ([main 原证明](https://github.com/Infinilux/xiaoti-kuangzuo/blob/559a368de1943c5caa76342be42284ae3f3c6377/problems/kunen-paris-maximal-tukey-free-family/PaperProof.md))
