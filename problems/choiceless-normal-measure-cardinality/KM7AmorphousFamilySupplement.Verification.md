@@ -44,3 +44,17 @@ lake env lean --trust=0 -DwarningAsError=true -o .lake/build/lib/lean/KM7Countab
 lake env lean --trust=0 -DwarningAsError=true KM7CountableSupportDC.lean
 ```
 Strict checks passed 2026-12-29. All ten printed audits standard only. `kaplanCountableBasis`, `kaplanOmegaClosed`, `countableCommonSupport`, `hsSequence`, `hsClosedUnderSequence` and `hsDC` derive actual internal sequence closure and DC using ground-internal selection of names, distributivity, internal ideal closure and a common support. `kaplanCountableHS_satisfiesZFDC` discharges closure for the actual Kaplan forcing; `kaplanCountableModel_from_prepared` constructs the resulting model from the countable prepared ZFC ground. No ambient Lean Nat sequence is used in place of the model's ω. **Remaining DC-specific gap:** construct the uncountable measure orbit and prove small/co-small classification on that model, plus actual upper floor classification. The entire bounty is not yet unconditionally verified.
+
+## Sixth supplement: the actual uncountable normal-measure family in the DC model
+
+[KM7CountableFamilySupplement.lean](KM7CountableFamilySupplement.lean), 1207 lines, SHA-256 `6d73a8780a6b8ce7edb238f590a83ec9d7a6c2575f69982505bf26c60fad4319`; main [569d034](https://github.com/Infinilux/xiaoti-kuangzuo/commit/569d034c39e2f8d651c451dbded57fc61f6beb55). Nine standard-only axiom audits. `countableReflect` uses actual sequence closure to reflect countability, not mere transitivity; `orbitCountableAmorphous` uses distributivity to preserve ground uncountability and internal countable support to get countable or cocountable subsets. Actual nice-name pool, generators, support-preserving swaps and normality of the traces are implemented and combined in `countableAmorphousFamily_from_prepared` with the cocountable-average normal measure. The per-letter ambient split law was initially explicit.
+
+## Seventh supplement: discharge the DC per-letter split law
+
+[KM7CountableFusion.lean](KM7CountableFusion.lean), 479 lines, SHA-256 `5ec6229ff3b4015c3371f4767287f75eb2db75c7b31395aefaf95a9b64d86184`; main [ff92dbd](https://github.com/Infinilux/xiaoti-kuangzuo/commit/ff92dbd572224b7f8a920a2d4d48590ab2e361b3). With all supplements copied into the extracted package, run:
+```sh
+lake env lean --trust=0 -DwarningAsError=true -o .lake/build/lib/lean/KM7CountableSupportDC.olean KM7CountableSupportDC.lean
+lake env lean --trust=0 -DwarningAsError=true -o .lake/build/lib/lean/KM7CountableFamilySupplement.olean KM7CountableFamilySupplement.lean
+lake env lean --trust=0 -DwarningAsError=true KM7CountableFusion.lean
+```
+Strict checks passed 2026-12-29. Five printed audits standard only. Generalized actual internal fusion to a label ordinal below every inaccessible stage, proved the Hartogs of ground ω is below all those stages, and discharged the per-letter split law. `KM7.model_countableAmorphousFamily` has sole premise `Consistent KY.Source`, giving a ZF+DC model of a measurable cardinal with an uncountable countable-or-cocountable family of normal measures and its average. **Not** yet exhaustiveness for all normal measures: the upper classification, appropriate floor preparation and countable floor/tower adaptation remain. The original ordinary-ZF exact classification is still conditional as above.
