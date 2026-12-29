@@ -30,9 +30,10 @@
         "problems/recognizable-hull-collection",
         "problems/set-theoretic-inevitability",
         "problems/side-by-side-sacks-mansfield-solovay",
+        "problems/slim-kurepa-consistency-strength",
         "problems/stable-core-non-idempotence"
       ],
-      "last_synced_main_commit": "88873eb0e330befb15b1622c65bb9f10a379a093"
+      "last_synced_main_commit": "2358ef570d78283125fdee6f7847bc65af8649ec"
     },
     {
       "branch": "topics/set-theory",
