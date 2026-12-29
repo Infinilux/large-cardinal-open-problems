@@ -136,9 +136,10 @@
         "problems/vector-space-mad-choice",
         "problems/weak-strong-ad-separation",
         "problems/well-splitting-almost-bounding",
-        "problems/wide-tree-noncohen-specialization"
+        "problems/wide-tree-noncohen-specialization",
+        "problems/wob-ultrafilter-countable-choice-filter-extension"
       ],
-      "last_synced_main_commit": "a8fd7a320b14bf5371821f362223fb9eca1881e5"
+      "last_synced_main_commit": "24726f75fe096ced29b1509568a3aa4c7638d55f"
     },
     {
       "branch": "topics/logic-model-theory",
