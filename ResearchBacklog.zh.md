@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|算术模型论|Enayat Q7.6、Q7.7（2024）|4.4|3.5|[完整候选否定证明](problems/finite-induction-pai-collapse/PaperProof.md)：PAI 可展开模型类在固定有限归纳深度稳定，不涉及同一谓词理论塌缩。|
 |广义描述集合论|Motto Ros–Pitton Q8.1（全局生成分问）|4.2|3.5|[完整候选肯定证明](problems/sequential-generalized-borel-functions/PaperProof.md)：所有正则长度序列极限足够；分秩公式未解。|
 |无穷组合/分割关系|Garti Order 2019 Q3.3：cic(κ⁺,κ,2) 的任何正面相容性|4.6|3.0|[完整 ZFC 候选否定解](problems/all-successors-cube-in-cube-negative/PaperProof.md)，所有无限 κ，涵盖奇异，单一 subadditive rank 及循环下降，ω 旧结果明确归功。|
 |模型论/算术|Enayat AML 2024 Q7.2：PAI 的不可辨识元是否必须属极小类型|4.2|3.5|[完整纸面候选肯定解](problems/pai-nonminimal-indiscernible-type/PaperProof.md)，存在 countable true-arithmetic 扩张，指定的每个不可辨识元不实现极小类型。不同于 2022 Q7.2。|
