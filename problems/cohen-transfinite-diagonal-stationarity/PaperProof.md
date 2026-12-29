@@ -99,3 +99,7 @@ Targeted web checks for the exact source question and for combinations of diagon
 ## Independent mathematical audit
 
 The published Definition 1.7 (not the erroneous preprint premise), nontrivial reflection-point convention consistent with Remark 1.8, and Lemma 2.7 were independently verified. A reviewer checked the exact possibility-set equivalence at finite and transfinite ranks, countable antichain support and rank bounds, the indexing closure including rank α, regularity of the local reflection point, the complete factor possibility equality, and the necessary lower-rank preservation across the remaining tail. The audit passed. This is a full preservation theorem and a literal weak-inaccessible diagonal separation, not a solution of the paper's intended strongly inaccessible separation or ordinary branch. No additional completed original-question count, no Lean verification or peer review.
+
+## Stronger preservation theorem
+
+[SmallChainConditionPreservation.md](paper/SmallChainConditionPreservation.md) proves arbitrary χ-cc preservation of all the same ranks under the ground arithmetic hypothesis ∀t<κ t^{<χ}<κ, χ regular uncountable below κ. In particular it applies at every strongly inaccessible κ for any smaller chain condition, without assuming measurability. This is not a proof of the strong-inaccessible separation: a previously weakly compact κ cannot lose tree property through such a forcing. [Main a56faf5](https://github.com/Infinilux/xiaoti-kuangzuo/commit/a56faf5f736265cd72312872afb13a2b138d2342); no extra count.
