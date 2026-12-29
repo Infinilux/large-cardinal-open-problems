@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|两基数大基数|Cody–Lambie-Hanson–Zhang Q5.7：规范函数扩展强平稳等级|4.2|3.5|[完整纸面候选肯定解](problems/canonical-two-cardinal-strong-stationarity/PaperProof.md)，超紧基数相容性上界，保留低阶定义，扩展至局部基数之上；Q5.8 未解决。|
 |二阶集合论|Enayat–Hamkins 正式 Remark 3.8：可定义序数类分割原理|4.7|3.0|[完整候选肯定解](problems/definable-ordinal-pair-partition-failure/PaperProof.md)，统一无参数 Ord 二染色，在任意 ZF 模型不存在带参数可定义的同色真类；无需 AC 或 V=HOD(p)。|
 |描述集合论/基数不变量|Mejak–Schrittesser Q4.7：极大有限周期群是否最终有界|4.2|3.5|[完整纸面否定解](problems/bounded-finitely-periodic-free-extension/PaperProof.md)，自由积扩张且最小极大群大小 ≥ b；Borel 存在问题不在结论内。|
 |强迫公理|Cox–Fuchs Q8.2 首问：SC-DSRP(ω₂)+CH 不推出 BSCFA(ω₂)|4.2|3.5|[完整纸面相容性证明](problems/subcomplete-dsrp-unrestricted-separation/PaperProof.md)：补齐原文大小限制缺口，旧文曾预告结论，不计首次宣告；全局及 ∞-SC 未解。|
