@@ -19,6 +19,7 @@
         "problems/choiceless-normal-measure-cardinality",
         "problems/class-fodor-definable-constructible",
         "problems/cody-pre-ramsey",
+        "problems/cohen-transfinite-diagonal-stationarity",
         "problems/compact-cardinal-consistency-strength",
         "problems/constructible-reflecting-ordinals-collapse",
         "problems/definable-ordinal-pair-partition-failure",
@@ -76,7 +77,7 @@
         "problems/uniform-two-colour-class-ramsey",
         "problems/weakly-critical-rank-local-compactness"
       ],
-      "last_synced_main_commit": "ff4f2660cf48f26f3e311fec293a6da1b388f83b"
+      "last_synced_main_commit": "183cb7d2edf6182ad923d721276d73545f4c8cba"
     },
     {
       "branch": "topics/set-theory",
