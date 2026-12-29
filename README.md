@@ -2,11 +2,13 @@
 
 本分支是 `main` 的按领域筛选副本，保留完整的原始题目目录、证明、脚本和 Lean 代码（如有）。仅用于分类阅读，**不要将过滤后的分类分支反向合并到 main**；main 是全量研究记录和统一发布入口。
 
-来源快照：[`c48b90077ce9`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/c48b90077ce95f50d03f8f0af924f956a2353744)。此分支当前收录 47 个主题条目；类别不等于研究完成状态。请以每个证明的精确范围和核验状态为准。完全候选解、部分结果和已有结果的独立复证均明确区分，未同行评审的候选证明不声称已获学界确认。
+来源快照：[`c48b90077ce9`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/c48b90077ce95f50d03f8f0af924f956a2353744)。此分支当前收录 48 个主题条目；类别不等于研究完成状态。请以每个证明的精确范围和核验状态为准。完全候选解、部分结果和已有结果的独立复证均明确区分，未同行评审的候选证明不声称已获学界确认。
 
 ## 本领域目录
 
 ### problems
+
+- [Enayat Q7.2: uniform two-colour class Ramsey nonprovability](problems/uniform-two-colour-class-ramsey/PaperProof.md) ([main a9a1cda](https://github.com/Infinilux/xiaoti-kuangzuo/commit/a9a1cda4f1446e15dfe3bdc896efc59ae163deed))
 
 - [Cody–Lambie-Hanson–Zhang Q5.7: canonical functions above the local cardinal](problems/canonical-two-cardinal-strong-stationarity/PaperProof.md) ([main 6c4c8e3](https://github.com/Infinilux/xiaoti-kuangzuo/commit/6c4c8e3c7a7e3bf5efa0d5445bba7b716a7acb9c))
 
