@@ -40,6 +40,7 @@
         "problems/iterated-hod-grounds",
         "problems/jech-ineffability-pi12-indescribability",
         "problems/karagila-yuan-critical-embeddings",
+        "problems/magidor-vaananen-countable-second-order-measurability",
         "problems/mantle-hod-leapfrogging",
         "problems/minimal-recognizable-degrees",
         "problems/nonamalgamable-exact-pairs",
@@ -59,7 +60,7 @@
         "problems/two-cardinal-higher-diagonal-derived-topologies",
         "problems/uniform-two-colour-class-ramsey"
       ],
-      "last_synced_main_commit": "01a2097de0f933e6ce192a581cd59c9a4e515acc"
+      "last_synced_main_commit": "bb4e16ac279faba32e0510cbf03208554aaf9a38"
     },
     {
       "branch": "topics/set-theory",
