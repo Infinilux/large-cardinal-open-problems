@@ -86,3 +86,46 @@ This also explains why the fixed-exponent statement for pure ZF is stronger than
 * The basis of \(G\) is taken only once. The uniqueness of the residue vector and the unique division are exactly what avoids making choices across the original family.
 * The ordinary nonabelian Nielsen–Schreier result was treated by M. Niemiro, [arXiv:2612.02977v1](https://arxiv.org/abs/2612.02977), December 2, 2026. That result is not claimed here. The fixed-field vector-space result of Z. Guo, [arXiv:2612.11596v1](https://arxiv.org/abs/2612.11596), is also not claimed or needed. The present proof concerns the **abelian** conjecture explicitly stated in the later December 14 paper.
 * Priority check: searched the original title, the abelian Nielsen–Schreier choice conjecture, congruence/modular and multiple-choice variants, and public arXiv, Hexagon, aiXiv and WRS indexes. No exact resolution was located in these accessible searches; not an exhaustive priority certification.
+
+
+## 5. Further strengthening: retracts over a fixed ring
+
+**Theorem 2 (ZF).** Let \(R\) be a fixed commutative unital ring with a regular nonunit \(a\) (multiplication by \(a\) on \(R\) is injective, and \(aR\ne R\)). Assume only that every kernel of the form
+\[
+ G=\ker\left(R^{(S)}\longrightarrow (R/aR)^{(I)},\quad
+          e_{(i,x)}\longmapsto 1_i\right)
+\]
+for an arbitrary tagged family \(S=\coprod_{i\in I}X_i\) of nonempty sets is isomorphic to a retract of a free \(R\)-module. Then AC holds. The proof needs no choice of representatives of \(R/aR\).
+
+**Proof.** Write \(F=R^{(S)}\). Fix just one pair of \(R\)-linear maps \(s:G\to H=R^{(J)}\), \(t:H\to G\) with \(t s=\mathrm{id}_G\). For \(x\in X_i\), the standard vector \(a e_{(i,x)}\) belongs to \(G\). For fixed \(i\), let
+\[
+ J_i=\{j\in J:s(ae_{(i,x)})(j)\notin aR\}.
+\]
+This is a finite set independent of \(x\), because
+\[
+ s(ae_{(i,x)})-s(ae_{(i,y)})=a\,s(e_{(i,x)}-e_{(i,y)})\in aH.
+\]
+For a single \(x\in X_i\), decompose \(s(ae_{(i,x)})=u+av\), where \(u\) is its restriction to \(J_i\) (zero elsewhere). Such \(v\) exists with finite support because all remaining coefficients lie in \(aR\); regularity of \(a\) also makes division unique. Applying \(t\) gives
+\[
+ t(u)=a(e_{(i,x)}-t(v)).
+\]
+Set \(z=e_{(i,x)}-t(v)\in F\). The sum of its coefficients on \(X_i\) is \(1\bmod aR\), since \(t(v)\in G\). Hence its support meets the tagged block \(X_i\). Since multiplication by \(a\) on \(F\) is injective coordinatewise,
+\[
+ \operatorname{supp}(z)=\operatorname{supp}(t(u))
+ \subseteq\bigcup_{j\in J_i}\operatorname{supp}(t(e_j)).
+\]
+The rightmost union is finite and independent of the auxiliary \(x\). Consequently
+\[
+ C_i=\{x\in X_i:(i,x)\in\bigcup_{j\in J_i}\operatorname{supp}(t(e_j))\}
+\]
+is uniquely specified, finite and nonempty. This produces Multiple Choice for arbitrary families, hence AC in pure ZF. \(\square\)
+
+In particular:
+
+1. Over ZF, already the assertion that **every exponent-two congruence subgroup of a free abelian group is a retract of some free abelian group** is equivalent to AC. This does not confuse categorical projectivity with being a retract of a free object: in ZF, free objects on arbitrary sets need not be projective. No categorical projectivity assumption is used.
+2. For any fixed nonfield PID \(R\), the assertion that every submodule of a free \(R\)-module is free implies AC, and the converse holds by the ordinary well-ordering proof. Kulshreshtha–Scott §3 use the polynomial ring over a field to recover vector-space bases; the present argument works for **each** nonfield PID, without that route.
+3. More generally, for a fixed nonfield integral domain \(R\), the assertion that every submodule of a free \(R\)-module is free is equivalent in ZF to **AC and \(R\) being a PID**. For the additional algebraic conclusion, every nonzero ideal of \(R\) is free; a basis of a nonzero ideal cannot contain two distinct elements \(b,c\), because \(c b-b c=0\) is a nontrivial relation. Thus each nonzero ideal is principal. Conversely use AC and the PID subgroup theorem. Fields do not have a regular nonunit, and the proof makes no claim about the weaker hypothesis concerning only subspaces of free vector spaces over a fixed field.
+
+The same proof covers congruence kernels which merely admit \(s,t\) as above satisfying \(t s(g)-g\in aG\) for all \(g\in G\). Indeed the calculation becomes \(t(u)=a(e_{(i,x)}+w-t(v))\) for some \(w\in G\), which gives the same coefficient congruence and finite support.
+
+**Further proof audit:** \(J_i\) records membership of coefficients in the ideal \(aR\) rather than chosen representatives modulo that ideal. The auxiliary \(u,v,z\) may depend on an individual \(x\), but only the common finite support \(J_i\) and the fixed maps \(s,t\) define \(C_i\). The proof never chooses the auxiliary \(x\) simultaneously across blocks.
