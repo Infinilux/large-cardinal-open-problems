@@ -222,6 +222,7 @@
         "problems/coanalytic-hamel-measure",
         "problems/cohen-reasonable-set-mappings",
         "problems/continuous-hyperfiniteness",
+        "problems/continuous-onto-invariant-determinacy-classification",
         "problems/countable-ramsey-algebra-spaces",
         "problems/dual-ideal-descriptive-complexity",
         "problems/generic-equivalence-uniformization",
@@ -256,7 +257,7 @@
         "problems/wadge-union-rank",
         "problems/z-ramsey-thin-ideal-positive"
       ],
-      "last_synced_main_commit": "c53b34edbc555bd23f79abaa354ad5ca6481d498"
+      "last_synced_main_commit": "727f64ca82735030dd03da5c8c2a84833119c435"
     },
     {
       "branch": "topics/graph-combinatorics",
