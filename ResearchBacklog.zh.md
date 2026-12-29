@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|大基数／无穷逻辑|Feller–Holy Q29(1)|4.4|3.7|[完整 ZFC 否定候选：ℵω₁ 不可能 (ω₁,ℵω₁)-compact](problems/compact-cardinal-consistency-strength/paper/LeastLocalCompactCofinality.md)；最小局部紧致基数余终数大于连续统。|
 |大基数／高阶反射|Sakai–Torres Q4.13 强 Mahlo 分支|4.4|3.2|[完整强分支定理：有限 n 平稳性在 λ≤ν≤λ^{<κ} 双向传递](problems/menas-finite-higher-stationarity-coding-range/PaperProof.md)；弱 Mahlo 非强极限情形未解，不计作完整原题。|
 |大基数／内模型|Magidor–Väänänen §4 Q1（2025）|4.5|3.7|[完整候选：在 Chang 模型决定性下，外部 ω₁ 在 C²(ω) 中可测](problems/magidor-vaananen-countable-second-order-measurability/PaperProof.md)；适当 Woodin 基数真类足够，不主张最优强度。|
 |大基数／高阶反射|Cody–Lambie-Hanson–Zhang Q5.8|4.4|3.0|[完整候选：规范函数与相干域给出高阶双基数导拓扑、同时强平稳以及高阶不可描述性反射](problems/two-cardinal-higher-diagonal-derived-topologies/PaperProof.md)；三条 Th3.16 与 Cor3.27 联合推广；非相干点孤立，低阶零标记作必要归一化。|
@@ -77,7 +78,7 @@
 |集合论／无选择正则性|[Chen Q8.3 明文AC_WO子问](https://arxiv.org/html/2608.21649v1#S8)|5|3|**完整候选否定子问**：[Truss三原则与良序集合族选择分离](problems/truss-choice-fragment-separation/paper/RealPrinciplesWithoutOrdinalChoice.md)，高分配对称扩张保全部实数集与DC、无ω₁ pairs choice；全三原则蕴涵图未解。|
 |模型论／超滤扩张|[Goranko §8.1](https://arxiv.org/html/2612.30836v1#S8.SS1)／[Saveliev 2013 conjecture](https://people.dm.unipi.it/dinasso/ultracombinatorics/saveliev.pdf#page=29)|5|4|**完整候选原子恒等式刻画，双核**：[有序线性化有限判据](problems/ultrafilter-stable-identities/paper/OrderedLinearizationCriterion.md)，自由代数语法充要、任意结构序列矩形、双canonical关系；全FO未解，同方向计1。|
 |集合论／Katětov理想全序|[Hu–Luo Q7.2](https://arxiv.org/html/2608.02686v1#S7)＝[Kowalczuk Q3.4](https://arxiv.org/pdf/2603.00674v1#page=7)|5|3|**完整候选相对独立性，双核**：[全Katětov序GLB独立性](problems/dense-set-katetov-independence/paper/GreatestLowerBoundIndependence.md)，CH否定；有限色强Q强迫模型肯定；任意下界非仅坐标候选。Q3.7特别dense候选未全答。|
-|大基数／无穷逻辑|[Feller–Holy Q29(4)](https://arxiv.org/html/2608.20883v1#S10)|5|4|**完整候选肯定**：[局部紧致性推出L有不可达基数](problems/compact-cardinal-consistency-strength/paper/InaccessibleInL.md)，外部countable complete M-ultrafilter良基、临界点为L不可达；一致性下界非精确等一致，首问未解。|
+|大基数／无穷逻辑|[Feller–Holy Q29(4)](https://arxiv.org/html/2608.20883v1#S10)|5|4|**完整候选肯定**：[局部紧致性推出L有不可达基数](problems/compact-cardinal-consistency-strength/paper/InaccessibleInL.md)，外部countable complete M-ultrafilter良基、临界点为L不可达；一致性下界非精确等一致，首问未解。 后续[精确等一致性：弱紧基数](problems/compact-cardinal-consistency-strength/paper/WeakCompactInL.md)，首问另有否定候选。|
 |集合论／Katětov理想|[Hu–Luo Q7.1](https://arxiv.org/html/2608.02686v1#S7)|5|4|**完整候选相对独立性**：[MA下所有稠密集同坐标理想等价](problems/dense-set-katetov-independence/paper/MartinAxiomCollapse.md)，原CH肯定、σ-centered MA否定，孤立点近似收缩；Q7.2独立性现亦完成，见上。|
 |集合论／超积模型论|[Yago Open Problem 2](https://arxiv.org/html/2608.07780v3#S3)|5|5|**完整候选uniform判据**：[超滤唯一普适充分条件](problems/ultrapower-direct-power-universal-criterion/paper/SharpUltrafilterCriterion.md)，主滤iff任意结构；大小≤κ的精确阈值κ⁺完备；P1部分补充不计。|
 |模型论／图极限|[Benediktsson–Macpherson–Adler §6 Grassmann](https://arxiv.org/html/2610.40054v1#S6)|5|3|**完整候选方向，双核**：[固定域Grassmann图完整极限理论](problems/grassmann-graph-limit-theory/paper/LimitModelsAndMorleyRank.md)，全部组件由两个向量空间有限双线性编码；ω稳定、MR ω、非monadic NIP；固定小维等补充。|
