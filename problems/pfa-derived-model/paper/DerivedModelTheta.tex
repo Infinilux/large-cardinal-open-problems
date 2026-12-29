@@ -1,0 +1,893 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,top=29mm,bottom=29mm,left=31mm,right=31mm,headheight=14pt]{geometry}
+\usepackage{microtype,fancyhdr}
+\usepackage[hidelinks,pdfencoding=auto]{hyperref}
+\hypersetup{pdftitle={A strict bound on Theta in the new derived model under covering},
+ pdfauthor={Suhan Li},pdfsubject={Set theory, determinacy and forcing axioms},
+ pdfkeywords={derived model, Woodin cardinal, PFA, LSA, covering matrix}}
+\urlstyle{same}
+\setlength{\parindent}{1.18em}
+\setlength{\parskip}{0pt plus .4pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\headsep}{15pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\scshape Suhan Li}
+\fancyhead[R]{\small\itshape A strict bound on \(\Theta\) in the new derived model}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\raggedbottom
+\clubpenalty=8000
+\widowpenalty=8000
+\displaywidowpenalty=8000
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Rs}{\mathbb R^*}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\SSS}{\mathbb S}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\UU}{\mathbb U}
+\newcommand{\A}{\mathcal A}
+\newcommand{\CP}{\mathsf{CP}}
+\newcommand{\PFA}{\mathsf{PFA}}
+\newcommand{\MM}{\mathsf{MM}}
+\newcommand{\LSA}{\mathsf{LSA}}
+\newcommand{\ZF}{\mathsf{ZF}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\AD}{\mathsf{AD}}
+\newcommand{\ADR}{\mathsf{AD}_{\mathbb R}}
+\newcommand{\DC}{\mathsf{DC}}
+\newcommand{\OD}{\mathrm{OD}}
+\newcommand{\HOD}{\mathrm{HOD}}
+\newcommand{\Ord}{\mathrm{Ord}}
+\newcommand{\Col}{\operatorname{Coll}}
+\newcommand{\cf}{\operatorname{cf}}
+\newcommand{\otp}{\operatorname{otp}}
+\newcommand{\res}{\mathbin{\upharpoonright}}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\leW}{\leq_{\mathrm W}}
+\newcommand{\acts}{\Vdash}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries A strict bound on \(\Theta\) in the\\[3pt]
+new derived model under covering\par}
+\vspace{13pt}
+{\large Suhan Li\par}
+\vspace{5pt}
+{\small Preprint \(\cdot\) Version 1 \(\cdot\) 29 December 2026\par}
+\end{center}
+
+\begin{abstract}
+Let \(\kappa\) be a singular limit of Woodin cardinals. We prove that
+\(\mathsf{CP}(\kappa^+,\operatorname{cf}(\kappa))\) implies
+\(\Theta^{D(V,\kappa)}<(\kappa^+)^V\) for the new derived model, with
+no assumption on the Largest Suslin Axiom. In particular, the Proper
+Forcing Axiom gives the strict bound when \(\operatorname{cf}(\kappa)=\omega\).
+The key step uses two copies of a bounded part of the collapse. A single
+name for a continuous reduction works for all finite changes of one copy
+that respect a fixed condition. We also prove a preservation theorem for
+the new derived model and use it to separate the strict bound from the
+covering property at singular cardinals of uncountable cofinality.
+\end{abstract}
+
+\section{Introduction}
+
+Work in \(V\models\ZFC\). Let \(\kappa\) be a limit of Woodin cardinals,
+\(\lambda=\cf^V(\kappa)\), and \(\mu=(\kappa^+)^V\). For the new derived
+model \(D=D(V,\kappa)\) of Definition~\ref{def:model}, put
+\[
+ \Theta^D=\sup\{\alpha\in\Ord : D\models
+                   \exists f\,(f\colon\R\onto\alpha)\}.
+\]
+Both sides of the comparison with \(\mu\) are ordinals in the collapse
+extension. The restriction to the ground successor matters when \(\kappa\)
+is singular.
+
+Levinson, Trang and Wilson \cite[Conjecture~1.1(1)]{LTW} ask whether
+\(\PFA\) implies \(\Theta^D<\mu\). Their Theorem~2.4 proves the bound from
+a covering property of Viale and \(D\not\models\LSA\), where \(\LSA\)
+is the Largest Suslin Axiom. We remove the second hypothesis.
+
+\begin{theorem}\label{thm:main}
+Suppose that \(\kappa\) is a singular limit of Woodin cardinals.
+If \(V\models\CP(\mu,\lambda)\), then \(\Theta^D<\mu\).
+\end{theorem}
+
+\begin{corollary}\label{cor:pfa}
+Suppose that \(\kappa\) is a limit of Woodin cardinals.
+Each of the following hypotheses implies \(\Theta^D<(\kappa^+)^V\).
+\begin{enumerate}
+\item \(\PFA\) holds and \(\cf(\kappa)=\omega\).
+\item There is a strongly compact cardinal \(\tau\) with
+      \(\cf(\kappa)<\tau<\kappa\).
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Apply Viale's covering theorems \cite[Theorems~10 and~11]{Viale},
+as in \cite[Corollaries~2.12 and~2.13]{LTW}. For the first case
+\(\PFA\) implies the P-ideal dichotomy and \(\mu>2^\omega\).
+For the second case \(\lambda<\tau\leq\mu\). Appendix~\ref{app:pid}
+gives a direct check for the particular matrix used here.
+\end{proof}
+
+The obstruction in \cite[Claim~2.5 and footnote~8]{LTW} is a uniform
+bound on the stages at which reduction codes appear. Individual bounds
+can be cofinal in \(\kappa\), even for a countable list. We keep the
+covering argument of that paper. We change how its invariant parameter
+is obtained. We compare two independent parameters in one derived model,
+choose a name for a reduction, and only then vary the source generic.
+The target stays fixed throughout. The resulting table of reductions
+has a code among the derived reals.
+
+Section~\ref{sec:pres} gives a second use of comparison in a common
+derived model. We prove that certain forcing extensions of the ground
+leave \(D\) unchanged. In Section~\ref{sec:sep} we combine preservation
+with a forcing of Lambie-Hanson and Rinot to obtain \(\Theta^D<\mu\)
+together with \(\neg\CP(\mu,\lambda)\) at uncountable cofinality.
+The implication from \(\PFA\) alone for arbitrary cofinality remains open
+in this argument.
+
+\section{The collapse and its derived reals}\label{sec:basic}
+
+Write \(\PP=\Col(\omega,{<}\kappa)\). A condition is a finite function
+on pairs \((\xi,n)\), where \(\omega\leq\xi<\kappa\) and \(n<\omega\),
+whose value at \((\xi,n)\) is below \(\xi\). Stronger conditions extend
+weaker ones. Write \(\PP_\gamma\) for the part below \(\gamma\) and
+\(\PP_{[\gamma,\eta)}\) for the part on the indicated interval.
+We identify generics with their union functions.
+
+\begin{definition}\label{def:model}
+For a \(V\)-generic \(G\) for \(\PP\), let
+\[
+ R_\gamma=\R^{V[G\res\gamma]},\qquad
+ \Rs=\bigcup_{\gamma<\kappa}R_\gamma,\qquad
+ M=V(\Rs)=\bigcup_{\alpha\in\Ord}L(V_\alpha^V,\Rs).
+\]
+We use Baire space for \(\R\) and fix a recursive pairing homeomorphism
+\(\R^2\cong\R\). The new derived model is
+\[
+ \A=\{A\in M:A\subseteq\Rs\ \text{and}\ L(A,\Rs)\models\AD^+\},
+ \qquad D=L(\A,\Rs).
+\]
+Here the constructible models contain the specified sets and their
+transitive closures. We suppress the generic from the notation.
+\end{definition}
+
+The model \(M\) is the least inner model of \(\ZF\) containing \(V\)
+and \(\Rs\) \cite[Definition~2.5]{HS}. For the collapse here its sets
+of reals agree with those of
+\(\HOD^{V[G]}_{V\cup\Rs\cup\{\Rs\}}\), the presentation used in
+\cite[Definition~2.1]{LT} and \cite[Definition~5.1]{LSW}. See
+\cite[before Theorem~6.6]{History} and Appendix~\ref{app:models} below.
+The reals of \(M\) are exactly \(\Rs\), by homogeneity of the tail
+after the real parameters have appeared. The definition of
+\(\A\) can be carried out in \(M\), since \(L(A,\Rs)\) is absolute between
+the ambient models in question. Thus \(D\subseteq M\). Woodin's derived
+model theorem gives \(D\models\AD^+\) and \(\R^D=\Rs\)
+\cite[Definition~2.1]{LT}.
+
+\begin{lemma}\label{lem:stages}
+We have \(\omega_1^D=\kappa\) and \(\Theta^D\leq\mu\). Each \(R_\gamma\)
+belongs to \(D\) and is countable there. Every sequence of reals of
+length \(\omega\) in \(D\) has range contained in some \(R_\gamma\).
+\end{lemma}
+
+\begin{proof}
+The cardinal \(\kappa\) is strong limit. For each \(\gamma<\kappa\)
+there is in \(V\) a list of fewer than \(\kappa\) nice \(\PP_\gamma\)-names
+covering all the reals of that stage. A later bounded coordinate makes
+the list countable. The resulting sequence of reals is coded by a single
+real in \(\Rs\), so \(D\) can recover the sequence and its range. Conversely,
+a sequence of reals in \(D\) has a real code in \(D\), which occurs at a
+bounded stage and can be decoded there.
+
+Every ordinal below \(\kappa\) has a real code for a well-order at a
+bounded stage. No \(R_\gamma\) contains a code for \(\kappa\), since
+\(|\PP_\gamma|^V<\kappa\). Well-foundedness for these codes is absolute
+by the existence of rank functions. This proves the assertion about
+\(\omega_1^D\). Finally the union of the ground lists of names has size
+at most \(\kappa\) in \(V\). The forcing \(\PP\) has size \(\kappa\)
+and preserves the cardinal \(\mu\). Hence \(|\Rs|^{V[G]}<\mu\), ruling
+out a surjection onto \(\mu\) in \(D\).
+\end{proof}
+
+\paragraph{Uniform definitions in the forcing language.}
+For clarity, one can name \(D\) uniformly using only set parameters.
+Let \(N\in V\) be the union of the lists in Lemma~\ref{lem:stages},
+viewed as \(\PP\)-names. Every subset of \(\Rs\) in \(V[G]\) has a name
+contained in \(N\times\PP\), using the pairs for which the condition
+forces membership. For each such name \(\sigma\) in \(V\) and condition
+\(p\), take the least \(\alpha\), if any, with
+\[
+ p\acts \sigma\in L(\check V_\alpha^V,\dot{\R}^{*}).
+\]
+Here \(\check V_\alpha^V\) denotes the check name for the ground set
+\(V_\alpha^V\). Choose a ground ordinal \(\rho\) above all these ordinals.
+The truth lemma at each individual level and the nesting of the models
+give, in every extension,
+\[
+ \mathcal P(\Rs)\cap M=\mathcal P(\Rs)\cap L(V_\rho^V,\Rs).
+\]
+Consequently the generator \(\A\) and each fixed assertion relativized
+to \(D\) can be expressed using \(V_\rho^V\) and \(\Rs\) as parameters.
+In particular, comparisons made below in a fixed full extension do not
+require absoluteness of arbitrary formulas between different extensions.
+
+\section{One name for a family of reductions}\label{sec:orbit}
+
+For \(A\subseteq\R\) in a model of \(\AD^+\), let
+\[
+ \Theta(A)=\sup\{\alpha:\text{some } f\colon\R\onto\alpha
+                  \text{ is }\OD(A,x)\text{ for some }x\in\R\}.
+\]
+We compute this quantity in \(D\). If \(D\not\models\ADR\), there is
+\(A\in D\) with \(\Theta(A)=\Theta^D\). Indeed, in the Solovay sequence
+the final level is then initial or a successor
+\cite[Definition~2.3 and Remark~2.4]{LT}. At the initial level take
+\(A=\varnothing\). At a successor \(\theta_{\iota+1}\) take a set of
+Wadge rank \(\theta_\iota\). No descriptive complexity restriction on
+this set will be needed.
+
+A \emph{finite change} of a collapse generic alters its values on only
+finitely many arguments. Each changed generic is generic over the same
+ground, since the change can be made by finitely many transpositions of
+possible values from \(V\). It yields the same full extension and the
+same extension at every cut. These statements also hold for products
+with two copies of an initial block.
+
+\begin{lemma}[An invariant parameter]\label{lem:orbit}
+Suppose a condition forces that \(\Theta^D=\mu\) and that some set
+\(A\) of reals in \(D\) has \(\Theta(A)=\Theta^D\). There is a presentation
+\[
+ \UU=\PP_\gamma\times\PP_\gamma\times\PP_{[\gamma,\kappa)}
+\]
+of the collapse and a name for a set \(B\subseteq\Rs\) such that
+some condition of \(\UU\) forces
+\(B\in D\) and \(\Theta(B)=\Theta^D=\mu\).
+The interpretation of the name is invariant under all finite changes
+of the three generics, including changes that leave the condition.
+\end{lemma}
+
+\begin{proof}
+\emph{Choosing the definition.}
+In an extension witnessing the hypothesis choose \(A\). Since
+\(A\in M\), there are \(a\in V\), \(r\in\Rs\) and a fixed formula
+\(\varphi\) such that
+\[
+ A=\{z\in\Rs: V[G]\models\varphi(z,a,r,\Rs)\}.
+\]
+We bundle ordinal parameters into \(a\) and a finite tuple of reals into
+\(r\). Choose a bounded name \(\dot r\) for \(r\). By the truth lemma,
+after strengthening we have \(p\) forcing that \(\dot r\) is a real and
+that the set so defined belongs to \(D\) and witnesses the hypothesis.
+Choose \(\gamma<\kappa\) large enough for both \(p\) and \(\dot r\).
+With \(h\) the first generic block and \(W\) the \emph{full} extension,
+write
+\begin{equation}\label{eq:section}
+ A_h=\{z\in\Rs:W\models\varphi(z,a,\dot r^h,\Rs)\}.
+\end{equation}
+The model in which we evaluate \(\varphi\) is important here.
+
+\emph{Two copies.}
+Put \(\TT=\PP_{[\gamma,\kappa)}\). The forcing \(\PP_\gamma\times\TT\)
+can be absorbed into \(\TT\) by a change supported on a bounded interval.
+To see this, match each \(\xi\in[\omega,\gamma)\) to a distinct
+\(\eta_\xi\in[\gamma,\delta_0)\) for a suitable \(\delta_0<\kappa\).
+On a dense set the two finite functions at a matched pair have the same
+domain in \(\omega\). Combine their values using a ground bijection
+\(\xi\times\eta_\xi\to\eta_\xi\). Decoding gives the inverse dense
+presentation. At every cut above \(\delta_0\) the generated extensions
+agree.
+
+Write \((h,k,t)\) for the generics for \(\UU\). Absorbing \(k\) into
+\(t\) keeps \(h\) fixed. Absorbing \(h\) into \(t\) keeps \(k\) fixed.
+The full universe \(W=V[h,k,t]\), the set \(\Rs\), and therefore \(D\)
+are the same in both presentations. It follows that below
+\((p,p,\mathbf 1)\) both \(A_h\) and \(A_k\) belong to \(D\) and satisfy
+\(\Theta(A_h)=\Theta(A_k)=\Theta^D=\mu\).
+
+\emph{Fixing the reduction before making changes.}
+Work with a generic through this condition. By the Wadge lemma in \(D\),
+either \(A_h\leW A_k\) or \(A_k\leW\Rs\setminus A_h\).
+Interchange the two copies if necessary. We have a fixed sign,
+a target \(C\) equal to \(A_k\) or its complement in \(\Rs\), and a real
+\(u\in\Rs\) coding a continuous map \(F_u\) on the reals of \(D\) with
+\[
+ (\forall z\in\Rs)\qquad z\in A_h\ \longleftrightarrow\ F_u(z)\in C.
+\]
+Use, for instance, codes by monotone maps on finite strings whose
+output lengths tend to infinity along each input under consideration.
+Evaluation on an individual real is absolute.
+
+Take \(\delta\) with \(\delta_0<\delta<\kappa\) and a name \(\dot u\)
+for \(u\) on the bounded product
+\(\UU_\delta=\PP_\gamma^2\times\PP_{[\gamma,\delta)}\).
+The truth lemma for the \emph{full product} supplies one condition
+\[
+ (p_0,p_1,p_2)\leq(p,p,\mathbf 1)
+\]
+in the generic forcing that \(\dot u\) codes the displayed reduction
+on all of \(\Rs\), with this sign. Enlarge \(\delta\) to include the
+support of the condition. Let
+\[
+ E(h)=\{h': h'\text{ is a finite change of }h,\ p_0\subseteq h'\}.
+\]
+For every \(h'\in E(h)\), the triple \((h',k,t)\) is generic through
+the very same condition. Its full extension, \(\Rs\), and \(k\) have
+not changed, so \eqref{eq:section} gives the same target \(C\).
+Consequently, with \(u_{h'}=\dot u^{\,h',k,t\res\delta}\), we have
+\begin{equation}\label{eq:uniform}
+ \forall h'\in E(h)\ \forall z\in\Rs\qquad
+ z\in A_{h'}\ \longleftrightarrow\ F_{u_{h'}}(z)\in C.
+\end{equation}
+The common bound \(\delta\) comes from one name. This argument makes
+no assertion that a reduction on the reals of an early stage extends
+to all derived reals.
+
+\emph{The table in the derived model.}
+In \(V[h,k,t\res\delta]\) we can form the set
+\[
+ T=\{(h',u_{h'}):h'\in E(h)\}
+\]
+by evaluation of a set name and Replacement. There are at most
+\(\max(\omega,|\gamma|^V)\) finite changes, and the transitive closure
+of the table has a bound of the same size, as measured by a ground
+ordinal. Indeed each \(h'\) is a function on a subset of
+\(\gamma\times\omega\) with ordinal values below \(\gamma\), and the
+other entries are reals. A later bounded coordinate therefore makes
+\(T\) hereditarily countable. A real in \(\Rs\) codes the entire table,
+so \(T\in D\).
+
+Fix the usual real codes for hereditarily countable sets by pointed
+well-founded extensional relations. The notation \(c\leadsto x\) means
+that the distinguished point collapses to \(x\). For codes in \(\Rs\)
+decoding agrees in \(D\) and \(W\), by absoluteness of well-foundedness
+and uniqueness of transitive collapse. Define, using \emph{all} codes,
+\begin{equation}\label{eq:join}
+ B=\{\langle c,z\rangle\in\Rs:
+       \exists h'\in E(h)\ (c\leadsto h'\ \land\ z\in A_{h'})\}.
+\end{equation}
+In the present extension, by \eqref{eq:uniform} the membership test in
+\eqref{eq:join} is equivalent to
+\[
+ \exists (h',v)\in T\ (c\leadsto h'\ \land\ F_v(z)\in C).
+\]
+This last definition is available in \(D\), so \(B\in D\). A code
+\(c_0\in\Rs\) for \(h\) gives
+\(A_h=\{z:\langle c_0,z\rangle\in B\}\).
+Every \(\OD(A_h,x)\) surjection is thus definable from \(B\), ordinals
+and a real coding \((c_0,x)\). This gives \(\Theta(B)=\mu\).
+
+\emph{Invariance.}
+Use \eqref{eq:join}, with \eqref{eq:section}, to define the forcing name
+in every generic extension. It uses the fixed ground objects
+\(a,\dot r,p_0,\varphi\). In particular each \(h'\) used here extends
+\(p\). Arbitrary finite changes preserve \(E(h)\) as a set, \(W\), and
+\(\Rs\). For each individual \(h'\) in that set, \(\dot r^{h'}\) is
+unchanged. Thus \eqref{eq:join} is invariant even when the current
+triple no longer extends \((p_0,p_1,p_2)\). The table and the target
+were used only to prove membership in \(D\) below that condition.
+\end{proof}
+
+\section{The matrix in the ground model}\label{sec:matrix}
+
+We spell out the form of covering used in the proof, following
+\cite[Definitions~2.2--2.3]{LTW}. All the combinatorics in the next
+definition and lemma is in \(V\).
+
+\begin{definition}\label{def:cp}
+For regular \(\lambda<\mu\), a \(\lambda\)-covering matrix on \(\mu\)
+has entries \(K(i,\beta)\subseteq\beta\), for \(i<\lambda\) and
+\(\beta<\mu\), subject to the following requirements.
+\begin{enumerate}
+\item Each column increases by inclusion and has union \(\beta\).
+For all sufficiently large \(\beta\), every entry in the column is
+properly contained in some later entry.
+\item If \(\gamma<\beta\), each \(K(i,\gamma)\) is contained in
+\(K(j,\beta)\) for some \(j<\lambda\).
+\item For each \(X\in[\mu]^{\leq\lambda}\) there is \(\gamma_X<\mu\)
+such that every \(X\cap K(i,\beta)\) is contained in some
+\(K(j,\gamma_X)\).
+\end{enumerate}
+The property \(\CP(\mu,\lambda)\) says that for every such matrix there
+is an unbounded \(Y\subseteq\mu\) such that each member of \([Y]^\lambda\)
+is contained in an entry of the matrix.
+\end{definition}
+
+\begin{lemma}\label{lem:diagonal}
+Let \(\mu=\kappa^+\) and \(\lambda=\cf(\kappa)\). Suppose the columns
+increase with union \(\beta\), every entry has size \(<\kappa\), and
+\begin{equation}\label{eq:transport}
+ \forall i<\lambda\ \forall\beta,\tau<\mu\ \exists j<\lambda\qquad
+ K(i,\beta)\cap\tau\subseteq K(j,\tau).
+\end{equation}
+Then \(K\) is a covering matrix witnessing \(\neg\CP(\mu,\lambda)\).
+\end{lemma}
+
+\begin{proof}
+For \(\beta\geq\kappa\), smallness gives proper growth. Apply
+\eqref{eq:transport} with a larger column for the second requirement
+and with \(\tau=\sup X+1\) for the third. Given an unbounded \(Y\),
+choose \(\tau<\mu\) with \(|Y\cap\tau|=\kappa\).
+Recursively choose distinct
+\(x_i\in(Y\cap\tau)\setminus K(i,\tau)\) for \(i<\lambda\).
+At each step fewer than \(\kappa\) points are excluded. If an entry
+covered \(\{x_i:i<\lambda\}\), then by \eqref{eq:transport} some
+\(K(j,\tau)\) would cover it as well, contrary to the choice of \(x_j\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Suppose equality holds in some collapse extension, the only remaining
+possibility by Lemma~\ref{lem:stages}. If \(D\models\ADR\), the strict
+bound already follows from \cite[Theorem~4.12]{LT}. Otherwise the
+Solovay sequence supplies the set required in Lemma~\ref{lem:orbit}.
+Pass to its product presentation and work in an extension witnessing
+the conclusion of that lemma.
+
+\emph{Uniform surjections.}
+In \(D\), for \(0<\beta<\mu\), choose a surjection
+\(f_\beta\colon\Rs\onto\beta\) by a single definition from \(B,\beta\).
+Here are details to avoid a choice of real parameters. Since
+\(\Theta(B)=\mu\), an \(\OD(B,y)\) surjection onto \(\beta\) exists
+for some real \(y\), by truncating a longer one if necessary. Use
+ordinal codes for definitions over rank segments of \(D\), including
+the segment height, a formula and finitely many ordinal parameters.
+Reflection gives such a code, and finite tuples of ordinals have a
+definable set-like well-order. Take the least code which, for some
+\(y\), defines a unique object over the indicated segment that is a
+surjection in \(D\) onto \(\beta\). On input \(\langle y,x\rangle\)
+evaluate the function so defined at \(x\) if the test succeeds for
+\(y\), and return \(0\) otherwise. One successful section suffices
+for surjectivity. Satisfaction for set structures makes this procedure
+uniform.
+
+\emph{Descent.}
+Fix in \(V\) a strictly increasing cofinal sequence
+\(\langle\gamma_i:i<\lambda\rangle\) in \(\kappa\) above the absorption
+interval of Lemma~\ref{lem:orbit}. Use \(R_{\gamma_i}\) for the reals
+of the product cut at \(\gamma_i\). Define
+\[
+ K(i,0)=\varnothing,\qquad
+ K(i,\beta)=f_\beta[R_{\gamma_i}]\quad(0<\beta<\mu).
+\]
+We claim that \(K\in V\). Use the definition \eqref{eq:join} and the
+procedure just described in the forcing language, assigning empty
+entries if the defining hypotheses fail. Every finite change preserves
+\(D,B\) and the sets \(R_{\gamma_i}\), so it preserves each assertion
+\(\xi\in K(i,\beta)\). If two conditions forced opposite decisions,
+one could take a generic through the first and change finitely many
+values to meet the second. This would give opposite decisions in the
+same extension with the same parameters. Thus the top condition decides
+each assertion. Separation in \(V\) using the forcing relation recovers
+the entire matrix.
+
+\emph{Sizes and comparison of columns.}
+The columns increase and cover because the stages exhaust \(\Rs\).
+In \(D\) each entry is countable by Lemma~\ref{lem:stages}, so its order
+type is below \(\kappa=\omega_1^D\). Order type is absolute, giving
+\(|K(i,\beta)|^V<\kappa\). To see \eqref{eq:transport}, suppose that
+\(K(i,\beta)\cap\tau\) is nonempty. Enumerate this set in \(D\) by
+\(\langle\xi_n:n<\omega\rangle\), allowing repetitions. Using
+\(\DC_{\R}\) from \(\AD^+\), choose in \(D\) a sequence of reals
+\(y_n\) with \(f_\tau(y_n)=\xi_n\). One real codes this sequence, so
+some \(R_{\gamma_j}\) contains all the \(y_n\). This proves the required
+inclusion. The indices and entries are in \(V\), hence the same
+inclusion holds there. Lemma~\ref{lem:diagonal} contradicts the assumed
+covering property.
+\end{proof}
+
+\section{Changing the ground while keeping the derived model}\label{sec:pres}
+
+In this section \(\kappa\) may also be regular. We first record the
+effect of a small forcing. We then treat forcings that may add subsets
+of \(\kappa\) but add no bounded subsets even in their square.
+
+\begin{proposition}\label{prop:small}
+Suppose \(\SSS\in V\) has size \(<\kappa\), \(s\) is \(\SSS\)-generic
+and \(G\) is \(\PP\)-generic over \(V[s]\). There is a collapse generic
+\(G'\) over \(V\) such that
+\[
+ V[s][G]=V[G'],\qquad D(V[s],\kappa)^G=D(V,\kappa)^{G'}.
+\]
+In particular the strict bound transfers to \(V[s]\).
+\end{proposition}
+
+\begin{proof}
+Replace \(\SSS\) by an isomorphic poset on an ordinal below \(\kappa\).
+Small forcing preserves the Woodin cardinals above its size. In the
+strongness characterization, for a name for a subset of \(V_\nu\)
+at a Woodin cardinal \(\nu>|\SSS|\), one codes its forcing relation
+on names of rank below \(\nu\) into a ground predicate on \(V_\nu\).
+Choose a cardinal strong below \(\nu\) for this predicate above the
+rank of the recoded forcing. The witnessing embeddings lift using the
+same \(s\), and agreement on the predicate gives agreement on the
+interpreted subset at every required rank.
+
+Choose an uncountable regular \(\chi\) with
+\(|\SSS|<\chi<\kappa\). Absorb \(\SSS\) into the single coordinate
+\(\Col(\omega,\chi)\). Indeed, the product has size \(\chi\) and
+collapses \(\chi\) to be countable below every condition. In its
+separative presentation, fix a name for a countable enumeration of
+the generic filter. Below each node at level \(n\) choose a maximal
+antichain of size \(\chi\) deciding the \(n\)-th item. Such antichains
+exist since a \(\chi\)-cc cone would preserve \(\chi\). Refine an
+antichain of size \(\chi\) to make the decisions. The resulting tree
+is dense, since each condition in a generic filter occurs in the
+enumeration and a node deciding that occurrence lies below it.
+The tree is isomorphic to \(\chi^{<\omega}\).
+
+This recoding leaves all later stage extensions unchanged, so both
+presentations have the same \(\Rs\). The filter \(s\), viewed as a
+subset of a small ordinal, is coded by a real at a bounded stage.
+Thus \(s\in V(\Rs)\). Minimality gives
+\(V[s](\Rs)=V(\Rs)\), and the definitions give the same \(D\).
+The cardinal \(\mu\) is preserved. As usual, the truth of the ordinal
+comparison is independent of the collapse generic, by homogeneity.
+\end{proof}
+
+\newpage
+\begin{theorem}\label{thm:pres}
+Let \(\QQ\in V\) be set forcing. Suppose one of the following holds.
+\begin{enumerate}
+\item \(\QQ\) adds no new subset of \(\kappa\).
+\item \(\QQ\times\QQ\) adds no new bounded subset of \(\kappa\), and
+\(\kappa\) remains a limit of Woodin cardinals in the one-factor and
+two-factor extensions.
+\end{enumerate}
+If \(H\times G\) is generic for \(\QQ\times\PP\) over \(V\), then in
+the common extension
+\[
+                         D(V[H],\kappa)^G=D(V,\kappa)^G.
+\]
+In either case the strict bound, if true in \(V\), holds in \(V[H]\).
+\end{theorem}
+
+\begin{proof}
+Under (1) the cardinals through \(\kappa^+\) are preserved, since
+well-orders on subsets of \(\kappa\) can be coded by subsets of
+\(\kappa\). No bounded subsets of \(\kappa\) are added. In particular
+\(V_{\nu+1}\) is unchanged for every ground Woodin \(\nu<\kappa\),
+by induction using \(|V_\nu|=\nu\). The characterization by strength
+for subsets of \(V_\nu\), witnessed by extenders below \(\nu\),
+therefore still holds.
+
+\emph{Common reals and descent.}
+The collapse poset is the same in both grounds. A nice name for a real
+at a cut \(\gamma<\kappa\) is coded by a subset of a ground ordinal
+below \(\kappa\), so the reals at every cut agree. Let
+\(W=V[G]\) and \(M=V(\Rs)\) as computed in \(W\). The filter \(H\)
+is generic over \(W\), hence over \(M\), and
+\begin{equation}\label{eq:MH}
+                           V[H](\Rs)=M[H].
+\end{equation}
+Indeed the right side contains \(V[H]\) and \(\Rs\), while the left
+side contains \(M\) and \(H\). For the latter inclusion, each
+\(L(V_\alpha^V,\Rs)\) is computed there from the same parameters.
+
+If \(A\subseteq\Rs\) is in \(M[H]\cap W\), then \(A\in M\). Choose a
+\(\QQ\)-name \(\sigma\in M\) for \(A\) and a condition \(q\in H\)
+forcing \(\sigma=\check A\) over \(W\). Then
+\[
+              A=\{x\in\Rs:q\acts_{\QQ}^{M}\check x\in\sigma\}.
+\]
+This follows from absoluteness of the atomic forcing relation, by
+recursion on names for the same poset. Separation in \(M\) proves
+the claim.
+
+Write \(\A_0\) for the generator in \(W\) and \(\A_H\) for the one
+computed over \(V[H]\). Since \(L(A,\Rs)\) is unchanged for old \(A\),
+we have \(\A_0\subseteq\A_H\). By descent the reverse inclusion will
+follow once we show that every \(A\in\A_H\) is in \(W\).
+
+\emph{Case (1).}
+Let \(N\in V\) be the collection of bounded names used in
+Lemma~\ref{lem:stages}. They still suffice over \(V[H]\). A subset of
+\(\Rs\) in \(V[H][G]\) has a \(\PP\)-name in \(V[H]\) contained in
+\(N\times\PP\). Since this product has ground size at most \(\kappa\),
+(1) puts that name in \(V\). Its interpretation belongs to \(W\).
+
+\emph{Case (2).}
+Suppose \(A\in\A_H\setminus W\). Choose a \(\QQ\)-name \(\sigma\in M\)
+for \(A\) by \eqref{eq:MH}. In \(W\) take a condition \(q\in H\)
+forcing that \(\sigma\) is a subset of \(\Rs\) outside the check name
+for \(\mathcal P(\Rs)^W\) and that \(L(\sigma,\Rs)\models\AD^+\).
+Let \(H_0,H_1\) be mutually generic over \(W\) through \((q,q)\).
+The product hypothesis keeps the same \(\Rs\) over \(V[H_0,H_1]\).
+By \eqref{eq:MH} applied to the product, both
+\(A_i=\sigma^{H_i}\) belong to \(V[H_0,H_1](\Rs)\). The assertion
+about \(L(A_i,\Rs)\) is absolute to the joint extension. Thus both
+sets belong to \(D(V[H_0,H_1],\kappa)^G\).
+
+Apply the Wadge lemma in that model. Either \(A_0\leW A_1\) or
+\(A_1\leW\Rs\setminus A_0\). The reduction code is in \(\Rs\subseteq W\).
+In the first case \(W[H_1]\) computes \(A_0\) from the code and \(A_1\).
+In the second, \(W[H_0]\) computes \(A_1\). Either way one of the two
+new sets belongs to \(W[H_0]\cap W[H_1]=W\), a contradiction.
+Here the intersection fact for subsets of a ground set follows directly
+by taking a rectangle forcing two one-factor names equal. Opposite
+membership decisions on either side would conflict with a decision
+on the other side.
+
+We conclude that \(\A_H=\A_0\), and hence the two derived models are
+equal. The successor of \(\kappa\) in \(V[H]\) is at least the ground
+successor as an ordinal, giving the last assertion.
+\end{proof}
+
+\begin{remark}
+For regular \(\kappa\), every \(<\kappa\)-closed forcing satisfies
+the bounded-subset requirement also in its square. For example, the
+forcing of partial functions from \(\kappa\) to \(\mu\) of size
+\(<\kappa\), ordered by extension, collapses the old \(\mu\) onto a set
+of size \(\kappa\) while leaving \(D\) fixed. If such a forcing also
+preserves weak compactness of \(\kappa\), Wilson's theorem
+\cite[Theorem~3.1]{LTW} gives \(D\models\ADR\), since
+\(\Theta^D\leq\mu<(\kappa^+)^{V[H]}\). Compare
+\cite[Corollary~3.8]{LTW}.
+\end{remark}
+
+\section{Separation at uncountable cofinality}\label{sec:sep}
+
+After Corollary~2.13 of \cite{LTW} the authors ask whether \(\PFA\)
+or even \(\MM\) implies the covering property for uncountable
+cofinalities. The relevant obstruction follows from a forcing theorem
+of Lambie-Hanson and Rinot. Preservation allows us to track the actual
+derived model through the same construction.
+
+\begin{theorem}\label{thm:sep}
+Let \(\kappa\) be a singular limit of Woodin cardinals with
+\(\lambda=\cf(\kappa)>\omega\). There is a forcing extension preserving
+\(\kappa,\lambda,\mu\) and the new derived model, in the sense of
+Theorem~\ref{thm:pres}, in which \(\neg\CP(\mu,\lambda)\) holds.
+The forcing preserves \(\PFA\) and \(\MM\) whenever they hold in the
+ground. It preserves the truth value of \(\Theta^D<\mu\).
+\end{theorem}
+
+\begin{proof}
+Use \cite[Theorem~3.34(2)]{LR} with their
+\((\theta,\lambda,\kappa)\) equal to our \((\lambda,\kappa,\mu)\).
+The forcing is \(\lambda^+\)-directed closed and
+\({<}\mu\)-distributive. It preserves the indicated cardinals and
+cofinalities, adds no subset of \(\kappa\), and therefore preserves
+\(D\) by Theorem~\ref{thm:pres}(1). Since
+\(\lambda^+\geq\omega_2\), the preservation theorems of
+K\"onig and Yoshinobu \cite{KY} for \(\PFA\) and Larson \cite{Larson}
+for \(\MM\) apply. See also the discussion following
+\cite[Theorem~3.45]{LR}.
+
+The generic coloring \(c:[\mu]^2\to\lambda\) is locally small and
+subadditive. Set \(K(i,\beta)=\{\alpha<\beta:c(\alpha,\beta)\leq i\}\).
+These sets have size \(<\kappa\) and increase with union \(\beta\).
+For \(\alpha<\gamma<\beta\), subadditivity gives
+\[
+\begin{aligned}
+ c(\alpha,\beta)&\leq\max\{c(\alpha,\gamma),c(\gamma,\beta)\},\\
+ c(\alpha,\gamma)&\leq\max\{c(\alpha,\beta),c(\gamma,\beta)\}.
+\end{aligned}
+\]
+Thus \(K(j,\gamma)=K(j,\beta)\cap\gamma\) whenever
+\(j\geq c(\gamma,\beta)\). Raising the row to at least this value
+gives \eqref{eq:transport} in both directions. Lemma~\ref{lem:diagonal}
+finishes the proof.
+\end{proof}
+
+\begin{corollary}\label{cor:mm}
+Suppose there is a supercompact cardinal \(\tau\) below a limit
+\(\kappa\) of Woodin cardinals with \(\cf(\kappa)=\omega_1\).
+There is a forcing extension in which \(\kappa\) is still such a limit
+of cofinality \(\omega_1\) and
+\[
+ \MM\quad+\quad\Theta^{D(V,\kappa)}<(\kappa^+)^V
+       \quad+\quad\neg\CP(\kappa^+,\omega_1)
+\]
+hold, with \(V\) here denoting the final universe.
+\end{corollary}
+
+\begin{proof}
+First use Corollary~\ref{cor:pfa}(2) in the original ground. Force
+\(\MM\) by the standard semiproper iteration of size \(\tau\)
+from the proof of \cite[Theorem~5]{FMS}. It preserves \(\omega_1\)
+and hence the cofinality of \(\kappa\), by the old cofinal map from
+\(\omega_1\). Proposition~\ref{prop:small} transfers the strict bound.
+Apply Theorem~\ref{thm:sep} in this intermediate universe.
+\end{proof}
+
+Thus the covering hypothesis can fail while the strict bound holds,
+even under \(\MM\). The construction leaves open whether a different
+argument from \(\PFA\) yields the strict bound at every singular
+cofinality.
+
+\appendix
+\section{Two presentations of the sets of reals}\label{app:models}
+
+We justify the agreement used in Definition~\ref{def:model}. The point
+is specific to the collapse. For an arbitrary set in a forcing extension,
+minimality alone does not identify the model it generates with an
+outer relative \(\HOD\) \cite[discussion after Fact~2.6]{HS}.
+
+\begin{lemma}
+Let \(S=\HOD^{V[G]}_{V\cup\Rs\cup\{\Rs\}}\). Then \(M\subseteq S\)
+and \(\mathcal P(\Rs)\cap S=\mathcal P(\Rs)\cap M\).
+\end{lemma}
+
+\begin{proof}
+Since \(S\) is a transitive model of \(\ZF\) containing \(V\) and
+\(\Rs\), minimality gives the inclusion. Suppose \(A\in S\) is a
+subset of \(\Rs\). Fix a formula defining membership in \(A\) in
+\(V[G]\) from \(a\in V\), \(\Rs\) and a real \(r\in\Rs\). As before
+we may bundle the other parameters into these. Fix
+\(\dot r\in V\) supported below \(\gamma<\kappa\), and put
+\(g=G\res\gamma\). Then \(g\in M\), since a later bounded stage
+contains a real coding \(g\) as a hereditarily countable object.
+
+Form in \(V\) the set \(U\) of triples \((\beta,\sigma,p)\) with
+\(\gamma\leq\beta<\kappa\), \(\sigma\) a nice \(\PP_\beta\)-name for
+a real, \(p\in\PP_\beta\), and
+\[
+ p\acts_{\PP}\varphi(\sigma,\check a,\dot r,\dot{\R}^{*}).
+\]
+For \(x\in\Rs\), the following test is available in \(M\).
+There must be a triple in \(U\) and a real in \(\Rs\) coding a
+\(V\)-generic \(h\) for \(\PP_\beta\) such that
+\[
+                h\res\gamma=g,\qquad p\subseteq h,\qquad \sigma^h=x.
+\]
+For genericity use the ground sequence, indexed by \(\beta<\kappa\),
+of the collections of ground dense sets. If \(x\in A\), take a
+bounded name for \(x\), use the truth lemma and then enlarge \(\beta\)
+to include the condition. The actual initial generic is coded at a
+later bounded stage, so the test succeeds.
+
+Conversely, let \(h\) witness the test. Its code occurs in
+\(V[G\res\zeta]\) for some \(\zeta>\beta\). By the intermediate model
+theorem this stage is a forcing extension of \(V[h]\) by a quotient
+of size \(<\kappa\), since the Boolean completion of \(\PP_\zeta\)
+has size \(<\kappa\) in \(V\). Choose a ground regular \(\chi<\kappa\)
+above \(\zeta\) and that size bound. It is still regular in \(V[h]\).
+Over \(V[h]\), both the quotient followed by
+\(\PP_{[\zeta,\chi+1)}\) and the forcing
+\(\PP_{[\beta,\chi+1)}\) have dense subsets of size at most \(\chi\)
+and collapse \(\chi\) to be countable. By the tree argument in
+Proposition~\ref{prop:small} they are forcing equivalent. Thus we can
+extend \(h\) through the coordinate \(\chi\) to give exactly
+\(V[G\res(\chi+1)]\). Append the original tail. The resulting generic
+gives the same full extension, the same \(\Rs\), and the same \(r\).
+It extends \(p\) and interprets \(\sigma\) as \(x\), so \(x\in A\).
+Separation in \(M\) now gives \(A\in M\).
+\end{proof}
+
+\newpage
+\section{A direct check of the two applications}\label{app:pid}
+
+The matrix obtained from equality in Section~\ref{sec:matrix} has
+the two-way inclusion \eqref{eq:transport}. We give the short arguments
+in the spirit of \cite{Viale} to make explicit how the two hypotheses
+of Corollary~\ref{cor:pfa} rule out this particular matrix.
+
+\paragraph{Countable cofinality.}
+Assume \(\lambda=\omega\). In the ground let \(I\) consist of the
+countable \(X\subseteq\mu\) meeting each \(K(n,\beta)\) in a finite
+set. This is a P-ideal. Given \(X_n\in I\) for \(n<\omega\), choose
+\(\tau<\mu\) above their union. Then
+\[
+                 Z=\bigcup_{n<\omega}(X_n\setminus K(n,\tau))
+\]
+almost contains each \(X_n\). For fixed \(m\), only the finitely many
+terms with \(n<m\) can meet \(K(m,\tau)\), and each meets it finitely.
+By \eqref{eq:transport}, \(Z\in I\).
+
+The P-ideal dichotomy gives either an uncountable set all of whose
+countable subsets are in \(I\), or a countable cover of \(\mu\) by
+sets orthogonal to \(I\). The first is impossible. Take \(\omega_1\)
+points, bound them by a column, and choose an infinite countable subset
+of the points in one row. In the second case some member \(Y\) of the
+cover is unbounded. Choose \(\tau<\mu\) and distinct points
+\(x_n\in(Y\cap\tau)\setminus K(n,\tau)\) just as in
+Lemma~\ref{lem:diagonal}. These points meet each row of column \(\tau\)
+only finitely often and hence form an infinite member of \(I\) inside
+\(Y\), again impossible.
+
+\paragraph{Strong compactness.}
+Extend the co-bounded filter on \(\mu\) to a \(\tau\)-complete
+ultrafilter \(U\), using strong compactness of \(\tau\). For each
+\(\xi<\mu\), some \(i<\lambda\) satisfies
+\(\{\beta<\mu:\xi\in K(i,\beta)\}\in U\), by \(\lambda<\tau\).
+One \(i\) works on an unbounded \(Y\). For \(X\in[Y]^\lambda\),
+intersect the corresponding \(\lambda\) members of \(U\) to find
+a single \(\beta\) with \(X\subseteq K(i,\beta)\). This contradicts
+Lemma~\ref{lem:diagonal}.
+
+\section*{Provenance and verification}
+
+The starting point was the finite-change construction in the partial
+Lean development \cite{Repo}. Sections~\ref{sec:orbit} and
+\ref{sec:matrix} give the set-theoretic argument independently of its
+abstract hypotheses. The Lean files check selected implications,
+including a version of the matrix argument. They do not formalize the
+full theorem. In particular the descent argument here applies to a
+specific name in the ground forcing language.
+
+OpenAI Codex was used extensively for mathematical reasoning, reconstruction
+of the argument, the preservation and separation results, literature
+searches and preparation of the manuscript. This is an unrefereed
+preprint. No independent human verification is claimed.
+
+\newpage
+\begin{thebibliography}{LSW}
+\setlength{\itemsep}{.85em}
+\bibitem[FMS]{FMS}
+M.~Foreman, M.~Magidor and S.~Shelah.
+\emph{Martin's Maximum, saturated ideals, and non-regular ultrafilters.
+Part I}. Ann.\ of Math.\ (2) \textbf{127} (1988), 1--47.
+\doi{10.2307/1971415}.
+
+\bibitem[HS]{HS}
+Y.~Hayut and A.~Shani.
+\emph{Intermediate models with deep failure of choice}.
+\arxiv{2407.02033}.
+
+\bibitem[KY]{KY}
+B.~K\"onig and Y.~Yoshinobu.
+\emph{Fragments of Martin's Maximum in generic extensions}.
+Math.\ Log.\ Q.\ \textbf{50} (2004), 297--302. \doi{10.1002/malq.200410101}.
+
+\bibitem[LR]{LR}
+C.~Lambie-Hanson and A.~Rinot.
+\emph{Knaster and friends III: Subadditive colorings}.
+J.\ Symbolic Logic \textbf{88} (2023), 1230--1280.
+\doi{10.1017/jsl.2022.50}. Numbering follows \arxiv{2106.10730}.
+
+\bibitem[La]{Larson}
+P.~Larson. \emph{Martin's Maximum and the \(P_{\max}\) axiom \((*)\)}.
+Ann.\ Pure Appl.\ Logic \textbf{106} (2000), 135--149.
+\doi{10.1016/S0168-0072(00)00020-8}.
+
+\bibitem[LaH]{History}
+P.~B.~Larson. \emph{A brief history of determinacy}.
+\href{https://paulblarson.github.io/Cabal_Determinacy.pdf}{Author's manuscript},
+p.~40, before Theorem~6.6.
+
+\bibitem[LSW]{LSW}
+P.~B.~Larson, G.~Sargsyan and T.~Wilson.
+\emph{A model of the Axiom of Determinacy in which every set of reals
+is universally Baire}. Forum Math.\ Sigma \textbf{13} (2025), e94.
+\doi{10.1017/fms.2025.10053}.
+
+\bibitem[LT]{LT}
+D.~Levinson and N.~Trang. \emph{Derived models under PFA}.
+J.\ Symbolic Logic (2026). \doi{10.1017/jsl.2026.10293}.
+See also \arxiv{2501.05954}.
+
+\bibitem[LTW]{LTW}
+D.~Levinson, N.~Trang and T.~Wilson.
+\emph{More derived models in PFA}. Preprint, February 2026.
+\arxiv{2602.16854}, version 1.
+
+\bibitem[Li]{Repo}
+S.~Li. \emph{New derived model \(\Theta\)-bound, Lean proof companion}.
+\href{https://github.com/Infinilux/xiaoti-kuangzuo/tree/230f3243997e1e9c1f422f6c5639b4150ba1d0b2/research-audits/pfa-derived-model-lean}{Infinilux/xiaoti-kuangzuo,
+commit \texttt{230f324}} (2026).
+
+\bibitem[Vi]{Viale}
+M.~Viale. \emph{A family of covering properties for forcing axioms and
+strongly compact cardinals}. \arxiv{math/0703091}.
+\end{thebibliography}
+
+\medskip
+\noindent{\footnotesize \copyright\ 2026 Suhan Li.
+Licensed under the \href{https://creativecommons.org/licenses/by/4.0/}
+{Creative Commons Attribution 4.0 International License (CC~BY~4.0)}.}
+\end{document}
