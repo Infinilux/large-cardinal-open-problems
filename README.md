@@ -16,7 +16,7 @@
 
 - [Gitman–Hamkins–Karagila Q25: class Fodor fails in Def(L)](problems/class-fodor-definable-constructible/PaperProof.md) ([main 2e7d6d7](https://github.com/Infinilux/xiaoti-kuangzuo/commit/2e7d6d7561f1f5e25c0991475c2d317fac5327f3))
 
-- [Benhamou–Gitman Q9.3: Jech ineffability implies Π¹₂-indescribability](problems/jech-ineffability-pi12-indescribability/PaperProof.md) ([main 2dd3e5b](https://github.com/Infinilux/xiaoti-kuangzuo/commit/2dd3e5b2499726fa2320eec5ae4fe6a5affa00db))
+- [Benhamou–Gitman Q9.3: Jech ineffability implies Π¹₂-indescribability](problems/jech-ineffability-pi12-indescribability/PaperProof.md) (prior-credited reproof; [2fb3692](https://github.com/Infinilux/xiaoti-kuangzuo/commit/2fb369212223b44a3ba98b0b75a24fb296b75fc0))
 
 - [Aguilera–Switzer Conjecture 7.3：Sacks 迭代反例](problems/sacks-iteration-reflecting-ordinals/PaperProof.md) ([main 原证明](https://github.com/Infinilux/xiaoti-kuangzuo/blob/69073f8730625b8b9e050112aa090ff05dc685a4/problems/sacks-iteration-reflecting-ordinals/PaperProof.md))
 - [Aguilera–Switzer Q7.2：保持 ω₁ 的反射序数增加](problems/reflecting-ordinals-ccc-increase/PaperProof.md) ([main 原证明](https://github.com/Infinilux/xiaoti-kuangzuo/blob/8f92818dab30a81b85c319e1ddae08855b9456df/problems/reflecting-ordinals-ccc-increase/PaperProof.md))
