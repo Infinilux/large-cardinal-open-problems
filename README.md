@@ -8,7 +8,7 @@
 
 ### problems
 
-- [Schweber Q2: ZFC Borel classification (strengthening)](problems/strong-reducibility-vaught-zfc/PaperProof.md) ([main a398bd1](https://github.com/Infinilux/xiaoti-kuangzuo/commit/a398bd1ea3c0572a70e46ad2996260faaa1e5d26)) — [Q1 ZFC enumeration](problems/strong-reducibility-vaught-zfc/ProjectiveEnumeration.md)
+- [Schweber Q2: ZFC Borel classification (strengthening)](problems/strong-reducibility-vaught-zfc/PaperProof.md) ([main a398bd1](https://github.com/Infinilux/xiaoti-kuangzuo/commit/a398bd1ea3c0572a70e46ad2996260faaa1e5d26)) — [Q1 ZFC Δ¹₂ enumeration](problems/strong-reducibility-vaught-zfc/ProjectiveEnumeration.md)
 
 - [Switzer Q2: full satisfaction trees are never Souslin](problems/kaufmann-full-satisfaction-tree-antichain/PaperProof.md) ([main 51f9411](https://github.com/Infinilux/xiaoti-kuangzuo/commit/51f94112270b95b73addcf790b7d9858060733af))
 
