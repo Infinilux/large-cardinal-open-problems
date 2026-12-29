@@ -10,7 +10,7 @@
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
 |泛型大基数／抽象逻辑|Boney–Dimopoulos–Gitman–Magidor TAMS 2024 Q4.10：伪模型等级分离|4.2|3.8|[完整候选肯定](problems/pseudo-model-adjacent-level-separation/PaperProof.md)：标准基数量词，任意正则 θ^{<θ}=θ（含不可达），θ-伪模型有而 θ⁺ 伪模型无；≤θ 子理论仍有小模型，独审通过。|
-|I1／秩嵌入代数|Cramer–Ho–Miller Edwards–Trang arXiv:2604.08768v1 Q67 明确存在性子问|4.3|3.6|[完整候选肯定](problems/i1-free-ld-elementary-translations/PaperProof.md)：I1 下 0′ 可计算代数嵌入可数自由生成代数，左乘初等且自同构传递；固定生成元直极限反例也证明。一般 canonical Cn 类比及 Q66 未解。|
+|I1／秩嵌入代数|Cramer–Ho–Miller Edwards–Trang arXiv:2604.08768v1 Q67 明确存在性子问|4.3|3.6|[完整候选肯定](problems/i1-free-ld-elementary-translations/PaperProof.md)：I1 下 0′ 可计算代数嵌入可数自由生成代数，左乘初等且自同构传递；固定生成元直极限反例也证明。一般 canonical Cn 类比及 Q66 未解。 [Q66 存在理论等价的 I2 上界推广](problems/i1-free-ld-elementary-translations/paper/I2ExistentialEquivalence.md)（不另计，ZFC 开放）|
 |大基数|Benhamou–Zhang JLMS 2024 Q6.1（预印本 Q5.1）：高阶平稳性与弱紧致分离|4.5|3.2|[范围性完整定理](problems/cohen-transfinite-diagonal-stationarity/PaperProof.md)：Cohen 强迫保持任意序数阶≤κ 对角平稳性，证明精确可能集判据；原题字面弱不可达分支成立，但强不可达目标和普通分支未解，不计全解。 [任意小链条件强迫推广](problems/cohen-transfinite-diagonal-stationarity/paper/SmallChainConditionPreservation.md)（不另计）|
 |大基数一致性强度／对称模型|Usuba arXiv:2401.04871v1 Q4.7：ℵω 强极限且首个无均匀超滤子基数|4.4|3.4|[完整相对一致性肯定](problems/strong-limit-first-uniform-ultrafilter-gap/PaperProof.md)：仅 ZFC 一致性，保基数对称扩张与 Donder 定理；独立审计通过。 [推广至任意不可数极限基数](problems/strong-limit-first-uniform-ultrafilter-gap/paper/AllLimitCardinals.md)（不另计）|
 |决定性／大基数|Chan–Jackson–Trang 2024 最新作者稿 Q8.1(ii)（旧 Q6.1(ii)）：AD⁺ 下超紧致测度的 Łoś 定理|4.7|3.3|[完整相对一致性否定](problems/determinacy-supercompact-measure-los-failure/PaperProof.md)：ω² 个 Woodin 基数给 L(R,μ)，唯一正常细测度、恒等传递因子、DC 和良基性仍不保证 Łoś；独审通过，其余子问未解。|
