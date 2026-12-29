@@ -18,6 +18,7 @@
         "problems/chang-model-symmetric-absoluteness",
         "problems/choiceless-normal-measure-cardinality",
         "problems/class-fodor-definable-constructible",
+        "problems/cn-global-superstrong-gch-preservation",
         "problems/cody-pre-ramsey",
         "problems/cohen-transfinite-diagonal-stationarity",
         "problems/compact-cardinal-consistency-strength",
@@ -88,7 +89,7 @@
         "problems/weak-remarkability-hod-erdos",
         "problems/weakly-critical-rank-local-compactness"
       ],
-      "last_synced_main_commit": "d15cffe36f638f37115b4e9b9322593c697fdf56"
+      "last_synced_main_commit": "994d94937f6d8e4edaefc1a9a152ba99d92faede"
     },
     {
       "branch": "topics/set-theory",
