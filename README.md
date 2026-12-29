@@ -78,7 +78,7 @@
 
 - [real-tree-weak-choice](adjacent-math/real-tree-weak-choice)
 
-最近同步自 main：[`4c6cfb95470d`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/4c6cfb95470dda061b0ceab1c42a8882a1b2d994)
+最近同步自 main：[`d7eb8edf7149`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/d7eb8edf714937fbabfff19413a7e54c9319493a)
 
 ## 全仓库及其他分类
 
@@ -86,6 +86,7 @@
 - [完整研究榜单](https://github.com/Infinilux/xiaoti-kuangzuo/blob/main/ResearchBacklog.zh.md)
 - [逐题计数台账](https://github.com/Infinilux/xiaoti-kuangzuo/blob/main/research-audits/2026-12-27-count-ledger.md)
 - [Dot 新成果台账](https://github.com/Infinilux/xiaoti-kuangzuo/blob/main/research-audits/Dot-2026-12-27.md)
+- [12月29日 Dot 新成果台账](https://github.com/Infinilux/xiaoti-kuangzuo/blob/main/research-audits/Dot-2026-12-29.md)
 - [内模型、大基数与集合论地质学](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/inner-models)
 - [集合论、选择公理、强迫与基数不变量](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/set-theory)
 - [数理逻辑、模型论及可计算结构](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/logic-model-theory)
