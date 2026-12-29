@@ -248,6 +248,7 @@
         "problems/countable-ramsey-algebra-spaces",
         "problems/dual-ideal-descriptive-complexity",
         "problems/generic-equivalence-uniformization",
+        "problems/goh-coanalytic-separator-uniform-diagonal",
         "problems/hausdorff-large-edge-hypergraph",
         "problems/higher-coherence-square-preserving-destruction",
         "problems/hoffelner-mueller-q8-projective-tree-regularity",
@@ -281,7 +282,7 @@
         "problems/wadge-union-rank",
         "problems/z-ramsey-thin-ideal-positive"
       ],
-      "last_synced_main_commit": "a386406f252864d55374ba79a04907cc0ee5b195"
+      "last_synced_main_commit": "a4396dbef7afb8855d55eab87bac48aed5fa5741"
     },
     {
       "branch": "topics/graph-combinatorics",
