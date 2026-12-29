@@ -111,6 +111,7 @@
         "problems/amorphous-projective-dual-finiteness",
         "problems/arbitrary-vector-mad-nonmeager",
         "problems/basic-cohen-martin-axiom",
+        "problems/boolean-balanced-summable-ideals",
         "problems/boolean-tightly-filtered-quotients",
         "problems/bounded-borel-partition-independence",
         "problems/bounded-finite-to-one-division",
@@ -200,7 +201,7 @@
         "problems/zero-density-splitting-reaping",
         "problems/zf-order-product-cancellation"
       ],
-      "last_synced_main_commit": "e77972d2c57c68f388c479adbd82d2690466bf04"
+      "last_synced_main_commit": "eebf03a035ec8457a2f835b4542c644732d8ae83"
     },
     {
       "branch": "topics/logic-model-theory",
