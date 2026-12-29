@@ -169,3 +169,7 @@ Cohen 强迫弱齐次，由 §2，
 - 原文编码定理已经保证 $G\in L[S_m]$。本文没有重复或声称新证明该繁复定理，只增加了其实际 coding forcing 的弱齐次性与由此获得的 HOD/稳定核心上界，从而把包含关系加强为精确等式，并回答原 Question 2。
 - 公开搜索 “stable core of the stable core”、作者姓名、DOI/arXiv 编号与 Question 2，WRS 索引及公开 Hexagon/aiXiv 检索未见这一问已有显式解答；这并非证明绝对优先权。鉴于结论是原定理的短推论，领域专家可能早已知道它。Hexagon 站内独立检查 Friedman Gitman、1910.02265、stable core of the stable core、non-idempotence 均无匹配；stable core 检索的两篇作品分属有限组合及化学动力系统，与本题无关。
 - 不宣称稳定核心能够实现任意宇宙。尤其原文指出，稳定核心可容纳的大基数存在真正的限制；上述关于 Question 3 的结论仅是构造宇宙和单测度模型的指定集合强迫扩张的充分条件。
+
+## 7. 保留可测性的进一步推广（独立补充，不重复计数）
+
+[MeasurableFiniteIterations.md](MeasurableFiniteIterations.md) 将单测度模型的精确编码推广到任意保持原正规测度迹的集合强迫扩张，并证明任意给定的有限次严格稳定核下降时每层都保留同一可测基数。对 Q2 不重复计数，对 Q3 仍仅是充分条件。独立数学审计通过。[main ff4f266](https://github.com/Infinilux/xiaoti-kuangzuo/commit/ff4f2660cf48f26f3e311fec293a6da1b388f83b)。
