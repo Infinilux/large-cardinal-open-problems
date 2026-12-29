@@ -2,7 +2,7 @@
 
 **Candidate complete affirmative ZFC answer to Goto, Question 6.1(1).** Tatsuya Goto, *Keisler's theorem and cardinal invariants*, [arXiv:2109.04438v3, p. 10](https://arxiv.org/pdf/2109.04438v3#page=10), asks whether KT(aleph_1) implies a stronger condition than mcf=aleph_1, specifically whether it implies non(M)=aleph_1. The question is repeated in the author's [doctoral thesis, Question 5.6.1(1), p. 65](https://t-goto.jp/phdthesis.pdf#page=67) and in his [Vienna lecture of 16 July 2025, slide 19](https://www.dmg.tuwien.ac.at/fb8/2025_slides/Goto.pdf#page=19).
 
-We prove more: KT(aleph_1) implies both non(M)=aleph_1 and c^exists=aleph_1, in particular cov(N)=aleph_1. The argument is ordinary compactness and an elementary chain with a single fixed nonstandard finite-size bound. It also yields a new necessary bound non(M)≤d for KT(aleph_0); it does not by itself settle the particular cov(M) question in 6.1(2).
+We prove more: KT(aleph_1) implies both non(M)=aleph_1 and c^exists=aleph_1, in particular cov(N)=aleph_1. The argument is ordinary compactness and an elementary chain with a single fixed nonstandard finite-size bound. It also yields a new necessary bound non(M)≤d for KT(aleph_0); and a direct reading of a published creature forcing separates it from the previous necessary condition c^exists≤d. This affirmatively answers the first formulation of Q6.1(2) as well; the particular cov(M) implication remains open here.
 
 ## 1. An elementary pair with uniformly bounded external covers
 
@@ -94,7 +94,7 @@ The inequality d_V≤d follows since a family dominating for eventual domination
 
     KT(aleph_0) ⇒ non(M)≤d.
 
-This adds a category bound to the existing c^exists≤d from Goto Theorem 4.1 (we also recover that bound by a different elementary pair). We have not established non(M)≤cov(M) from the countable principle, nor a consistency separation of that principle from the two displayed necessary bounds. No claim of answering the particular second question is made.
+This adds a category bound to the existing c^exists≤d from Goto Theorem 4.1 (we also recover that bound by a different elementary pair). We have not established non(M)≤cov(M) from the countable principle. The next section separates our necessary condition from c^exists≤d, answering the more general part of Q6.1(2).
 
 ## 5. Sources, scope, and priority
 
@@ -102,3 +102,43 @@ This adds a category bound to the existing c^exists≤d from Goto Theorem 4.1 (w
 * The cofinally matching description of non(M) is the established Bartoszynski–Judah §2.4.A equality; it is also explicitly used in modern presentations of the eventually-different relational system. The only new set-theoretic ingredient above is the uniformly width-bounded cover transported by the single isomorphism. The proof of the width-bound cover is based on compactness of first-order logic and the externally countable range of ultrapower representatives, not on a general saturation theorem.
 * Targeted public searches for the exact question, author/title, non(M), KT(aleph_1), and slalom uniformity in arXiv and indexed WRS, Hexagon, and aiXiv returned the original question and the later re-listings, not a matching answer. These searches have incomplete coverage and are not a priority certificate.
 * Suggested importance 4.3/5: this closes a question open in the author's 2025 talk and supplies two sharp necessary restrictions on the continuum diagram for Keisler's principle; it does not decide the entire KT spectrum. The paper proof is a candidate pending expert review and has not been checked in Lean.
+
+## 6. Strict separation from the previous necessary condition: the first formulation of Q6.1(2)
+
+**Theorem (relative consistency over ZFC).** There is a model of
+
+    c^exists = d = aleph_1 < non(M), and not KT(aleph_0).
+
+In particular c^exists≤d is strictly weaker than KT(aleph_0) in the consistency sense asked by Goto. This also supplies the separation sought in the parenthetical motivation for thesis Q5.6.1(3), but does not determine KT(aleph_0) in the Sacks model itself.
+
+The model is not a new creature forcing construction. Use the published forcing of Fischer–Goldstern–Kellner–Shelah, *Creature forcing and five cardinal characteristics in Cichoń's diagram*, Arch. Math. Logic 56 (2017), [DOI 10.1007/s00153-017-0553-8](https://doi.org/10.1007/s00153-017-0553-8), [author-hosted full paper](https://shelah.logic.at/files/95049/1044.pdf). Begin with GCH and choose, for example, all four cardinal parameters κ_nm=κ_nn=κ_cn=κ_sk=aleph_2 in their Theorem 6.2.1. The theorem gives a cardinal-preserving forcing Q with
+
+    d=cov(N)=aleph_1, non(M)=aleph_2.
+
+We show that their **uniform rapid reading**, not just the weaker consequence of adding no random reals, forces c^exists=aleph_1. This distinction is essential: no-random alone would not give the required fixed alphabet and width.
+
+### Fixed intervals from the forcing construction
+
+Theorem 5.4.1 of FGKS, and the proof of Lemma 5.4.2 immediately after it, say that for every name r for an element of 2^omega and every condition p there is a stronger condition q rapidly reading r. For every h in the infinite set w_q of levels of q, the possible values of r restricted to H(<h) under q form a finite set A_h of cardinality at most maxposs(<h). The functions H and maxposs are **ground-model uniform functions of the levels**, not chosen anew for each name or each q. See their [§5.4, pp. 35–36 of the PDF](https://shelah.logic.at/files/95049/1044.pdf#page=36). (Here and below H(<h) is their H(<(h,-1)), the Sacks sublevel.)
+
+Their specific construction of H in [§6.1, PDF p. 38, immediately before (6.1.6)](https://shelah.logic.at/files/95049/1044.pdf#page=38) has, at the Sacks sublevel (h,-1), a positive increment at least h+maxposs(<h) over the preceding sublevel. All other sublevel increments are positive. Thus if h≥1 and
+
+    l_h = H(<h) - H(<h-1),     b_h = max(1,maxposs(<h)),
+
+then l_h ≥ h+maxposs(<h), in particular
+
+    sum_{h≥1} b_h / 2^(l_h) < infinity.                         (4)
+
+For instance each summand is at most 2^(-h), since maxposs(<h) is a positive integer and m/2^m≤1. We can treat the finite initial portion independently. These quantities are fixed once the forcing is constructed.
+
+Let the h-th block of a binary real (h≥1) have coordinates [H(<h-1),H(<h)), of length l_h. Write c(h)=2^(l_h) and hwidth(h)=b_h and fix the bijective binary block coding. Use an arbitrary finite initial segment of length H(<0) to turn any sequence in the product of these alphabets into a binary real. Equation (4) is the summable-ratio requirement in Goto Definition 1.6.
+
+### The ground-model family covers the full product in the extension
+
+Let x be any point of the fixed product in the Q extension, and let r be its binary block concatenation. Using the density of rapid readings, choose q in the generic filter rapidly reading a name for that r. For each h∈w_q with h≥1 define the finite slalom value T_q(h) to be the set of h-th block codes appearing in the possible prefixes A_h of r of length H(<h). Its cardinality is at most maxposs(<h)=b_h. Put T_q(h)=empty outside these levels (and choose any permitted value on initial coordinates).
+
+This is a slalom in the ground universe with the fixed alphabets and widths in (4). It is not necessary to compute one slalom independently of q: under CH the set of **all** ground slaloms in this fixed product has size at most aleph_1, since a slalom is a sequence of finite subsets of finite sets. By the rapid reading property, q forces x(h)∈T_q(h) for every h∈w_q. The set w_q is infinite, so our arbitrary x is hit infinitely often by some member of the ground family. Consequently c^exists≤aleph_1 in the Q extension. The general lower bound cov(N)≤c^exists (or the elementary summable-ratio argument) yields equality.
+
+Since §4 proved in ZFC that KT(aleph_0) implies non(M)≤d, this model refutes KT(aleph_0). It satisfies the old necessary bound c^exists≤d, even with both equal to aleph_1. The first, more general question in Goto Question 6.1(2) therefore has an affirmative answer, with explicit stronger necessary condition max(c^exists,non(M))≤d. The specific proposed strengthening non(M)≤cov(M) remains unproved here.
+
+This section uses exactly previously published forcing and its rapid-reading estimates, credited above. The extra application is the observation that the fixed H-increments bound a **block** slalom with summable ratios for the entire product, which is stronger than a mere covering by ground-model null sets. The original Q6.1(2) and its separation motivation in the thesis were checked against these precise definitions. Targeted literature searches have not located this application; novelty remains provisional.
