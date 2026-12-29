@@ -45,6 +45,7 @@
         "problems/iterated-hod-grounds",
         "problems/jech-ineffability-pi12-indescribability",
         "problems/karagila-yuan-critical-embeddings",
+        "problems/least-measurable-closed-target-spectrum",
         "problems/lucke-weakly-shrewd-pcf-obstruction",
         "problems/magidor-tail-prikry-projection-obstruction",
         "problems/magidor-vaananen-countable-second-order-measurability",
@@ -79,7 +80,7 @@
         "problems/uniform-two-colour-class-ramsey",
         "problems/weakly-critical-rank-local-compactness"
       ],
-      "last_synced_main_commit": "d939312f9ab5bb0a0613f21458c3c6879253e0d0"
+      "last_synced_main_commit": "edf452a5a92d87ceb1c0750beec1e69abed2a589"
     },
     {
       "branch": "topics/set-theory",
