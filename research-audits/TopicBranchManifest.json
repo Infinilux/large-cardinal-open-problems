@@ -107,6 +107,7 @@
         "problems/selective-ultrafilter-rank",
         "problems/shelah-ultrafilter-closed-forcing",
         "problems/square-surjection-all-partitions",
+        "problems/srp-nondense-udsr-separation",
         "problems/star-rothberger-generalized-psi",
         "problems/strong-ad-families-ldf",
         "problems/strong-density-like-ideal",
@@ -121,7 +122,7 @@
         "problems/weak-strong-ad-separation",
         "problems/well-splitting-almost-bounding"
       ],
-      "last_synced_main_commit": "05d80d8c6c2fa62dcd6e5f06268dae70b2cdcacd"
+      "last_synced_main_commit": "879b7019b7741aa9b241c7e7c50a83304be137a9"
     },
     {
       "branch": "topics/logic-model-theory",
