@@ -192,6 +192,7 @@
         "problems/dual-ideal-descriptive-complexity",
         "problems/generic-equivalence-uniformization",
         "problems/hausdorff-large-edge-hypergraph",
+        "problems/hoffelner-mueller-q8-projective-tree-regularity",
         "problems/homogeneous-entangled-orders",
         "problems/horizontal-shift-continuous-coloring",
         "problems/hypersmooth-finite-index",
@@ -218,7 +219,7 @@
         "problems/wadge-union-rank",
         "problems/z-ramsey-thin-ideal-positive"
       ],
-      "last_synced_main_commit": "5f8c24793564bd18e4174cb1a6d1fe3aa83b146a"
+      "last_synced_main_commit": "ab659956ef7d693e902563c9ff690b9ed8caf34b"
     },
     {
       "branch": "topics/graph-combinatorics",
