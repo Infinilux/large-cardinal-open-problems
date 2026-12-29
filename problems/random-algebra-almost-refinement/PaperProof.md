@@ -76,3 +76,18 @@ The upper bound applies in the same way to the partition order of any separable 
 The essential new step is the summable union of disagreement sets over all **admissible** edges of a slalom, rather than all pairs of its approximants (which need not be close). Every eventually localized approximation path then stabilizes uniformly outside that union, allowing one countable partition to refine all paths with a specified tail cutoff. Folding the countably many cutoffs via the random algebra's weak distributivity proves the actual Tukey connection rather than only a cardinal inequality.
 
 Public searches by exact question number, paper title, random-algebra almost refinement, and Hexagon/WRS/aiXiv indexing found no matching answer; no exhaustive priority or external referee verification is claimed. The result uses ordinary ZFC plus the cited established localization theorem and the source's lower Tukey bound. No large-cardinal hypotheses or Lean.
+
+
+## 5. Consequence: the reaping number of the reduced random algebra
+
+Combining the preceding theorem with the original paper also computes the reaping number of the reduced power:
+$$
+\mathfrak r(\mathbb B_\omega^\omega/\mathrm{Fin})
+=\max\{\mathfrak r,\operatorname{cof}(\mathcal N)\}.
+$$
+Indeed Theorem 4.4 of Brendle–Hrušák–Parente yields R(B^omega/Fin)≤_T Part*(B);R(P(omega)/fin), using their sequential composition. The dominating number of the latter is the product of the two dominating numbers (Proposition 2.6). Our Q3.16 solution gives the upper bound. Proposition 4.3 gives the lower bound by classical r. For the other lower bound, any reaping family of representative sequences in the reduced algebra gives a reaping family in B of no greater infinite cardinality by taking all nonzero coordinate values: a constant sequence with value b is decided modulo Fin by some nonzero sequence of the family, so a nonzero sufficiently late coordinate lies below b or its complement. Burke's [Weakly dense subsets of the measure algebra (1989)](https://doi.org/10.1090/S0002-9939-1989-0961402-3) identifies r(B) with the Boolean order-density of the homogeneous measure algebra, and [Cichoń and Pawlikowski, *On dense subsets of the measure algebra* (1985)](https://doi.org/10.1090/S0002-9939-1985-0781072-3) identify its density with cof(N). Hence the second lower bound. In addition the same sequential-composition theorem gives
+$$
+\min\{\mathfrak s,\operatorname{add}(\mathcal N)\}
+\leq\mathfrak s(\mathbb B_\omega^\omega/\mathrm{Fin})\leq\mathfrak s.
+$$
+The first inequality uses our full Tukey classification and Proposition 2.6, the second uses Proposition 4.3. We do not assert equality for the splitting number here. These are consequences of the same Q3.16 result, not additional independently posed questions counted as solved.
