@@ -124,6 +124,7 @@
         "problems/gamified-katotov-random-solecki",
         "problems/gamified-katotov-tukey-zf",
         "problems/garti-shelah-ground-relative-diamond",
+        "problems/gitik-set-extension-absoluteness-obstruction",
         "problems/goodman-cfa-all-without-zero-sharp",
         "problems/ground-filter-hurewicz-product",
         "problems/hajnal-products-without-choice",
@@ -174,7 +175,7 @@
         "problems/wob-ultrafilter-countable-choice-filter-extension",
         "problems/zf-order-product-cancellation"
       ],
-      "last_synced_main_commit": "b75c89096d9d066eaf675a122a9b54e2d89522aa"
+      "last_synced_main_commit": "458c34d4a4eae4ca513b6459c71308356fb0efd0"
     },
     {
       "branch": "topics/logic-model-theory",
