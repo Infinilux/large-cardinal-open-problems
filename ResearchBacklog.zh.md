@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|集合论／弱选择与 Ramsey 原理|[Palumbo JSL 2013 §2](https://arxiv.org/pdf/1203.1126#page=5)，BGM Q8.1 的二元分支|4.4|3|**完整候选相对一致性肯定**：[纸证](problems/ordinary-ramsey-not-rainbow/PaperProof.md)：同一个纯 ZF 模型满足全局二元普通 Ramsey，但二有界彩虹 Ramsey 失败，亦三元普通 Ramsey 失败；双对偶有限域空间 FM 与 Pincus 转移。Palumbo 原问与 BGM 二元分支合计1。|
 |集合论／内模型与二阶反射|[Aguilera–Switzer Q7.1（2026 APAL）](https://www.sciencedirect.com/science/article/pii/S0168007226000485)|4.4|3|**完整 ZFC 候选肯定**：[纸证](problems/constructible-reflecting-ordinals-collapse/PaperProof.md)：ω₁^L<ω₁ 已足使两个第三层（以及各有限 n≥3）最低反射序数严格增加，原文 ω₂^L<ω₁ 假设去除。Π¹₂ 直接识别 L 的 Hω₁ 代码。|
 |集合论／宽树专化强迫|[Switzer Q3](https://arxiv.org/pdf/2203.04186v3#page=11)|4.2|3|**完整 ZFC 候选否定**：[纸证](problems/wide-tree-noncohen-specialization/PaperProof.md)：一个正常特殊宽 Aronszajn 树的专化强迫添加非任何 Cohen 子扩张所有的新实数；该实数编码旧实数的 meager cover，而 Cohen 保持非 meager。Q1 精确 σ-centered 刻画仅作辅助不计。|
 |集合论／内模型与超限可识别性|[Carl–Schlicht–Welch 正式版 Q5.4](https://research-information.bris.ac.uk/ws/portalfiles/portal/139035019/Recognizable_sets_and_Woodin_cardinals_20171203_.pdf#page=20)；[Hamkins–Leahy 0# 问](https://arxiv.org/pdf/1305.5953v2#page=9)|4.4|3|**完整候选**：[纸证](problems/implicit-definability-zero-sharp/PaperProof.md)：若 0# 存在，则所有在 L 上直接隐定义的实数乃至任意 V-可数序数的直接隐定义子集均属于 L；0# 可 OTM 识别但不能直接隐定义，肯定回答分离问。非迭代 Imp 问题。|
