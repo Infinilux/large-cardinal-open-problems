@@ -27,7 +27,7 @@
 - [Mejak–Schrittesser Q4.7: free extensions of bounded finitely periodic groups](problems/bounded-finitely-periodic-free-extension/PaperProof.md) ([main 240be88](https://github.com/Infinilux/xiaoti-kuangzuo/commit/240be888587e885f3ce8a0c7dcc37d2f39d94da2))
 
 - [ramsey-algebra-compatible-ultrafilters](problems/ramsey-algebra-compatible-ultrafilters)
-- [nonergodic-shift-density](problems/nonergodic-shift-density) — [Q8.3：树强迫的 Borel 不可测反例](problems/nonergodic-shift-density/paper/BorelNonmeasurableTreeForcing.md) ([main 9874e63](https://github.com/Infinilux/xiaoti-kuangzuo/commit/9874e63e1c1537f92c673fe2705eec945c28d330))
+- [nonergodic-shift-density](problems/nonergodic-shift-density) — [Q8.3：树强迫的 Borel 不可测反例与最早 Σ⁰₄ 复杂度](problems/nonergodic-shift-density/paper/BorelNonmeasurableTreeForcing.md) ([main 9874e63](https://github.com/Infinilux/xiaoti-kuangzuo/commit/9874e63e1c1537f92c673fe2705eec945c28d330))
 - [van-der-waerden-ramsey-nonreduction](problems/van-der-waerden-ramsey-nonreduction)
 - [syndetic-logarithmic-sumsets](problems/syndetic-logarithmic-sumsets)
 - [cohen-reasonable-set-mappings](problems/cohen-reasonable-set-mappings)
