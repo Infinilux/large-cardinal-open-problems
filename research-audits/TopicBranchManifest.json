@@ -62,6 +62,7 @@
         "problems/ramsey-small-embedding-seed-traces",
         "problems/ramsey-uniformization-theta-threshold",
         "problems/rank-to-rank-decreasing-binary-mitchell-tree",
+        "problems/rank-to-rank-universal-countable-mitchell-posets",
         "problems/recognizable-closure-below-hod",
         "problems/recognizable-hull-collection",
         "problems/reflecting-ordinals-ccc-increase",
@@ -85,7 +86,7 @@
         "problems/weak-remarkability-hod-erdos",
         "problems/weakly-critical-rank-local-compactness"
       ],
-      "last_synced_main_commit": "952f6fe5da27ab3d095f187bdcd8d9a5e8bb800a"
+      "last_synced_main_commit": "8885d7e3465d8cbb30edef64ef2a8b4dc5208794"
     },
     {
       "branch": "topics/set-theory",
