@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|集合论／正规测度与 Tukey 序|[Benhamou–Dobrinen Q9.3](https://www.cambridge.org/core/journals/journal-of-symbolic-logic/article/cofinal-types-of-ultrafilters-over-measurable-cardinals/4CFAFD218A857CD3E2B3D151FA63FF6B)|4.3|3|**完整候选最优解（指定 Kunen–Paris 模型）**：[纸证](problems/kunen-paris-maximal-tukey-free-family/PaperProof.md)：所有有限积同时自由，且任意最大测度族有最大自由子族，大小 2^{2^κ}；非任意 ZFC 模型断言。|
 |集合论／弱选择与 Ramsey 原理|[Palumbo JSL 2013 §2](https://arxiv.org/pdf/1203.1126#page=5)，BGM Q8.1 的二元分支|4.4|3|**完整候选相对一致性肯定**：[纸证](problems/ordinary-ramsey-not-rainbow/PaperProof.md)：同一个纯 ZF 模型满足全局二元普通 Ramsey，但二有界彩虹 Ramsey 失败，亦三元普通 Ramsey 失败；双对偶有限域空间 FM 与 Pincus 转移。Palumbo 原问与 BGM 二元分支合计1。|
 |集合论／内模型与二阶反射|[Aguilera–Switzer Q7.1（2026 APAL）](https://www.sciencedirect.com/science/article/pii/S0168007226000485)|4.4|3|**完整 ZFC 候选肯定**：[纸证](problems/constructible-reflecting-ordinals-collapse/PaperProof.md)：ω₁^L<ω₁ 已足使两个第三层（以及各有限 n≥3）最低反射序数严格增加，原文 ω₂^L<ω₁ 假设去除。Π¹₂ 直接识别 L 的 Hω₁ 代码。|
 |集合论／宽树专化强迫|[Switzer Q3](https://arxiv.org/pdf/2203.04186v3#page=11)|4.2|3|**完整 ZFC 候选否定**：[纸证](problems/wide-tree-noncohen-specialization/PaperProof.md)：一个正常特殊宽 Aronszajn 树的专化强迫添加非任何 Cohen 子扩张所有的新实数；该实数编码旧实数的 meager cover，而 Cohen 保持非 meager。Q1 精确 σ-centered 刻画仅作辅助不计。|
