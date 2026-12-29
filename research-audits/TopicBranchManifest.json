@@ -169,6 +169,7 @@
       "title": "描述集合论、Borel 与无穷组合",
       "initial_commit": "8c8f8e2fc937c0f3bf5a14d4811761e353962541",
       "entries": [
+        "problems/bienvenu-sparse-intersectivity",
         "problems/borel-two-edge-weighting-complexity",
         "problems/cantor-cube-universal-baire",
         "problems/classical-form-ramsey-degrees",
@@ -206,7 +207,7 @@
         "problems/wadge-union-rank",
         "problems/z-ramsey-thin-ideal-positive"
       ],
-      "last_synced_main_commit": "3714585bdc62a014784ccfdb57a52eaa466419f7"
+      "last_synced_main_commit": "ab3a1da3e1978c0f938548015f431e9bea3798fc"
     },
     {
       "branch": "topics/graph-combinatorics",
