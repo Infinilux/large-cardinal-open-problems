@@ -6,13 +6,13 @@
 
 ## Theorem
 
-In ZF+DC, the following single ideal dichotomy implies the perfect set property for every set of reals:
+In ZF, the following single ideal dichotomy implies the perfect set property for every set of reals:
 \[
  \forall I\text{ a proper ideal on }\omega,\qquad
  I\text{ is }+\text{-Ramsey}\ \Longleftrightarrow\
  I\text{ is countably generated}. \tag{D}
 \]
-Consequently (D) implies that \(\omega_1\) is inaccessible in \(L\). Over ZF+DC, the simultaneous dichotomies of Question 33 therefore have exactly the consistency strength of an inaccessible cardinal, since the authors' Solovay-model construction supplies the converse relative consistency.
+Consequently (D) implies that ambient \(\omega_1\) is an uncountable strong-limit cardinal in \(L\); if \(\omega_1\) is regular in the ambient universe, in particular under DC, it is inaccessible in \(L\). Over ZF+DC, the simultaneous dichotomies of Question 33 therefore have exactly the consistency strength of an inaccessible cardinal, since the authors' Solovay-model construction supplies the converse relative consistency.
 
 ## Proof of the perfect set property
 
@@ -33,13 +33,21 @@ We claim \(P\) is uncountable. Otherwise choose a countable enumeration of \(P\)
 
 The analytic perfect set theorem now supplies a nonempty perfect subset of \(P\), hence of \(A\). Since \(A\) was arbitrary, the perfect set property holds for all sets of reals.
 
+### Choice-free analytic perfect set lemma
+
+For clarity, the analytic perfect set theorem used here needs no countable choice. Represent the analytic set as the projection of the body of a synchronized tree \(S\) on pairs of finite strings over countable alphabets. Starting with \(S_0=S\), let \(S_{\alpha+1}\) consist of those nodes in \(S_\alpha\) having two extensions in \(S_\alpha\) whose first-coordinate strings are incompatible. Intersect at limit stages. These are downward closed trees. The derivative stabilizes: each strict successor stage has a least natural-number-coded node deleted at that stage, and these codes cannot be distinct for a sequence of stages of order type \(\omega_1\).
+
+If the stable tree is nonempty, choose at each node a pair of split extensions using the least pair code. This gives a coherent binary system of extensions of strictly increasing lengths. Infinite binary sequences yield coherent pairs of branches; the first coordinates form a continuous injection from \(2^\omega\) into the projection. Its image is perfect, using compactness of Cantor space (or the finitely branching binary system itself).
+
+Otherwise, for each branch of the original tree, the ordinals at which its successive prefix nodes are deleted form a nonincreasing sequence and are eventually constant. At a prefix \(t\) in such a constant tail, write \(\alpha\) for the last derivative in which \(t\) survives. All its later branch prefixes are in \(S_\alpha\), and all first-coordinate strings of extensions of \(t\) in \(S_\alpha\) are comparable. If they have unbounded length their union is a uniquely determined real. Assign it to \(t\) when defined. Every projected branch real is assigned to some \(t\) this way, so the projection is countable, by the fixed natural-number codes of nodes. No simultaneous choice of witness branches is used.
+
 ## Lower consistency bound
 
-First observe that in a model of ZF+DC with the perfect set property for all sets of reals, \(\mathbb R\) is not well-orderable. If it were, the usual Bernstein-set recursion would be possible using that well-order (the codes for perfect trees are reals, and each perfect set has the cardinality of the reals). The resulting uncountable Bernstein set would violate the perfect set property. It is uncountable since a countable set cannot meet every perfect set. Any well-orderable set of reals is consequently countable: otherwise it would have a perfect subset, whose cardinality is that of all reals, making all reals well-orderable.
+First observe that in a model of ZF with the perfect set property for all sets of reals, \(\mathbb R\) is not well-orderable. If it were, the usual Bernstein-set recursion would be possible using that well-order (the codes for perfect trees are reals, and each perfect set has the cardinality of the reals). The resulting uncountable Bernstein set would violate the perfect set property. It is uncountable since a countable set cannot meet every perfect set. Any well-orderable set of reals is consequently countable: otherwise it would have a perfect subset, whose cardinality is that of all reals, making all reals well-orderable.
 
 For each real \(x\), the set of reals of \(L[x]\) is well-orderable in the ambient universe, by the canonical well-order of that inner model, and hence is countable. The inner model \(L[x]\) has CH, so \(\omega_1^{L[x]}<\omega_1\). For every \(\beta<\omega_1\) choose a real \(x\) coding a well-order of type \(\beta\); then \(\beta<\omega_1^{L[x]}<\omega_1\). Each \(\omega_1^{L[x]}\) is a cardinal in \(L\) (a bijection from a smaller ordinal in \(L\) would belong to \(L[x]\)). Thus \(\omega_1\) is a limit cardinal in \(L\). DC makes \(\omega_1\) regular in the ambient universe, and therefore regular in \(L\); GCH in \(L\) makes it a strong limit there. It is uncountable inaccessible in \(L\).
 
-The converse consistency implication for all the dichotomies is the authors' Theorem 4, using the Solovay model obtained from an inaccessible. Only their \(+\)-Ramsey dichotomy is needed for the lower bound. This is an answer to Question 33 at the standing ZF+DC base, not a claim that the same lower bound follows in bare ZF, where the regularity argument must be addressed separately.
+The converse consistency implication for all the dichotomies is the authors' Theorem 4, using the Solovay model obtained from an inaccessible. Only their \(+\)-Ramsey dichotomy is needed for the lower bound. This is an answer to Question 33 at the standing ZF+DC base, not a claim that the same lower bound follows in bare ZF. In bare ZF the proof gives an uncountable strong-limit cardinal of L, not regularity there.
 
 Priority check: exact paper number and Question 33, author names and the branch-ideal perfect-set reduction were searched in the public scholarly and preprint indexes. No prior matching argument was located in that bounded check; exhaustive priority and external review are not claimed.
 
