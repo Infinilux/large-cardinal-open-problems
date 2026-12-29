@@ -8,6 +8,8 @@
 
 ### problems
 
+- [Farkas–Klausner–Lischka Q E/F：任意参数 null-ideal Tukey 归约及零密度 splitting/reaping 四重反例](problems/zero-density-splitting-reaping/paper/PaperProof.md) ([main](https://github.com/Infinilux/xiaoti-kuangzuo/commit/c1a6abe4cc83d24ec98ce44bde593cdf6e72a67e))
+
 - [Ikegami–Schlicht Q5.4 文献补充：ZF中 random algebra linked 覆盖的充要条件（Dow–Steprāns 1994 ZFC先案）](problems/gitik-set-extension-absoluteness-obstruction/paper/RandomAlgebraLinkingZF.md)
 
 - [Ikegami–Schlicht §5：Gitik模型任意集合强迫扩张保最终Hartogs界，排除 Cohen/random 泛型绝对性](problems/gitik-set-extension-absoluteness-obstruction/PaperProof.md) ([main 458c34d](https://github.com/Infinilux/xiaoti-kuangzuo/commit/458c34d4a4eae4ca513b6459c71308356fb0efd0))
