@@ -79,3 +79,5 @@
 - [算法、计算复杂性与自动机](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/algorithms-complexity)
 
 最新同步：[DKO 猜想 6.5（ZF 下秩索引有限层 sort logic 的紧致性刻画）](https://github.com/Infinilux/xiaoti-kuangzuo/commit/0acf29f8146e6d2bb5ddd09b56db2a47cfd5cd99)，原有主题目录内新增候选证明，不增加主题条目数。
+
+最新同步：[DKO 问题 5.4（弱 Henkin 紧致与 strongly critical 的 ZF 等价刻画）](https://github.com/Infinilux/xiaoti-kuangzuo/commit/272cb7c288327d2e6a03d9c79645481ff65d079d)，原目录增添候选证明，不增加主题条目数。
