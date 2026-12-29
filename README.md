@@ -8,7 +8,7 @@
 
 ### problems
 
-- [K4, S4, GL, Grz 的 Craig 插值式树大小 2^O(n log n) 与线性模态深度](problems/transitive-modal-craig-tree-size/PaperProof.md) ([main e0fb223](https://github.com/Infinilux/xiaoti-kuangzuo/commit/e0fb223a33da9e76ea1f44db5621bf7408d1db2d))
+- [K4, S4, GL, Grz 的 Craig 插值式树大小 2^O(n log n) 与线性模态深度](problems/transitive-modal-craig-tree-size/PaperProof.md) ([main e0fb223](https://github.com/Infinilux/xiaoti-kuangzuo/commit/e0fb223a33da9e76ea1f44db5621bf7408d1db2d)) — [同题加强，Lyndon 树界与 GL、Grz 同时消元的深度上界](problems/transitive-modal-craig-tree-size/LyndonTreeBounds.md) ([main 3bd04fa](https://github.com/Infinilux/xiaoti-kuangzuo/commit/3bd04fa7e59ce9648d532284fdd4fa2282646894))
 
 - [Schweber Q2: ZFC Borel classification (strengthening)](problems/strong-reducibility-vaught-zfc/PaperProof.md) ([main a398bd1](https://github.com/Infinilux/xiaoti-kuangzuo/commit/a398bd1ea3c0572a70e46ad2996260faaa1e5d26)) — [Q1 ZFC Δ¹₂ enumeration](problems/strong-reducibility-vaught-zfc/ProjectiveEnumeration.md)
 
