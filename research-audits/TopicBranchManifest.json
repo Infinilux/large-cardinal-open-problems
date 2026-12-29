@@ -211,13 +211,14 @@
         "problems/strategic-preservation",
         "problems/strong-reducibility-vaught-zfc",
         "problems/tennenbaum-definitional-binary",
+        "problems/transitive-modal-craig-tree-size",
         "problems/ultrafilter-stable-identities",
         "problems/ultrapower-direct-power-universal-criterion",
         "problems/uv-space-products",
         "problems/weak-amalgamation-sop",
         "problems/weak-o-minimal-exchange-cuts"
       ],
-      "last_synced_main_commit": "c4e16874118ab6d75efc616be12edbf4a53eec27"
+      "last_synced_main_commit": "e0fb223a33da9e76ea1f44db5621bf7408d1db2d"
     },
     {
       "branch": "topics/infinite-combinatorics",
