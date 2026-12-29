@@ -59,6 +59,10 @@ Suppose now that there were a Cohen subextension V[K] of V[G] containing h, wher
 
 Thus h, a real added by the original poset P(T), is in no Cohen subextension at all. Its standard code as a countable subset of ω gives literally a counterexample to Question 3. This is a ZFC counterexample for the source's unrestricted-width trees, not a counterexample to Corollary 3.8 concerning countable levels. ∎
 
+## 3.1. A cardinal-invariant refinement
+
+The construction needs only a nonmeager ground-model set D of branches, rather than all ground-model reals. Choose D of size non(𝓜), and enlarge it by a countable dense subset of 2^ω to ensure that each finite binary string extends to some branch in D. Attach copies of A just for b∈D. The normal rooted tree now has width exactly non(𝓜), and the same density argument yields D⊆⋃ₙEₙ in V[h]. The countable Cohen preservation argument of §3 applies unchanged to any nonmeager ground-model D: the closed nowhere dense sets B_{q,n} would cover D in V, an impossibility. The arbitrary-I argument again reduces to countably many coordinates. Hence the non-Cohen conclusion still holds. In particular, in models with non(𝓜)=ℵ₁<2^ℵ₀ the tree can have width ℵ₁ as well. This is a refinement of the same counterexample, not another question counted as solved.
+
 ## 4. Supplement: the exact σ-centeredness criterion (source Question 1)
 
 This is an auxiliary result included to clarify the nature of the counterexample, not a second high-priority result in the project count. It is independent of the forcing/category argument above.
@@ -94,6 +98,7 @@ The cardinality restriction matters because the source's tree definition lacks a
 
 - Exact source question numbers refer to arXiv:2203.04186v3, released 9 January 2023. The bibliographic record confirms the 2023 journal publication; the paywalled journal PDF was not inspected.
 - The original Corollary 3.8's countable-level positive result is unaffected. The counterexample uses uncountable width, and even works with width ℵ₁ when CH holds.
+- Mildenberger–Shelah, *Specializing Aronszajn Trees with Strong Axiom A and Halving* (2019), Theorem 1.4(e), already gives a different specializing creature forcing that makes old reals meager. It is not the ordinary finite-condition P(T) of the question; the construction here uses that exact poset.
 - The standard specializing poset, ordinary existence of normal special Aronszajn trees, and the category-preservation argument for Cohen forcing are not claimed new. The proposed new use is a binary trunk with all old branches realized one level above, forcing one real to encode an old-real meager cover.
 - A bounded check on 2026-12-29 of the source's versions, later work citing its specializing-force theorem (e.g. Switzer, *Variants of Baumgartner's Axiom for Lipschitz Functions on Baire and Cantor Space*, arXiv:2510.07917), targeted literature/web searches, the Hexagon catalog (queries Switzer, special tree number, specializing forcing, 2203.04186, sigma-centered and Y-c.c.; no matching works), and the project tree revealed no earlier exact answers to source Questions 1 and 3. This does not establish a universal priority claim.
 - Questions 2 and 4–8 are not settled by this argument. The proof was independently cross-checked internally, including the original source hypotheses, all density and absoluteness steps, and the auxiliary characterization. No claim of external peer review or Lean verification is made.
