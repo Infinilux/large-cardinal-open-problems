@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|数理逻辑／无穷逻辑|Hjorth–Souldatos [JSL 2009 Definition 32 后问题](https://arxiv.org/pdf/1012.3422#page=15)|4.2|4.0|[完整独立性候选](problems/generic-infinitary-independent-axiomatization/PaperProof.md)：CH 使所有可数语言理论有泛型 σ-filter 独立等价公理化；b>ω₁ 有严格 ω₂ 链反例；Borel σ-代数同结论。不声称普通语义问题已解。|
 |集合论/弱选择|Guzmán–Navarro-Castillo [Q33](https://arxiv.org/pdf/2612.16133v1#page=14)|4.4|4.2|[ZF+DC 基础完整候选](problems/solovay-ideal-dichotomies-inaccessible/PaperProof.md)：+Ramsey 二分推出 PSP，因此 L 中不可达；原文上界。纯 ZF：奇异 collapse 候选证明六类同时成立，剩第25条 Shelah–Steprāns；不计作完整无 DC 解答。|
 |集合论/弱选择|Kowalczyk–Zapletal [Q1.5](https://arxiv.org/pdf/2607.16747v1#page=2)|4.2|4.1|[完整 analytic P-ideal 子类分类，原问部分](problems/boolean-balanced-summable-ideals/PaperProof.md)：balance iff countably generated；**所有** 理想 balance⇒P⁺；有限枝并理想亦无 balance。|
 |集合论/平稳反射|Jakob [Q5.4 两问、Q5.5](https://arxiv.org/pdf/2404.18571v2#page=15)|4.3|4.2|[三问完整 ZFC 否定候选](problems/cascading-internal-approachability/PaperProof.md)：无算术假设 AP 失败推出 IU 非 On-IA 驻，DSS 推出 IU 非 On-IC 驻。|
