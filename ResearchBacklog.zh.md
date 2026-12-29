@@ -265,7 +265,7 @@
 ## 已完成与暂缓（保留原记录）
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
-|---|---|---:|---:|---|
+|内模型/二阶集合论|Gitman–Hamkins–Karagila Q25：0# 与 Def(L) 的类 Fodor|4.5|3.5|[纸面候选完全否定解](problems/class-fodor-definable-constructible/PaperProof.md)，无需 0#；甚至类 ω-Fodor 失败，限 Def(L) 而非外部所有类。|
 |图论／排列统计|[Yaqubi–Mirzavaziri Q8.5](https://arxiv.org/pdf/2612.39302#page=12)|4|5|**第二个明确问句完整肯定**：[最小方差给色数更尖锐整数下界](adjacent-math/graph-supported-excedances/paper/ChromaticNumberSharperVarianceBound.md)，K₄严格从原只能≥3提升到正确≥4。Q8.3已有Hexagon先案，不计；[multitheta子族Q8.4是否达N、多元最小和最大方差顺序完整分类](adjacent-math/graph-supported-excedances/paper/MultithetaPolynomialAndVariance.md) 作补充；一般图仍开。|
 |组合／数论游戏|[Schürenberg–Freudenberg §6第4问](https://arxiv.org/pdf/2612.34504#page=18)|4|5|**完整解答**：[任意初态可达最小极差精确公式](adjacent-math/doubling-rule-balancing/paper/MinimumReachableSpread.md)，k≥3只可能0,g,2g，规范化奇偶判据及可逆混合奇偶和单奇构造；k=2有限模轨道；30353个辅助有限分支检验一致。[等分目标k≥4两人胜负和棋精确分类、两种good pairs最坏最短步数](adjacent-math/doubling-rule-balancing/paper/TwoPlayerEqualTargetAndShortestSubcases.md) 作完整子类补充，一般三场与非整除最短未结。|
 |代数拓扑／Spin覆盖|[Jauhari Q6.3](https://arxiv.org/pdf/2503.04532v2#page=22)|5|5|**完整分类**：[非定向曲面对称积的orientable double cover恰g=2且n偶时spin](adjacent-math/symmetric-product-spin/paper/SpinCoverClassification.md)，Wu/Gysin及群上障碍；强化最小有限spin覆盖次数，标注2026已有Stiefel–Whitney公式，未见直接覆盖结论。同文[普通mod2零因子杯长精确式及高阶顶长度充要判据](adjacent-math/symmetric-product-spin/paper/SequentialTopologicalComplexityBounds.md)，大量参数TC精确，一般TC仍未全结。|
