@@ -789,3 +789,5 @@
 |大基数／对称扩张|Karagila–Yuan Q4.4 补强（不另计原题）|4.5|3.2|[单可测基数 + 真正新的正规测度 ground trace；仅要求对称内部 δ-闭的限制定理](problems/karagila-yuan-critical-embeddings/paper/InternalClosureAndNewNormalTrace.md)；已有 Q4.4 证明保留。|
 
 - 2026-12-30 01:14：Goto [arXiv:2512.22852v5, Problem 5.4](https://arxiv.org/pdf/2512.22852v5#page=13) 完整候选 ZFC 肯定解，[证明](https://github.com/Infinilux/xiaoti-kuangzuo/commit/941339ab9f2f6c98f3f6f42fc74dd0e9e22d1faa)；更强刻画 Goldstern 原理对全部 C-集成立，分开证明统一正测度证书和单调性强迫绝对性。作者已有较低点类定理明确归功。未 Lean、未外审；暂计一个原题。
+
+- 2026-12-30 01:36：Goto [Problem 5.2](https://arxiv.org/pdf/2512.22852v5#page=13) **完整相对一致性候选（LC）**：同一 Laver 模型中所有 doubling 度量空间及 doubling gauge 的 GP(all,Hausdorff null) 成立。有限分枝树的圆柱容量精确连续、强次可加；借 Zapletal 迭代保持及 Goto 塔反射证明。作者 [2026 年 11 月 Warsaw slide 25/30](https://t-goto.jp/slides/warsaw-seminar.pdf#page=64) 明确允许大基数。强+Woodin 的不可达共同极限足够；未证明仅 Con(ZFC) 即可。未 Lean/未同行评审。[main](https://github.com/Infinilux/xiaoti-kuangzuo/commit/cb74d393aea1bf00759e08fbe06d0d105adbaf2e) · [mirror](https://github.com/Infinilux/xiaoti-kuangzuo/commit/ec6127768b5029c765eea9a5b2cd9e8d4df97b9b)。
