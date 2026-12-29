@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|无穷组合/Tukey 序|Benhamou–Jakob Conj 4.4：理想支持积是否 Tukey 上确界|4.4|3.5|[完整 ZFC 候选反例](problems/countable-support-tukey-supremum-counterexample/PaperProof.md)，任意不可数集的可数支持 ω 积严格高于各局部积和支持理想的实际上确界。|
 |无穷组合/基数不变量|Garti Q3.2（期刊 Q12）：Galvin 坏族在 μ 处不能达到是否一致|4.3|4.0|[完整 ZFC 纸面否定解](problems/galvin-failure-short-cofinality-closure/PaperProof.md)，尾部截断给一般滤子短共尾闭合；不否定 cf(gp)=ω₁ 的一致性。|
 |决定性/强迫|Garti Q2.4（期刊 Q10a,b）：Henle 强迫保留 ω_{ω+1} 可测性|4.5|2.5|[完整纸面候选肯定解](problems/ad-only-henle-measure-preservation/PaperProof.md)，任意 ZF+AD 地面无需 DC 或 V=L(R)，ω-club 正规超滤子；AHJ 2000 AD+DC 旧结果明确归功。|
 |描述集合论|Hamel–Horowitz–Shelah Q4.4：不变集正规性传递|4.3|3.5|[完整纸面候选刻画（明确分支）](problems/invariant-regularity-classification/PaperProof.md)，ZF+DC 下所有解析 E 的 PSP 及 Borel E 的嵌入遗传正规性；不声称普通 BP/LM 或整个开放式 Q4.4 全解。|
