@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|无穷组合/分割关系|Garti Order 2019 Q3.3：cic(κ⁺,κ,2) 的任何正面相容性|4.6|3.0|[完整 ZFC 候选否定解](problems/all-successors-cube-in-cube-negative/PaperProof.md)，所有无限 κ，涵盖奇异，单一 subadditive rank 及循环下降，ω 旧结果明确归功。|
 |模型论/算术|Enayat AML 2024 Q7.2：PAI 的不可辨识元是否必须属极小类型|4.2|3.5|[完整纸面候选肯定解](problems/pai-nonminimal-indiscernible-type/PaperProof.md)，存在 countable true-arithmetic 扩张，指定的每个不可辨识元不实现极小类型。不同于 2022 Q7.2。|
 |决定性/描述集合论|Crone–Fishman–Jackson Q21/Q23（arXiv Q21/Q22）|4.5|3.5|[完整纸面候选分类](problems/continuous-onto-invariant-determinacy-classification/PaperProof.md)，全部连续满射编码的决定性等价于全 Γ-决定性或商可数；一般 Borel 等价与合理点类子移位。正式 Q22 固定编码未解，Q24 仅推论。|
 |无穷组合/Tukey 序|Benhamou–Jakob Conj 4.4：理想支持积是否 Tukey 上确界|4.4|3.5|[完整 ZFC 候选反例](problems/countable-support-tukey-supremum-counterexample/PaperProof.md)，任意不可数集的可数支持 ω 积严格高于各局部积和支持理想的实际上确界。|
