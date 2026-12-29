@@ -1,0 +1,58 @@
+# A ZFC counterexample to the Ideal Axiom with an Fσ ideal
+
+**Status:** complete paper proof, pending independent review.
+
+## Source and answer
+
+Question 2 of Michael Hrušák and Alexander Shibakov, [*Invariant Ideal Axiom and Definable Topology*](https://doi.org/10.1017/jsl.2026.10184), *Journal of Symbolic Logic*, published online 26 January 2026, asks whether the counterexample in Example 24 can be constructed in ZFC rather than under \(\aleph_1<\mathfrak b\). We give an affirmative answer with the same form of ideal and topology: a branch-generated \(F_\sigma\) ideal on the Cantor tree, and a topology whose unique nonisolated point has the filter dual to the orthogonal of an \(\aleph_1\)-dense branch family. The space is zero-dimensional and Fréchet. The same construction also yields a countable Boolean topological group with an \(F_\sigma\), translation-invariant ideal for which the two alternatives fail.
+
+For clarity, the [source's §2](https://www.cambridge.org/core/journals/journal-of-symbolic-logic/article/invariant-ideal-axiom-and-definable-topology/52EAC33E8DE6A51A348495DC4F1573E6) requires that at every point \(x\) at least one of the following hold, for the designated ideal \(\mathcal I\):
+1. There is a countable family from \(\mathcal I\) such that every infinite sequence converging to \(x\) meets a member in infinitely many points.
+2. There is a countable family \(\mathcal H\subseteq\mathcal I^+\) such that every open neighborhood \(U\) of \(x\) admits \(H\in\mathcal H\) with \(H\setminus U\in\mathcal I\).
+
+We refute both at the same point.
+
+## The ZFC input and diagonal lemma
+
+A \(\lambda'\)-set \(A\subseteq2^\omega\) is a set such that for every countable \(D\subseteq2^\omega\) there is a \(G_\delta\) set \(V\) with \(D\subseteq V\) and \(A\cap V\subseteq D\). The existence in ZFC of a \(\lambda'\)-set of size \(\aleph_1\) is due to Sierpiński. For a short derivation, take a classical Hausdorff \((\omega_1,\omega_1^*)\)-gap \((a_\alpha,b_\alpha)_{\alpha<\omega_1}\) in \(\mathcal P(\omega)/\mathrm{Fin}\), with strictly increasing left side. Thus for \(\alpha<\beta\),
+\[
+a_\alpha\subseteq^* a_\beta\subseteq^* b_\beta\subseteq^* b_\alpha,
+\]
+and no \(z\subseteq\omega\) satisfies \(a_\alpha\subseteq^* z\subseteq^* b_\alpha\) for every \(\alpha\). Identifying subsets of \(\omega\) with their characteristic functions, for each \(z\in D\) there is an \(\alpha\) for which \(a_\alpha\not\subseteq^* z\) or \(z\not\subseteq^* b_\alpha\). A common \(\alpha_0<\omega_1\) works for all \(z\in D\), by monotonicity and countability. The disjunction with \(\alpha=\alpha_0\) defines a \(G_\delta\) set: each failure says that infinitely many coordinates witness the relevant difference. It contains \(D\) and excludes every \(a_\beta\) for \(\beta\ge\alpha_0\). Intersect with the complements of the individual \(a_\beta\) for \(\beta<\alpha_0\) not in \(D\). This proves that the left side is a \(\lambda'\)-set.
+
+Put a homeomorphic copy of this set in each nonempty basic clopen cylinder of the Cantor space and take their union \(A\). Each copy is still a \(\lambda'\)-set in the full space, since the property restricts to the cylinder and the cylinder is clopen. Countable unions of \(\lambda'\)-sets are \(\lambda'\) by intersecting their \(G_\delta\) witnesses for \(D\). Thus \(A\) has size \(\aleph_1\) and meets every nonempty open set in \(\aleph_1\) points. For this classical input see also A. W. Miller, [*Special subsets of the real line*, §5](https://people.math.wisc.edu/~awmille1/res/special.pdf), and the discussion of Sierpiński’s construction in R. Pol and P. Zakrzewski, [*On two consequences of CH established by Sierpiński*](https://doi.org/10.1007/s00153-024-00925-6).
+
+Let \(T=2^{<\omega}\), ordered by initial segment, and \(b_a=\{a\upharpoonright k:k<\omega\}\) for \(a\in2^\omega\). Say that a node antichain is a set of pairwise incomparable nodes of \(T\). Define
+\[
+\mathcal J=\{B\subseteq T:\ |B\cap b_a|<\omega\text{ for each }a\in A\}.
+\]
+
+**Diagonal lemma.** For every countable sequence \((C_n)_{n<\omega}\) of infinite node antichains, there is \(B\in\mathcal J\) such that \(B\cap C_n\) is infinite for all \(n\).
+
+For each \(n\), enumerate \(C_n\) without repetitions and extend its nodes to points of \(2^\omega\). By compactness, some subsequence of those points converges to a point \(d_n\). Along that subsequence the node lengths tend to infinity, because each bounded collection of levels has only finitely many nodes. Consequently every open neighborhood of \(d_n\) contains \([s]=\{a:s\subset a\}\) for infinitely many \(s\in C_n\). Indeed take a cylinder about \(d_n\) contained in the neighborhood and use both convergence of the chosen extensions and the length bound.
+
+Apply the \(\lambda'\)-property to \(D=\{d_n:n<\omega\}\). Write its witnessing \(G_\delta\) as \(\bigcap_k V_k\), where the \(V_k\) are decreasing open sets containing \(D\). At stage \(k\), for each \(n\le k\) choose a new node \(s_{k,n}\in C_n\) with \([s_{k,n}]\subseteq V_k\) such that \(s_{k,n}\notin b_{d_j}\) for every \(j\le k\). Choose the finitely many nodes of the stage successively, avoiding all earlier choices. This is possible: \(V_k\) contains \(d_n\), and a branch intersects each antichain \(C_n\) in at most one node. Let \(B\) be the set of all chosen nodes. Each \(C_n\) meets it infinitely. If \(a\in A\setminus D\), then \(a\notin V_k\) from some stage on and therefore no nodes on \(b_a\) are subsequently chosen. If \(a=d_j\in A\cap D\), no nodes on \(b_a\) are chosen at stages \(k\ge j\) by construction. Thus \(B\in\mathcal J\).
+
+## The space and the two failures
+
+Let \(X=T\cup\{\infty\}\), with each node isolated and neighborhood base at \(\infty\) given by \(U_B=X\setminus B\) for \(B\in\mathcal J\). These basic neighborhoods are clopen. The space is Hausdorff since every singleton of \(T\) belongs to \(\mathcal J\), and \(\infty\) is nonisolated since every neighborhood contains a cofinite subset of every \(b_a\) for \(a\in A\). It is Fréchet: \(S\subseteq T\) has \(\infty\) in its closure exactly when \(S\notin\mathcal J\), and then some \(S\cap b_a\) is infinite and converges to \(\infty\) when enumerated by increasing length.
+
+Let \(\mathcal I\subseteq\mathcal P(X)\) consist of sets whose node part lies in finitely many branches \(b_y\), \(y\in2^\omega\); the point \(\infty\) is allowed. For each fixed \(m\), the condition
+\[
+S\cap T\subseteq \bigcup_{i<m} b_{y_i}
+\]
+is closed in \(2^X\times(2^\omega)^m\), since its violation at a specified node is clopen. Projection of this closed set is compact, hence closed in \(2^X\). Taking the union over \(m\) proves \(\mathcal I\) is \(F_\sigma\).
+
+Every set \(S\notin\mathcal I\) contains an infinite node antichain. To prove this, take the downward closure \(P\) of \(S\cap T\). If \(P\) has infinitely many terminal nodes, they form an infinite antichain in \(S\). If \(P\) has infinitely many infinite branches, take a sequence of distinct such branches converging to a branch \(p\) of \(P\), none equal to \(p\). Pass to a subsequence on which the first divergence levels from \(p\) strictly increase. The prefixes through those respective first divergence levels are pairwise incomparable, and each of them has an extension in \(S\cap T\) by the definition of \(P\). Those extensions are the required antichain. In the remaining case \(P\) has only finitely many terminal nodes and infinite branches. Starting at any node of \(P\) and choosing a child while there is one proves that this node lies below one of those terminal nodes or on one of those branches. Extending each terminal node to a full Cantor branch would then cover \(S\cap T\) with finitely many branches, a contradiction.
+
+For failure of (1), choose finitely many covering branches for each member of any proposed countable \(\mathcal S\subseteq\mathcal I\). Their union uses only countably many branch parameters. Choose \(a\in A\) outside that set of parameters. The infinite sequence \(b_a\) converges to \(\infty\) but meets each member of \(\mathcal S\) only finitely, since distinct Cantor branches intersect in finitely many nodes.
+
+For failure of (2), take any nonempty countable \(\mathcal H\subseteq\mathcal I^+\), list it as \((H_n)_{n<\omega}\) with repetitions if needed, and choose an infinite node antichain \(C_n\subseteq H_n\) for each \(n\). The diagonal lemma gives \(B\in\mathcal J\) such that \(H_n\setminus U_B=H_n\cap B\) contains an infinite node antichain for every \(n\). An infinite node antichain is not covered by finitely many branches. Hence \(H_n\setminus U_B\notin\mathcal I\) for every \(n\), as needed. The empty candidate family already fails (2).
+
+## Group corollary and scope
+
+Use the source's free Boolean topological group construction from Lemma 25. Here is a direct verification retaining \(F_\sigma\) complexity. Let \(G=\mathbb B(X)\); algebraically its elements are the finite subsets of \(X\) under symmetric difference, with \(X\) embedded as the one-element supports. For \(\mathcal S\subseteq G\) put \(p(\mathcal S)=\bigcup_{g\in\mathcal S} g\), and let \(\mathcal K=\{\mathcal S:p(\mathcal S)\in\mathcal I\}\). This is a proper ideal. Translation by \(g\) only adds possible support points inside the finite set \(g\), so translation and its inverse preserve \(\mathcal K\). For each \(m\), requiring all support points of members of \(\mathcal S\), other than \(\infty\), to lie in the union of \(m\) specified branches is closed in \(2^G\times(2^\omega)^m\); compact projection shows \(\mathcal K\) is \(F_\sigma\).
+
+The same convergent sequences on the basis refute (1) at the basis point \(\{\infty\}\) for \(\mathcal K\), by applying the space proof to the supports of the proposed capturing family. For (2), given a nonempty countable family \((H_n)\) of \(\mathcal K\)-positive sets, apply the space proof to \((p(H_n))\). Obtain \(B\in\mathcal J\) such that \(p(H_n)\cap B\notin\mathcal I\) for every \(n\). The basis assignment \(x\mapsto\{x\}\) for \(x\in B\) and \(x\mapsto0\) for \(x\notin B\), valued in the discrete Boolean group of finite subsets of \(B\), is continuous: it is constant on \(U_B\), and the other points are isolated. Its continuous homomorphic extension has the open kernel \(W=[X\setminus B]^{<\omega}\). This neighborhood contains \(\{\infty\}\). Each \(x\in p(H_n)\cap B\) occurs in the support of an element of \(H_n\setminus W\), so \(H_n\setminus W\notin\mathcal K\) for all \(n\).
+
+The \(F_\sigma\) assertion concerns the **ideal**, not the collection of open sets. Indeed \(\mathcal J\) is not Borel: the map \(a\mapsto b_a\) is continuous and \(a\in A\) iff \(b_a\notin\mathcal J\). An uncountable \(\lambda'\)-set is not Borel, since it cannot contain a perfect set and every uncountable Borel subset of the Cantor space has a perfect subset. For the former fact, if \(P\subseteq A\) were a nonempty perfect set, take a countable dense \(D\subseteq P\). Its \(\lambda'\)-witness would meet \(P\) in exactly \(D\), an impossible dense countable \(G_\delta\) in \(P\) by Baire category. Since \(B\mapsto U_B\) is continuous and \(U_B\) is open iff \(B\in\mathcal J\), the topology of \(X\) is not Borel as a subset of \(2^X\). Likewise, \(B\mapsto [X\setminus B]^{<\omega}\) is continuous into \(2^G\), and its values are open exactly for \(B\in\mathcal J\) by the kernel argument and restriction to the embedded basis. This answers Question 2 and gives the indicated group corollary; it does not assert that \(G\) satisfies the grooming or definability hypotheses of broader IIA statements.
