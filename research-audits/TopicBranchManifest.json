@@ -70,6 +70,7 @@
         "problems/choice-free-integration",
         "problems/choice-free-pspace-models",
         "problems/cofinitary-symmetric-group",
+        "problems/cohen-kurepa-destructibility",
         "problems/conditional-subseries-ideal",
         "problems/convex-bounding-cardinal",
         "problems/coordinate-hit-ideal-forcing",
@@ -124,7 +125,7 @@
         "problems/weak-strong-ad-separation",
         "problems/well-splitting-almost-bounding"
       ],
-      "last_synced_main_commit": "2606b673b756ec4605c61de6076f754c1e7c05ea"
+      "last_synced_main_commit": "1c121312a4d8cc275b2dda5feae26a66a457aa29"
     },
     {
       "branch": "topics/logic-model-theory",
