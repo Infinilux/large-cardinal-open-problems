@@ -80,9 +80,10 @@
         "problems/two-cardinal-higher-diagonal-derived-topologies",
         "problems/uniform-two-colour-class-ramsey",
         "problems/virtual-lst-almost-remarkable",
+        "problems/weak-remarkability-hod-erdos",
         "problems/weakly-critical-rank-local-compactness"
       ],
-      "last_synced_main_commit": "a9bbb929ac5cf96d049cceb1a30d747387471a67"
+      "last_synced_main_commit": "474e0777831519b9fb34a329a67be24f18f0840b"
     },
     {
       "branch": "topics/set-theory",
