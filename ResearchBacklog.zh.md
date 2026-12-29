@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|集合论／无穷组合|Kihara–Ng [P5 游戏化部分、P7](https://arxiv.org/pdf/2602.08138v2#page=49)|4.2|4.0|[完整候选](problems/gamified-katotov-random-solecki/paper/PaperProof.md)：ZF 内 Rado、ED 两查询同于 Fin，Solecki 严格更高；P7 第二条对所有正限制已成立。经典 R≤K S 留待。|
 |数理逻辑／无穷逻辑|Hjorth–Souldatos [JSL 2009 Definition 32 后问题](https://arxiv.org/pdf/1012.3422#page=15)|4.2|4.0|[完整独立性候选](problems/generic-infinitary-independent-axiomatization/PaperProof.md)：CH 使所有可数语言理论有泛型 σ-filter 独立等价公理化；b>ω₁ 有严格 ω₂ 链反例；Borel σ-代数同结论。不声称普通语义问题已解。|
 |集合论/弱选择|Guzmán–Navarro-Castillo [Q33](https://arxiv.org/pdf/2612.16133v1#page=14)|4.4|4.2|[ZF+DC 基础完整候选](problems/solovay-ideal-dichotomies-inaccessible/PaperProof.md)：+Ramsey 二分推出 PSP，因此 L 中不可达；原文上界。纯 ZF：奇异 collapse 候选证明六类同时成立，剩第25条 Shelah–Steprāns；不计作完整无 DC 解答。|
 |集合论/弱选择|Kowalczyk–Zapletal [Q1.5](https://arxiv.org/pdf/2607.16747v1#page=2)|4.2|4.1|[完整 analytic P-ideal 子类分类，原问部分](problems/boolean-balanced-summable-ideals/PaperProof.md)：balance iff countably generated；**所有** 理想 balance⇒P⁺；有限枝并理想亦无 balance。|
