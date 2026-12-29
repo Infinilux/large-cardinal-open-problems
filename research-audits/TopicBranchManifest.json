@@ -28,6 +28,7 @@
         "problems/minimal-recognizable-degrees",
         "problems/nonamalgamable-exact-pairs",
         "problems/outward-compactness",
+        "problems/ramsey-uniformization-theta-threshold",
         "problems/recognizable-closure-below-hod",
         "problems/recognizable-hull-collection",
         "problems/schlutzenberg-definable-maximal-independent-family",
@@ -37,7 +38,7 @@
         "problems/stable-core-non-idempotence",
         "problems/successor-supercompact-dense-ideal"
       ],
-      "last_synced_main_commit": "e5b2bbbb9e6db0a2841f7ced0255234e59e2cc52"
+      "last_synced_main_commit": "d877def9fb2443017e427f4987c612b192061b65"
     },
     {
       "branch": "topics/set-theory",
