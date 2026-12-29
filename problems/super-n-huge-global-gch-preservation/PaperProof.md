@@ -1,5 +1,7 @@
 # Super \(n\)-hugeness is preserved by the canonical forcing for global GCH
 
+> **Update:** The other independent branch of the numbered Question 6.6 now also has a complete candidate paper proof: [UltrahugePreservation.md](UltrahugePreservation.md) proves preservation from ultrahugeness alone using the mixed rank/huge seed hull and grouped diagonalization. The original first-question status statements below concern this manuscript alone and are superseded by the companion proof.
+
 ## Source and exact claim
 
 K. Tsaprounis, *Ultrahuge cardinals*, Math. Log. Quart. **62**(1–2) (2016), 77–87, DOI [10.1002/malq.201400049](https://doi.org/10.1002/malq.201400049), asks in Question 6.6 of the [author's May 26, 2014 pre-peer-review version, p. 12](https://myria.math.aegean.gr/~ktsap/ultrahuge_cardinals.pdf#page=12), first about preservation of ultrahugeness and then about preservation of super \(n\)-hugeness for \(n\geq 1\). The result below answers the **second question affirmatively for every finite \(n\ge1\)**. It does not answer the first question. The source's Definition 6.4 is the precise forcing used here.
