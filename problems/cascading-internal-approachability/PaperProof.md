@@ -100,3 +100,34 @@ Since \(S_\delta\) is stationary on \([\delta]^{<\mu}\), \(N\cap[\delta]^{<\mu}\
 * The original paper's counterexample to the converse implications (stationary distinction does not imply failure of AP or existence of DSS without cardinal arithmetic) is unaffected. We prove only the directions asked in Questions 5.4 and 5.5, and the ordinal equivalence for AP follows because the other direction is already in the source Theorem 5.3.
 * References: Jakob v2 Definitions 1.1, 1.3, 5.1, Fact 1.7 and Theorems 5.2, 5.3 (above); Shelah's membership of \(S^\lambda_{<\mu}\) in \(I[\lambda]\) cited by the source as [24, Lemma 4.4]. The disjoint-stationary argument is the standard one attributed to Krueger, augmented by the trace/internal-enumeration lemma.
 * Priority check of the paper, later citations and public arXiv, Hexagon, aiXiv and WRS indexes located no resolution of these specific questions; the June 2026 arXiv v2 explicitly poses them, and the December 2026 JSL acceptance is bibliographically verified (the full accepted manuscript was not available in this check). This does not certify exhaustive priority. No Lean formalization or external review is claimed.
+
+
+## 6. Localized ideal characterizations (supplement)
+
+The same method gives a precise trace-by-trace strengthening. Let \(S\subseteq S^\lambda_\mu\) be arbitrary, and let \(\chi\geq\lambda\) be regular. For \(N\in[H(\chi)]^\mu\) with \(N\cap\lambda=\delta\in S\), say that \(N\) is \(\lambda\)-IA (respectively \(\lambda\)-IC) when, in Definition 5.1 of Jakob, the ordinal domain is replaced with \(\delta\); the witnesses and their proper initial segments must belong to \(N\) as in that definition. At \(\chi=\lambda\) these are exactly On-IA and On-IC.
+
+**Theorem C.** The following equivalences hold in ZFC without cardinal arithmetic assumptions:
+
+1. \(S\notin I[\lambda]\) iff \(\{N\in[H(\chi)]^\mu:N\cap\lambda\in S,\ N\text{ is IU but not }\lambda\text{-IA}\}\) is stationary.
+2. Some stationary subset of \(S\) carries a disjoint stationary sequence iff \(\{N\in[H(\chi)]^\mu:N\cap\lambda\in S,\ N\text{ is IU but not }\lambda\text{-IC}\}\) is stationary.
+
+**Proof of (1).** For the forward direction, repeat Sections 2–3 with \(H=H(\chi)\) and with the nonapproachable points restricted to \(S\). The trace \(N_i=M_i\cap H(\chi)\) still belongs to \(H(\chi)\), by regularity of \(\chi>\mu\), and the proof of full IU is unchanged. In Section 3 the enumeration still enumerates only \(\bigcup_{i<\lambda}(M_i\cap[\lambda]^{<\mu})\), not subsets of \(H(\chi)\). If the nonapproachable points in \(S\) were nonstationary, the sequence and a club avoiding them would witness \(S\in I[\lambda]\). Thus a nonapproachable \(\delta\in S\) is available on the closure club, and the contradiction from a \(\lambda\)-IA witness is exactly the one in Section 3.
+
+For the reverse direction suppose \(S\in I[\lambda]\), witnessed by a sequence \(\vec a\) and club \(D\). Fix a family \(\vec b=\langle b_\gamma:\gamma<\lambda\rangle\), with \(b_\gamma:\mu\to\gamma\) surjective for \(\gamma>0\); ignore \(\gamma=0\) below. Take the club of traces \(N=M\cap H(\chi)\) of sufficiently large elementary \(M\), containing \(\mu\) pointwise and the parameters \(\vec a,D,\vec b,\lambda\). It contains a club by the usual elementary club projection. If \(\delta=M\cap\lambda\in S\), then \(\delta\in D\) by elementarity and closure of \(D\). There is a cofinal \(A\subseteq\delta\) of ordertype \(\mu\), with each proper initial segment equal to some \(a_\alpha\), \(\alpha<\delta\). Every such segment is in \(M\). Write \(A=\{\gamma_i:i<\mu\}\) increasingly. Define \(x_j=\bigcup_{i<j,\,\gamma_i>0} b_{\gamma_i}[j]\) for \(j<\mu\). The sequence is increasing and continuous, has small terms, and covers \(\delta\). Its prefix of length \(j<\mu\) is definable from \(A\cap\gamma_j\), \(\vec b\), and \(j\); consequently that prefix belongs to \(M\). It has hereditary size at most \(\mu\) and lies in \(H(\chi)\), hence in \(N\). This is the \(\lambda\)-IA witness, proving nonstationarity of the bad set. This reverse argument is the localized form of Jakob's Theorem 5.3, first implication.
+
+**Proof of (2).** The forward direction repeats Section 4, with the sequence indexed by the stationary subset of \(S\) and \(H(\chi)\) in place of \(H(\lambda)\).
+
+For the reverse direction fix a continuous elementary chain \(\langle M_i:i<\lambda\rangle\) in a sufficiently large \(H(\Theta)\) as in Section 2 (no prescribed club is needed). We use all fixed-point ordinals \(\delta=M_\delta\cap\lambda\) of cofinality \(\mu\) for which
+\[
+ [\delta]^{<\mu}\setminus M_\delta
+ \quad\text{is stationary in }[\delta]^{<\mu}. \tag{6.1}
+\]
+There are stationarily many such \(\delta\in S\). Indeed, let \(D_0\) be any club of \(\lambda\). By the assumed stationarity and elementary lifting, choose \(N=M\cap H(\chi)\) in the bad set for an elementary \(M\) in an even larger structure, containing the chain, \(D_0\), its fixed-point club, and \(\mu\) pointwise. Then \(\delta=M\cap\lambda=N\cap\lambda\in S\) lies in both clubs. For each \(i<\delta\), \(M_i\in M\) and \(|M_i|=\mu\) imply \(M_i\subseteq M\). Continuity gives \(M_\delta\subseteq M\). Every \(z\in M_\delta\cap[\delta]^{<\mu}\) belongs to \(H(\chi)\) and hence to \(N\). As \(N\) is not \(\lambda\)-IC, this subset cannot contain a club, so (6.1) follows. Arbitrary \(D_0\) proves stationarity.
+
+Write \(S'\) for this stationary set of indices in \(S\). For each \(\delta\in S'\), \(\delta\in M_{\delta+1}\) by construction. There is a surjection \(h_\delta:\mu\to\delta\) in \(M_{\delta+1}\). Its increasing continuous family of initial images
+\[
+ C_\delta=\{h_\delta[\xi]:\xi<\mu\}
+\]
+is club in \([\delta]^{<\mu}\); each of its members is in \(M_{\delta+1}\), since \(\xi\in M_{\delta+1}\). Define \(T_\delta=C_\delta\setminus M_\delta\). It is stationary by (6.1), and contained in \(M_{\delta+1}\setminus M_\delta\). For \(\delta<\beta\) in \(S'\), \(T_\delta\subseteq M_{\delta+1}\subseteq M_\beta\), whereas \(T_\beta\) is disjoint from \(M_\beta\). Thus \(\langle T_\delta:\delta\in S'\rangle\) is the desired disjoint stationary sequence. \(\square\)
+
+The converse in (2) is a localized version of the characterization attributed to Krueger and recorded in Jakob's Theorem 5.2. Both directions now use full IU for the bad set rather than assuming only the ordinal unboundedness condition. This is a supplement to the same question group, not three additional solved problems. No claim is made about the equivalence for full IC or full IA in the reverse direction when \(|H(\chi)|>\lambda\).
