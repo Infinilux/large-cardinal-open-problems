@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|极端大基数|Ben-Neria–Müller AML 2021 Q5.1/Q5.2|4.8|3.0|[完整结构定理，方向限定，不计作原题全解](problems/rank-to-rank-decreasing-binary-mitchell-tree/PaperProof.md)：仅 I2 在同一宇宙中产生诱导无限**下降**二叉 Mitchell 树，任意分叉之间无额外关系；有限高度节点的可数树也可实现。标准祖先<后代的相反方向及任意可数高度 Q5.2 尚未全解。|
 |大基数／结构反射|Boney–Dimopoulos–Gitman–Magidor TAMS 2024 Q4.33（及 Bagaria BSL 2023 Cor7.7、Prop7.8 后相关问题）|4.5|3.5|[完整候选相对负解与 ZFC 精确等价](problems/virtual-lst-almost-remarkable/PaperProof.md)：虚拟二阶 LST 反射性质等价 almost remarkable／boldface Π₁-GSR，Wilson 2019 模型有最小反射基数却无 remarkable；同一结果计一次，尚需同行审阅。|
 |大基数|Lubarsky–Perlmutter MLQ 2015 作者稿 Q5.4（原负解已有）|4.4|3.5|[完整加强定理，非新增原题计数](problems/least-measurable-closed-target-spectrum/PaperProof.md)：UA 下首个可测基数（或 L[U]）的可数闭目标像恰为有限正迭代；弱分离的最优相容性强度为一个可测基数。|
 |强迫／无选择|Ikegami–Schlicht arXiv:2212.14240 §5（Problem 5.1 后明确子问）|4.2|3.4|[完整候选：任意集合强迫扩张保持最终 Hartogs 幂集界](problems/gitik-set-extension-absoluteness-obstruction/PaperProof.md)，故 Gitik 模型的任何集合扩张均不能满足 Cohen 产品或 random algebra 绝对性；不假定强迫可良序，主一致性问题及 Hechler 版仍未解。|
