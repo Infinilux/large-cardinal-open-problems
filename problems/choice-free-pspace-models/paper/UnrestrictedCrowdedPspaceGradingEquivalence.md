@@ -1,6 +1,6 @@
 # Crowded Hausdorff P-spaces and Specker's grading axiom: the unrestricted question
 
-**Result.** Complete candidate answer to the previously open **unrestricted** branches of Tachtsis–Wajch Question 11.5(1)–(3), and to Problems 1.1 and 1.2(1), relative to the stated consistency hypothesis. We obtain a ZF equivalence, not merely a model-dependent construction. One further consequence for Q11.7 is recorded separately with a source-verification caveat. No Lean or external-peer validation is claimed.
+**Result.** Complete candidate answer to the previously open **unrestricted** branches of Tachtsis–Wajch Question 11.5(1)–(3), and to Problems 1.1 and 1.2(1), relative to the stated consistency hypothesis. We obtain a ZF equivalence, not merely a model-dependent construction. A full set-forcing preservation argument also gives a negative answer to both branches of Q11.7, independently of the original model's continuum. No Lean or external-peer validation is claimed.
 
 Source: E. Tachtsis and E. Wajch, [Constructing crowded Hausdorff P-spaces in set theory without the axiom of choice, arXiv:2510.11935v1, §11](https://arxiv.org/html/2510.11935v1#S11). The two branches in Q11.5 are the existence of a nonempty crowded zero-dimensional Hausdorff P-space whose carrier is well-orderable, and the unrestricted existence assertion. The earlier [WO proof](WellOrderableCrowdedPspaceEquivalence.md) already answers the WO branch. Here we handle the unrestricted branch.
 
@@ -65,10 +65,42 @@ We check directly that [A]^{<omega} is a sigma-ideal in N, avoiding a reliance o
 
 Every infinite **limit ordinal** had cofinality omega in M, because in ZF each such cofinality is an infinite regular initial ordinal and the only such ordinal in M is omega. Its old cofinal sequence survives in N. In particular no uncountable well-ordered regular cardinal can appear in N. This argument does not assert preservation of particular initial ordinals or of all powersets, which is unnecessary. Hence N satisfies the unrestricted P-space assertion and fails G. This proves strict weakness of the unrestricted assertion over ZF in the relative-consistency sense, starting from the same large-cardinal hypothesis used for Gitik's model. The WO assertion, in contrast, is equivalent to G by the previous proof.
 
-## 4. Additional source-dependent implication for Q11.7
+## 4. Complete negative answer to Question 11.7, without Theorem 6.5
 
-Q11.7 asks whether the assertion that R is not a countable union of countable sets implies either existence principle. If the additional theorem about Gitik's original model N_G (frequently cited as Theorem 6.5 of Gitik 1980: R is not a countable union of countable sets) is used, §2 gives a negative answer to both implications in the very same model. The currently accessible original publication preview does not expose Theorem 6.5, so this particular extra implication is flagged for verification against the original full text, and is not included in the strict answer count here. The complete answer to 11.5 has no dependence on 6.5.
+Question 11.7 asks whether R not being a countable union of countable sets implies either crowded P-space existence principle. We can construct a countermodel from the same grading theorem as §2, without assuming anything about the size of the reals in Gitik's original model.
+
+### 4.1 Grading J is preserved by all set forcing
+
+**Lemma (ZF).** Suppose M satisfies J, in the sense of §1, and G is generic for any set forcing P in M. Then the full forcing extension M[G] satisfies J.
+
+Proof. First all ground sets remain graded: any old witnessing construction by countable unions of at-most-countable sets remains such a construction in the extension. Formally, if a set is in the ordinal-indexed grading hierarchy of M, induction on its grading rank shows that it is in the hierarchy of M[G]; old countability witnesses and old sequences remain valid. No selection of simultaneous grading witnesses is needed.
+
+In any ZF model, a subset of a graded set is graded: intersect each member of the original grading hierarchy with the given subset, using induction on rank. Also every surjective image of a graded set is graded, since images of countable sets are countable and taking the image commutes with each given countable union. Again these claims require no choices of enumerations.
+
+Now let y=τ^G be any set in M[G], with τ a forcing name belonging to M, represented as a set of pairs (σ,p). The set
+
+    D = {(σ,p)∈τ : p∈G}
+
+is a subset of the ground set τ, hence graded in M[G]. By the definition of name evaluation, the map (σ,p)↦σ^G, restricted to D, is an onto map to y. (For a convention reversing the components of pairs, reverse them here.) It is a set function by Replacement. Thus y is graded. This proves J in the full extension; no assertion about arbitrary symmetric submodels of the extension is made. QED.
+
+### 4.2 Choosing a cardinal-preserving extension that makes R too large
+
+Work in the ZF grading model M furnished by Gitik 1980, Theorem 6.3. Let κ=(ω₂)^M, a well-ordered cardinal in M. Force over M with the **full** finite-partial-function forcing P=Fn(κ×ω,2,<ω). Let G be a generic filter and N=M[G]. By the lemma N still satisfies J.
+
+We need κ to remain above ω₁ in N; a bare appeal to the ZFC ccc preservation theorem would not suffice in ZF. Here is a direct cardinal preservation proof for this particular forcing.
+
+Fix a well-order of P in M, possible because finite tuples from κ×ω and their finite binary assignments are canonically well-orderable. For any antichain A⊆P in M and each n<ω, the family A_n of conditions of domain size n has at most 2^n elements. Indeed, if it contained 2^n+1 distinct conditions, their finitely many domains would have finite union F. The corresponding pairwise disjoint cylinders in 2^F would each have size 2^{|F|-n}, impossible. This is only finite counting. Now inject all of A uniformly into ω×ω: send a∈A_n to (n, its index in the fixed forcing well-order restricted to the finite A_n). This gives a canonical witness of countability for every antichain, not merely an existential ccc assertion.
+
+Suppose p forces that a name f maps an infinite initial ordinal λ^M onto a larger initial ordinal θ^M of M. For each α<λ there is a dense collection below p of conditions deciding f(α); construct a maximal antichain A_α of such deciding conditions by greedily traversing the fixed well-order of P restricted below p, inserting a deciding condition iff incompatible with all previously inserted ones. The ordinal recursion is defined without choice, so the sequence of antichains exists in M. Maximality in the dense deciding collection implies predensity below p. Every member decides a unique ordinal in θ. Write V_α for the set of ordinals thus decided. Each V_α has a canonical injection into ω by taking the least natural code of a condition deciding each value, using the explicit antichain injection above. These maps are uniform in α. Consequently ⋃_{α<λ} V_α injects into λ×ω, by selecting the least α at which each ordinal occurs and its corresponding natural code. This set cannot exhaust θ in M. Yet forcing surjectivity requires that it exhaust θ: every possible value of f(α) in a generic extension through p is among V_α. Contradiction.
+
+Every collapse of a ground infinite well-ordered cardinal would give a surjection from a smaller ground ordinal, which can be replaced by its ground initial ordinal. Finite and countable edge cases are immediate, or follow from the same uniform argument. All ground initial ordinals are therefore preserved; no new initial ordinals appear because ground bijections are preserved. In particular κ=ω₂^N.
+
+The generic union adds a sequence (r_ξ)_{ξ<κ} of distinct binary reals, by the ordinary dense sets to define each coordinate and force a bit disagreement for any prescribed distinct indices. Hence N has an injection κ→R.
+
+In any ZF model ω₂ cannot be a countable union of at-most-countable sets: for a given sequence of countable subsets of ω₂, the canonical order type of each subset is <ω₁. Assign each ordinal in the union its least witnessing index n and its position in that subset's inherited order. This injects the union into ω×ω₁, of cardinality ω₁ in ZF. If R were a countable union of countable sets in N, its subset consisting of the r_ξ would be too, and the injection κ→R would pull that sequence back to a countable union of countable subsets covering κ=ω₂. Contradiction.
+
+Thus N satisfies R is not a countable union of countable sets but still satisfies J. By §1 every T1 P-space in N is discrete. This answers both implications in Question 11.7 negatively, relative to Gitik's large-cardinal hypothesis. The proof uses no claim about Gitik's Theorem 6.5 and no additional assumption about the continuum in the original model. Q11.7 is a separate consistency consequence using the preservation result, while the two existence assertions are not counted twice.
 
 ## 5. Audit and scope
 
-The already solved WO branch and the earlier local P-space canonical-transversal theorem are not counted again. One new unified candidate result answers the unrestricted branch of Q11.5, including all three questions. Unlike the earlier WO result one cannot reason by induction on all cardinalities, and there is no hidden countable choice in the topology or in the symmetric extension's support argument. ZF suffices for the equivalence; the consistency applications invoke Gitik's published theorem, not a new proof of that forcing construction. Public source and repository keyword searches found no already indexed proof of this exact unrestricted equivalence or resolution; the full live WRS/Hexagon/aiXiv/AFTD archives were not accessible for exhaustive priority checks.
+The already solved WO branch and the earlier local P-space canonical-transversal theorem are not counted again. One new unified candidate result answers the unrestricted branch of Q11.5, including all three questions. Unlike the earlier WO result one cannot reason by induction on all cardinalities, and there is no hidden countable choice in the topology or in the symmetric extension's support argument. ZF suffices for the equivalence; the consistency applications invoke Gitik's published grading theorem, not a new proof of that forcing construction. Q11.7 is now proved separately using preservation of J by full forcing and direct ZF preservation of well-ordered cardinals by finite Cohen conditions. Public source and repository keyword searches found no already indexed proof of this exact unrestricted equivalence or resolution; the full live WRS/Hexagon/aiXiv/AFTD archives were not accessible for exhaustive priority checks.
