@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|大基数/局部集合论|Tzouvaras [AML 2014，arXiv:2303.15287v1 Q5.5](https://arxiv.org/pdf/2303.15287v1#page=22)|4.2|3.6|[完整相对否定候选](problems/local-zfc-strongly-critical-constructible/PaperProof.md)：一个弱紧基数即构造 LZFC+V=L+strongly critical model，不能删除 Tall Model Axiom；Q5.8 有旧先案，未计。|
 |内模型|Lietz [arXiv:2403.09015v1 Q3.23](https://arxiv.org/pdf/2403.09015v1#page=13) 显式第二等式|4.3|4.0|[完整候选肯定](problems/cohen-mantle-omega1-mantle-equality/PaperProof.md)：所有 ZFC 宇宙 M_C=M_ω₁，任何塌缩小地基为两个 Cohen 地基的交；原构造 N 在所有序数集合上也与地幔相同。未证整个 N 相等。|
 |大基数/模型论|Väänänen 1982；Väänänen–Welch [MLQ 2023 §1 p461](https://doi.org/10.1002/malq.202200030) PS1C+超紧相对一致性|4.8|2.8|[完整候选肯定](problems/ps1c-supercompact-powerset-definability/PaperProof.md)：无参数 Σ₁(Card) 精确幂集可与超紧基数等一致；双槽 GCH 正编码及跳段义务 Laver prepare。Schlützenberg 2026 双 Woodin 先案归功；不声称最大兼容强度 Q4.5 全解。|
 |大基数|Benhamou–Moore–Serafin [Fund. Math. 2026 Q7.5](https://doi.org/10.4064/fm250916-29-1)|4.5|3.5|[完整相对肯定候选](problems/weakly-normal-tukey-top-from-huge/PaperProof.md)：huge→ω₁ 上 weakly normal 且 Tukey-top ultrafilter；FMS 分层理想的 Silver 独立坐标，任意可数翻转交为零；Q7.4 具体构造亦给否定实例，不另计。|
