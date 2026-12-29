@@ -312,12 +312,13 @@
         "problems/thin-group-partitions",
         "problems/tianyuan-borel-fields",
         "problems/uncountable-wadge-semilinearity",
+        "problems/universal-aronszajn-strong-surjection",
         "problems/universal-sets-unbounded-ideal-bases",
         "problems/van-der-waerden-ramsey-nonreduction",
         "problems/wadge-union-rank",
         "problems/z-ramsey-thin-ideal-positive"
       ],
-      "last_synced_main_commit": "a4396dbef7afb8855d55eab87bac48aed5fa5741"
+      "last_synced_main_commit": "fc8467dd9328259aab47464869c5a67ad7ddf87a"
     },
     {
       "branch": "topics/graph-combinatorics",
