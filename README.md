@@ -8,7 +8,7 @@
 
 ### problems
 
-- [Kowalczyk–Zapletal Q1.5 部分：所有 analytic P-ideals 的 Boolean balance 完整分类](problems/boolean-balanced-summable-ideals/PaperProof.md) ([main](https://github.com/Infinilux/xiaoti-kuangzuo/commit/5f46ff18d915d3d7d4deab8a61dbc9dd04e83148))
+- [Kowalczyk–Zapletal Q1.5 部分：所有 analytic P-ideals 的完整分类及任意理想 P⁺ 必要条件](problems/boolean-balanced-summable-ideals/PaperProof.md) ([main](https://github.com/Infinilux/xiaoti-kuangzuo/commit/624defbdb116f4b7c69bd38089b331cc8ffa7352))
 
 - [Jakob Q5.4/Q5.5：去掉 cardinal arithmetic 的内部逼近性质刻画](problems/cascading-internal-approachability/PaperProof.md) ([main](https://github.com/Infinilux/xiaoti-kuangzuo/commit/30da523fd8460981c92860e18c801d732e9a3dab))
 
