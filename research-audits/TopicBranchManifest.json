@@ -28,6 +28,7 @@
         "problems/gitman-nielsen-virtual-hierarchy-q61",
         "problems/goldberg-q5-1",
         "problems/goldberg-q5-2",
+        "problems/higher-solovay-parameterized-partition-obstruction",
         "problems/huge-type-omission",
         "problems/ikegami-trang-q62-singular-theta-countable-cof",
         "problems/implicit-definability-zero-sharp",
@@ -48,7 +49,7 @@
         "problems/strong-compactness-in-ultrafilter-hod",
         "problems/successor-supercompact-dense-ideal"
       ],
-      "last_synced_main_commit": "eff019955afcc653d52191b2244ce601e66da66a"
+      "last_synced_main_commit": "909f0744761a78b4cea572acbafb08e62b759651"
     },
     {
       "branch": "topics/set-theory",
