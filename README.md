@@ -8,6 +8,8 @@
 
 ### problems
 
+- [Dimonte–Iannella–Lücke Q5.1: stronger parameter clause counterexample](problems/dimonte-iannella-luecke-perfect-sets/PaperProof.md) ([main 6e9500d](https://github.com/Infinilux/xiaoti-kuangzuo/commit/6e9500d7af94e591b2645131b5f5299bc2960873))
+
 - [Cramer–Ho–Miller Edwards–Trang Q67: I1 LD elementary translations](problems/i1-free-ld-elementary-translations/PaperProof.md) ([main d6cbe3b](https://github.com/Infinilux/xiaoti-kuangzuo/commit/d6cbe3be3ccda4bdd834b493081632c1334210ee))
 
 - [Benhamou–Zhang Q6.1: Cohen transfinite diagonal stationarity preservation](problems/cohen-transfinite-diagonal-stationarity/PaperProof.md) ([main 183cb7d](https://github.com/Infinilux/xiaoti-kuangzuo/commit/183cb7d2edf6182ad923d721276d73545f4c8cba))
