@@ -61,6 +61,7 @@
         "problems/simultaneous-generic-extendibility",
         "problems/slim-kurepa-consistency-strength",
         "problems/stable-core-non-idempotence",
+        "problems/strong-cardinal-small-embedding",
         "problems/strong-compactness-in-ultrafilter-hod",
         "problems/successor-supercompact-dense-ideal",
         "problems/supercompact-prikry-projections-local-gch",
@@ -69,7 +70,7 @@
         "problems/uniform-two-colour-class-ramsey",
         "problems/weakly-critical-rank-local-compactness"
       ],
-      "last_synced_main_commit": "f7691194f0e74f8ecd30f5a2616fef760bfc16dd"
+      "last_synced_main_commit": "97ecd5a1ad528cb58b198eb27688d3b83daedf81"
     },
     {
       "branch": "topics/set-theory",
