@@ -69,3 +69,5 @@
 - [几何、拓扑与分形](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/geometry-topology)
 - [分析、概率、动力系统与优化](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/analysis-probability)
 - [算法、计算复杂性与自动机](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/algorithms-complexity)
+
+- DKO Q4.4 仅补充 Goldberg Lemma 2.4 的先例引用（[main 0cfb269](https://github.com/Infinilux/xiaoti-kuangzuo/commit/0cfb269d066daa407a12e4cb43134b0888c31d1a)；结论和计数不变）。
