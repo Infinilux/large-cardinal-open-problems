@@ -183,6 +183,7 @@
         "problems/infinitary-real-logic",
         "problems/internal-algebraic-ehrenfeucht",
         "problems/invariant-measure-forcing-conjectures",
+        "problems/kaufmann-full-satisfaction-tree-antichain",
         "problems/local-modal-persistence",
         "problems/local-stability-finite-definitions",
         "problems/medvedev-top-index-completeness",
@@ -209,7 +210,7 @@
         "problems/weak-amalgamation-sop",
         "problems/weak-o-minimal-exchange-cuts"
       ],
-      "last_synced_main_commit": "5b373d6c3e44167d9b14b635727941ad8141cc9f"
+      "last_synced_main_commit": "51f94112270b95b73addcf790b7d9858060733af"
     },
     {
       "branch": "topics/infinite-combinatorics",
