@@ -149,3 +149,38 @@ Apply Farah's analytic-Hausdorff-gap existence theorem to \(I\upharpoonright E\)
 Identify the two families of subsets of \(E\) with families of subsets of \(\omega\), empty outside \(E\). They still form an analytic Hausdorff gap over \(I\), since a separator on \(\omega\) would restrict to a separator on \(E\). Thus Section 4.1 rules out balance, for every Fσ P-ideal not countably generated. Theorem 2 handles all non-Fσ analytic P-ideals; countable generation always implies Fσ. Sufficiency in all cases is Theorem 3.1 of Kowalczyk–Zapletal. This establishes the stated equivalence. \(\square\)
 
 The two papers by Farah are prior mathematical input for the Fσ portion, explicitly credited; the new connection is that an analytic Hausdorff gap yields an independent pair with no ordinal-definable interpolant in the Solovay model. The non-Fσ portion does not assert that such a gap exists (the density-zero instance of that separate problem is not used). The full Question 1.5 for arbitrary, possibly nonanalytic or non-P, ideals remains open in this manuscript.
+
+
+## 5. A general necessary condition: the positive pseudointersection property
+
+**Theorem 4.** In the Solovay model, *every* ideal \(I\) with balanced ultrafilter theory is a \(P^+\)-ideal: each decreasing sequence of \(I\)-positive subsets of \(\omega\) has an \(I\)-positive pseudointersection modulo finite sets. No definability or P-ideal assumption on \(I\) is required.
+
+We use the finite-block characterization of meager ideals of Jalali-Naini and Talagrand: a proper meager ideal containing the finite sets on a countable infinite set has a partition into finite nonempty blocks such that any set containing infinitely many whole blocks is positive. Here is the needed elementary form, so that no choice beyond DC is hidden. A proper ideal invariant under finite changes and having the Baire property must be meager: if it is nonmeager, finite bit changes make it comeager in the entire Cantor cube, and the image under complementation would then intersect it, impossible. If a meager ideal is covered by increasing closed nowhere dense sets \(K_n\), choose successive intervals \([m_n,m_{n+1})\), \(m_0=0\), so that for every binary prefix of length \(m_n\) there is an extension of length \(m_{n+1}\) whose cylinder misses \(K_n\). This is possible by nowhere density and the finitely many prefixes. Any subset containing infinitely many of these intervals has a subset outside all \(K_n\): recursively use an extension avoiding \(K_n\) on each full interval it contains, and use zero bits on intervening intervals. Infinitely many avoided \(K_n\)'s suffice because they increase. Downward closure of the ideal now proves positivity. Transport this argument by an enumeration of any countable infinite base set.
+
+Suppose there are decreasing positive sets \(C_n\) with no positive pseudointersection. In the Solovay model every subset of the reals has the Baire property; in particular, each proper ideal \(I\upharpoonright C_n\) is meager, so choose a finite-block partition of \(C_n\) as above. DC permits a countable sequence of such partitions.
+
+Enumerate \(\omega\times 2^{<\omega}\) in order type \(\omega\). For pair \((n,t)\) choose a whole block \(b_{n,t}\) from the \(n\)-th partition that is disjoint from all previously chosen blocks. Only finitely many integers have been used at each step, so there are infinitely many available blocks of this partition. For \(x\in2^\omega\) put
+\[
+ f(x)=\bigcup_{n<\omega}\ \bigcup_{t\subseteq x^{(n)}} b_{n,t},
+\]
+where \(x^{(n)}\) is the tail starting at \(n\). The pairwise disjoint finite cells imply continuity of \(f\).
+
+If \(xE_0y\), the intersection \(f(x)\cap f(y)\) contains a whole infinite branch in some row, hence contains infinitely many complete blocks of the partition of \(C_n\), and is positive. If \(x\) and \(y\) are not eventually equal, their intersection is finite in each row. For any \(k\) its portion outside \(C_k\) is contained in the finite intersection of each of the finitely many rows \(n<k\), because rows with \(n\ge k\) are supported in \(C_n\subseteq C_k\). The intersection is thus a pseudointersection modulo finite sets. By hypothesis it belongs to \(I\). Consequently (3.1) holds for this \(I\) whether or not it has a descriptive definition.
+
+For each real \(c\), set
+\[
+ A_0(c)=\{x:f(x)\setminus c\in I\},\qquad
+ A_1(c)=\{x:f(x)\cap c\in I\}.
+\]
+These sets have the Baire property in the Solovay model. The prefix-change argument in Section 3, using (3.1), shows at least one is meager for each \(c\). We must not invoke the authors' analytic criterion for a potentially nonanalytic \(I\), since the hull of an ordinal-definable meager set need not have an ordinal-definable Borel code. Instead use the geometry directly.
+
+Let \(p\) be a set of ordinals defining \(I,f,T\), where \(T\) is the ultrafilter theory. Define
+\[
+ U=2^\omega\setminus\left[(OD_p\cap2^\omega)\ \cup\
+ \bigcup\{A_i(c):c\in OD_p\cap2^\omega,\ i<2,\ A_i(c)\text{ is meager}\}\right].
+\]
+The \(OD_p\)-reals form a well-orderable set, hence a countable set by the no-\(\omega_1\)-sequence axiom of the Solovay model. Therefore the displayed union is meager, using DC, and \(U\) is nonempty. It is an \(OD_p\)-set by the definability of \(OD_p\), the quantification over \(c\), and the internal definition of meagerness; no particular meager hull must be selected in \(OD_p\).
+
+By the extension property of Definition 6.1, take two independent \(x,y\in U\) over \(p\). They cannot be \(E_0\)-related, for then each is definable from the other together with a finite change, and the intersection identity \(OD_{px}\cap OD_{py}=OD_p\) (Fact 6.2(2)) would contradict \(x,y\notin OD_p\). Thus \(f(x)\cap f(y)\in I\). An interpolant in \(OD_p\) to the provable implication \(f(x)\to\omega\setminus f(y)\) would give a real \(c\in OD_p\) with \(x\in A_0(c)\) and \(y\in A_1(c)\). At least one of these two sets is meager, whereas \(U\) avoids every such set for \(OD_p\)-reals \(c\). Contradiction. \(\square\)
+
+The necessity of \(P^+\) includes the non-Fσ analytic P-ideal case (Solecki's characterization) and many non-P and nonanalytic ideals. The above proof can also be used directly with any continuous \(f\) satisfying (3.1), without reference to genericity or analytic codes. It does not settle all \(P^+\)-ideals. The presently remaining part of Question 1.5 consists of non-countably-generated \(P^+\)-ideals outside the classified analytic P-ideal class; neither the present result nor a claim about arbitrary balanced posets should be mistaken for a solution to the whole BPI-plus-DC problem.
