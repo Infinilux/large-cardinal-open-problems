@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|强迫／无选择|Ikegami–Schlicht arXiv:2212.14240 §5（Problem 5.1 后明确子问）|4.2|3.4|[完整候选：任意集合强迫扩张保持最终 Hartogs 幂集界](problems/gitik-set-extension-absoluteness-obstruction/PaperProof.md)，故 Gitik 模型的任何集合扩张均不能满足 Cohen 产品或 random algebra 绝对性；不假定强迫可良序，主一致性问题及 Hechler 版仍未解。|
 |泛型大基数／抽象逻辑|Boney–Dimopoulos–Gitman–Magidor TAMS 2024 Q4.10：伪模型等级分离|4.2|3.8|[完整候选肯定](problems/pseudo-model-adjacent-level-separation/PaperProof.md)：标准基数量词，任意正则 θ^{<θ}=θ（含不可达），θ-伪模型有而 θ⁺ 伪模型无；≤θ 子理论仍有小模型，独审通过。|
 |I1／秩嵌入代数|Cramer–Ho–Miller Edwards–Trang arXiv:2604.08768v1 Q67 明确存在性子问|4.3|3.6|[完整候选肯定](problems/i1-free-ld-elementary-translations/PaperProof.md)：I1 下 0′ 可计算代数嵌入可数自由生成代数，左乘初等且自同构传递；固定生成元直极限反例也证明。一般 canonical Cn 类比及 Q66 未解。 [Q66 存在理论等价的 I2 上界推广](problems/i1-free-ld-elementary-translations/paper/I2ExistentialEquivalence.md)（不另计，ZFC 开放）|
 |大基数|Benhamou–Zhang JLMS 2024 Q6.1（预印本 Q5.1）：高阶平稳性与弱紧致分离|4.5|3.2|[范围性完整定理](problems/cohen-transfinite-diagonal-stationarity/PaperProof.md)：Cohen 强迫保持任意序数阶≤κ 对角平稳性，证明精确可能集判据；原题字面弱不可达分支成立，但强不可达目标和普通分支未解，不计全解。 [任意小链条件强迫推广](problems/cohen-transfinite-diagonal-stationarity/paper/SmallChainConditionPreservation.md)（不另计）|
