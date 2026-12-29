@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|大基数|Benhamou–Thei–Weltsch arXiv:2605.09161v2 Q4.21：紧致 Prikry 弱投影刻画|4.5|3.5|[两支完整相对一致性反例](problems/magidor-tail-prikry-projection-obstruction/PaperProof.md)：两个超紧致基数充分，较高 Magidor 尾部不增加 κ 子集但改变共尾性；独审通过，未 Lean 验证。|
 |大基数|HLN 2017 预印本 Q11.2：κ-superineffability 向 L 下绝对|4.3|3.4|[历史来源补充定理](problems/superineffability-downward-constructible/PaperProof.md)：独审通过；期刊版本删去该问题，当前开放状态不明，不计解决数量。|
 |大基数|Holy–Lücke–Njegomir (APAL 2019) Q8.2：强基数的小嵌入刻画|4.6|3.2|[完整候选纸面解](problems/strong-cardinal-small-embedding/PaperProof.md)：捕获有限种子迹族与前驱，构造良基超积；独立数学审计通过，未同行评议或 Lean 验证。|
 |大基数／强迫|Carmody 2026 Q28（arXiv v2 Open Q3）|4.4|3.6|[具体肯定构造](problems/extendibility-target-soft-killing/PaperProof.md)：0<η<κ 的目标谱精确截断，最小目标给 η 到 η+29 的区间；任意 η 与精确邻级未解，不计全解|
