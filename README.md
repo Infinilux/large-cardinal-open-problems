@@ -136,3 +136,5 @@
 最新同步：[Goodman Q3 候选证明](https://github.com/Infinilux/xiaoti-kuangzuo/commit/3e50c5301e9960c7ccb0be80f1c80139bff85219)。
 
 同题加强同步：[Goodman Q3 的整个有限层级等一致性](https://github.com/Infinilux/xiaoti-kuangzuo/commit/05d80d8c6c2fa62dcd6e5f06268dae70b2cdcacd)，不另计主题。
+
+- [Goto Q5.4：Goldstern 原理对全部 C-集的 ZFC 肯定解](problems/goldstern-c-sets/paper/PaperProof.md) · [main 候选纸证](https://github.com/Infinilux/xiaoti-kuangzuo/commit/941339ab9f2f6c98f3f6f42fc74dd0e9e22d1faa)，更强地覆盖所有可数良基 Souslin/补运算。未形式化。
