@@ -2,11 +2,13 @@
 
 本分支是 `main` 的按领域筛选副本，保留完整的原始题目目录、证明、脚本和 Lean 代码（如有）。仅用于分类阅读，**不要将过滤后的分类分支反向合并到 main**；main 是全量研究记录和统一发布入口。
 
-来源快照：[`c48b90077ce9`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/c48b90077ce95f50d03f8f0af924f956a2353744)。此分支当前收录 80 个主题条目；类别不等于研究完成状态。请以每个证明的精确范围和核验状态为准。完全候选解、部分结果和已有结果的独立复证均明确区分，未同行评审的候选证明不声称已获学界确认。
+来源快照：[`c48b90077ce9`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/c48b90077ce95f50d03f8f0af924f956a2353744)。此分支当前收录 81 个主题条目；类别不等于研究完成状态。请以每个证明的精确范围和核验状态为准。完全候选解、部分结果和已有结果的独立复证均明确区分，未同行评审的候选证明不声称已获学界确认。
 
 ## 本领域目录
 
 ### problems
+
+- [Cox–Fuchs Q8.2 local: removing the family-size restriction](problems/subcomplete-dsrp-unrestricted-separation/PaperProof.md) ([main ef10247](https://github.com/Infinilux/xiaoti-kuangzuo/commit/ef10247092af98b19ae25d8ed3a147c49a04fd5d))
 
 - [Tachtsis §6(1): well-orderable-base ultrafilters and three weak-choice separations](problems/wob-ultrafilter-countable-choice-filter-extension/PaperProof.md) ([main 24726f7](https://github.com/Infinilux/xiaoti-kuangzuo/commit/24726f75fe096ced29b1509568a3aa4c7638d55f))
 
