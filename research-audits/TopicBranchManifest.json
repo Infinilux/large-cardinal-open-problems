@@ -56,6 +56,7 @@
         "problems/minimal-recognizable-degrees",
         "problems/nonamalgamable-exact-pairs",
         "problems/outward-compactness",
+        "problems/outward-global-superstrong-nonmonotone",
         "problems/prikry-predistributivity-cardinal-arithmetic",
         "problems/prikry-projection-large-density",
         "problems/pseudo-model-adjacent-level-separation",
@@ -86,7 +87,7 @@
         "problems/weak-remarkability-hod-erdos",
         "problems/weakly-critical-rank-local-compactness"
       ],
-      "last_synced_main_commit": "8885d7e3465d8cbb30edef64ef2a8b4dc5208794"
+      "last_synced_main_commit": "79d6d383e8aef555f9960a391e3bbb8482260cb6"
     },
     {
       "branch": "topics/set-theory",
