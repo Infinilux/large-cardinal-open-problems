@@ -123,6 +123,7 @@
         "problems/ccc3-iteration-countable-choice",
         "problems/choice-free-infinite-tensor-basis",
         "problems/choice-free-integration",
+        "problems/choice-free-j-contraction",
         "problems/choice-free-pspace-models",
         "problems/chromatic-tree-ideal-katetov-classification",
         "problems/cofinitary-symmetric-group",
@@ -203,7 +204,7 @@
         "problems/zero-density-splitting-reaping",
         "problems/zf-order-product-cancellation"
       ],
-      "last_synced_main_commit": "de31e14d883c7549923ba512451106e0bb828098"
+      "last_synced_main_commit": "dd6092502439023cfe6227eba589541079482feb"
     },
     {
       "branch": "topics/logic-model-theory",
