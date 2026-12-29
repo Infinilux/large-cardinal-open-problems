@@ -81,3 +81,60 @@ Prior theorem credited: Benhamou–Thei–Weltsch, *On the Intermediate Models o
 Searches conducted 29 December 2026: exact source version at arXiv, question-number/title searches for the paper with “Question 3.4”, “Question 3.6”, “fine ultrafilter”, “tree Prikry”, “diamond”, and publication/author follow-ups; the original paper is currently v1 and still lists both questions. The public repository's current main searched by source identifier 2611.30821, full paper title, “supercompact Prikry diamond”, and “fine ultrafilter master condition”; no existing proof of these questions found (an unrelated Lücke–Schindler–Schlicht Q7.7 audit merely references the source's §4 Cohen/club construction). Direct Hexagon search of arXiv identifier and paper-title variants returned no works in the parallel source audit. This is a candidate paper proof, independently audited (including the internal local-closure recursion, finite seed size, cone construction, and strict Boolean projection), not a claim of universal first discovery or Lean verification.
 
 **Proposed importance:** 4.5/5. The primary completed question Q3.6 removes a combinatorial assumption from a structural theorem on generic intermediate extensions of supercompact Prikry forcing, for a paper which is explicitly about the role of cardinal arithmetic and the class of projection subforcings. The stronger master-condition statement eliminates normality in Q3.4's stated context as well. Count Q3.6 fully; record Q3.4 contextual normality branch with precise arithmetic scope and do not count any unresolved arithmetic-free extension.
+
+
+## 5. Further strengthening: the entire strategically closed / diagonally distributive class
+
+The same fine-seed idea also works with the paper's more general model game (Definition 3.7 and Theorem 3.9), not only the honest local-closure proof in §1. We give the details separately so that the direct proof of the two questions above does not depend on the game argument.
+
+**Theorem.** Let κ carry a fine κ-complete ultrafilter U on Pκ(λ), with λ>κ regular and
+
+    λ^{<κ}=λ,   μ^{<κ}<λ for every cardinal μ<λ.
+
+Suppose P is a <κ-diagonally distributive forcing notion in the precise sense of [Benhamou–Goldberg Definition 3.7](https://arxiv.org/html/2611.30821v1#S3.SS2), of size ≤λ. If either
+
+    (a) ♦(S^λ_{≥κ}) holds, or
+    (b) 2^μ≤λ for every cardinal μ<λ,
+
+then for every p∈P, one ultrapower by U supplies a common element of j_U``D_p(P). Consequently P is a weak projection with dense image of Pr_T(U) and a strict projection in the Boolean-completion sense of §2.
+
+The source's hypotheses for Main Theorem 1 and Theorem 3.9 (λ regular and not the successor of a singular of cofinality <κ) give the displayed closure arithmetic by the Solovay cardinal-arithmetic fact cited in their footnote 5: if κ is δ-strongly compact and cf δ≥κ then δ^{<κ}=δ. Indeed, for μ<λ of cofinality ≥κ this gives μ^{<κ}=μ; if μ≥κ has cofinality <κ, then μ⁺<λ and μ^{<κ}≤(μ⁺)^{<κ}=μ⁺<λ; for μ<κ the inaccessibility of κ suffices. λ itself has cofinality ≥κ. Thus (a) removes normality from the **full** Main Theorem 1 under its original arithmetic/diamond hypotheses. At λ=κ⁺ the closure arithmetic always holds because κ^{<κ}=κ, and 2^κ=κ⁺ implies (b), so the removal of both normality and diamond extends to the full diagonally distributive class there. We do not assert (b) under GCH for λ a successor of a singular of cofinality <κ because the preceding closure arithmetic may fail in that case.
+
+### 5.1 The elementary-model sequence
+
+As before use ordinal labels to regard P as a subset of λ. Fix p∈P, and choose θ regular and sufficiently large that the definition of <κ-diagonal distributivity applies to H_θ. Choose X≺H_θ with cardinality λ, λ⊆X, {P,p,κ+1}⊆X, and X^{<κ}⊆X. This is possible using λ^{<κ}=λ: repeatedly add all <κ-sequences of the previously chosen substructure and take an elementary hull of size λ, for κ many stages. Regularity of κ implies closure at the final union. Choose θ>λ sufficiently large to keep those sequences inside H_θ.
+
+Construct a ⊆-increasing sequence ⟨N_α:α<λ⟩ of elementary submodels of H_θ contained in X, of cardinality <λ, with:
+
+* N_0 contains P,p,κ+1 and every ordinal ≤κ;
+* if α is a limit with cf α≥κ, then N_α=⋃_{γ<α}N_γ;
+* for every α>0, (⋃_{γ<α}N_γ)^{<κ}⊆N_α;
+* every γ<λ belongs to N_{γ+1}.
+
+For a stage that is not a limit of cofinality ≥κ, the union of earlier models has cardinality μ<λ, by regularity of λ. Its <κ-sequences have cardinality <λ by the assumed arithmetic (enlarging μ to an infinite cardinal as needed), and they all belong to X. Include these sequences, the union itself pointwise, and the preceding ordinal if the stage is a successor, in an elementary hull in X of size <λ. At a limit of cofinality ≥κ, take the union; the required <κ-sequence closure of the union of the earlier models follows because each such sequence has all entries in some earlier N_γ, and can then be placed into N_{γ+1}⊆N_α. Standard elementary-chain and cardinality arguments give the other requirements, including the displayed inclusion of ordinals.
+
+Let C be the club of nonzero limit α<λ closed under the function γ↦sup(N_γ∩λ)+1, discarding the bounded initial segment up to the label of p. At every α∈T:=C∩S^λ_{≥κ}, continuity gives N_α∩λ⊆α; the requirement γ∈N_{γ+1} yields the opposite inclusion. In particular N_α∩P=P∩α and p∈N_α∩P. Also N_α^{<κ}⊆N_α by the preceding union argument. Notice that **the models at these particular indices are themselves <κ-closed**. This fact will allow a model to occur several times in the game. The set T is stationary: S^λ_κ is stationary for regular λ>κ, and is a subset of S^λ_{≥κ}.
+
+For each D dense open below p in P, there is a ground-model club C_D such that D∩α is dense open below p in P∩α for every α∈C_D∩T, by the same closure function for a choice of extensions as in §1.
+
+### 5.2 The short playable sequence in the fine ultrapower
+
+Let j:V→M and s=[id]_U be as in §1 (with this λ). Work entirely in M for the construction. By elementarity, for each β∈j(T), the model j(N)_β is an elementary submodel of H_{j(θ)}^M, contains j(κ)+1 pointwise and j(P),j(p), intersects j(λ) in the ordinal β, and is closed in M under <j(κ)-sequences of its elements. These models are ⊆-increasing with β. No closure of M itself under λ-sequences is required.
+
+In case (a), choose a ground-model diamond sequence A_α on S^λ_{≥κ}; use the increasing sequence of indices β∈s∩j(T), and at each β consider the guess j(A)_β.
+
+In case (b), choose in V, for each α∈T, a λ-long list L(α,ξ) (ξ<λ) of all dense open subsets below p in P∩α, as these are at most 2^{|α|}≤λ in number; repetitions are allowed. Use the lexicographic sequence of pairs (β,ξ)∈(s∩j(T))×s and at each pair use the guess j(L)(β,ξ). In this case the model j(N)_β occurs repeatedly (once for each ξ∈s).
+
+In either case the entire index set and its enumeration belong to M and have order type γ<j(κ) in M because M thinks |s|<j(κ). The corresponding sequence of models is ⊆-increasing (not required to be strictly increasing). It satisfies the source's three conditions for a (j(κ),j(p),j(P))-playful sequence: the length condition; for each stage, the previous models lie inside the present one, whose own <j(κ)-sequence closure yields the required closure of the union of all earlier models; and the first model contains j(κ)+1,j(P),j(p) as required. Repetitions in (b) therefore do not cause a gap. In particular this is a **playful sequence belonging to M**, unlike trying to use the possibly external sequence j``⟨N_α⟩.
+
+By elementarity from the assumed diagonal distributivity, in M Bad has no winning strategy in the associated game of length γ, played in the cone below j(p) with moves in the designated model at each stage. Define a particular strategy for Bad inside M: after Good's legal move r at the stage corresponding to β (or (β,ξ)), if the designated guess is dense open below j(p) in j(P)∩β, choose a legal q≤r belonging to that guess. This is possible because Good's move lies in j(P)∩j(N)_β=j(P)∩β below j(p). If the guess is not such a dense set, let q=r. Case (b) guarantees all guesses are dense by elementarity. A well-order chosen in M makes these instructions a strategy there.
+
+Because this strategy is not winning, there is in M a run following it in which Good wins. By the source's definition, the run survives all γ stages and the sequence of Good's moves has a lower bound q_* in j(P). This q_* is below every Bad move except possibly the very last one if the length γ is a successor: the next Good move is below each earlier Bad move. To avoid this endpoint problem, append **one more occurrence of the final model** after the game when γ is a successor (there is a final model then), let Bad play identity at that additional stage, and invoke diagonal distributivity for length γ+1<j(κ). The resulting sequence remains playful, by closure of the final model. When γ is a limit, no extra stage is needed. Thus we have a lower bound below **every designated guess-hit Bad move** in the original index list. The additional Good stage (if any) is a legitimate use of the game and does not require any stronger closure assumption.
+
+Finally take a ground-model D dense open below p in P. In case (a), the diamond guessing property chooses α∈T∩C_D with A_α=D∩α. Since j(α)∈s, the stage β=j(α) occurs and its guess is j(D∩α). In case (b) choose any α∈T∩C_D and let ξ<λ list D∩α; both j(α),j(ξ) lie in s, so the corresponding guess at their pair is also j(D∩α). In either case Bad's move belongs to j(D), hence the lower bound q_*∈j(D). All D are treated in one short run in M. Therefore q_*∈⋂j``D_p(P).
+
+### 5.3 Passage to the original Main Theorem 1 class
+
+For clarity, the two general implications used by the source's Proposition 3.11 need no extra large-cardinal assumption in this setting. A <κ-strategically closed forcing is <κ-diagonally distributive: for a playful sequence of length γ<κ, in the first model choose the family of Good's winning strategies for the original unconstrained games below p of each length <κ (the family exists in H_θ for sufficiently large θ and is in the first model by elementarity). Since γ+1<κ is in the first model, select its strategy. At each stage i<γ, the history of length <κ belongs to the current model by the playful closure property, and the strategy and parameters lie there by inclusion. Its next Good move therefore lies in the current model by elementarity, is legal, and agrees with the unconstrained winning strategy. Survival through the hypothetical next stage γ gives the lower bound for Good's sequence, so this wins the playful game. No use of determinacy is made. Conversely a <κ-diagonally distributive poset is κ-distributive: for any fewer than κ dense open sets and starting p, use a constant sufficiently large <κ-closed elementary model of H_θ containing all data (or H_θ itself for regular θ>κ); this is a playful sequence, and a Bad strategy meeting the specified dense sets has a Good-winning counterplay. As above, append an additional final stage to ensure the resulting lower bound is below each Bad move. The lower bound meets all the given dense open sets.
+
+Therefore Theorem 2.20 applies to the class in this section, and the strict Boolean-completion projection follows as in §2. This is a further strengthening of the same source result, not an additional counted original question.
