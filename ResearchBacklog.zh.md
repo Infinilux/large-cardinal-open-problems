@@ -26,7 +26,7 @@
 |决定性/强迫|Garti Q2.4（期刊 Q10a,b）：Henle 强迫保留 ω_{ω+1} 可测性|4.5|2.5|[完整纸面候选肯定解](problems/ad-only-henle-measure-preservation/PaperProof.md)，任意 ZF+AD 地面无需 DC 或 V=L(R)，ω-club 正规超滤子；AHJ 2000 AD+DC 旧结果明确归功。|
 |描述集合论|Hamel–Horowitz–Shelah Q4.4：不变集正规性传递|4.3|3.5|[完整纸面候选刻画（明确分支）](problems/invariant-regularity-classification/PaperProof.md)，ZF+DC 下所有解析 E 的 PSP 及 Borel E 的嵌入遗传正规性；不声称普通 BP/LM 或整个开放式 Q4.4 全解。|
 |二阶集合论/证明论|Enayat Q7.2：统一二色类 Ramsey 原理不可证|4.3|4.0|[完整纸面候选肯定解](problems/uniform-two-colour-class-ramsey/PaperProof.md)，单一内部 2n 元染色把任意集合色数降为二色，适用于非标准有限 n；用原 Th4.9 推出不可证。|
-|两基数大基数|Cody–Lambie-Hanson–Zhang Q5.7：规范函数扩展强平稳等级|4.2|3.5|[完整纸面候选肯定解](problems/canonical-two-cardinal-strong-stationarity/PaperProof.md)，超紧基数相容性上界，保留低阶定义，扩展至局部基数之上；Q5.8 未解决。|
+|两基数大基数|Cody–Lambie-Hanson–Zhang Q5.7：规范函数扩展强平稳等级|4.2|3.5|[完整纸面候选肯定解](problems/canonical-two-cardinal-strong-stationarity/PaperProof.md)，超紧基数相容性上界，保留低阶定义，扩展至局部基数之上；Q5.8 另有[独立完整候选改造](problems/two-cardinal-higher-diagonal-derived-topologies/PaperProof.md)。|
 |二阶集合论|Enayat–Hamkins 正式 Remark 3.8：可定义序数类分割原理|4.7|3.0|[完整候选肯定解](problems/definable-ordinal-pair-partition-failure/PaperProof.md)，统一无参数 Ord 二染色，在任意 ZF 模型不存在带参数可定义的同色真类；无需 AC 或 V=HOD(p)。|
 |描述集合论/基数不变量|Mejak–Schrittesser Q4.7：极大有限周期群是否最终有界|4.2|3.5|[完整纸面否定解](problems/bounded-finitely-periodic-free-extension/PaperProof.md)，自由积扩张且最小极大群大小 ≥ b；Borel 存在问题不在结论内。|
 |强迫公理|Cox–Fuchs Q8.2 首问：SC-DSRP(ω₂)+CH 不推出 BSCFA(ω₂)|4.2|3.5|[完整纸面相容性证明](problems/subcomplete-dsrp-unrestricted-separation/PaperProof.md)：补齐原文大小限制缺口，旧文曾预告结论，不计首次宣告；全局及 ∞-SC 未解。|
