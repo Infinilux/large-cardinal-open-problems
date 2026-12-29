@@ -59,9 +59,10 @@
         "problems/strong-compactness-in-ultrafilter-hod",
         "problems/successor-supercompact-dense-ideal",
         "problems/two-cardinal-higher-diagonal-derived-topologies",
-        "problems/uniform-two-colour-class-ramsey"
+        "problems/uniform-two-colour-class-ramsey",
+        "problems/weakly-critical-rank-local-compactness"
       ],
-      "last_synced_main_commit": "14447e80a5f91f4987778121fdf4ca0b837cd132"
+      "last_synced_main_commit": "f491d224ff32a41624743abfc01436799a74bad2"
     },
     {
       "branch": "topics/set-theory",
