@@ -118,6 +118,7 @@
         "problems/bristol-free-ultrafilter",
         "problems/bristol-x-amorphous",
         "problems/canjar-ultrafilter-quotient",
+        "problems/cascading-internal-approachability",
         "problems/ccc3-iteration-countable-choice",
         "problems/choice-free-infinite-tensor-basis",
         "problems/choice-free-integration",
@@ -199,7 +200,7 @@
         "problems/zero-density-splitting-reaping",
         "problems/zf-order-product-cancellation"
       ],
-      "last_synced_main_commit": "92f309faf5d970408d6953f80045a604a33ce5b8"
+      "last_synced_main_commit": "30da523fd8460981c92860e18c801d732e9a3dab"
     },
     {
       "branch": "topics/logic-model-theory",
