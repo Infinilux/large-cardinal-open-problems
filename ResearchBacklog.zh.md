@@ -9,7 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
-|集合论／实分析|Elekes–Keleti [Q4.6](https://arxiv.org/pdf/1406.0701v2#page=8)|4.2|4.2|[完整相对否定候选](problems/positive-real-borel-semiring-partitions/PaperProof.md)：CPA 棱柱游戏给紧块超越基，以导子的逐块首个非零值及符号构造 ω₁ 个 Fσ 加乘闭正实数块，c=ω₂。原棱柱引理和非 Borel 导子方法已归功。|
+|集合论／实分析|Elekes–Keleti [Q4.6](https://arxiv.org/pdf/1406.0701v2#page=8)|4.2|4.2|[完整相对否定候选](problems/positive-real-borel-semiring-partitions/PaperProof.md)：CPA 棱柱游戏给紧块超越基，以导子的逐块首个非零值及符号构造 ω₁ 个 Fσ 加乘闭正实数块，c=ω₂。原棱柱引理和非 Borel 导子方法已归功。 另[Q4.3 projective 变体与 Q4.6 独立证明](problems/positive-real-borel-semiring-partitions/ProjectivePartition.md)：Schilhan 可定义基，全部类 Borel 且全局关系 projective；analytic 变体未解。|
 |无穷组合／描述集合论|Berlow–Hou [Q5.2](https://arxiv.org/pdf/2508.18559v1#page=11)|4.2|4.0|[部分候选](problems/rank-one-borel-polychromatic-shapes/PaperProof.md)：一维任意形状对每个作用的精确周期因子判据；普遍算法归属已有 SFT 结果；非平铺形状 {0,1,2,4} 阈值 2，3 色 iff 3 周期因子。Q5.3 Hexagon 2612.02536 已先有，不重复计数。|
 |集合论／模态逻辑|Duncan [Q3](https://arxiv.org/pdf/2605.05462v1#page=8)|4.2|4.3|[完整候选](problems/choice-compatible-modal-switches/PaperProof.md)：Hartogs(ℝ) 的 aleph 下标有限余数的二进制位组成无限独立开关；在每种真值下实数集合都可含无限 Dedekind 有限子集。第一 Cohen 模型还能通过普通 forcing 保留原见证。Q1/2/4 未解。|
 |集合论／拓扑|Howard–Tachtsis [Topology Proceedings 55 (2020), p.295 的 ZF 问题](https://topology.nipissingu.ca/tp/reprints/v55/tp55020p1.pdf)|4.2|4.5|[完整候选](problems/choice-free-j-contraction/PaperProof.md)：纯 ZF 任意 continuum 的 J-contraction 有唯一不动点且统一吸引；满射版本等价于具有周期 clopen 基的同胚。用全部有限逆像尾集的紧致交代替依赖选择。|
