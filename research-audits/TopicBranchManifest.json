@@ -136,6 +136,7 @@
         "problems/rudin-blass-directedness",
         "problems/selective-ultrafilter-rank",
         "problems/shelah-ultrafilter-closed-forcing",
+        "problems/slaman-independent-gauge-profiles",
         "problems/solovay-filter-ideal-ccp-equivalence",
         "problems/square-surjection-all-partitions",
         "problems/srp-nondense-udsr-separation",
@@ -159,7 +160,7 @@
         "problems/wob-ultrafilter-countable-choice-filter-extension",
         "problems/zf-order-product-cancellation"
       ],
-      "last_synced_main_commit": "e45c5c18290214ed73ce7c3c9ab2da6b379f43d6"
+      "last_synced_main_commit": "80a3aa51b5ee064c65be52bb9514bc68f57c8123"
     },
     {
       "branch": "topics/logic-model-theory",
