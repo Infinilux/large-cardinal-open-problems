@@ -86,6 +86,7 @@
         "problems/convex-bounding-cardinal",
         "problems/coordinate-hit-ideal-forcing",
         "problems/countable-partition-wellorderable-closure",
+        "problems/countable-support-tukey-supremum-counterexample",
         "problems/dense-set-katetov-independence",
         "problems/doubly-ordered-dedekind-finite-cardinals",
         "problems/e-luzin-dominating-image",
@@ -148,7 +149,7 @@
         "problems/wide-tree-noncohen-specialization",
         "problems/wob-ultrafilter-countable-choice-filter-extension"
       ],
-      "last_synced_main_commit": "d9fe1abea6a366fccf77542599fd457731b2df8c"
+      "last_synced_main_commit": "a51af25106f536901c482f5abf5732e8b619ce10"
     },
     {
       "branch": "topics/logic-model-theory",
