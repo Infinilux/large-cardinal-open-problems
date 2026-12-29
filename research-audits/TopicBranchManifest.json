@@ -124,6 +124,7 @@
         "problems/choice-free-infinite-tensor-basis",
         "problems/choice-free-integration",
         "problems/choice-free-pspace-models",
+        "problems/chromatic-tree-ideal-katetov-classification",
         "problems/cofinitary-symmetric-group",
         "problems/cohen-kurepa-destructibility",
         "problems/conditional-subseries-ideal",
@@ -202,7 +203,7 @@
         "problems/zero-density-splitting-reaping",
         "problems/zf-order-product-cancellation"
       ],
-      "last_synced_main_commit": "75adaa454e3ebb2abedddfa8439e0c84fe2cf333"
+      "last_synced_main_commit": "5729ec9bad1ceceb9469aef66c9639fb3048f794"
     },
     {
       "branch": "topics/logic-model-theory",
