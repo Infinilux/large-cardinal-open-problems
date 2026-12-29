@@ -171,6 +171,7 @@
         "problems/notaro-ladders",
         "problems/ordinal-collapse-dedekind-finite",
         "problems/ordinary-ramsey-not-rainbow",
+        "problems/positive-real-borel-semiring-partitions",
         "problems/productive-ideal-weak-fubini-cofinality",
         "problems/projective-narrow-coverings",
         "problems/raisonnier-sparse-slaloms",
@@ -205,7 +206,7 @@
         "problems/zero-density-splitting-reaping",
         "problems/zf-order-product-cancellation"
       ],
-      "last_synced_main_commit": "a087f46107aad33e0ab733f900e289de4e086d9a"
+      "last_synced_main_commit": "6f7df7a69d10fa7a19dc78bf46915b95ed2a9a49"
     },
     {
       "branch": "topics/logic-model-theory",
