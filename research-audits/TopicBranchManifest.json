@@ -39,6 +39,7 @@
         "problems/goldberg-q5-2",
         "problems/higher-solovay-parameterized-partition-obstruction",
         "problems/huge-type-omission",
+        "problems/i1-free-ld-elementary-translations",
         "problems/ikegami-trang-q62-singular-theta-countable-cof",
         "problems/implicit-definability-zero-sharp",
         "problems/iterated-hod-grounds",
@@ -77,7 +78,7 @@
         "problems/uniform-two-colour-class-ramsey",
         "problems/weakly-critical-rank-local-compactness"
       ],
-      "last_synced_main_commit": "183cb7d2edf6182ad923d721276d73545f4c8cba"
+      "last_synced_main_commit": "d6cbe3be3ccda4bdd834b493081632c1334210ee"
     },
     {
       "branch": "topics/set-theory",
