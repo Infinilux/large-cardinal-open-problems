@@ -93,3 +93,7 @@
 - [Bilinsky–Gitik 2012 §7：无正规测度可测基数与局部选择公理](problems/bilinsky-gitik-measurable-nonnormal-local-choice)
 
 最新同步：[501269c](https://github.com/Infinilux/xiaoti-kuangzuo/commit/501269cae0fb26a3971785beead73efae4c11a31)。
+
+- [Karagila–Yuan Q4.4：对称扩张中新嵌入及向下恢复判据](problems/karagila-yuan-critical-embeddings/paper/SymmetricGapEmbeddings.md)
+
+最新同步：[af26137](https://github.com/Infinilux/xiaoti-kuangzuo/commit/af261374e5efd14e5d50c27c902995e90ffaf099)。
