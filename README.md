@@ -87,3 +87,5 @@
 - [Ikegami–Trang Q6.2：可数共尾 Θ 上保持 AD 的强迫](problems/ikegami-trang-q62-singular-theta-countable-cof)
 
 最新同步：[d68af9b](https://github.com/Infinilux/xiaoti-kuangzuo/commit/d68af9b22eb12a750a1317c83e353336d0f3825e)。
+
+- Q6.2 同题补充一般保 P(R) 充分条件，未关闭不可数共尾分支：[ae46262](https://github.com/Infinilux/xiaoti-kuangzuo/commit/ae46262bcc186b6f0934f941e978df3a7120e5f9)。
