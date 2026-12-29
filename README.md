@@ -2,11 +2,13 @@
 
 本分支是 `main` 的按领域筛选副本，保留完整的原始题目目录、证明、脚本和 Lean 代码（如有）。仅用于分类阅读，**不要将过滤后的分类分支反向合并到 main**；main 是全量研究记录和统一发布入口。
 
-来源快照：[`c48b90077ce9`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/c48b90077ce95f50d03f8f0af924f956a2353744)。此分支当前收录 42 个主题条目；类别不等于研究完成状态。请以每个证明的精确范围和核验状态为准。完全候选解、部分结果和已有结果的独立复证均明确区分，未同行评审的候选证明不声称已获学界确认。
+来源快照：[`c48b90077ce9`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/c48b90077ce95f50d03f8f0af924f956a2353744)。此分支当前收录 43 个主题条目；类别不等于研究完成状态。请以每个证明的精确范围和核验状态为准。完全候选解、部分结果和已有结果的独立复证均明确区分，未同行评审的候选证明不声称已获学界确认。
 
 ## 本领域目录
 
 ### problems
+
+- [Hamel–Horowitz–Shelah Q4.4: exact invariant PSP and hereditary regularity criteria](problems/invariant-regularity-classification/PaperProof.md) ([main c53b34e](https://github.com/Infinilux/xiaoti-kuangzuo/commit/c53b34edbc555bd23f79abaa354ad5ca6481d498))
 
 - [Adkisson §4：无限扇与 Specker walk tree 均不容纳窄子系统](problems/narrow-subsystems-walk-trees/PaperProof.md) ([main 证明](https://github.com/Infinilux/xiaoti-kuangzuo/blob/826ca2b76fb72f19cf2a6e2cd916999368d79e3e/problems/narrow-subsystems-walk-trees/PaperProof.md))
 
