@@ -1,0 +1,29 @@
+'BIWB7.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BIWB7.lemma4' depends on axioms: [propext, choice, Quot.sound]
+'BIWB7.freeConj' depends on axioms: [propext, Quot.sound]
+Original.lean:1433:87: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+Original.lean:1434:62: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+'BIWB7.lemma1_of_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+Original.lean:1844:14: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+Original.lean:1844:25: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+Original.lean:1856:39: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+Original.lean:1859:39: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+Original.lean:1923:34: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+Original.lean:2224:32: warning: Variable name `ht` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ht
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Original.lean:2362:30: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+'BIWB7.main_of_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BIWB7.exists_biorderable_weaklyBranch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BIWB7.exists_biorderable_weaklyBranch_binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BIWB7.levelTransitive_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BIWB7.not_biorderable_of_involution' depends on axioms: [propext]
+Original.lean:3647:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'FGBIWB.exists_three_generators' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FGBIWB.exists_fg_biorderable_weaklyBranch' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

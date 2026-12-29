@@ -41,6 +41,7 @@
 - [prime-semigroups](adjacent-math/prime-semigroups)
 - [rational-series-relative-degree](adjacent-math/rational-series-relative-degree)
 - [rfrs-branch-groups](adjacent-math/rfrs-branch-groups)
+  - [双序弱分支群的最小生成元数为 2](adjacent-math/rfrs-branch-groups/two-generators/README.md) · [main 提交](https://github.com/Infinilux/xiaoti-kuangzuo/commit/c19352374488ee7e90645a31ea6f9bef22e6a786)
 - [semigroup-complete-mappings](adjacent-math/semigroup-complete-mappings)
 - [statistically-characterized-subgroups](adjacent-math/statistically-characterized-subgroups)
 - [symmetric-product-spin](adjacent-math/symmetric-product-spin)
