@@ -121,6 +121,7 @@
         "problems/canjar-ultrafilter-quotient",
         "problems/cascading-internal-approachability",
         "problems/ccc3-iteration-countable-choice",
+        "problems/choice-compatible-modal-switches",
         "problems/choice-free-infinite-tensor-basis",
         "problems/choice-free-integration",
         "problems/choice-free-j-contraction",
@@ -204,7 +205,7 @@
         "problems/zero-density-splitting-reaping",
         "problems/zf-order-product-cancellation"
       ],
-      "last_synced_main_commit": "dd6092502439023cfe6227eba589541079482feb"
+      "last_synced_main_commit": "a087f46107aad33e0ab733f900e289de4e086d9a"
     },
     {
       "branch": "topics/logic-model-theory",
