@@ -76,3 +76,7 @@
 - [Anderson–Bernshteyn：Borel 染色的两障碍判准](problems/borel-line-graphs)
 
 最新同步：[24d6c98](https://github.com/Infinilux/xiaoti-kuangzuo/commit/24d6c9815147fdf17d00e640ad8a8f755335909a)。
+
+- [Kang–Jackson：所有可数群连续超有限性精确分类](problems/continuous-hyperfiniteness/paper/Classification.md)
+
+最新同步：[0a9f1e7](https://github.com/Infinilux/xiaoti-kuangzuo/commit/0a9f1e76ed9f5b9ec77f1b190d54edcc82f02638)。
