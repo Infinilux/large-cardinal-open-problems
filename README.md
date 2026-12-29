@@ -2,11 +2,13 @@
 
 本分支是 `main` 的按领域筛选副本，保留完整的原始题目目录、证明、脚本和 Lean 代码（如有）。仅用于分类阅读，**不要将过滤后的分类分支反向合并到 main**；main 是全量研究记录和统一发布入口。
 
-来源快照：[`c48b90077ce9`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/c48b90077ce95f50d03f8f0af924f956a2353744)。此分支当前收录 82 个主题条目；类别不等于研究完成状态。请以每个证明的精确范围和核验状态为准。完全候选解、部分结果和已有结果的独立复证均明确区分，未同行评审的候选证明不声称已获学界确认。
+来源快照：[`c48b90077ce9`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/c48b90077ce95f50d03f8f0af924f956a2353744)。此分支当前收录 83 个主题条目；类别不等于研究完成状态。请以每个证明的精确范围和核验状态为准。完全候选解、部分结果和已有结果的独立复证均明确区分，未同行评审的候选证明不声称已获学界确认。
 
 ## 本领域目录
 
 ### problems
+
+- [Garti Q2.4 (printed Q10): normal omega-club measure survives Henle forcing from AD](problems/ad-only-henle-measure-preservation/PaperProof.md) ([main 9aa52d7](https://github.com/Infinilux/xiaoti-kuangzuo/commit/9aa52d7c8bfac2ff70ef2925b082e9de1e95d168))
 
 - [Garti–Shelah Q1.6：旧地面相对 Diamond 与完整 Diamond 失败](problems/garti-shelah-ground-relative-diamond/PaperProof.md) ([main 证明](https://github.com/Infinilux/xiaoti-kuangzuo/blob/3541284388f65b8b578d0783a1560f22a0409d09/problems/garti-shelah-ground-relative-diamond/PaperProof.md))
 
