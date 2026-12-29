@@ -12,6 +12,7 @@
 
 - [Tsaprounis Q6.6: super n-huge GCH preservation](problems/super-n-huge-global-gch-preservation/PaperProof.md) ([main 7a5a99e](https://github.com/Infinilux/xiaoti-kuangzuo/commit/7a5a99e5b9445d4d2d273577dfc285cabbab533e))
 - [Tsaprounis Q6.6: ultrahuge GCH preservation](problems/super-n-huge-global-gch-preservation/UltrahugePreservation.md) ([main 447b4d9](https://github.com/Infinilux/xiaoti-kuangzuo/commit/447b4d90668087ee9dcac39b2c10c8a3096084c9))
+- [Tsaprounis Q6.6 supplement: C^(m)-ultrahuge GCH preservation](problems/super-n-huge-global-gch-preservation/CnUltrahugePreservation.md) ([main e219fb8](https://github.com/Infinilux/xiaoti-kuangzuo/commit/e219fb871922bf0b9fcb140e77854b7c0708c788))
 
 - [Dimopoulos Q5.4: Woodin strong-compactness identity crisis](problems/woodin-limit-strong-compactness-identity-crisis/PaperProof.md) ([main 69e0b5a](https://github.com/Infinilux/xiaoti-kuangzuo/commit/69e0b5a6764551d83c4f6e628594b633039588bc))
 
