@@ -9,20 +9,20 @@ Anderson and Bernshteyn, *Borel line graphs*, J. Symbolic Logic **91** (2026), 8
 Throughout, graphs are simple, X is a standard Borel space, and a Borel graph on X is locally countable if every neighborhood is countable. Write `K_0` for the graph on Cantor space whose edges are exactly pairs of distinct eventually equal sequences. The countably infinite star `K_{1,ω}` consists of a center joined to countably infinitely many mutually nonadjacent leaves.
 
 **Theorem.** For any fixed integer p ≥ 2, let G be a locally countable Borel graph without induced copies of either `K_{1,ω}` or `K_{p+2}−e` (a complete graph on p+2 vertices with one edge removed). Then
-[
+$
 \chi_B(G)\leq\aleph_0
 \quad\Longleftrightarrow\quad
 G\text{ contains no Borel induced copy of }\mathbb K_0.
-]
+$
 
 **Corollary.** For every pair of finite integers m,p ≥ 2, the same conclusion holds for locally countable graphs with no induced `K_{1,m}` or `K_{p+2}−e`. In particular m=p=3 gives an affirmative answer to the question after Anderson–Bernshteyn Corollary 1.6: the seven other finite exclusions may all be dropped. The theorem has no uniform finite bound on the size of an independent neighborhood; the disjoint union of finite stars of unbounded degrees illustrates the difference in hypotheses. We do not claim that the pair of finite exclusions is minimal.
 
 ## 2. Infinite maximal cliques
 
 For any p-element clique t put
-[
+$
  C(t)=\{x\in X:\ \forall z\in t\ (x=z\ \text{or}\ xGz)\}.
-]
+$
 Two nonadjacent elements of C(t) must be outside t, so they and t would induce `K_{p+2}−e`. Consequently C(t) is a clique. It is maximal since every vertex that can be added to it meets the defining condition for C(t). Every maximal clique with at least p elements is C(t) for any p-element subset t of it. In particular an infinite clique lies in a unique maximal clique. Two distinct infinite maximal cliques intersect in fewer than p vertices. If u is exterior to an infinite maximal clique C, it has fewer than p neighbors in C: p such neighbors would form a clique t⊂C and imply u∈C(t)=C.
 
 Let 𝒞 be the family of infinite maximal cliques. **Every vertex belongs to only finitely many members of 𝒞.** To prove this, suppose v belongs to infinitely many such cliques. By choice pick a countably infinite distinct family ℱ₀ of them. We recursively maintain an infinite family ℱᵢ of candidate cliques through v, none containing any previously selected leaf xⱼ (j<i). Pick Cᵢ∈ℱᵢ. At most p−1 points of Cᵢ are members of all but finitely many cliques of ℱᵢ∖{Cᵢ}: otherwise p such points, after omitting the union of their finitely many exception sets, belong together to a distinct clique, contradicting the intersection bound. Each earlier xⱼ is exterior to Cᵢ and thus adjacent to at most p−1 of its vertices. Choose xᵢ from Cᵢ avoiding v, previously selected leaves, their neighbors and the finitely many points just described. The remaining family of cliques in ℱᵢ∖{Cᵢ} not containing xᵢ is infinite; use it as ℱᵢ₊₁. This gives a countably infinite independent subset of the G-neighborhood of v, impossible.
@@ -42,9 +42,9 @@ Use Lusin–Novikov to fix partial Borel functions enumerating the G-neighborhoo
 All tests just described are Borel. Membership in C(t) is a finite test. The set C(t) is contained in the closed neighborhood of the first tuple point, so infinitude is expressed by the existence, for every natural k, of k distinct enumerated points in C(t). Equality of two named cliques is Borel: a point in their symmetric difference must occur in one of the two enumerated closed neighborhoods, and membership in each clique is a finite test. Thus we may retain only the least index for each distinct infinite clique named at v.
 
 This gives a Borel subset Z⊆X×ω, a map π:Z→X, π(v,i)=v, and a named actual clique C_z for each z∈Z. For each v the fiber π⁻¹(v) is finite (by Section 2), with exactly one incidence for each C∈𝒞 containing v. Put
-[
+$
  z\ E\ z'\quad\Longleftrightarrow\quad C_z=C_{z'}.
-]
+$
 Then E is a countable Borel equivalence relation: each clique is countable, and each vertex provides exactly one incidence in its class. The edge relation H is Borel because for distinct v,w one tests whether w∈C_z for some z over v, using the countable index enumeration. The residual is therefore Borel as well.
 
 ## 5. No K₀ implies smoothness of the incidence relation
@@ -58,9 +58,9 @@ Set R(z,z') if π(z)=π(z') or π(z)Gπ(z'). Each section is countable: the imag
 Choose a Borel map r:Z→2^ω reducing E to equality. Its fibers are countable, so Lusin–Novikov decomposes the inverse relation into countably many partial Borel functions. Give an incidence z the natural number k(z) equal to the least index of a function taking r(z) to z. This is Borel and is injective on each E-class.
 
 For a vertex v, the finite family of reals r(z) with π(z)=v is pairwise distinct, by uniqueness of naming. Let ℓ(v) be the least integer length that distinguishes their binary prefixes (take 0 for at most one incidence). Give v the color consisting of ℓ(v) and the finite list
-[
+$
  (r(z)\!\upharpoonright\!\ell(v),\ k(z)),\qquad \pi(z)=v,
-]
+$
 sorted by prefix. This is a Borel map into a countable set; finite fibers and countable-index enumeration justify every operation, including the empty list. If distinct v,w share C∈𝒞, their incidences for C have equal r-values. Equal colors would make the lengths and matching prefix entries agree, hence make their k-values equal, contradicting injectivity on the E-class for C. Thus this is a proper countable coloring of H.
 
 For the locally finite Borel graph G∖H, fix a countable basis of a compatible Polish topology on X. Assign to v the least basis index whose open set contains v but none of its residual neighbors. Such a basis element exists by finite degree and the Hausdorff property. Testing its validity is Borel by the countable Borel neighborhood enumeration. Two residual neighbors cannot get the same index. The pair of the two countable colors is a proper Borel coloring of G.
