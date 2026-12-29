@@ -136,3 +136,7 @@ Consequently the parameter formula ∃u(u·u=a) is false in D_I but ∃u(u·u=a�
 ## Independent audit and prior-work scope
 
 The reviewer verified arXiv:2604.08768v1 Question 67, Theorems 36(1), 50 and 59, the finite simultaneous inequation transfer, recursive enumerability and Henkin construction with 0′, the pure-language elementary translations, automorphism expansion, and the fixed-generator direct-limit obstruction. The mathematical audit passed. Bounded searches of the exact source, author subsequent work and Hexagon found no matching solution (three targeted Hexagon queries zero records). This is a candidate affirmative answer to the explicit existence subquestion under I1, not the full canonical many-generator analogue or the ZFC-alone question, and not a claim of absolute priority or peer/Lean review.
+
+## Related upper-bound supplement
+
+[paper/I2ExistentialEquivalence.md](paper/I2ExistentialEquivalence.md) proves the existential-equivalence conclusion of source Th36(1) from the weaker I2 hypothesis via almost-disjoint inverse-limit rank embeddings. This does not lower the I1 assumptions of the separate application/homogeneity theorems in the present Q67 proof or resolve Q66. Workshop prior credited; independent audit passed. [Main d939312](https://github.com/Infinilux/xiaoti-kuangzuo/commit/d939312f9ab5bb0a0613f21458c3c6879253e0d0).
