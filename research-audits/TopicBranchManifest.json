@@ -213,6 +213,7 @@
       "title": "描述集合论、Borel 与无穷组合",
       "initial_commit": "8c8f8e2fc937c0f3bf5a14d4811761e353962541",
       "entries": [
+        "problems/all-successors-cube-in-cube-negative",
         "problems/bienvenu-sparse-intersectivity",
         "problems/borel-line-graphs",
         "problems/borel-two-edge-weighting-complexity",
@@ -258,7 +259,7 @@
         "problems/wadge-union-rank",
         "problems/z-ramsey-thin-ideal-positive"
       ],
-      "last_synced_main_commit": "727f64ca82735030dd03da5c8c2a84833119c435"
+      "last_synced_main_commit": "8765a447bfd94fec83f4687087f714fc7b01dccd"
     },
     {
       "branch": "topics/graph-combinatorics",
