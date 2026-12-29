@@ -8,6 +8,8 @@
 动态扩充榜单，主动搜索跨领域近期论文及其开放问题。较易攻题排在长期难题之前；开工前再次核对近期研究；已知、纯条件性及暂缓结论不计为完整解答。
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
+|---|---|---:|---:|---|
+|强迫公理|Cox–Fuchs Q8.2 首问：SC-DSRP(ω₂)+CH 不推出 BSCFA(ω₂)|4.2|3.5|[完整纸面相容性证明](problems/subcomplete-dsrp-unrestricted-separation/PaperProof.md)：补齐原文大小限制缺口，旧文曾预告结论，不计首次宣告；全局及 ∞-SC 未解。|
 |大基数|Benhamou–Gitman Q9.3：Jech ineffability ⇒ Π¹₂-indescribability|4.5|3.0|[纸面候选完全肯定解](problems/jech-ineffability-pi12-indescribability/PaperProof.md)，原文 κ、λ 正则且 λ^{<κ}=λ；不声称 Abe 等价。|
 |集合论|Tachtsis §6(1)：良序基超滤子与可数选择、CUT、滤子扩张|4.5|3.0|[纸面候选完整反例](problems/wob-ultrafilter-countable-choice-filter-extension/PaperProof.md)，同一 ZF 模型中三个独立子问；另两条已知，不重计，ℵ₁ 正则性仍开。|
 |集合论／内模型与 Sacks 迭代|[Aguilera–Switzer Conjecture 7.3（Sacks 分支）](https://www.sciencedirect.com/science/article/pii/S0168007226000485)|4.4|3|**完整候选反例**：[纸证](problems/sacks-iteration-reflecting-ordinals/PaperProof.md)：以 (π¹₃)^L 为长的 countable-support Sacks 迭代保 ω₁ 却严格增大 π¹₃；同证适用每个固定 n≥3。联合猜想被反驳，Miller/Laver 分支未决。|
@@ -265,6 +267,7 @@
 ## 已完成与暂缓（保留原记录）
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
+|---|---|---:|---:|---|
 |内模型/二阶集合论|Gitman–Hamkins–Karagila Q25：0# 与 Def(L) 的类 Fodor|4.5|3.5|[纸面候选完全否定解](problems/class-fodor-definable-constructible/PaperProof.md)，无需 0#；甚至类 ω-Fodor 失败，限 Def(L) 而非外部所有类。|
 |图论／排列统计|[Yaqubi–Mirzavaziri Q8.5](https://arxiv.org/pdf/2612.39302#page=12)|4|5|**第二个明确问句完整肯定**：[最小方差给色数更尖锐整数下界](adjacent-math/graph-supported-excedances/paper/ChromaticNumberSharperVarianceBound.md)，K₄严格从原只能≥3提升到正确≥4。Q8.3已有Hexagon先案，不计；[multitheta子族Q8.4是否达N、多元最小和最大方差顺序完整分类](adjacent-math/graph-supported-excedances/paper/MultithetaPolynomialAndVariance.md) 作补充；一般图仍开。|
 |组合／数论游戏|[Schürenberg–Freudenberg §6第4问](https://arxiv.org/pdf/2612.34504#page=18)|4|5|**完整解答**：[任意初态可达最小极差精确公式](adjacent-math/doubling-rule-balancing/paper/MinimumReachableSpread.md)，k≥3只可能0,g,2g，规范化奇偶判据及可逆混合奇偶和单奇构造；k=2有限模轨道；30353个辅助有限分支检验一致。[等分目标k≥4两人胜负和棋精确分类、两种good pairs最坏最短步数](adjacent-math/doubling-rule-balancing/paper/TwoPlayerEqualTargetAndShortestSubcases.md) 作完整子类补充，一般三场与非整除最短未结。|
