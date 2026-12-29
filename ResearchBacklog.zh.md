@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|大基数|Benhamou–Thei–Weltsch arXiv:2605.09161v2 Q6.2：大型 Prikry 投影是否必奇异化后继|4.5|3.8|[完整相对一致性反例](problems/prikry-projection-large-density/PaperProof.md)：单个超紧致基数充分，密度≥κ⁺⁺且后继保持正则；独审通过，无 GCH 假设的原题，未声称 GCH 加强版。|
 |大基数|Benhamou–Thei–Weltsch arXiv:2605.09161v2 Q4.18：预分配强迫何时不增有界子集|4.3|3.6|[完整范围性定理](problems/prikry-predistributivity-cardinal-arithmetic/PaperProof.md)：所有强极限基数成立，ω₂ 情形独立于 ZFC；一般分类未解，不计完整题数。|
 |大基数|Benhamou–Thei–Weltsch arXiv:2605.09161v2 Q4.21：紧致 Prikry 弱投影刻画|4.5|3.5|[两支完整相对一致性反例](problems/magidor-tail-prikry-projection-obstruction/PaperProof.md)：两个超紧致基数充分，较高 Magidor 尾部不增加 κ 子集但改变共尾性；独审通过，未 Lean 验证。|
 |大基数|HLN 2017 预印本 Q11.2：κ-superineffability 向 L 下绝对|4.3|3.4|[历史来源补充定理](problems/superineffability-downward-constructible/PaperProof.md)：独审通过；期刊版本删去该问题，当前开放状态不明，不计解决数量。|
