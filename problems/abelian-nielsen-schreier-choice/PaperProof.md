@@ -1,0 +1,88 @@
+# Abelian Nielsen–Schreier implies Choice, even for congruence subgroups
+
+**Status:** complete candidate paper proof (2026-12-30, UTC+8); not yet independently peer-reviewed or formalized in Lean.
+
+**Original conjecture:** Dhruv Kulshreshtha and Isabella Scott, *Free abelian groups and the Axiom of Choice*, [arXiv:2612.21525v1](https://arxiv.org/abs/2612.21525), Introduction, p. 3 (PDF p. 3). They conjecture that the assertion \(\mathrm{NS}_{\rm ab}\), that every subgroup of a free abelian group is free abelian, is equivalent to the Axiom of Choice over ZF. The authors establish \(\mathrm{NS}_{\rm ab}\Rightarrow \mathrm{AC}_{\rm fin}\) and the corresponding result for submodules over all PIDs, but leave the abelian case open. This note gives a short affirmative answer, with two strengthenings.
+
+## 1. A congruence lifting lemma
+
+All constructions below are in ZF; the lemma itself does not use Foundation. If \(S\) is any set, let \(F=\mathbb Z^{(S)}\), with its given standard basis \((e_s)_{s\in S}\). For every subgroup \(G\le F\) admitting a basis \(B\), every integer \(m\ge2\) and every \(u\in G\), define
+\[
+ R_m(u)=\sum_{b\in B} \bigl(c_b(u)\bmod m\bigr)b,
+\]
+where \(c_b(u)\in\mathbb Z\) is the uniquely determined \(B\)-coefficient of \(u\), and the residue is taken in \(\{0,\dots,m-1\}\).
+
+This is a finite sum, independent of an ordering of \(B\). In particular:
+
+* \(R_m(u)\in G\);
+* \(u-R_m(u)\in mG\);
+* \(R_m(u)=R_m(v)\) whenever \(u-v\in mG\).
+
+These facts follow coefficient by coefficient. No choice of representatives is hidden in the definition: the representatives are the standard integer residues.
+
+Let \((X_i)_{i\in I}\) be a set-indexed family of nonempty sets, and use the disjoint union \(S=\{(i,x):i\in I,\ x\in X_i\}\). Let \(m_i\ge2\) be prescribed integers. Take
+\[
+ G = \left\{u\in F:\ \forall i\in I,\quad
+       \sum_{x\in X_i} u(i,x)\equiv0\pmod {m_i}\right\}.
+\]
+Every sum is finite. This is the kernel of the naturally defined homomorphism
+\[
+ F\longrightarrow\bigoplus_{i\in I} \mathbb Z/m_i,\qquad
+ e_{(i,x)}\longmapsto 1_i.
+\]
+
+Suppose \(G\) is free abelian, and fix **one** basis \(B\) of \(G\). For each fixed \(i\), \(m_i e_{(i,x)}\in G\) for every \(x\in X_i\). Moreover,
+\[
+ m_i e_{(i,x)}-m_i e_{(i,y)}
+       =m_i(e_{(i,x)}-e_{(i,y)})\in m_iG.
+\]
+Consequently the value \(r_i=R_{m_i}(m_i e_{(i,x)})\) is constant as \(x\) varies in the nonempty set \(X_i\). It is therefore defined uniquely, **simultaneously for every \(i\)**, by Replacement, with no choice of any \(x_i\).
+
+Now \(m_i e_{(i,x)}-r_i\in m_iG\subseteq m_iF\), so \(r_i\in m_iF\). Since \(F\) is torsion-free there is a unique \(z_i\in F\) with \(m_i z_i=r_i\). For any \(x\in X_i\),
+\[
+ m_i(e_{(i,x)}-z_i)\in m_iG
+ \quad\Longrightarrow\quad e_{(i,x)}-z_i\in G,
+\]
+again by torsion-freeness in \(F\). Evaluating the defining congruence at coordinate \(i\) yields
+\[
+ \boxed{\sum_{x\in X_i} z_i(i,x)\equiv1\pmod{m_i}.}
+\]
+In particular, the set \(C_i=\{x\in X_i:z_i(i,x)\ne0\}\) is finite and nonempty. Every \(r_i,z_i,C_i\) is uniquely defined from the single basis \(B\), the tagged family, and its prescribed moduli. This is the entire lifting lemma.
+
+## 2. Main theorem: a fixed exponent suffices in ZF
+
+**Theorem 1 (ZF).** Fix any integer \(m\ge2\). The following are equivalent.
+
+1. AC.
+2. Every subgroup of a free abelian group is free abelian.
+3. For every set \(S\), every subgroup \(G\) of \(\mathbb Z^{(S)}\) satisfying \(m\mathbb Z^{(S)}\subseteq G\) is free abelian.
+4. For every set-indexed family of nonempty sets, its congruence kernel in Section 1 with all moduli \(m_i=m\) is free abelian.
+
+The implications \(1\Rightarrow2\Rightarrow3\Rightarrow4\) hold by the classical subgroup theorem under AC and by the definitions. For \(4\Rightarrow1\), Section 1 gives a multiple-choice function \(i\mapsto C_i\) for **any** family of nonempty sets. The classical Multiple Choice theorem says that Multiple Choice implies AC in pure ZF (see [Caicedo, Equivalents of the axiom of choice, Theorem 1](https://caicedoteaching.wordpress.com/wp-content/uploads/2009/11/502-equivalents.pdf), or Halbeisen, *Combinatorial Set Theory*, Chapter 5). Thus AC follows.
+
+In particular **already the subgroups of free abelian groups whose quotient has exponent two suffice**. In item 4 with \(m=2\), the quotient is the free \(\mathbb F_2\)-vector space on \(I\), via the displayed homomorphism. Surjectivity uses only the existence of finitely many choices for the finitely many coordinates of an element of that direct sum, which is provable in ZF. No infinite choice is needed to establish surjectivity.
+
+## 3. Direct proof of the full conjecture without Foundation
+
+We can avoid using the Multiple Choice theorem (and thereby avoid Foundation) when we assume the original unrestricted \(\mathrm{NS}_{\rm ab}\). The following works in set theory with atoms as well, using the appropriate axioms of set theory without AC.
+
+For any set \(Y\), index the family by all nonsingleton nonempty subsets \(X\subseteq Y\) and use the tagged copies of \(X\) as above. Assign moduli
+\[
+ m_X=\begin{cases}|X|,&2\le |X|<\omega,\\2,&X\text{ infinite}.\end{cases}
+\]
+This prescription is a function in the base theory. Obtain one basis of the resulting congruence kernel using \(\mathrm{NS}_{\rm ab}\) and then all the vectors \(z_X\) by Section 1.
+
+* For infinite \(X\), \(C_X=\{x\in X:z_X(X,x)\ne0\}\) is finite nonempty.
+* For finite \(X\) of size \(n\ge2\), the residues \(z_X(X,x)\bmod n\) cannot all be equal: their sum modulo \(n\) is \(1\), whereas \(n\) equal residues sum to \(0\). Let \(D_X\) be the nonempty subset of \(X\) on which this residue is least. It is **proper**.
+
+Define a choice of an element of finite nonempty \(X\subseteq Y\) by downward recursion on its finite size: a singleton chooses its unique element, and a larger finite set chooses the element already assigned to \(D_X\). This recursion defines the function for **all** finite subsets at once; there is no need to choose an initial point or a cyclic order. For each infinite \(X\subseteq Y\), choose the element already assigned to \(C_X\). We have constructed a choice function on \(\mathcal P(Y)\setminus\{\varnothing\}\). As \(Y\) was arbitrary, unrestricted \(\mathrm{NS}_{\rm ab}\) implies AC without using Foundation, including in ZFA. Conversely under AC the usual well-ordering proof of the subgroup theorem does not require Foundation either.
+
+This also explains why the fixed-exponent statement for pure ZF is stronger than using unrestricted kernels in the usual proof, but we do not assert that a **single** fixed exponent suffices in ZFA.
+
+## 4. Proof audit and scope
+
+* The key distinction from the exact augmentation kernel of Kulshreshtha–Scott §4 is to use a congruence kernel. Multiplying a standard basis vector by the modulus puts it in the subgroup, while reducing its subgroup-basis coordinates modulo the modulus gives a class independent of the chosen point.
+* The division by \(m_i\) takes place in \(F\), after proving divisibility there. We never claim that \(r_i/m_i\) belongs to \(G\); in fact the final congruence shows that it does not.
+* The basis of \(G\) is taken only once. The uniqueness of the residue vector and the unique division are exactly what avoids making choices across the original family.
+* The ordinary nonabelian Nielsen–Schreier result was treated by M. Niemiro, [arXiv:2612.02977v1](https://arxiv.org/abs/2612.02977), December 2, 2026. That result is not claimed here. The fixed-field vector-space result of Z. Guo, [arXiv:2612.11596v1](https://arxiv.org/abs/2612.11596), is also not claimed or needed. The present proof concerns the **abelian** conjecture explicitly stated in the later December 14 paper.
+* Priority check: searched the original title, the abelian Nielsen–Schreier choice conjecture, congruence/modular and multiple-choice variants, and public arXiv, Hexagon, aiXiv and WRS indexes. No exact resolution was located in these accessible searches; not an exhaustive priority certification.
