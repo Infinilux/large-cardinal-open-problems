@@ -90,9 +90,10 @@
         "problems/virtual-lst-almost-remarkable",
         "problems/weak-remarkability-hod-erdos",
         "problems/weakly-critical-rank-local-compactness",
+        "problems/weakly-normal-tukey-top-from-huge",
         "problems/woodin-limit-strong-compactness-identity-crisis"
       ],
-      "last_synced_main_commit": "735e24c609588fbf23333c78ad94ecd15f1f0fba"
+      "last_synced_main_commit": "38c55e4d68b729d9fcf915cbd6322af089588b1f"
     },
     {
       "branch": "topics/set-theory",
