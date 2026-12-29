@@ -134,3 +134,26 @@ The same proof covers congruence kernels which merely admit \(s,t\) as above sat
 **Nonregular-ring variant.** In the preceding proof, replace the hypothesis on \(a\) by the existence of \(a\in R\) such that \(a\notin a^2R\). Put \(L=aR+\operatorname{Ann}_R(a)\). This ideal is proper: \(1=ar+h\), \(ah=0\), would give \(a=a^2r\), which is excluded. Use \(G=\ker(F\to(R/L)^{(I)})\). The sets \(J_i\) are unchanged (test divisibility by \(a\), not membership in \(L\)); they are well-defined by the same equation. In decomposing the tail as \(av\), one needs only finitely many coefficient preimages under multiplication by \(a\) for the individual calculation, which exist in ZF. There is no simultaneous choice across \(I\). If \(t(u)=a z\), then outside the finite support union of the \(t(e_j)\), \(j\in J_i\), every coordinate of \(z\) is annihilated by \(a\), hence belongs to \(L\). But the sum of the coordinates of \(z\) on \(X_i\) is \(1\bmod L\), so at least one of the coordinates **inside** that finite union belongs to the block. Therefore the same \(C_i\) is nonempty.
 
 Thus for any fixed commutative unital ring that is **not von Neumann regular** (i.e. some \(a\notin a^2R\)), the assertion that every submodule of a free \(R\)-module is a retract of a free \(R\)-module implies AC over ZF. This includes rings with zero divisors; the resulting assertion may of course already fail algebraically under AC for a particular ring. We do not assert a new implication for von Neumann regular rings.
+
+
+## 6. Even pure kernels of epimorphisms between free groups suffice
+
+**Theorem 3 (ZF).** The following are equivalent to AC:
+
+* Every pure subgroup of a free abelian group is free abelian.
+* The kernel of every surjective homomorphism between free abelian groups is free abelian.
+* The kernel of every surjective homomorphism between free abelian groups is isomorphic to a retract of some free abelian group.
+
+These are restrictions of the original assertion, not assumptions that the given surjections split.
+
+**Proof of the nontrivial direction.** Take any family of nonempty sets, as in Section 1, and let \(q:F=\mathbb Z^{(S)}\to L=\mathbb Z^{(I)}\) send \(e_{(i,x)}\) to \(e_i\). This is surjective in ZF by finite choice. Fix \(m=2\) and consider the surjective homomorphism between free abelian groups
+\[
+ h:F\oplus L\to L,\qquad h(u,v)=q(u)-m v.
+\]
+The kernel \(P=\{(u,v):q(u)=m v\}\) is pure: if \(k(u,v)\in P\) for a nonzero integer \(k\), then \(k h(u,v)=0\) and torsion-freeness of \(L\) gives \(h(u,v)=0\). Equivalently, \((F\oplus L)/P\cong L\) is torsion-free.
+
+Projection to the first coordinate identifies \(P\) isomorphically with the congruence kernel \(G=q^{-1}(mL)\) used in Section 1: every \(u\in G\) has a **unique** \(v\in L\) with \(q(u)=mv\); no selection is needed to define the inverse. Therefore if \(P\) is a retract of some free abelian group, \(G\) has that same property. Section 5 gives Multiple Choice and hence AC. Freeness of \(P\) implies the retract assertion. The implications in the other direction under AC are the usual subgroup theorem. \(\square\)
+
+The same reduction holds for a fixed commutative ring \(R\) with a regular nonunit \(a\): replace \(m\) by \(a\), and \(q:R^{(S)}\to R^{(I)}\) with the standard tagged quotient. Then \(q^{-1}(aL)\cong\ker(q-a\,\mathrm{id}_L)\). Thus **over each fixed nonfield PID**, freeness, or even being a retract of a free module, of kernels of surjections between free modules is already equivalent to AC.
+
+For the unrestricted (all kernels) assertion over \(\mathbb Z\), the Foundation-free version of Section 3 also follows: replace the uniform multiplication \(m v\) in \(h\) by the diagonal map on \(L\) multiplying coordinate \(i\) by \(m_i\). This map is injective and has image exactly the elements with coefficients divisible by their specified moduli. Hence the kernel identifies with the variable-modulus kernel in Section 1, giving the direct choice construction without Foundation. For this Foundation-free statement with the weaker retract hypothesis, in the integer case define \(r_i=t\bigl(R_{m_i}(s(m_i e_{(i,x)}))\bigr)\), where the residue operation is taken in the standard free coordinates of the surrounding group. This is independent of \(x\) and the same calculation gives \(z_i\) of Section 1. The finite-block reduction then applies unchanged.
