@@ -36,7 +36,7 @@
         "problems/stable-core-non-idempotence",
         "problems/successor-supercompact-dense-ideal"
       ],
-      "last_synced_main_commit": "ea68f6f7fba178b2dbcc506bdff63fb7564a541e"
+      "last_synced_main_commit": "e803e9ce3279317f04e62b76f658b68d7fd4f973"
     },
     {
       "branch": "topics/set-theory",
