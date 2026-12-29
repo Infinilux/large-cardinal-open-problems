@@ -9,6 +9,8 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|大基数／UA|Kaplan APAL 2026 arXiv2512.12835v1 §3 p11 显式猜想|4.5|4.0|[完整候选正解及加强](problems/kaplan-ordinary-ketonen-filter-obstruction/PaperProof.md)：Z 甚至无有限交性质，从有限正规迭代中内部普通超滤子的正规测度迹推出 κ 完备；原 Weak UA 模型也分离普通 Ketonen 与 Lipschitz。原稿确切命题核查，期刊全文暂未开放，尚需同行审阅。|
+|极端大基数|Garti–Hayut JMSJ 2018 Q3.4|4.9|3.2|[完整候选相对一致性正解](problems/magidor-i0-nonlimit/PaperProof.md)：从严格递增 ω 个 I0 基数出发，保全每个 I0 嵌入并强迫其上确界非 Magidor；proper 有限迭代分离临界点，无额外大基数强度。独立审计通过，尚需同行审阅。|
 |大基数／HOD|Wilson JSL 2019 Q1.7（DGN Q6.3）|4.3|3.0|[完整限定加强，不计原题全解](problems/weak-remarkability-hod-erdos/PaperProof.md)：非 Σ₂-reflecting 的 weakly remarkable κ 推出任意 x∈Vκ 的 HOD_x 有 ω-Erdős>κ（同一上界），V=HOD 时实际 V 中成立；一般 V 未解决。|
 |极端大基数|Ben-Neria–Müller AML 2021 Q5.1/Q5.2|4.8|3.0|[完整结构定理，方向限定，不计作原题全解](problems/rank-to-rank-decreasing-binary-mitchell-tree/PaperProof.md)：仅 I2 在同一宇宙中产生诱导无限**下降**二叉 Mitchell 树，任意分叉之间无额外关系；有限高度节点的可数树也可实现。标准祖先<后代的相反方向及任意可数高度 Q5.2 尚未全解。|
 |大基数／结构反射|Boney–Dimopoulos–Gitman–Magidor TAMS 2024 Q4.33（及 Bagaria BSL 2023 Cor7.7、Prop7.8 后相关问题）|4.5|3.5|[完整候选相对负解与 ZFC 精确等价](problems/virtual-lst-almost-remarkable/PaperProof.md)：虚拟二阶 LST 反射性质等价 almost remarkable／boldface Π₁-GSR，Wilson 2019 模型有最小反射基数却无 remarkable；同一结果计一次，尚需同行审阅。|
