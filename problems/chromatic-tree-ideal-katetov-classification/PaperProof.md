@@ -212,3 +212,58 @@ The second factor is countably closed: for a descending countable sequence of po
 Use the paper's convention that C_α consists of sets whose closed accumulation set has Cantor–Bendixson deletion rank at most α (least derivative stage at which it is empty). All nonzero γ columns are strictly increasing in α, and for each α the rows are strictly increasing in γ. The γ=0 column is the exceptional constant Fin column.
 
 For α<β and γ≥1, choose a countable closed subset of a single first-level cylinder with deletion rank α+1. Such a set exists: take a countable compact ordinal space ω^α+1 (for α=0 a singleton), which is zero-dimensional metrizable, embed it as a closed subset of that cylinder, and use its standard Cantor–Bendixson rank. Let S be its prefix tree with root. The Realization Lemma gives X whose infinite trace is S. Its accumulation set is exactly the chosen closed subset (source Lemma 7.1), so X∈C_β\C_α. The root has only one successor, hence X∈H_1⊆H_γ. This proves strictness in that coordinate. For γ<δ use the source's well-founded S_γ from Theorem 3.4. Its realization has empty accumulation set, belongs to H_{γ+1}\H_γ and hence to M_{α,δ}\M_{α,γ}. Finally H_0=Fin, contained in every C_α, explaining the degenerate column. These witnesses also show the coordinatewise product order under inclusion for γ≥1: if one coordinate decreases, use the corresponding witness, which satisfies the other coordinate at its lowest possible level. No assertion of a product embedding under Katětov reductions follows from these inclusion witnesses.
+
+## 9. Both remaining comparisons in Problem 9.2: two negative answers
+
+We now resolve the two remaining arrows of the amalgamation triangle. In ZFC,
+\[
+  \mathrm{Fin}'_\omega <_K H_{<\omega},
+  \qquad H_{<\omega}\parallel_K\mathrm{Fin}_\omega.
+\]
+In particular the nested tree limit does not reduce to either of Kwela's limits. The reverse arrows needed for this strictness/incomparability are the source's Proposition 3.8 and Theorem 4.18. The new direction adapts the uniform graph-test and assembly argument of [Kwela, *Inductive limits of ideals*, Theorem 4.6](https://arxiv.org/pdf/2103.17169#page=8), but works with the nested limit as the ideal being reduced and treats the two very different targets in one argument. This is a candidate complete paper proof of both parts of [Problem 9.2](https://arxiv.org/pdf/2607.16572v1#page=26).
+
+### 9.1 A general obstruction for the nested source
+
+Suppose I=⋃_m I_m is an increasing union of proper Borel ideals containing Fin, with each I_m of finite additive Borel class. We use the following richness property, at each stage m: there is a sequence of I_m-positive sets Y_n such that whenever Z_n⊆Y_n is I_m-positive for every n, the union ⋃_n Z_n is I-positive. Repetitions in the sequence are allowed, and no disjointness is required.
+
+**Obstruction theorem.** Under these hypotheses, H_{<ω}≰_K I.
+
+Assume a reduction exists. The source's Theorem 4.22 (Kat property of tall trace ideals) lets us replace it by a bijection f from the domain of I onto the source point set. Pull back the source partition to cells C_s=f^{-1}[A_s]. On each C_s let L_r(C_s), r≥1, be the pullback of the finite Fubini power Fin^{⊗r} given by the subsequent r−1 tree coordinates and a final enumeration of the cell at that depth. Thus L_1(C_s)=Fin(C_s), L_{r+1}(C_s)=Fin-sum of the L_r(C_{s⌢i}), and ⋃_r L_r(C_∅)⊆I by the supposed reduction. Write C_i for C_{⟨i⟩} and C_{ij} for C_{⟨i,j⟩}.
+
+For every h∈ω^ω the graph-test set
+\[
+ G_h=\bigcup_{i\in\omega}\bigcup_{j\le h(i)}C_{ij}
+\]
+belongs to L_3(C_∅), hence to I. There is one m with G_h∈I_m for all h. To prove this, suppose there is no uniform m. Choose an increasing sequence of stages k_n with k_n≥n and ⋃_{i≤n}C_i∈I_{k_n}. This is possible since every finite union of first-level cells belongs to I. Pick h_n with G_{h_n}∉I_{k_n}. Put
+\[
+ W=\bigcup_n\bigl(G_{h_n}\setminus\bigcup_{i\le n}C_i\bigr).
+\]
+For each fixed i, only finitely many n<i contribute, so W⊆G_h for some h. On the other hand the n-th trimmed piece is not in I_{k_n}, as the removed set belongs to I_{k_n}. Thus W∉I, contradicting W⊆G_h∈I. This proves uniformity. In particular every set supported on finitely many second-coordinate cells in each root cell belongs to I_m, regardless of the bounds.
+
+Fix this m. Choose an integer r≥3 strictly above a fixed finite additive Borel class of I_m. We use the standard facts (also used in Kwela's Theorem 4.6) that Fin^{⊗r} has separation rank r and that its restriction to any positive set is isomorphic to itself. Consequently for any I_m-positive Y inside C_s, there exists V⊆Y with V∈L_r(C_s) and V∉I_m. If Y is L_r-small take Y itself. Otherwise homogeneity gives rank r for L_r(C_s)|Y. If all its sets belonged to I_m|Y, the latter ideal, proper on Y, would itself be a separator for L_r(C_s)|Y and its dual. But I_m|Y is in the same finite additive Borel class as I_m by the continuous inclusion P(Y)→P(dom I); its class is strictly below r. This contradicts rank r and proves the assertion.
+
+Now let Y⊆C_∅ be I_m-positive. We claim there exists Z⊆Y still I_m-positive such that
+\[
+       \forall i,j\quad Z\cap C_{ij}\in L_{r-1}(C_{ij}).
+\]
+Choose V⊆Y in L_r(C_∅)\I_m as just shown. Only finitely many root cells C_i can have V∩C_i∉L_{r-1}(C_i); call their index set F. For every i∉F only finitely many j have V∩C_{ij}∉L_{r-2}(C_{ij}). Discard the latter bad cells simultaneously for all i∉F: the discarded part is contained in a graph-test set G_h, hence in I_m. The portion of V that remains outside the finitely many C_i, i∈F, satisfies the claimed local condition (indeed the stronger L_{r-2}). If it is I_m-positive, it is our Z. Otherwise V∩⋃_{i∈F}C_i must be I_m-positive, so there is i∈F with Y∩C_i∉I_m. Apply the rank argument inside that cell to obtain V'⊆Y∩C_i in L_r(C_i)\I_m. There are only finitely many j with V'∩C_{ij}∉L_{r-1}(C_{ij}). Remove these finitely many cells: again their union is graph-test small in I_m. The remainder is I_m-positive and satisfies the local condition, proving the claim.
+
+Use the richness property for the selected m. For each n choose Z_n⊆Y_n according to the claim, then trim all second-coordinate columns j<n (in every root cell) from Z_n. This is removal of a single graph-test set and leaves an I_m-positive Z'_n. Set W=⋃_n Z'_n. In C_{ij} only the first j+1 terms of the union contribute, each in the ideal L_{r-1}(C_{ij}); thus each such intersection belongs to L_{r-1}(C_{ij}). Twice applying Fubini recursion gives W∈L_{r+1}(C_∅)⊆I. But richness implies W∉I, a contradiction.
+
+### 9.2 Independent partitions target
+
+Take I=Fin'_ω as defined by Kwela, Definition 4.1. Use the increasing ideals J_m of his Definition 4.2 and Lemma 4.3; Lemma 4.4 gives their finite additive Borel classes. Write X^i_s, s∈ω^{i+1}, for the independent partitions. Membership in J_m is equivalent to the existence of co-Fin^{⊗(i+1)} sets M_i of indices, i≤m, such that the intersection of the candidate set with X^0_{s_0}∩...∩X^m_{s_m} is finite whenever each s_i∈M_i.
+
+At stage m enumerate all finite tuples t=(t_{m+1},...,t_k), k>m, of indices of higher partitions. Define Y_t=⋂_{i=m+1}^k X^i_{t_i}. Independence ensures every intersection of Y_t with cells from partitions 0 through m is infinite. Hence Y_t∉J_m. Suppose each Z_t⊆Y_t is J_m-positive. If their union were in Fin'_ω, it would belong to J_k for some k>m. Choose its witnessing M_0,...,M_k, then choose t_i∈M_i for m<i≤k. Since Z_t is J_m-positive, some choice s_i∈M_i for i≤m has infinitely many points of Z_t in the corresponding intersection of low cells. But Z_t is contained in Y_t and in the union, contradicting the finiteness witness for J_k. This proves richness. The obstruction theorem yields H_{<ω}≰_K Fin'_ω.
+
+### 9.3 Suffix-coherent target
+
+Take I=Fin_ω on D=⊔_{k≥1}ω^k, using the explicit description (1) of the source. Let I_m, m≥1, consist of those X⊆D for which the union of all length-m suffix projections of X∩ω^k, k≥m, is in Fin^{⊗m}. These are proper increasing ideals containing Fin (increase follows from the ordered-coordinate insertion lemma); their union is exactly Fin_ω. For each fixed suffix t the assertion that some point of X in a level k≥m has suffix t is open on P(D). Hence the suffix-union map is Borel of finite class in each bit; inverse images of the finite-level Borel definition of Fin^{⊗m} have finite Borel class. This gives the finite bound used in §9.1.
+
+At stage m enumerate all pairs (k,u) with k≥m and u∈ω^{k-m}, including the empty prefix at k=m. Set
+\[
+       Y_{k,u}=\{u^\frown t:t\in\omega^m\}\subseteq\omega^k .
+\]
+This set is I_m-positive, because its length-m suffix set is all of ω^m. For any choice of I_m-positive Z_{k,u}⊆Y_{k,u}, let W=⋃_{k,u} Z_{k,u}. For each k≥m, the length-k suffix projection of W contains its level-k part. At every prefix u∈ω^{k-m} the corresponding length-m section of that part is positive for Fin^{⊗m}, exactly by the I_m-positivity of Z_{k,u}. Iterating Fubini recursion k−m times shows that W∩ω^k is positive for Fin^{⊗k}. Therefore W∉I_k for every k≥m, and also for k<m by monotonicity. This is richness, so H_{<ω}≰_K Fin_ω.
+
+Combining both negative answers with the prior source arrows proves the strict comparison and incomparability announced above. In particular the suggested linear chain of the three amalgamations is false. No transfinite instance of Kwela's modified conjecture beyond these specified ideals is claimed.
