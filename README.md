@@ -47,7 +47,9 @@
 
 - [strong-compactness-in-ultrafilter-hod](problems/strong-compactness-in-ultrafilter-hod)
 
-最近同步自 main：[`bcaca23fcd03`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/bcaca23fcd03284517c199e94eec4e16866929d9)
+- [Karagila #7：全部正规测度无定形（新增）](problems/choiceless-normal-measure-cardinality/AmorphousAllNormalMeasures.md)
+
+最近同步自 main：[`122b3c6e064f`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/122b3c6e064f980a03265707937e9683e6b3ef99)
 
 ## 全仓库及其他分类
 
