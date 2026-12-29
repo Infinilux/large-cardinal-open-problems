@@ -315,6 +315,7 @@
         "problems/ramsey-algebra-reduced-products",
         "problems/ramsey-projections",
         "problems/random-forcing-oscillating-density",
+        "problems/rank-one-borel-polychromatic-shapes",
         "problems/sequential-generalized-borel-functions",
         "problems/single-selection-upward-absoluteness",
         "problems/splitting-tree-null-sums",
@@ -328,7 +329,7 @@
         "problems/wadge-union-rank",
         "problems/z-ramsey-thin-ideal-positive"
       ],
-      "last_synced_main_commit": "fc8467dd9328259aab47464869c5a67ad7ddf87a"
+      "last_synced_main_commit": "29111c6df3321f51cd67b5931408f494b922d6ee"
     },
     {
       "branch": "topics/graph-combinatorics",
