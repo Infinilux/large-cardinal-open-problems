@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|算术及集合论模型论|Switzer Q2、Q3 的 Souslin 分问（2022）|4.2|4.0|[完整候选否定证明](problems/kaufmann-full-satisfaction-tree-antichain/PaperProof.md)：PA/ZF 的全满足树具有大反链，非 Souslin；选择性子树与 Q3 全分类未否定。|
 |算术模型论|Garti Q3.6、Q3.7、Q3.8(a)（Splendid extensions）|4.2|4.0|[完整候选答案](problems/splendid-extensions-rather-classless/PaperProof.md)：应用 Schmerl 原有定理，CH 下同时成立，ZFC 已足一致性强度；不可达基数的(a)否定。|
 |算术模型论|Enayat Q7.6、Q7.7（2024）|4.4|3.5|[完整候选否定证明](problems/finite-induction-pai-collapse/PaperProof.md)：PAI 可展开模型类在固定有限归纳深度稳定，不涉及同一谓词理论塌缩。|
 |广义描述集合论|Motto Ros–Pitton Q8.1（全局生成分问）|4.2|3.5|[完整候选肯定证明](problems/sequential-generalized-borel-functions/PaperProof.md)：所有正则长度序列极限足够；分秩公式未解。|
