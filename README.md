@@ -46,7 +46,7 @@
 - [tianyuan-borel-fields](problems/tianyuan-borel-fields)
 - [bienvenu-sparse-intersectivity](problems/bienvenu-sparse-intersectivity)
 
-最近同步自 main：[`ab3a1da3e197`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/ab3a1da3e1978c0f938548015f431e9bea3798fc)
+最近同步自 main：[`4219fd1e9f3f`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/4219fd1e9f3fc6e56d953a2c26f2e39b5f09979a)
 
 ## 全仓库及其他分类
 
@@ -54,6 +54,7 @@
 - [完整研究榜单](https://github.com/Infinilux/xiaoti-kuangzuo/blob/main/ResearchBacklog.zh.md)
 - [逐题计数台账](https://github.com/Infinilux/xiaoti-kuangzuo/blob/main/research-audits/2026-12-27-count-ledger.md)
 - [Dot 新成果台账](https://github.com/Infinilux/xiaoti-kuangzuo/blob/main/research-audits/Dot-2026-12-27.md)
+- [12月29日 Dot 新成果台账](https://github.com/Infinilux/xiaoti-kuangzuo/blob/main/research-audits/Dot-2026-12-29.md)
 - [内模型、大基数与集合论地质学](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/inner-models)
 - [集合论、选择公理、强迫与基数不变量](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/set-theory)
 - [数理逻辑、模型论及可计算结构](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/logic-model-theory)
