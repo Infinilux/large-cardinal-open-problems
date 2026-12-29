@@ -230,6 +230,7 @@
         "problems/hypersmooth-finite-index",
         "problems/infinite-group-definable-ramsey-degree",
         "problems/infinite-three-star-factorization",
+        "problems/invariant-regularity-classification",
         "problems/list-reaping-number",
         "problems/measurable-list-edge-coloring",
         "problems/minkowski-sigma-projective",
@@ -252,7 +253,7 @@
         "problems/wadge-union-rank",
         "problems/z-ramsey-thin-ideal-positive"
       ],
-      "last_synced_main_commit": "826ca2b76fb72f19cf2a6e2cd916999368d79e3e"
+      "last_synced_main_commit": "c53b34edbc555bd23f79abaa354ad5ca6481d498"
     },
     {
       "branch": "topics/graph-combinatorics",
