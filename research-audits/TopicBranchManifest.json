@@ -228,6 +228,7 @@
         "problems/finite-induction-pai-collapse",
         "problems/fraisse-rank",
         "problems/gappy-varieties",
+        "problems/generic-infinitary-independent-axiomatization",
         "problems/global-field-definability",
         "problems/grassmann-graph-limit-theory",
         "problems/hamming-graph-limit-theory",
@@ -267,7 +268,7 @@
         "research-audits/KudinovShapirovskyP3ThreeStepCanonical.md",
         "research-audits/KudinovShapirovskyP3UndecidableGrid.md"
       ],
-      "last_synced_main_commit": "3bd04fa7e59ce9648d532284fdd4fa2282646894"
+      "last_synced_main_commit": "6de73fe8fc9b281888362e933d294e2865b3a838"
     },
     {
       "branch": "topics/infinite-combinatorics",
