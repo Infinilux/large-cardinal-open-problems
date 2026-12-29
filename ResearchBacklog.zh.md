@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|大基数|Benhamou–Weltsch [JSL 2026 Q3.19](https://doi.org/10.1017/jsl.2026.10216)（arXiv v1 Q2.19）首个独立问|4.6|3.5|[完整相对否定候选](problems/supercompact-galvin-cohen-counterexample/PaperProof.md)：超紧基数相对一致性，保持 λ 强极限且 cfλ=κ，对每个正规细测度 ¬Gal(U,2^κ,2^λ)，Cohen 对称＋scale 编码；不证明完整独立性猜想。|
 |大基数|Tsaprounis [Ultrahuge cardinals Q6.6 第二独立问](https://myria.math.aegean.gr/~ktsap/ultrahuge_cardinals.pdf#page=12)|4.8|3.0|[完整候选肯定](problems/super-n-huge-global-gch-preservation/PaperProof.md)：全局 GCH 保持每个有限 n≥1 的 super n-huge，不损失一级；Lietz 已知 n+1→n 明确归功。独立纸证审计通过。ultrahuge 第一问未解。|
 |大基数|Dimopoulos [JSL 2019 Q5.4](https://arxiv.org/pdf/1710.05743#page=19)|4.6|3.0|[完整相对一致性候选](problems/woodin-limit-strong-compactness-identity-crisis/PaperProof.md)：GCH + Woodin limit of <δ-supercompacts 即可构造 δ 保持此性质且为首个 WSC，去除 Vopěnka；区别原文重复 4.1 编号与拟问 4.2，独立复核。Q5.3/5.5–5.7 未解。|
 |大基数|Cai–Tsaprounis [NYJM 2019 Q3.17 两分支](https://nyjm.albany.edu/j/2019/25-9p.pdf#page=20)|4.7|3.5|[第一分支](problems/cn-global-superstrong-gch-preservation/PaperProof.md)＋[第二分支](problems/cn-global-superstrong-gch-preservation/UltrastrongPreservation.md)：均完整候选肯定，经典全局 GCH 保持每个 C⁽ⁿ⁾-globally superstrong 与 C⁽ⁿ⁾-ultrastrong，奇异目标／小目标皆处理，不假设 C⁽ⁿ⁾-extendibility；独立纸证核验，原题只计一次。|
