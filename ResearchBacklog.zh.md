@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|集合论／内模型与超限可识别性|[Carl–Schlicht–Welch 正式版 Q5.4](https://research-information.bris.ac.uk/ws/portalfiles/portal/139035019/Recognizable_sets_and_Woodin_cardinals_20171203_.pdf#page=20)；[Hamkins–Leahy 0# 问](https://arxiv.org/pdf/1305.5953v2#page=9)|4.4|3|**完整候选**：[纸证](problems/implicit-definability-zero-sharp/PaperProof.md)：若 0# 存在，则所有在 L 上直接隐定义的实数乃至任意 V-可数序数的直接隐定义子集均属于 L；0# 可 OTM 识别但不能直接隐定义，肯定回答分离问。非迭代 Imp 问题。|
 |集合论／无穷树与小强迫|[Lambie–Hanson–Stejskalová Q6.3 第一问](https://arxiv.org/html/2603.10539v1#S6)|4.3|2|**完整候选相对一致性肯定**：[纸证](problems/cohen-kurepa-destructibility/PaperProof.md)：恰不可达基数强度，CH+无 Kurepa 树模型经单一 Cohen 实数出现 Kurepa 树；标签树 termspace 商不添旧窄树分支。第二问 TP(ω₂) 不在结论内。|
 |集合论／弱选择公理与无穷组合|[Banerjee–Gopaulsingh–Molnár Q8.2](https://arxiv.org/html/2401.02215v2#S8)|4.3|3|**完整候选否定**：[纸证](problems/bpi-rainbow-ramsey-separation/PaperProof.md)：同一个 ZF+BPI 模型中所有有限 m,n≥2 的彩虹 Ramsey 性质均失败；有序配对边自由粘合、极端可和性及 Pincus 转移。|
 |集合论／大基数与超滤子 Tukey 类型|[Benhamou–Dobrinen JSL Q4.19](https://www.cambridge.org/core/journals/journal-of-symbolic-logic/article/cofinal-types-of-ultrafilters-over-measurable-cardinals/4CFAFD218A857CD3E2B3D151FA63FF6B)|4.2|4|**完整候选精确等一致性**：[纸证](problems/measurable-galvin-almost-inclusion/PaperProof.md)：恰一可测基数的强度即可存在 κ-完备 q-point 使 Gal*(U,κ,2^κ) 失败；Fubini 柱集转移和强见证俱乐部闭包两个独立推导。|
