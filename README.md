@@ -2,11 +2,15 @@
 
 本分支是 `main` 的按领域筛选副本，保留完整的原始题目目录、证明、脚本和 Lean 代码（如有）。仅用于分类阅读，**不要将过滤后的分类分支反向合并到 main**；main 是全量研究记录和统一发布入口。
 
-来源快照：[`c48b90077ce9`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/c48b90077ce95f50d03f8f0af924f956a2353744)。此分支当前收录 75 个主题条目；类别不等于研究完成状态。请以每个证明的精确范围和核验状态为准。完全候选解、部分结果和已有结果的独立复证均明确区分，未同行评审的候选证明不声称已获学界确认。
+来源快照：[`c48b90077ce9`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/c48b90077ce95f50d03f8f0af924f956a2353744)。此分支当前收录 77 个主题条目；类别不等于研究完成状态。请以每个证明的精确范围和核验状态为准。完全候选解、部分结果和已有结果的独立复证均明确区分，未同行评审的候选证明不声称已获学界确认。
 
 ## 本领域目录
 
 ### problems
+
+- [Kaplan 的普通 Ketonen 滤子猜想：有限正规迭代对角交](problems/kaplan-ordinary-ketonen-filter-obstruction/PaperProof.md) ([main 952f6fe](https://github.com/Infinilux/xiaoti-kuangzuo/commit/952f6fe5da27ab3d095f187bdcd8d9a5e8bb800a))
+
+- [I0 基数的可数极限可以不是 Magidor：Garti–Hayut Q3.4](problems/magidor-i0-nonlimit/PaperProof.md) ([main 73bcd7b](https://github.com/Infinilux/xiaoti-kuangzuo/commit/73bcd7b73b9bbcad4d6f1097a1a500c122cf2118))
 
 - [弱 remarkable 基数与相对 HOD 的 Erdős 基数](problems/weak-remarkability-hod-erdos/PaperProof.md) ([main 474e077](https://github.com/Infinilux/xiaoti-kuangzuo/commit/474e0777831519b9fb34a329a67be24f18f0840b))
 
