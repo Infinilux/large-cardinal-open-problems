@@ -20,6 +20,7 @@
         "problems/dimonte-ld",
         "problems/dko-q44-rank-berkeley-strength",
         "problems/extendible-pi1-almost-disjoint-families",
+        "problems/gitman-nielsen-virtual-hierarchy-q61",
         "problems/goldberg-q5-1",
         "problems/goldberg-q5-2",
         "problems/huge-type-omission",
@@ -40,7 +41,7 @@
         "problems/strong-compactness-in-ultrafilter-hod",
         "problems/successor-supercompact-dense-ideal"
       ],
-      "last_synced_main_commit": "0cfb269d066daa407a12e4cb43134b0888c31d1a"
+      "last_synced_main_commit": "7ec06dea03bd65478c43545e6efa2bfc4c2c7559"
     },
     {
       "branch": "topics/set-theory",
