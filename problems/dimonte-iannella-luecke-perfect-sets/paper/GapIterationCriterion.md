@@ -41,3 +41,7 @@ Cardinality alone does not force the sufficient nonmembership condition for a pr
 The special case of λ-analytic sets is already known to satisfy the λ-perfect set property (see Dimonte–Motto Ros, *Generalized descriptive set theory at singular cardinals of countable cofinality*, arXiv:2511.16188, §7.1). That theorem alone does not apply to arbitrary set-theoretic Σ1 definitions in Q5.1.
 
 A separate possible negative route to the stronger V_λ parameter version would require a uniformly definable enumeration of bounded subsets allowing an arbitrary thin-set parameter to be recovered from the supercompact-cardinal sequence. A cardinality bijection in V does not supply a Σ1-definable decoding, so this route remains incomplete. Neither Q5.1 in full generality nor the same paper's I1-based Q5.2 is resolved by these arguments.
+
+## Updated scope (2026-12-30)
+
+The **second, stronger parameter clause** of Q5.1 has a separate candidate relative-consistency counterexample in [PaperProof.md](../PaperProof.md) ([main 6e9500d](https://github.com/Infinilux/xiaoti-kuangzuo/commit/6e9500d7af94e591b2645131b5f5299bc2960873)). It allows the additional parameter Vλ, precisely as the source does; the first clause (bounded-rank parameters plus the supercompact sequence) remains open, and the conditional argument above is still only a sufficient criterion. This does not answer Q5.2. Independent math audit passed, no Lean or peer review.
