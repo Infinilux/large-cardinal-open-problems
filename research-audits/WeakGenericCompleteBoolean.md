@@ -1,0 +1,26 @@
+# Weak genericity and complete Boolean algebras
+
+**Draft for independent review.** This note answers Bromham–Karagila, *Comments on Choiceless Chain Conditions*, [arXiv:2608.26230v2](https://arxiv.org/html/2608.26230v2), Question 5.6, negatively. It uses the complete Boolean algebra constructed in the companion note [*A choiceless c.c.c. complete Boolean algebra that destroys dependent choice*](CCCCompleteDestroysDC.md) (Karagila–Schweber Questions 8.3–8.4). The same example is a counterexample even when weak genericity tests names for arbitrary ground-model values, not merely for ordinals.
+
+Use the paper's definitions: for a sufficient ordinal θ for the forcing, N is a sufficient model if N ≺ V_θ is countable and contains the forcing (Definition 3.4). A condition is N-generic if each predense D ∈ N has D∩N predense below the condition (Definition 3.6). It is weakly N-generic if, for each forcing name τ∈N, whenever it forces τ to be in the ground universe, it forces τ to be an element of N. The ordinal-only test imposes this requirement on names forced below the condition to be ordinals.
+
+## 1. The weak analogue of the c.c.c. characterizes CCC₂
+
+Work in ZF + DC and let B be a complete Boolean algebra; the forcing is B⁺. In addition to the source's sufficiency requirements, take θ in the club reflecting the finitely many formulas used for the following uniform constructions with parameters B and τ: name rank, the ordinary equality forcing predicate applied to a name and a canonical ground name, and the unique set T(τ) defined below. This is legitimate by the ZF Reflection Principle; for the negative answer it is enough to use these sufficient models (indeed there is a club of the corresponding ranks). Include the algebra B, not just B⁺, as a parameter of the countable elementary submodel when needed.
+
+For a B-name τ, put
+> T(τ) = {x : some b∈B⁺ forces τ = check x}.
+
+This is a ground set: induction on the name bounds the rank of every evaluation by the rank of τ (and forcing preserves the rank of a ground x). It is therefore obtained by Separation in a rank segment, using the forcing predicate. With θ as above, T(τ)∈N whenever τ∈N, since it is uniquely defined from B,τ by the reflected formula.
+
+If B is CCC₂, the nonzero values ||τ = check x||, for x∈T(τ), are distinct and pairwise disjoint, so T(τ) is countable. Consequently T(τ)⊆N: a surjection from ω onto this set, if nonempty, belongs to N by elementarity (the actual function has rank <θ since θ is a limit and the set is bounded in rank), and N contains every natural number. If p forces τ to take some ground value, that value always belongs to T(τ); indeed whenever this occurs in a generic interpretation, the truth lemma supplies a condition forcing equality with its actual ground name. So every p is weakly N-generic, whether or not p belongs to N.
+
+Conversely, suppose B has an uncountable antichain C. Add the positive Boolean complement of its supremum, if nonzero, to make a maximal antichain C*. There is a canonical name τ whose value is the unique element c of C* met by the generic, by the usual Boolean mixing construction applied to the names check c below c. No choice is needed: the defining collection of pairs (c, check c) is a function of C*. Take a sufficient N containing B,C*,τ (countable elementary submodels containing finitely many parameters exist by DC). If c∈C∖N, then c forces the ground value τ=check c, outside N. As 1 forces τ to be in the ground set C*, the top condition is not weakly N-generic. Thus, for complete Boolean algebras, CCC₂ is equivalent to the assertion that 1 is weakly N-generic for all sufficiently reflective sufficient models N.
+
+There is also an exact ordinal-only variant. Replacing T(τ) by its ordinal part proves that 1 satisfies the ordinal-only test for all those N if every well-orderable antichain of B is countable. For the converse, take an injectively ordinal-indexed uncountable antichain, add its Boolean complement if positive, and use the canonical (everywhere ordinal-valued) name for the index of the generic element, taking 0 on the added complement. Choose N containing this name. Some ordinal index of an original antichain element is outside N, and that Boolean condition forces the name to take this index, refuting the ordinal-only test for 1.
+
+## 2. Failure of strong genericity in the same example
+
+In the companion symmetric model of ZF + DC, take its atomless complete CCC₂ algebra B and its predense family D⊆B⁺ with no countable predense subfamily. Choose a sufficiently reflective θ with D∈V_θ and a sufficient N containing B,D. Section 1 makes 1 weakly N-generic for all ground-valued names. But D∩N is countable and therefore not predense in B⁺. Definition 3.6 says exactly that 1 is not N-generic, witnessed by D. The same conclusion holds in the alternative dense-open formulation: if the intersection with N of the downward closure of D were predense, DC would let us choose for each member of this countable intersection a single element of D above it, producing a countable predense subfamily of D.
+
+This gives the negative answer at the level of arbitrary ground-valued tests. The ordinal-only restriction, being weaker, cannot restore the implication.
