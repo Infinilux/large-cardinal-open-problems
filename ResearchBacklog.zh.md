@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|大基数／外紧致|Holy–Lücke–Müller Q7.3 第一独立子问，arXiv2402.15788v2|4.5|4.0|[完整候选相对一致性负解](problems/outward-global-superstrong-nonmonotone/PaperProof.md)：用局部可延拓性、Cai–Tsaprounis Th3.8 与哥德尔第二不完备性，存在全局超强 μ 但 μ⁺ 非 Ψgss-large 的模型；另有最小传递秩模型条件反例。第二个奇异最小值子问未解。|
 |大基数／UA|Kaplan APAL 2026 arXiv2512.12835v1 §3 p11 显式猜想|4.5|4.0|[完整候选正解及加强](problems/kaplan-ordinary-ketonen-filter-obstruction/PaperProof.md)：Z 甚至无有限交性质，从有限正规迭代中内部普通超滤子的正规测度迹推出 κ 完备；原 Weak UA 模型也分离普通 Ketonen 与 Lipschitz。原稿确切命题核查，期刊全文暂未开放，尚需同行审阅。|
 |极端大基数|Garti–Hayut JMSJ 2018 Q3.4|4.9|3.2|[完整候选相对一致性正解](problems/magidor-i0-nonlimit/PaperProof.md)：从严格递增 ω 个 I0 基数出发，保全每个 I0 嵌入并强迫其上确界非 Magidor；proper 有限迭代分离临界点，无额外大基数强度。独立审计通过，尚需同行审阅。|
 |大基数／HOD|Wilson JSL 2019 Q1.7（DGN Q6.3）|4.3|3.0|[完整限定加强，不计原题全解](problems/weak-remarkability-hod-erdos/PaperProof.md)：非 Σ₂-reflecting 的 weakly remarkable κ 推出任意 x∈Vκ 的 HOD_x 有 ω-Erdős>κ（同一上界），V=HOD 时实际 V 中成立；一般 V 未解决。|
