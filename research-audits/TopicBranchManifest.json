@@ -40,6 +40,7 @@
         "problems/gitman-nielsen-virtual-hierarchy-q61",
         "problems/goldberg-q5-1",
         "problems/goldberg-q5-2",
+        "problems/hamkins-laver-nonmeasurable-domain",
         "problems/higher-solovay-parameterized-partition-obstruction",
         "problems/huge-type-omission",
         "problems/i1-free-ld-elementary-translations",
@@ -96,7 +97,7 @@
         "problems/weakly-normal-tukey-top-from-huge",
         "problems/woodin-limit-strong-compactness-identity-crisis"
       ],
-      "last_synced_main_commit": "a3a4606b516b6dea41a2fc45df7789c441730de8"
+      "last_synced_main_commit": "a7211bd23ffa4dbab41e79947b10afd012f19f81"
     },
     {
       "branch": "topics/set-theory",
