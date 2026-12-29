@@ -91,3 +91,47 @@ $$
 \leq\mathfrak s(\mathbb B_\omega^\omega/\mathrm{Fin})\leq\mathfrak s.
 $$
 The first inequality uses our full Tukey classification and Proposition 2.6, the second uses Proposition 4.3. We do not assert equality for the splitting number here. These are consequences of the same Q3.16 result, not additional independently posed questions counted as solved.
+
+
+## 6. Exact splitting number: a density-oscillation reduction
+
+The remaining bound in Section 5 can also be sharpened. We prove, in ZFC,
+$$
+(\mathcal N,\subseteq,\mathcal N)\le_T
+R(\mathbb B_\omega^\omega/\mathrm{Fin}).
+$$
+Together with the original sequential-composition upper bound and the classical reaping reduction, this gives the exact companion formula
+$$
+\boxed{\mathfrak s(\mathbb B_\omega^\omega/\mathrm{Fin})
+=\min\{\mathfrak s,\operatorname{add}(\mathcal N)\}.}
+$$
+The construction below is independent of the cardinal weak-density equality used in Section 5; it gives explicit relational maps, including the corresponding lower bound on the reaping number.
+
+Use the Cantor probability space X=2^omega throughout. Write G for the countable group of finite-support bit flips acting on X. For a positive measure-algebra element r define its canonical set of density-one points
+$$
+P_r=\{x:\lim_{k\to\infty}\mu(r\cap[x\upharpoonright k])/\mu([x\upharpoonright k])=1\}.
+$$
+It is Borel and independent of the chosen representative of r, since every displayed cylinder measure is independent of that representative. The dyadic density theorem (equivalently martingale convergence for the increasing finite cylinder algebras) gives mu(P_r)=mu(r)>0. Consequently G P_r is conull: this Borel set is invariant under all finite changes, hence is a tail event, so Kolmogorov's zero-one law applies. Define the Borel null set
+$$
+D(r)=X\setminus G P_r.
+$$
+
+**Density-oscillation lemma.** For every null set H⊆X there is a Borel set c such that at each x∈H the cylinder density of c has liminf zero and limsup one.
+
+Proof. Start with U_0=X. Inductively decompose the open set U_n into disjoint basic cylinders of length at least n (take the minimal strings of length at least n whose cylinder is contained in U_n). In every such cylinder C choose an open subset V_C of C containing H∩C and of measure less than 2^(-n-2) mu(C), using outer regularity and nullity. Set U_(n+1)=union_C V_C. Thus H⊆U_(n+1)⊆U_n. Let c be the union of U_n\U_(n+1) for even n. At x∈H its level-n cylinder C_n in the above decomposition has length at least n. On C_n the entire shell C_n\U_(n+1) has the color determined by the parity of n, and that shell occupies more than 1-2^(-n-2) of C_n. Taking even and odd n proves the two limits. All sets in the construction except H itself are Borel, and there is no assumption that H is closed or non-dense. QED.
+
+For each N∈N take H=GN, which is null because G is countable and measure-preserving. Choose c_N from the lemma for this H. If [c_N] R r in the random algebra, with r positive, then either r≤[c_N] or r≤[X\c_N]. In the first case every x∈P_r has cylinder density one for c_N, and in the second case every such x has cylinder density zero for c_N. Both are impossible at any point of H by the lemma. Thus P_r∩GN=empty. Since G is a group, this is equivalent to G P_r∩N=empty, i.e.
+$$
+[c_N] R r\quad\Longrightarrow\quad N\subseteq D(r).
+$$
+This already gives a uniform reduction of the null ideal to the single-algebra reaping relation; it is a direct density-point argument rather than an appeal to equality of cardinal invariants.
+
+For the reduced power, send N to the constant sequence with value [c_N]. For each positive reduced-power element [f]_Fin fix one representative f and set
+$$
+D_f=\bigcup_{n:f(n)>0}D(f(n)).
+$$
+It is a Borel null set. If the constant sequence is reaped by [f]_Fin, then for sufficiently late coordinates either f(n)≤[c_N] holds throughout, or f(n)≤[X\c_N] holds throughout. The support of f is infinite, so choose a positive coordinate past that cutoff. The displayed implication gives N⊆D(f(n))⊆D_f. These are precisely the two required Tukey maps; choosing one representative for each class causes no issue since the reaping implication concerns all sufficiently late coordinates.
+
+By monotonicity of bounding and dominating numbers, this proves s(B^omega/Fin)≤add(N) and r(B^omega/Fin)≥cof(N). The other upper bound s(B^omega/Fin)≤s and the lower bound r(B^omega/Fin)≥r follow from Proposition 4.3 of the source. Theorem 4.4 and Proposition 2.6, together with our exact Part*(B) Tukey type, give the opposite inequalities. Both cardinal invariants of the reduced random algebra are therefore determined exactly, in parallel to the source's Corollary 4.10 for the Cohen algebra.
+
+This supplements the answer to Q3.16 rather than claiming another independently posed open question. Limited public exact-keyword searches for reduced random algebra splitting/weak density did not locate this explicit formula or the relational reduction. Burke's earlier theorem on weak density remains credited; the argument here does not rely on access to that theorem's full proof, and no priority claim is made. Paper proof only, not Lean or externally refereed.
