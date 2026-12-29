@@ -62,6 +62,7 @@ The complete, up-to-date archive is on `main`. The subject branches are browsing
 
 - [Lean 形式化核验台账 / Lean verification log](research-audits/Dot-Formalization-2026-12-28.md)
 - [纸面研究记录 / Written research log](research-audits/Dot-2026-12-27.md)
+- [12 月 29 日研究记录 / Dec 29 research log](research-audits/Dot-2026-12-29.md)
 - [全部核查记录 / All research audits](research-audits/)
 
 请依据每个问题目录中的具体证明、依赖和核验记录判断结果范围。复现或发现问题时，欢迎在 [Issues](https://github.com/Infinilux/xiaoti-kuangzuo/issues) 中注明原论文题号、文件、定理名及相关提交。
