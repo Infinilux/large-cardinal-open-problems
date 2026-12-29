@@ -55,7 +55,7 @@
 - [maharam-broad-families](problems/maharam-broad-families)
 - [vector-space-mad-choice](problems/vector-space-mad-choice)
 - [upwards-homogeneity-limits](problems/upwards-homogeneity-limits)
-- [choice-free-pspace-models](problems/choice-free-pspace-models) — [Q11.5 全部非良序分支：grading 与无孤点 P 空间的精确等价](problems/choice-free-pspace-models/paper/UnrestrictedCrowdedPspaceGradingEquivalence.md) ([main bfead6c](https://github.com/Infinilux/xiaoti-kuangzuo/commit/bfead6c4606aec490a380a4ce3b64c950e8dd429))
+- [choice-free-pspace-models](problems/choice-free-pspace-models) — [Q11.5 全部非良序分支：grading 与无孤点 P 空间的精确等价](problems/choice-free-pspace-models/paper/UnrestrictedCrowdedPspaceGradingEquivalence.md) ([main bfead6c](https://github.com/Infinilux/xiaoti-kuangzuo/commit/bfead6c4606aec490a380a4ce3b64c950e8dd429))；[Q11.7 完整否定：全集合强迫保持 grading](https://github.com/Infinilux/xiaoti-kuangzuo/commit/b75c89096d9d066eaf675a122a9b54e2d89522aa)
 - [mammen-reaping-bound](problems/mammen-reaping-bound)
 - [boolean-tightly-filtered-quotients](problems/boolean-tightly-filtered-quotients)
 - [non-galvin-club-filters](problems/non-galvin-club-filters)
