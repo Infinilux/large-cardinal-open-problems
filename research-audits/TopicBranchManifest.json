@@ -159,6 +159,7 @@
         "problems/hartogs-lindenbaum-regular-spectrum",
         "problems/ineffable-localization-extremes",
         "problems/katetov-ef-ideals",
+        "problems/keisler-omega1-uniform-slalom",
         "problems/kunen-paris-maximal-tukey-free-family",
         "problems/laver-ultrafilters-random-model",
         "problems/levine-tall-namba-cardinal-collapse",
@@ -207,7 +208,7 @@
         "problems/zero-density-splitting-reaping",
         "problems/zf-order-product-cancellation"
       ],
-      "last_synced_main_commit": "b8395cca5de5400ba2f23d0b331d969e1ef87fb9"
+      "last_synced_main_commit": "41b52a1d995257bc53bd0d12e4abcb5ccc9c9243"
     },
     {
       "branch": "topics/logic-model-theory",
