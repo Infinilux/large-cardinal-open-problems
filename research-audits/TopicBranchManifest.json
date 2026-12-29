@@ -29,6 +29,7 @@
         "problems/dimonte-ld",
         "problems/dko-q44-rank-berkeley-strength",
         "problems/downward-complete-ineffability-weak-ramsey",
+        "problems/extendibility-target-soft-killing",
         "problems/extendible-pi1-almost-disjoint-families",
         "problems/gitman-nielsen-full-gvp-nonmahlo-q62",
         "problems/gitman-nielsen-virtual-hierarchy-q61",
@@ -68,7 +69,7 @@
         "problems/uniform-two-colour-class-ramsey",
         "problems/weakly-critical-rank-local-compactness"
       ],
-      "last_synced_main_commit": "1b7e0343a6e12419e8cdaa3453521e7624e3b10f"
+      "last_synced_main_commit": "052123d5d30f05db19905921fb94b0f16966fe62"
     },
     {
       "branch": "topics/set-theory",
