@@ -782,3 +782,5 @@
 - 2026-12-28 02:47：e0a93ef Hamkins–Stonestrom Q9/Q13 两题，严格台账299。
 
 |大基数／对称扩张|Karagila–Yuan Q4.4 补强（不另计原题）|4.5|3.2|[单可测基数 + 真正新的正规测度 ground trace；仅要求对称内部 δ-闭的限制定理](problems/karagila-yuan-critical-embeddings/paper/InternalClosureAndNewNormalTrace.md)；已有 Q4.4 证明保留。|
+
+- 2026-12-30 01:14：Goto [arXiv:2512.22852v5, Problem 5.4](https://arxiv.org/pdf/2512.22852v5#page=13) 完整候选 ZFC 肯定解，[证明](https://github.com/Infinilux/xiaoti-kuangzuo/commit/941339ab9f2f6c98f3f6f42fc74dd0e9e22d1faa)；更强刻画 Goldstern 原理对全部 C-集成立，分开证明统一正测度证书和单调性强迫绝对性。作者已有较低点类定理明确归功。未 Lean、未外审；暂计一个原题。
