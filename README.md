@@ -100,3 +100,5 @@
 - [Goodman Q3：所有有限阶正确强制公理不推出 0♯](problems/goodman-cfa-all-without-zero-sharp)
 
 最新同步：[Goodman Q3 候选证明](https://github.com/Infinilux/xiaoti-kuangzuo/commit/3e50c5301e9960c7ccb0be80f1c80139bff85219)。
+
+同题加强同步：[Goodman Q3 的整个有限层级等一致性](https://github.com/Infinilux/xiaoti-kuangzuo/commit/05d80d8c6c2fa62dcd6e5f06268dae70b2cdcacd)，不另计主题。
