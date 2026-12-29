@@ -9,7 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
-|集合论/弱选择|Guzmán–Navarro-Castillo [Q33](https://arxiv.org/pdf/2612.16133v1#page=14)|4.4|4.2|[ZF+DC 基础完整候选](problems/solovay-ideal-dichotomies-inaccessible/PaperProof.md)：+Ramsey 二分推出 PSP，因此 L 中不可达；原文上界。纯 ZF 无 DC 留待。|
+|集合论/弱选择|Guzmán–Navarro-Castillo [Q33](https://arxiv.org/pdf/2612.16133v1#page=14)|4.4|4.2|[ZF+DC 基础完整候选](problems/solovay-ideal-dichotomies-inaccessible/PaperProof.md)：+Ramsey 二分推出 PSP，因此 L 中不可达；原文上界。纯 ZF：奇异 collapse 候选证明六类同时成立，剩第25条 Shelah–Steprāns；不计作完整无 DC 解答。|
 |集合论/弱选择|Kowalczyk–Zapletal [Q1.5](https://arxiv.org/pdf/2607.16747v1#page=2)|4.2|4.1|[完整 analytic P-ideal 子类分类，原问部分](problems/boolean-balanced-summable-ideals/PaperProof.md)：balance iff countably generated；**所有** 理想 balance⇒P⁺；有限枝并理想亦无 balance。|
 |集合论/平稳反射|Jakob [Q5.4 两问、Q5.5](https://arxiv.org/pdf/2404.18571v2#page=15)|4.3|4.2|[三问完整 ZFC 否定候选](problems/cascading-internal-approachability/PaperProof.md)：无算术假设 AP 失败推出 IU 非 On-IA 驻，DSS 推出 IU 非 On-IC 驻。|
 |选择公理/代数|Kulshreshtha–Scott [2026-12-14 NSab 猜想](https://arxiv.org/pdf/2612.21525v1#page=3)|4.5|4.3|[完整肯定候选](problems/abelian-nielsen-schreier-choice/PaperProof.md)：固定 m≥2 的同余核自由即推出 AC；原 NSab 无 Foundation/ZFA 亦充分。|
