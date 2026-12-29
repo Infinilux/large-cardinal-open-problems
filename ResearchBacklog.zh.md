@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|模型论／描述集合论|Schweber Q2（已有条件存在解）|4.3|3.0|[ZFC 强化补充](problems/strong-reducibility-vaught-zfc/PaperProof.md)：Borel strong reducibility 精确分类 Vaught 反例，不计原题新解；2026 Vaught 反例及原条件结论归功先案。|
 |集合论拓扑|Lambie-Hanson–Marun Q5.1、Q5.2（2026）|4.6|3.5|[完整候选否定证明](problems/single-selection-upward-absoluteness/PaperProof.md)：任意传递 ZFC 内模型包含保持强 fan tightness 和 Rothberger 的 II 获胜策略，不限迫使扩张。|
 |算术及集合论模型论|Switzer Q2、Q3 的 Souslin 分问（2022）|4.2|4.0|[完整候选否定证明](problems/kaufmann-full-satisfaction-tree-antichain/PaperProof.md)：PA/ZF 的全满足树具有大反链，非 Souslin；选择性子树与 Q3 全分类未否定。|
 |算术模型论|Garti Q3.6、Q3.7、Q3.8(a)（Splendid extensions）|4.2|4.0|[完整候选答案](problems/splendid-extensions-rather-classless/PaperProof.md)：应用 Schmerl 原有定理，CH 下同时成立，ZFC 已足一致性强度；不可达基数的(a)否定。|
