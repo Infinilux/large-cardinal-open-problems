@@ -50,6 +50,7 @@
         "problems/kaplan-ordinary-ketonen-filter-obstruction",
         "problems/karagila-yuan-critical-embeddings",
         "problems/least-measurable-closed-target-spectrum",
+        "problems/local-zfc-strongly-critical-constructible",
         "problems/lucke-weakly-shrewd-pcf-obstruction",
         "problems/magidor-i0-nonlimit",
         "problems/magidor-tail-prikry-projection-obstruction",
@@ -95,7 +96,7 @@
         "problems/weakly-normal-tukey-top-from-huge",
         "problems/woodin-limit-strong-compactness-identity-crisis"
       ],
-      "last_synced_main_commit": "525ab0bc205198cba548557e75a5d9596a22c5df"
+      "last_synced_main_commit": "6b1a4512b022eaadfb617e10f059625c1be37d74"
     },
     {
       "branch": "topics/set-theory",
