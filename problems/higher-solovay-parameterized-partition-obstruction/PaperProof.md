@@ -78,3 +78,6 @@ The obstruction applies to every singular strong limit in ambient ZFC, at arbitr
 - [arXiv version history](https://arxiv.org/abs/2509.18991) confirms v4 (June 3, 2026) as the latest version on December 29, 2026; v3 was withdrawn. Question 4 and the definitions were checked in the source PDF and HTML.
 - Searches of the current repository for the exact identifier and source authors did not find the same problem. Public search for the exact title, identifier, question, and counterexample, including publicly indexed Hexagon and WRS pages, did not reveal an earlier proof. The live platform indices were not exhaustively accessible; absolute research priority is not asserted.
 - Extending finite parity by a vector-space basis is elementary and not claimed as new. The contribution is combining the local linear functionals through the small-code lemma, giving a global parity map on the entire \(\mathcal P(\kappa)\) in the choiceless inner model and the obstruction to the explicit open problem.
+
+
+**Refinement.** [ParameterBoundary.md](ParameterBoundary.md) shows that the bad parameter already lies in the ordinary normal-coordinate Prikry projection of the original construction, whereas the source's positive proof still works with fixed ground subset-of-κ parameters.
