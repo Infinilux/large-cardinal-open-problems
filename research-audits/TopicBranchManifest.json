@@ -50,6 +50,7 @@
         "problems/minimal-recognizable-degrees",
         "problems/nonamalgamable-exact-pairs",
         "problems/outward-compactness",
+        "problems/prikry-predistributivity-cardinal-arithmetic",
         "problems/ramsey-small-embedding-seed-traces",
         "problems/ramsey-uniformization-theta-threshold",
         "problems/recognizable-closure-below-hod",
@@ -72,7 +73,7 @@
         "problems/uniform-two-colour-class-ramsey",
         "problems/weakly-critical-rank-local-compactness"
       ],
-      "last_synced_main_commit": "450fcc2f87b3c226b4a614f53f87bcfde2678d28"
+      "last_synced_main_commit": "870696cb0f70e576c62b2f5e766c70090c6c463a"
     },
     {
       "branch": "topics/set-theory",
