@@ -250,6 +250,7 @@
         "problems/ramsey-algebra-reduced-products",
         "problems/ramsey-projections",
         "problems/random-forcing-oscillating-density",
+        "problems/sequential-generalized-borel-functions",
         "problems/splitting-tree-null-sums",
         "problems/syndetic-logarithmic-sumsets",
         "problems/thin-group-partitions",
@@ -260,7 +261,7 @@
         "problems/wadge-union-rank",
         "problems/z-ramsey-thin-ideal-positive"
       ],
-      "last_synced_main_commit": "8765a447bfd94fec83f4687087f714fc7b01dccd"
+      "last_synced_main_commit": "b7259c51585f043ac0e819dbe005449365230297"
     },
     {
       "branch": "topics/graph-combinatorics",
