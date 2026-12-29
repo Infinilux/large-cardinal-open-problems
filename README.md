@@ -2,7 +2,7 @@
 
 本分支是 `main` 的按领域筛选副本，保留完整的原始题目目录、证明、脚本和 Lean 代码（如有）。仅用于分类阅读，**不要将过滤后的分类分支反向合并到 main**；main 是全量研究记录和统一发布入口。
 
-来源快照：[`c48b90077ce9`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/c48b90077ce95f50d03f8f0af924f956a2353744)。此分支当前收录 54 个主题条目；类别不等于研究完成状态。请以每个证明的精确范围和核验状态为准。完全候选解、部分结果和已有结果的独立复证均明确区分，未同行评审的候选证明不声称已获学界确认。
+来源快照：[`c48b90077ce9`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/c48b90077ce95f50d03f8f0af924f956a2353744)。此分支当前收录 57 个主题条目；类别不等于研究完成状态。请以每个证明的精确范围和核验状态为准。完全候选解、部分结果和已有结果的独立复证均明确区分，未同行评审的候选证明不声称已获学界确认。
 
 ## 本领域目录
 
@@ -73,6 +73,14 @@
 - [graph-eppa](adjacent-math/graph-eppa)
 
 最近同步自 main：[`a4abd6464e38`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/a4abd6464e3801d8317e2bbb22bfca6bd1952f4c)
+
+### research-audits
+
+Kudinov–Shapirovsky P3 的三份论文按原路径收录，合计一个问题。原问题已有 11 步反例，以下为同一问题的加强。[main 108cb98](https://github.com/Infinilux/xiaoti-kuangzuo/commit/108cb984a9594444a6a2176938d98de42bb1669f)
+
+- [四步典范子框架逻辑的有限模型性反例](research-audits/KudinovShapirovskyP3SubframeNoFMP.md)
+- [四步固定逻辑的不可判定性](research-audits/KudinovShapirovskyP3UndecidableGrid.md)
+- [三步固定逻辑的典范性、不可判定性与 369 点障碍界](research-audits/KudinovShapirovskyP3ThreeStepCanonical.md)
 
 ## 全仓库及其他分类
 
