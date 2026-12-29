@@ -6,6 +6,8 @@ Victoria Gitman, Joel David Hamkins and Asaf Karagila, *Kelley–Morse set theor
 
 This note uses the numbered question from arXiv v2 and the corresponding open accepted manuscript on the author's site. The final publisher metadata and DOI have been checked; the full journal version was not accessed.
 
+> **Extension, 30 December 2026.** Section 5 gives a paper characterization for arbitrary models of ZF. In the original setting it separates the bounded conclusion, which holds under 0#, from the fixed infinite cardinal range principles, which all fail. This is one question and one supplemental argument, pending external review.
+
 ## 1. Definitions and plan
 
 In (L,∈,Def(L)), a class club is a first-order definable subclass of Ord with set parameters, closed and unbounded in the sense of this GBC model. Closure refers to suprema of nonempty increasing set-length sequences from the model, or equivalently closure at all its ordinal limit points. A class is stationary in this GBC structure if it meets every such class club. In particular this is not stationarity with respect to arbitrary new classes in an outer universe.
@@ -83,9 +85,95 @@ The authors' discussion immediately after Question 25 points out that, if a defi
 
 This falsifies even the class ω-Fodor principle, and in particular gives the **negative answer to Question 25** under its exact assumption 0# exists. The proof did not use that assumption; nor did it require restricting the set parameters permitted in Def(L). It does not apply to the different second-order structure obtained by allowing arbitrary external classes, including all classes definable using 0# outside L, because those need not be clubs definable in L. It also does not contradict the authors' positive model-existence results involving ω-nonstandard recursively saturated set models: we are using the actual standard ω of the constructible inner model.
 
+## 5. A characterization for definable classes
+
+Here is a stronger paper argument for the setting of Question 25. It also distinguishes the bounded and fixed-range principles of [Gitman–Hamkins–Karagila, Definition 1 and Lemma 8](https://arxiv.org/pdf/1904.04190v2#page=2).
+
+**Theorem.** Let $M\models\mathsf{ZF}$ be a model of any cardinality. Use precisely the classes definable by standard first-order formulas over M with arbitrary finite tuples of set parameters. All ordinals, set-length sequences, clubs and rank segments below are interpreted in M.
+
+1. The full class Fodor principle for $(M,\mathrm{Def}(M))$ holds if and only if M is recursively saturated.
+2. For an infinite cardinal $\kappa$ of M, the class $\kappa$-Fodor principle holds if and only if every recursive type in one ordinal variable over finitely many parameters for which each finite part has a witness below $\kappa$ has a single witness below $\kappa$.
+3. The bounded class Fodor principle holds if and only if for every fixed finite tuple $p$ in M the ordinals individually definable over M from $p$ are bounded in $\mathrm{Ord}^M$. This is an external condition on the standard definitions using that same tuple.
+
+The ambient class theory here needs no global choice. For the full principle the functions are regressive. In (2) they may be arbitrary functions into the indicated range, since one can restrict to the tail above $\kappa$. In (3) the requested conclusion is boundedness on a stationary subclass of the domain of a regressive function. Meeting every definable club is always the stationarity test. In particular, for a definable function, the existence of a stationary subclass on which it is constant is equivalent to stationarity of one of its fibers.
+
+### A stationary domain in every model
+
+Work with the rank hierarchy $V_\alpha^M$ in this section. Write $S_*$ for the definable class of $\alpha>\omega^M$ such that **M** sees its set structure $V_\alpha$ fail some internal axiom of ZF. For $\alpha\in S_*$ let $b(\alpha)$ be the least Gödel number of such a failed axiom. Use a fixed primitive recursive test for axiom codes. With nonstandard natural numbers the value of $b$ can be nonstandard.
+
+We claim that for each infinite regular cardinal $\mu$ of M, $S_*\cap\mathrm{Cof}_\mu^M$ is stationary. Moreover, for every **standard** natural number $r$ there is a definable club on which all points belonging to $S_*$ have $b(\alpha)>r$. The latter assertion follows by reflecting the finitely many actual axioms with codes at most $r$.
+
+For the first assertion fix a club $C$ defined by a standard formula $\theta(\xi,p)$. Close this formula under subformulas after writing it with negation, conjunction and existential quantification, obtaining a finite list $\Delta$. Let $D$ require agreement of $V_\delta$ with M on each formula of $\Delta$ at all assignments from $V_\delta$. Write this requirement at $\delta$ as the finite conjunction of comparisons of each formula with its relativization. By finite reflection D is unbounded. It is closed at limit points by subformula induction. For existential truth with parameters in the union, a level of D containing the parameters already has a witness when M does. Conversely a witness in the union works in M by the induction hypothesis. No assertion about agreement on the defining formula of D itself is needed.
+
+Choose $\gamma>\max(\mu,\omega^M)$ with the parameters in $V_\gamma$. In M recursively take the first $\mu$ members of $E=C\cap D$ above $\gamma$ in increasing order, at each step taking the least member above $\gamma$ and strictly larger than all preceding values. This set sequence exists by Replacement. Its supremum $\alpha$ is in E and has cofinality $\mu$ in M, by regularity. Suppose M thinks $V_\alpha$ satisfies ZF. Internally to M this transitive set model computes $V_\beta$ correctly for every $\beta<\alpha$, by induction on $\beta$. Below $\alpha$ the interpretation of C inside $V_\alpha$ is correct by $\alpha\in D$. The interpretation of D is correct there too. In each defining comparison the smaller structure $V_\beta$ is unchanged and the other side agrees by $\alpha\in D$.
+
+Thus $V_\alpha$ sees E as unbounded in its ordinals and can perform the same recursion with parameters $\gamma,\mu,p$. Both sequences are sets in M. **Induction in M** on all of its $\mu$ identifies them, since at each step the same least eligible point below $\alpha$ is used. This argument does not substitute external induction along a possibly ill-founded order. The sequence in $V_\alpha$ would be cofinal in $\alpha$, impossible by Replacement and Union in that set model. This proves the claim. Taking $\mu=\omega^M$ suffices below. Intersecting with any ordinal tail preserves stationarity.
+
+### A missed type gives a regressive counterexample
+
+Take $I=\mathrm{Ord}^M$ or $I=\{\xi:M\models \xi\in\kappa\}$. We prove that Fodor with this range implies realization of all the one-variable types described in (2), now with range I.
+
+Suppose that a recursive type $\pi(x,p)$ is finitely realizable in I but omitted there. Fix in M a set $P\subseteq\omega^M$ of well-formed formula codes whose standard part is exactly the codes of $\pi$. For example, use Separation for codes accepted by a fixed algorithm deciding the type, with a syntactic check on the allowed free variables. Each standard computation terminates with the right answer in M. No assumption about termination on nonstandard inputs is involved.
+
+On $S_*$ restrict to a tail with $p$ in $V_\alpha$ and, for the set range, $\alpha>\kappa$. In M let $k(\alpha)$ be the largest $k\le b(\alpha)$ for which some $x\in I\cap\alpha$ satisfies
+
+$$
+ \forall e\in P\cap k\quad
+ \mathrm{Sat}(V_\alpha,e,(x,p)).
+$$
+
+Here assignments use the designated free variables. The bounded search uses set satisfaction in M, including for nonstandard codes. The search succeeds at zero and the set of possible lengths is internally finite. Let $F(\alpha)$ be the least such $x$ for the maximum length. This defines a regressive function in $\mathrm{Def}(M)$.
+
+Fix $x\in I$. There is a standard code $e$ in the type whose formula fails at $(x,p)$ in M. Choose $y\in I$ satisfying every formula of the type with code at most $e$, using finite realizability. Take a reflection club for these finitely many formulas and the actual ZF axioms of codes at most $e$, on a tail where $x,y,p\in V_\alpha$. At its points in the domain, $b(\alpha)>e$. The witness $y$ gives $k(\alpha)\ge e+1$, while $x$ fails the test at code $e$. Thus the whole fiber at $x$ misses a definable club. Since this holds for each $x$, F is a counterexample.
+
+### From ordinal realizations to recursive saturation
+
+With the full ordinal range we first obtain a nonstandard integer, by using the type requiring a natural number larger than every standard numeral. For any $\gamma\in\mathrm{Ord}^M$ use the type requiring an ordinal $\delta>\gamma$ together with
+
+$$
+ \forall \bar u\in V_\delta\quad
+  \bigl(\psi(\bar u)\leftrightarrow\psi^{V_\delta}(\bar u)\bigr)
+$$
+
+for each standard formula $\psi$ of the set language. This is a computably listed type, finitely realizable by reflection. Throughout, a computably listed type may be made recursive by tagging each stage's formula with a syntactically recognizable tautology coding the stage. One can use bounded simulation with a tautology at stages without output. Hence we obtain arbitrarily high $V_\delta^M\prec M$ for standard formulas.
+
+This is the classical criterion in [J. S. Schlipf, *Recursively saturated models of set theory*, Proc. Amer. Math. Soc. 80 (1980), 135–142, p. 141](https://doi.org/10.1090/S0002-9939-1980-0574523-6). See also [Enayat, before Theorem A](https://arxiv.org/pdf/2001.09243v5#page=3) for the ZFC setting. For completeness, take a finitely realizable recursive type over a tuple in such an elementary $V_\delta^M$. Use a code set P as above. In M, the set of lengths k such that $V_\delta$ has a witness to the codes in $P\cap k$ contains every standard integer by elementarity. It contains a nonstandard integer by overspill. Indeed if there is a first missing integer it is nonstandard and so is its predecessor. A witness at a nonstandard length satisfies all the standard formulas of the type in the rank segment and therefore in M. This proves recursive saturation. Finite tuples of variables can be coded by one variable.
+
+### Finite uniformity gives a stationary fiber
+
+Suppose every finitely realizable recursive type with variable in I and finite parameter tuple is realized in I. For the full range this follows from recursive saturation by adding the formula saying that the variable is an ordinal. Let $F:S\to I$ be a definable regressive function on a stationary domain, with all parameters bundled into $p$. Suppose every fiber is nonstationary.
+
+List effectively all standard formulas $\chi_i(\eta,z)$ that can define a subclass of the ordinals with a set parameter z. Tuples are coded as single sets. For each i write $B_i(x,z,p)$ for the first-order assertion that this formula with parameter z defines a club missing the fiber at x. Each such assertion is obtained by a syntactic substitution, without using a uniform truth predicate for M. The type
+
+$$
+ \{\neg\exists z\, B_i(x,z,p):i<\omega\}
+$$
+
+has no realization in I. Hence finitely many formulas suffice to supply clubs for all $x\in I$. This finite uniformity argument is the finitary version of the saturation argument for collecting class witnesses in [Enayat, proof of Theorem 4.1, Stage 2](https://arxiv.org/pdf/2001.09243v5#page=14).
+
+For each x use the first successful index on that finite list. Take **all** successful parameters z of the least possible rank for this index. They form a nonempty set by Separation in a rank segment. Intersect their clubs to obtain $C_x$ missing the fiber. These classes are now uniformly definable over M from $p$ and the fixed finite list. A uniformly given set-indexed intersection of clubs is club in ZF. For unboundedness, start arbitrarily high and at each step take a strict upper bound of the least next points of all these clubs, using Replacement. The supremum after $\omega^M$ steps belongs to every club by closure. No choice of a parameter from each of a proper class of sets was made.
+
+For a set range intersect all the $C_x$. For the full range take the diagonal intersection, requiring $\alpha\in C_x$ for every $x<\alpha$. This too is club. At each step of the same recursion handle just the indices up to the present ordinal. Each index below the supremum is handled on a tail of the recursion, and closure of the diagonal intersection follows by the same tail observation at limit points. Either club contradicts stationarity at any point $\alpha$ of S that it meets, since $\alpha\notin C_{F(\alpha)}$ and $F(\alpha)<\alpha$. This proves (1) and (2).
+
+### The bounded principle
+
+Suppose all ordinals definable over M from any one fixed tuple are bounded for that tuple. If $F:S\to\mathrm{Ord}^M$ were a regressive counterexample to the bounded principle with parameters p, for every ordinal $\xi$ some definable club would avoid the points of S where $F\le\xi$. For each standard i let $H_i$ consist of the $\xi$ for which such a club is defined by $\chi_i$ with some set parameter. Each $H_i$ is definable from p alone. If all were bounded, their least strict ordinal bounds (zero for the empty class) would be individually p-definable and so have a common bound. This contradicts coverage of all ordinals. We need no sequence of those bounds in M.
+
+Fix an i with $H_i$ unbounded. For each $\xi$ take the least $\eta\ge\xi$ in $H_i$ and intersect the clubs witnessing $\eta$ for this formula with parameters of least possible rank. This gives a uniformly definable family of clubs avoiding $F\le\xi$. Their diagonal intersection again contradicts regressivity and stationarity.
+
+Conversely suppose the ordinals definable from p are unbounded. On a tail of $S_*$ containing p in each $V_\alpha$, use the internal formulas of code less than $b(\alpha)$ with the designated variables. For each formula defining a unique ordinal in $V_\alpha$ with parameter p, collect that ordinal, and take the maximum of this internally finite set together with zero. This definable function is regressive. Given any bound $\xi$, choose a standard formula defining an ordinal $\eta>\xi$ in M from p. On a sufficiently high reflection club for this formula and the axioms through its code, every point of the domain includes $\eta$ in the maximum. The function exceeds $\xi$ there. Thus no stationary subclass gives a bound. This proves (3). □
+
+### Consequences for Question 25
+
+The argument with $S_*$ and $b$ already disproves class $\omega$-Fodor in every $\omega$-standard model with these classes, even after restricting the domain to any one prescribed infinite regular cofinality in the model. For the original $L_\alpha$ construction in §§1–4 one can likewise take the first $\mu$ points of E for any infinite regular cardinal $\mu$ of L, choosing $\gamma>\mu$. The agreement argument for $L_\alpha$ and uniqueness of the recursion in L are unchanged. A single function to $\omega$ also witnesses failure for every larger cardinal range.
+
+In contrast, **under the hypothesis of Question 25 the bounded class Fodor principle holds in $(L,\mathrm{Def}(L))$**. For each fixed tuple $p\in L$ choose an uncountable V-cardinal $\kappa$ large enough to have the tuple in $L_\kappa$. By the [Silver indiscernible consequences of 0#, Jech, Chapter 18, Theorem 18.1(i) and the discussion following (18.3)](https://fa.ewi.tudelft.nl/~hart/onderwijs/set_theory/Jech/18-large_cardinals_and_L.pdf#page=2), $L_\kappa\prec L$. Indeed these levels form an elementary chain with union L. Each ordinal uniquely definable over L from p lies below $\kappa$. The positive argument for (3) applies directly to this fixed bound and an arbitrary proposed counterexample. Equivalently, take a club definition witnessing avoidance for the single bound $\kappa$. Its formula index i must give an unbounded $H_i$, since a least strict bound for $H_i$ would be p-definable and above $\kappa$. This application requires no satisfaction predicate for the proper class L.
+
+[Theorem 23 and footnote 6 of Gitman–Hamkins–Karagila](https://arxiv.org/pdf/1904.04190v2#page=17) concern expansions of countable recursively saturated models, specifying definable classes when a global well-order is definable. [Enayat's Theorems A and B](https://arxiv.org/pdf/2001.09243v5#page=3) concern comprehension and choice in expansions. The equivalences above concern Fodor principles for precisely the first-order definable classes of the given model. They make no assertion that arbitrary class expansions of that same model have those properties.
+
 ## Literature and source check
 
-The latest arXiv version (v2, 10 December 2020) §10 p.17 explicitly contains Question 25 and discusses the stationary-reflection issue. The author manuscript and independently deposited UEA accepted manuscript have the same question. The original authors' introductory folklore counterexample for ω-standard models with no V_κ satisfying ZFC is credited; the new argument supplies stationarity of the bad levels in L, where that hypothesis cannot simply be invoked. The joint article's [Hamkins author post](https://jdh.hamkins.org/km-does-not-prove-class-fodor/) was also checked.
+The latest arXiv version (v2, 10 December 2020) §10 p.17 explicitly contains Question 25 and discusses the stationary-reflection issue. The [author manuscript](https://victoriagitman.github.io/files/KMDoesNotProveClassFodor.pdf#page=17) and the [UEA accepted manuscript](https://ueaeprints.uea.ac.uk/id/eprint/77730/1/Accepted_Manuscript.pdf#page=17) have the same question. The original authors' introductory folklore counterexample for ω-standard models with no V_κ satisfying ZFC is credited; the new argument supplies stationarity of the bad levels in L, where that hypothesis cannot simply be invoked. The joint article's [Hamkins author post](https://jdh.hamkins.org/km-does-not-prove-class-fodor/) was also checked.
 
 Search combinations on the exact question, the article identifier, the author names, “class Fodor Def(L)”, indiscernibles, class stationarity, and failing ZFC initial segments did not locate a directly matching general answer. Four actual Hexagon Math searches (“Gitman Hamkins Karagila class Fodor Question 25”, “class Fodor Def(L)”, “class Fodor stationary ZFC initial segments”, “Fodor indiscernibles constructible universe”) returned no works matching those fields. OpenAlex DOI lookup was attempted but returned HTTP 429 and is therefore not claimed as a successful citation audit. Repository main tree checked at 474545e6ac01e4f370e3735144fd218a2434b32a had no matching Fodor/class-reflection project path. This is a bounded search, not a guarantee of priority. No claims are made of external peer review or Lean verification.
 
