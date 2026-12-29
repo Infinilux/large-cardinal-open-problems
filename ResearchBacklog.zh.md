@@ -9,7 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
-|集合论／无穷组合|Pelayo Gómez [Conj.6.8、P9.1、P9.3、P9.4](https://arxiv.org/pdf/2607.16572v1#page=26)|4.3|3.8|[完整候选](problems/chromatic-tree-ideal-katetov-classification/PaperProof.md)：Gₖ≤K Gₗ 当且仅当 k≥l；任意有限颜色词精确 Katětov/包含分类（压缩同色段与重着色子序列），任意映射非径向受紧化规范化限制。另 R<_K G₂，k≥3 不可比（P9.4）。|
+|集合论／无穷组合|Pelayo Gómez [Conj.6.8、P9.1、P9.3、P9.4](https://arxiv.org/pdf/2607.16572v1#page=26)|4.3|3.8|[完整候选](problems/chromatic-tree-ideal-katetov-classification/PaperProof.md)：Gₖ≤K Gₗ 当且仅当 k≥l；任意有限颜色词精确 Katětov/包含分类（压缩同色段与重着色子序列），任意映射非径向受紧化规范化限制。另 R<_K G₂，k≥3 不可比（P9.4）；P9.6 精确商强迫；P9.7 无条件正向函子性、反射一般失败；P9.8 严格包含网格（Katětov 网格仍开放）。|
 |集合论／无穷组合|Kihara–Ng [P5 游戏化部分、P7](https://arxiv.org/pdf/2602.08138v2#page=49)|4.2|4.0|[完整候选](problems/gamified-katotov-random-solecki/paper/PaperProof.md)：ZF 内 Rado、ED 两查询同于 Fin，Solecki 严格更高；P7 第二条对所有正限制已成立。经典 R≤K S 留待。|
 |数理逻辑／无穷逻辑|Hjorth–Souldatos [JSL 2009 Definition 32 后问题](https://arxiv.org/pdf/1012.3422#page=15)|4.2|4.0|[完整独立性候选](problems/generic-infinitary-independent-axiomatization/PaperProof.md)：CH 使所有可数语言理论有泛型 σ-filter 独立等价公理化；b>ω₁ 有严格 ω₂ 链反例；Borel σ-代数同结论。不声称普通语义问题已解。|
 |集合论/弱选择|Guzmán–Navarro-Castillo [Q33](https://arxiv.org/pdf/2612.16133v1#page=14)|4.4|4.2|[ZF+DC 基础完整候选](problems/solovay-ideal-dichotomies-inaccessible/PaperProof.md)：+Ramsey 二分推出 PSP，因此 L 中不可达；原文上界。纯 ZF：奇异 collapse 候选证明六类同时成立，剩第25条 Shelah–Steprāns；不计作完整无 DC 解答。|
