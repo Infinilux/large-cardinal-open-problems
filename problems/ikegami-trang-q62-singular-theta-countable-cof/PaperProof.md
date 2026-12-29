@@ -90,3 +90,10 @@ No indexed matching proof was found in the public web search using the paper tit
 
 
 Status: internally audited AI-assisted proof candidate for the full countable-cofinality branch, not a resolution of arbitrary singular Θ, not Lean-verified or independently peer-reviewed.
+
+
+## Addendum: a general sufficient condition for the remaining case
+
+The compression lemma above gives the following useful criterion, without a cofinality restriction: assume ZF+AD_R+V=L(P(R)). If a set forcing Q is well-orderable in V and adds no bounded subsets of Θ, then Q preserves P(R). Indeed, for a name for a subset of the ground reals define A_p={x∈R:p forces that x belongs to the name} for each p∈Q. By the compression lemma the distinct sets A_p admit an enumeration (B_i:i<β) for an ordinal β<Θ. In the extension the set of indices i for which B_i=A_p for some p in the generic is a subset of β, hence belongs to the ground. The interpreted name is exactly the union of this old indexed subfamily, by the forcing theorem. No new reals are added either by the bounded-subset hypothesis. This proves the criterion.
+
+It does **not** establish the existence of such a Q adding a fresh subset of Θ when cf(Θ)>ω. The actual diagonal tree forcing of Sections 2–6 need not be well-orderable: there we use the stronger per-stem direct-decision principle and eventual predictions instead. A route for uncountable cofinality would require a fresh-subset forcing with suitable bounded-subset preservation, or a new transfinite-stem argument; no proof of either is asserted here.
