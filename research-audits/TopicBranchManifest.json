@@ -56,9 +56,10 @@
         "problems/stable-core-non-idempotence",
         "problems/strong-compactness-in-ultrafilter-hod",
         "problems/successor-supercompact-dense-ideal",
+        "problems/two-cardinal-higher-diagonal-derived-topologies",
         "problems/uniform-two-colour-class-ramsey"
       ],
-      "last_synced_main_commit": "694d1b0436aef36991751f613d2e92edec7e32af"
+      "last_synced_main_commit": "bb55c8c63534ffd7bb6663eaaa5dc34696a7f86d"
     },
     {
       "branch": "topics/set-theory",
