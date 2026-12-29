@@ -101,3 +101,7 @@
 - [Barrera–Dimonte–Müller Q6.1(1)：广义完美集性质的 Mitchell 阶下界](problems/bdm-generalized-psp-mitchell-order/PaperProof.md)
 
 最新同步：[a03a5ec](https://github.com/Infinilux/xiaoti-kuangzuo/commit/a03a5ec069094affb7ae1f76bbed0a08ffeff648)。
+
+- [Barrera–Dimonte–Müller：Woodin 内模型下界（同题加强）](problems/bdm-generalized-psp-mitchell-order/WoodinLowerBound.md)
+
+最新同步：[b97d80f](https://github.com/Infinilux/xiaoti-kuangzuo/commit/b97d80f4c6baab2a6c3264bd4eba365aa4adedd2)。
