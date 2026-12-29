@@ -7,7 +7,7 @@
 * It is canonical, and its validating frames are strongly 3-transitive and closed under induced subframes. Their class is definable by one universal first-order sentence with equality.
 * Local satisfiability is co-recursively-enumerable complete; local finite satisfiability is recursively-enumerable complete. The sets of formulas having a finite model, having only infinite models, or having no model are pairwise recursively inseparable. Having a model but no finite model is co-recursively-enumerable complete.
 
-All complexity claims concern this one logic, not the decision problem taking a frame condition as input. The construction does not address the least 3-transitive induced-subframe-hereditary logic; the minimum over our effective class is either 2 or 3.
+Section 6 gives the same bounds for closed formulas. Section 7 proves them for a second fixed canonical logic with an equality-free universal frame condition. The complexity statements are for fixed logics. The construction does not address the least 3-transitive induced-subframe-hereditary logic; the minimum over our effective class is either 2 or 3.
 
 The notation ⟨H⟩, ⟨V⟩ below means the following guarded programs using the six closed roles of §1:
 
@@ -88,8 +88,81 @@ For canonicity, take the canonical frame of the finitely axiomatized `L`. Its St
 
 The failure on `W` now has a clopen propositional countervaluation. For functionality or commutation separate the two endpoints by a clopen set. For failure of strong 3-transitivity choose a clopen containing the path endpoint and missing all shortenings' endpoints; `⋃_{i=1}³ R_W^i(x)` is closed, since `W` is compact and `R_W` is closed. The set `W` and the chosen clopen valuation are each defined by a formula, because compactness makes any clopen a finite union of formula basics. Substitute these two formulas for the guard `b` and the test atom `p` in the relevant relativized axiom. Relativized semantics would falsify this instance in the canonical model, contrary to its truth lemma. This proves canonicity, and thus `L=Log(C)`.
 
+## 6. Eliminating all tile variables
+
+**Refinement.** All three recursive inseparability statements and the completeness bounds of §4 hold on the **variable-free fragment** of the very same logic. We use the unimodal language with Boolean constants. The single reduction can still be polynomial in the explicit adjacency tables. The modal depth for $n\ge 1$ tiles is at most $\log_2^*n+O(1)$, with all abbreviations expanded.
+
+The issue is preserving the frame axioms under arbitrary deletions when extra points carry tile information. For example, arbitrarily long transitive chains can pass several of the exact-height tests of §1 at the same vertex. Instead use reflexive points over very short terminal chains.
+
+### A finite transitive frame of labels
+
+Start with six code points, one for each $j=0,\ldots,5$. Point $j$ has a loop and sees all points of a private strict finite chain of height $j$ ($j+1$ points, with the strict transitive order directed towards the end). There are no other edges at this stage. These six points, excluding the chains, form level zero. Given a level of $m$ code points, the next level has one new code point for each subset of size $\lfloor m/2\rfloor$ of this level. Each new point sees itself, the selected points and all their successors. There are no other arrows. Stop at the first level $r$ large enough for $n$ labels. If $r>0$ keep just the first $n$ subsets in lexicographic order at this last step. Arrows among the added points, including terminal chains, form a transitive relation. No such point sees any point of the old frame.
+
+Assign distinct top-level points $a(t)$ to the tiles. In a tiled model of §3 each edge world sees the entire added frame. Each state sees every added point below the top level (including all terminal chains) and precisely the top point for its own tile. Leave every old edge unchanged.
+
+After any deletion, each surviving code point still has its loop. Every surviving terminal-chain point has height at most five. Thus no new point satisfies any $\gamma_i$, and none sees a marker root. The argument of §3 for the six roles, functionality and conditional commutation is unchanged. A surviving core point sees any retained lower point directly. A top point is directly visible from every edge world. From a state it takes at most two steps via the state clique if a state seeing that top point survives. Otherwise reachability requires a surviving incidence into the edge clique, reached in at most two steps, and then one more step suffices. Inside the added part transitivity survives restriction. No path can return from that part. This verifies **every** induced restriction, so the augmented frames belong to $C$.
+
+### Reading the labels
+
+For the full augmented frames use the closed tests
+
+$$Z=\Diamond^{10}\top\land\neg\Diamond\mathrm{Ht}_8,\qquad
+Q_j=\Diamond\mathrm{Ht}_j\land\neg\Diamond\mathrm{Ht}_{j+1}.$$
+
+Exactly the code points pass $Z$. Every core point sees an original height-eight nonroot, while original marker points and terminal-chain points have no path of length ten. A code point has a loop and sees no height-eight point. The level-zero tests are
+
+$$C^0_j=Z\land Q_j\land\Box(Z\to Q_j).$$
+
+Each base point sees exactly the finite heights from zero through its own index and no other code point. Every higher code point sees at least two different base points, so cannot satisfy the box for any one index.
+
+For each retained subset $A$ of level $k$, let
+
+$$C^{k+1}_A=Z\ \land\
+\bigwedge_{a\in A}\Diamond C^k_a\ \land\
+\bigwedge_{a\text{ at level }k,\ a\notin A}\neg\Diamond C^k_a.$$
+
+Inductively this singles out precisely its code point. Levels below $k$ see no point of level $k$, and a point at level $k$ sees only itself there. At level $k+1$ the test specifies the exact subset. Every higher point sees at least two distinct points of level $k+1$. Their same-size, different subsets have union strictly larger than $A$, and transitivity exposes that union. This proves the induction even for a truncated last level.
+
+Replace each $p_t$ in $\varphi_T$ by $\Diamond C^r_{a(t)}$. The positive constructions on the quadrant and the finite torus now satisfy this one closed formula. Conversely, on **any** frame interpret $p_t$ by the truth set of its replacement. The substitution lemma gives the old formula, so §4 still extracts a tiling, periodic in the finite case. Send the empty tile set to $\bot$. This proves both equivalences and all the lower bounds. The upper bounds restrict to the decidable syntax of closed formulas.
+
+### Size and depth
+
+Let $m_0=6$ and $m_{i+1}=\binom{m_i}{\lfloor m_i/2\rfloor}$ before truncation. The middle coefficient is at least $2^{m_i}/(m_i+1)\ge 2^{m_i/2}$. With $t_0=1$ and $t_{i+1}=2^{t_i}$, induction gives $m_i\ge 2t_i+4$, so $r\le\min\{i:n\le t_i\}=\log_2^*n$. Each level adds one modal step. All other depth costs are constant. Moreover $m_1=20$, and $m_{i+1}\ge m_i^2$ for $i\ge1$ since $2^{m/2}\ge m^2$ for $m\ge20$. Thus for $r>0$ the product $m_0\cdots m_{r-1}$ is at most $6m_{r-1}^2$, with $m_{r-1}<n$. Expanded formula size grows by a factor at most a constant times $m_i$ at level $i+1$, hence is polynomial even without sharing subformulas. The final list can be generated up to its first $n$ subsets without enumerating the remaining ones.
+
+For comparison, at modal depth zero all pointed frames have the same closed theory. At depth $i+1$ the set of depth-$i$ theories of successors determines the closed theory by induction on formulas. Thus there are at most $t_i$ closed depth-$i$ types. Distinguishing $n$ labels by such tests requires depth at least $\log_2^*n$. This lower bound concerns label tests only.
+
+## 7. A canonical companion with an equality-free universal frame condition
+
+The same closed formulas give a second refinement. There is a fixed, finitely axiomatized canonical logic whose validating frames are defined by a **universal sentence in the single relation $R$ without equality**. The frames are hereditary and strongly 3-transitive, with index exactly three. Both arbitrary and finite satisfiability agree with those of §2 on **every closed formula**, so all the complexity conclusions hold here too.
+
+The use of twins to eliminate equality has a precedent in [Michaliszyn, §3.6, Lemma 9](https://arxiv.org/pdf/2611.11199v1#page=12), where both incoming and outgoing neighbourhoods are compared. We only compare successors. This permits an ordinary forward modal axiomatization. It requires a bounded morphism argument, since incoming arrows need not be constant on the equivalence classes.
+
+### Axioms and quotient
+
+Keep the relativized shortening axiom of §2. For each pair of programs
+
+$$(H,H),\quad (V,V),\quad (H;V,V;H),\quad (V;H,H;V)$$
+
+add the formula
+
+$$b\to(\langle P\rangle_b\Diamond p\ \to\ [Q]_b\Diamond p).$$
+
+Here $\langle P\rangle_b$ navigates in the induced $b$-set, including all tests inside the program. More precisely, relativize $\langle P\rangle q$ with $q$ a fresh placeholder, then substitute $\Diamond p$ for $q$. Use the dual for the box. The final diamond is evaluated in the **ambient frame**, even if its target lies outside the $b$-set.
+
+Let $C'$ denote the validating frames. On every induced subset require shortening as before. At a common source require the endpoints of the displayed pairs of paths in that subset to have the same ambient successor sets. These are the exact frame conditions. A singleton valuation of $p$ detects a successor of one endpoint missing at the other. The two orders for mixed paths supply both inclusions. These conditions are hereditary, since passing to a subframe simply restricts the already equal successor sets for paths tested in any smaller subset. Also $C\subseteq C'$. In particular the four-point example of §3 still excludes index two.
+
+For $F\in C'$ identify points exactly when their full successor sets are equal. Put an arrow between two classes when some representatives have an arrow. The projection is a surjective bounded morphism. In fact any representative of the source can reach the same witnessing target. This remains true on the preimage of any induced subset of the quotient. Hence closed tests in this subset lift and descend by formula induction. In particular, two guarded paths in the subset with the same source lift from one chosen representative in its preimage. Their endpoints have equal **ambient** successor sets by the axioms whenever the pair is one of the displayed pairs, so they represent one quotient point. The shortening condition likewise descends by lifting a path and projecting its shortening. Thus the quotient lies in $C$. Projection preserves truth of closed formulas, and preserves finiteness. Together with inclusion this gives both asserted equivalences. Propositional valuations on different points of a fibre need not agree.
+
+### Universal definition and canonicity
+
+A failure has the witness of §5 with at most one extra vertex $z$ separating the endpoints' successor sets. The selected subset $Y$ for the path tests has at most 369 points, and $X=Y\cup\{z\}$ has at most **370**. For a shortening failure take $X=Y$. Keep the complete signed $R$-diagram of $X$ and forbid it by universal closure of its negation, omitting all distinctness requirements. There are finitely many diagrams to forbid. Even if an assignment identifies variables, the map onto its induced image preserves and reflects each edge. On $Y$ it is a surjective bounded morphism onto the image of $Y$, so it preserves the closed guards. The edge and nonedge to the image of $z$ still distinguish the endpoints. A forbidden short path in the image of $Y$ would lift using reflection of edges between any representatives, including the specified endpoints. Thus a realized diagram always yields an actual failure. The conjunction is the required universal sentence.
+
+In the canonical frame use the disjoint clopen neighbourhoods $U_u$ of §5 for all of $X$, excluding every nonedge rectangle. Interpret $b$ by the union for $u\in Y$ only. Projection still preserves the negative path tests in this union, and all positive witnesses are retained at their original points. For an endpoint failure interpret $p$ by $U_z$. One endpoint sees $z$ and the other misses all of $U_z$, also when $z$ was outside $Y$. The shortening failure uses the original clopen argument. Substitution and the truth lemma now exclude every failure. This proves canonicity. The proof and finite-model enumerations of §4 therefore apply to this companion, with hardness already on the closed fragment by §6.
+
 ## Prior art and scope
 
 Zixuan He, [*A hereditary bounded-reachability class without the finite model property*, WRS-P009423 v1, 14 December 2026](https://worldresearchstate.com/research/papers/WRS-P009423/v/1/paper.pdf#page=2), Theorem 1, already gives the negative answer to Problem 3 at ordinary index bound 11. Each shortest path visits each of six reflexive cliques at most twice. In a guarded cone all six colours must occur, so mutual adjacency forces the assignment of colours to the cliques to be a permutation. Realization of all nine colour changes makes this permutation a rotation. The resulting return tests (5) hold on every frame validating the logic, and (6) would give an injection of a finite set of state points into a proper subset of itself. The paper leaves smaller bounds open on p. 5. We count no new solution of the unqualified problem. The [four-step construction](KudinovShapirovskyP3UndecidableGrid.md) and the present three-step construction strengthen the reachability bound and give additional conclusions about one fixed logic.
 
 Michaliszyn–Otop, [*Elementary Modal Logics over Transitive Structures* (CSL 2013), Theorems 1–2](https://doi.org/10.4230/LIPIcs.CSL.2013.563), prove the contrasting positive decidability results when a universal first-order frame sentence implies **transitivity**. The present condition implies strong 3-transitivity but not transitivity. Jakub Michaliszyn, [*Decidability of Elementary Modal Logics is Undecidable*](https://arxiv.org/abs/2611.11199v1), studies the uniform question of deciding decidability from a universal frame condition. In [Lemma 7](https://arxiv.org/pdf/2611.11199v1#page=10) an induced horizontal row of the infinite grid has only loops and the forward horizontal steps, so that construction has no uniform reachability bound on induced subframes. Otto's undecidability proof uses a higher-dimensional μ-calculus. No claim of the first non-FMP or undecidable subframe logic in general is made; a targeted search found no earlier exact instance of this combination. The index-two case is not settled. In the same finitely axiomatized canonical subframe scope, index one cannot work: [Kudinov–Shapirovsky Theorem 39](https://arxiv.org/pdf/2401.00457v4#page=18) gives the finite model property over wK4. Enumerating proofs and finite countermodels in parallel therefore decides such a logic, and finite satisfiability agrees with arbitrary satisfiability. Thus the least index in the scope under consideration is either two or three.
+
+[Jiewertz, arXiv:2612.24713v1, Corollary 6.5](https://arxiv.org/pdf/2612.24713v1#page=9) proves the finite model property for the class given just by positive-length shortening, in particular the first unrelativized axiom of §2 at bound three. This does not pass automatically to hereditary subclasses with additional axioms. The refinements in §§6–7 concern the same three-step construction and carry no separate priority or formalization claim.
