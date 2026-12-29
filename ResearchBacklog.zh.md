@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|描述集合论/基数不变量|Mejak–Schrittesser Q4.7：极大有限周期群是否最终有界|4.2|3.5|[完整纸面否定解](problems/bounded-finitely-periodic-free-extension/PaperProof.md)，自由积扩张且最小极大群大小 ≥ b；Borel 存在问题不在结论内。|
 |强迫公理|Cox–Fuchs Q8.2 首问：SC-DSRP(ω₂)+CH 不推出 BSCFA(ω₂)|4.2|3.5|[完整纸面相容性证明](problems/subcomplete-dsrp-unrestricted-separation/PaperProof.md)：补齐原文大小限制缺口，旧文曾预告结论，不计首次宣告；全局及 ∞-SC 未解。|
 |大基数|Benhamou–Gitman Q9.3：Jech ineffability ⇒ Π¹₂-indescribability|4.5|3.0|[纸面候选完全肯定解](problems/jech-ineffability-pi12-indescribability/PaperProof.md)，原文 κ、λ 正则且 λ^{<κ}=λ；不声称 Abe 等价。|
 |集合论|Tachtsis §6(1)：良序基超滤子与可数选择、CUT、滤子扩张|4.5|3.0|[纸面候选完整反例](problems/wob-ultrafilter-countable-choice-filter-extension/PaperProof.md)，同一 ZF 模型中三个独立子问；另两条已知，不重计，ℵ₁ 正则性仍开。|
