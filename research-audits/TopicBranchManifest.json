@@ -94,6 +94,7 @@
         "problems/hajnal-products-without-choice",
         "problems/hartogs-lindenbaum-regular-spectrum",
         "problems/katetov-ef-ideals",
+        "problems/kunen-paris-maximal-tukey-free-family",
         "problems/laver-ultrafilters-random-model",
         "problems/luzin-shiftability-nonlocally-compact",
         "problems/maharam-broad-families",
@@ -130,7 +131,7 @@
         "problems/well-splitting-almost-bounding",
         "problems/wide-tree-noncohen-specialization"
       ],
-      "last_synced_main_commit": "4205ee7e6136ec795610538ddf740d0a7dcd290c"
+      "last_synced_main_commit": "559a368de1943c5caa76342be42284ae3f3c6377"
     },
     {
       "branch": "topics/logic-model-theory",
