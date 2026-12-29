@@ -27,7 +27,7 @@
 |二阶集合论|Enayat–Hamkins 正式 Remark 3.8：可定义序数类分割原理|4.7|3.0|[完整候选肯定解](problems/definable-ordinal-pair-partition-failure/PaperProof.md)，统一无参数 Ord 二染色，在任意 ZF 模型不存在带参数可定义的同色真类；无需 AC 或 V=HOD(p)。|
 |描述集合论/基数不变量|Mejak–Schrittesser Q4.7：极大有限周期群是否最终有界|4.2|3.5|[完整纸面否定解](problems/bounded-finitely-periodic-free-extension/PaperProof.md)，自由积扩张且最小极大群大小 ≥ b；Borel 存在问题不在结论内。|
 |强迫公理|Cox–Fuchs Q8.2 首问：SC-DSRP(ω₂)+CH 不推出 BSCFA(ω₂)|4.2|3.5|[完整纸面相容性证明](problems/subcomplete-dsrp-unrestricted-separation/PaperProof.md)：补齐原文大小限制缺口，旧文曾预告结论，不计首次宣告；全局及 ∞-SC 未解。|
-|大基数|Benhamou–Gitman Q9.3：Jech ineffability ⇒ Π¹₂-indescribability|4.5|3.0|[纸面候选完全肯定解](problems/jech-ineffability-pi12-indescribability/PaperProof.md)，原文 κ、λ 正则且 λ^{<κ}=λ；不声称 Abe 等价。|
+|大基数|Benhamou–Gitman Q9.3：Jech ineffability ⇒ Π¹₂-indescribability|4.5|3.0|[已有推论的独立再证](problems/jech-ineffability-pi12-indescribability/PaperProof.md)；重审发现 Kamo 1997 Th6.1(1) 与 Cody–White 2024 Lem3.3（Abe 1998）已含该结论及定义等价；不计新原题，原证明保留。|
 |集合论|Tachtsis §6(1)：良序基超滤子与可数选择、CUT、滤子扩张|4.5|3.0|[纸面候选完整反例](problems/wob-ultrafilter-countable-choice-filter-extension/PaperProof.md)，同一 ZF 模型中三个独立子问；另两条已知，不重计，ℵ₁ 正则性仍开。|
 |集合论／内模型与 Sacks 迭代|[Aguilera–Switzer Conjecture 7.3（Sacks 分支）](https://www.sciencedirect.com/science/article/pii/S0168007226000485)|4.4|3|**完整候选反例**：[纸证](problems/sacks-iteration-reflecting-ordinals/PaperProof.md)：以 (π¹₃)^L 为长的 countable-support Sacks 迭代保 ω₁ 却严格增大 π¹₃；同证适用每个固定 n≥3。联合猜想被反驳，Miller/Laver 分支未决。|
 |集合论／内模型与二阶反射|[Aguilera–Switzer Q7.2（2026 APAL）](https://www.sciencedirect.com/science/article/pii/S0168007226000485)|4.4|3|**完整候选否定**：[纸证](problems/reflecting-ordinals-ccc-increase/PaperProof.md)：对每个预指定 δ<ω₁^L，存在保持 ω₁ 的 L 的 ccc 扩张同时使最低 Σ¹₃、Π¹₃ 反射序数>δ。原问反向蕴涵失败；每个 δ 可用不同扩张。|
