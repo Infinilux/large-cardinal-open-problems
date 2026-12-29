@@ -145,6 +145,7 @@
         "problems/gitik-set-extension-absoluteness-obstruction",
         "problems/goldstern-c-sets",
         "problems/goldstern-hausdorff-laver-consistency",
+        "problems/goldstern-large-continuum",
         "problems/goodman-cfa-all-without-zero-sharp",
         "problems/ground-filter-hurewicz-product",
         "problems/hajnal-products-without-choice",
@@ -195,7 +196,7 @@
         "problems/wob-ultrafilter-countable-choice-filter-extension",
         "problems/zf-order-product-cancellation"
       ],
-      "last_synced_main_commit": "cb74d393aea1bf00759e08fbe06d0d105adbaf2e"
+      "last_synced_main_commit": "fd8e340c05bb788dbe02b71f7699bc0bc30b9568"
     },
     {
       "branch": "topics/logic-model-theory",
