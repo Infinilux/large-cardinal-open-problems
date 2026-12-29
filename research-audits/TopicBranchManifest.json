@@ -199,6 +199,7 @@
         "problems/pseudo-nilpotent-groups",
         "problems/random-intersection-families",
         "problems/semilattice-leibniz-congruences",
+        "problems/splendid-extensions-rather-classless",
         "problems/stemless-laver-homogeneity",
         "problems/strategic-preservation",
         "problems/tennenbaum-definitional-binary",
@@ -208,7 +209,7 @@
         "problems/weak-amalgamation-sop",
         "problems/weak-o-minimal-exchange-cuts"
       ],
-      "last_synced_main_commit": "1e7b7273a5e5e5ddbaa1a356edc8b9e744f102b4"
+      "last_synced_main_commit": "5b373d6c3e44167d9b14b635727941ad8141cc9f"
     },
     {
       "branch": "topics/infinite-combinatorics",
