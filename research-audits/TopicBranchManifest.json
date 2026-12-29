@@ -43,6 +43,7 @@
         "problems/jech-ineffability-pi12-indescribability",
         "problems/karagila-yuan-critical-embeddings",
         "problems/lucke-weakly-shrewd-pcf-obstruction",
+        "problems/magidor-tail-prikry-projection-obstruction",
         "problems/magidor-vaananen-countable-second-order-measurability",
         "problems/mantle-hod-leapfrogging",
         "problems/menas-finite-higher-stationarity-coding-range",
@@ -71,7 +72,7 @@
         "problems/uniform-two-colour-class-ramsey",
         "problems/weakly-critical-rank-local-compactness"
       ],
-      "last_synced_main_commit": "1f38e8c66ec05157a777d99daf8d4797bd860d63"
+      "last_synced_main_commit": "450fcc2f87b3c226b4a614f53f87bcfde2678d28"
     },
     {
       "branch": "topics/set-theory",
