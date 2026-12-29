@@ -96,7 +96,7 @@ If the conclusion of Question 7.1 fails for this n and eta, then every one of th
 
 By Section 4 they all have cofinality omega. Such delta must form a proper class: if they were bounded by some ordinal, then Replacement applied to delta -> delta^eta on this bounded set would bound all those larger kappa too, a contradiction.
 
-The rigorously established reduction is to the unbounded-countable-exponent version: for every n there are arbitrarily large C^(n)-weakly shrewd cardinals closed under countable exponentiation. This *unbounded* version suffices for all eta, by the pointwise equivalence above. No equivalence between unboundedness and mere existence for eta=omega is asserted here without further argument.
+The rigorously established reduction is to the unbounded-countable-exponent version: for every n there are arbitrarily large C^(n)-weakly shrewd cardinals closed under countable exponentiation. This *unbounded* version suffices for all eta, by the pointwise equivalence above. No equivalence between unboundedness and mere existence for eta=omega is asserted here without further argument. Conversely, the full Q7.1 implies this unbounded countable-exponent version: given any ordinal bound β and n, apply Q7.1 with an infinite cardinal η>β. The witness κ satisfies 2^η<κ (use δ=2), hence κ>β, and is closed under countable exponentiation. Thus these two schemes are equivalent.
 
 Consequently, an affirmative answer to Question 7.1 follows already from either of the following local covering-cardinal assumptions, together with Ord being essentially faint:
 
