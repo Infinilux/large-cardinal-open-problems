@@ -100,6 +100,7 @@
         "problems/katetov-ef-ideals",
         "problems/kunen-paris-maximal-tukey-free-family",
         "problems/laver-ultrafilters-random-model",
+        "problems/levine-tall-namba-cardinal-collapse",
         "problems/luzin-shiftability-nonlocally-compact",
         "problems/maharam-broad-families",
         "problems/mammen-reaping-bound",
@@ -137,7 +138,7 @@
         "problems/well-splitting-almost-bounding",
         "problems/wide-tree-noncohen-specialization"
       ],
-      "last_synced_main_commit": "52c2ee951b990408081470d8726c29f627fc8591"
+      "last_synced_main_commit": "a8fd7a320b14bf5371821f362223fb9eca1881e5"
     },
     {
       "branch": "topics/logic-model-theory",
