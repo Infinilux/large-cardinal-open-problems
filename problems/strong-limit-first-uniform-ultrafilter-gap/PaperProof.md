@@ -139,3 +139,7 @@ We checked Eilon Bilinsky and Moti Gitik, *On ultrafilters in ZF models and inde
 ## Independent audit
 
 An independent mathematical reviewer checked the exact arXiv v1 and RIMS source question and definition, Easton's lemma and cardinal preservation at finite and limit stages, atomic support-restriction argument, Donder's theorem as recorded in source Proposition 6.5, old decomposition and uniformity after pushforward, and the final coordinate flip. No mathematical gaps were found. Direct Hexagon queries for arXiv 2401.04871, strong limit uniform ultrafilter, least cardinal not in U, aleph omega strong limit uniform ultrafilter, Question 4.7 Usuba and shortened title fragments returned no matching records. This is a bounded novelty check. The proof is a complete candidate relative consistency answer, not a Lean verification or peer review.
+
+## Further extension
+
+[AllLimitCardinals.md](paper/AllLimitCardinals.md) extends the strong-limit first gap to every uncountable limit cardinal of L, using an Easton support product instead of the countable full-support product. This is a strengthening of Q4.7, not an additional original-question count. [Main commit f1919bb](https://github.com/Infinilux/xiaoti-kuangzuo/commit/f1919bb473bc8e7002aab5f1bfb9f7d68c3e8eed).
