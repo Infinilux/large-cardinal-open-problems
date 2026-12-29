@@ -1,5 +1,7 @@
 # Decidability for two-variable logic with one partial order and incomparable witnesses
 
+**Prior result (29 December 2026).** This note is a direct proof of a fragment already covered by Jakub Michaliszyn's [arXiv:2612.26503v2](https://arxiv.org/abs/2612.26503v2), first submitted 16 December 2026 and revised 27 December. His broader result decides satisfiability with one transitive relation; adding the two-variable sentence \(\forall x\,\neg P(x,x)\) restricts that result to strict partial orders. The question was open in the cited Marzec–Tendera article but is not a new open-problem solution here. The note is retained for its direct fragment argument, not counted as a new result.
+
 **Paper proof for review.** This extends the [unary proof](./MarzecTenderaIncomparableWitnessDecidability.md) to arbitrary additional binary predicates.
 
 
