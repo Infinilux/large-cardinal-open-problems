@@ -8,7 +8,7 @@
 动态扩充榜单，主动搜索跨领域近期论文及其开放问题。较易攻题排在长期难题之前；开工前再次核对近期研究；已知、纯条件性及暂缓结论不计为完整解答。
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
-|---|---|---:|---:|---|
+|大基数|Benhamou–Gitman Q9.3：Jech ineffability ⇒ Π¹₂-indescribability|4.5|3.0|[纸面候选完全肯定解](problems/jech-ineffability-pi12-indescribability/PaperProof.md)，原文 κ、λ 正则且 λ^{<κ}=λ；不声称 Abe 等价。|
 |集合论|Tachtsis §6(1)：良序基超滤子与可数选择、CUT、滤子扩张|4.5|3.0|[纸面候选完整反例](problems/wob-ultrafilter-countable-choice-filter-extension/PaperProof.md)，同一 ZF 模型中三个独立子问；另两条已知，不重计，ℵ₁ 正则性仍开。|
 |集合论／内模型与 Sacks 迭代|[Aguilera–Switzer Conjecture 7.3（Sacks 分支）](https://www.sciencedirect.com/science/article/pii/S0168007226000485)|4.4|3|**完整候选反例**：[纸证](problems/sacks-iteration-reflecting-ordinals/PaperProof.md)：以 (π¹₃)^L 为长的 countable-support Sacks 迭代保 ω₁ 却严格增大 π¹₃；同证适用每个固定 n≥3。联合猜想被反驳，Miller/Laver 分支未决。|
 |集合论／内模型与二阶反射|[Aguilera–Switzer Q7.2（2026 APAL）](https://www.sciencedirect.com/science/article/pii/S0168007226000485)|4.4|3|**完整候选否定**：[纸证](problems/reflecting-ordinals-ccc-increase/PaperProof.md)：对每个预指定 δ<ω₁^L，存在保持 ω₁ 的 L 的 ccc 扩张同时使最低 Σ¹₃、Π¹₃ 反射序数>δ。原问反向蕴涵失败；每个 δ 可用不同扩张。|
