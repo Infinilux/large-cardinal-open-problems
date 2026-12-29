@@ -1,5 +1,7 @@
 # Global GCH preserves the entire C^(n)-global-superstrongness hierarchy
 
+> **Update:** Both independent branches of the numbered Question 3.17 now have complete candidate paper proofs. The second, ultrastrongness branch, is proved in [UltrastrongPreservation.md](UltrastrongPreservation.md) using a sharper rank theorem and finite master chain, without assuming C^(n)-extendibility. The discussion below concerns the original first-branch proof alone; the prior status statements are superseded by the companion proof.
+
 **Candidate affirmative answer to the first branch of Question 3.17 of Jinglun Cai and Konstantinos Tsaprounis**, *On strengthenings of superstrong cardinals*, New York Journal of Mathematics **25** (2019), 174–194, [Question 3.17, printed p.193/PDF p.20](https://nyjm.albany.edu/j/2019/25-9p.pdf#page=20). The question asks, for every finite n>1, whether C^(n)-globally superstrong cardinals (respectively C^(n)-ultrastrong cardinals) survive the canonical class forcing for global GCH. We establish the first, global-superstrongness branch, including possibly singular superstrong targets. We do not claim the separate ultrastrongness branch here.
 
 ## 1. Main statements and the forcing
