@@ -42,6 +42,7 @@
         "problems/recognizable-closure-below-hod",
         "problems/recognizable-hull-collection",
         "problems/reflecting-ordinals-ccc-increase",
+        "problems/sacks-iteration-reflecting-ordinals",
         "problems/schlutzenberg-definable-maximal-independent-family",
         "problems/set-theoretic-inevitability",
         "problems/side-by-side-sacks-mansfield-solovay",
@@ -50,7 +51,7 @@
         "problems/strong-compactness-in-ultrafilter-hod",
         "problems/successor-supercompact-dense-ideal"
       ],
-      "last_synced_main_commit": "8f92818dab30a81b85c319e1ddae08855b9456df"
+      "last_synced_main_commit": "69073f8730625b8b9e050112aa090ff05dc685a4"
     },
     {
       "branch": "topics/set-theory",
