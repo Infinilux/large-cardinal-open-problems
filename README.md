@@ -41,7 +41,7 @@
 
 - [successor-supercompact-dense-ideal](problems/successor-supercompact-dense-ideal)
 
-最近同步自 main：[`ea68f6f7fba1`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/ea68f6f7fba178b2dbcc506bdff63fb7564a541e)
+最近同步自 main：[`e803e9ce3279`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/e803e9ce3279317f04e62b76f658b68d7fd4f973)
 
 ## 全仓库及其他分类
 
