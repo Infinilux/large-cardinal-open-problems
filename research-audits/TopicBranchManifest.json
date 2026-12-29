@@ -44,9 +44,11 @@
         "problems/implicit-definability-zero-sharp",
         "problems/iterated-hod-grounds",
         "problems/jech-ineffability-pi12-indescribability",
+        "problems/kaplan-ordinary-ketonen-filter-obstruction",
         "problems/karagila-yuan-critical-embeddings",
         "problems/least-measurable-closed-target-spectrum",
         "problems/lucke-weakly-shrewd-pcf-obstruction",
+        "problems/magidor-i0-nonlimit",
         "problems/magidor-tail-prikry-projection-obstruction",
         "problems/magidor-vaananen-countable-second-order-measurability",
         "problems/mantle-hod-leapfrogging",
@@ -83,7 +85,7 @@
         "problems/weak-remarkability-hod-erdos",
         "problems/weakly-critical-rank-local-compactness"
       ],
-      "last_synced_main_commit": "474e0777831519b9fb34a329a67be24f18f0840b"
+      "last_synced_main_commit": "952f6fe5da27ab3d095f187bdcd8d9a5e8bb800a"
     },
     {
       "branch": "topics/set-theory",
