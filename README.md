@@ -12,7 +12,7 @@
 
 - [Ikegami–Schlicht §5：Gitik模型任意集合强迫扩张保最终Hartogs界，排除 Cohen/random 泛型绝对性](problems/gitik-set-extension-absoluteness-obstruction/PaperProof.md) ([main 458c34d](https://github.com/Infinilux/xiaoti-kuangzuo/commit/458c34d4a4eae4ca513b6459c71308356fb0efd0))
 
-- [Slaman Problem 1(1)：Hausdorff 规范函数剖面的最大基数与通用 Cantor 编码](problems/slaman-independent-gauge-profiles/PaperProof.md) ([main 80a3aa5](https://github.com/Infinilux/xiaoti-kuangzuo/commit/80a3aa51b5ee064c65be52bb9514bc68f57c8123))
+- [Slaman Problem 1(1)：Hausdorff 剖面独立补充（Harrington–Slaman Lemma 4.3 先案）](problems/slaman-independent-gauge-profiles/PaperProof.md) ([main 80a3aa5](https://github.com/Infinilux/xiaoti-kuangzuo/commit/80a3aa51b5ee064c65be52bb9514bc68f57c8123))
 
 - [Ervin–Marcone–Weinert Q6.7：序积消去律在强弱选择公理下失败](problems/zf-order-product-cancellation/PaperProof.md) ([main 证明](https://github.com/Infinilux/xiaoti-kuangzuo/blob/50f7614268bfad37c2319c4b76fe368eb4c05b36/problems/zf-order-product-cancellation/PaperProof.md))
 
