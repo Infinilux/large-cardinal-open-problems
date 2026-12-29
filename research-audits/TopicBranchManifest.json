@@ -18,6 +18,7 @@
         "problems/dimonte-iannella-luecke-perfect-sets",
         "problems/dimonte-icarus",
         "problems/dimonte-ld",
+        "problems/extendible-pi1-almost-disjoint-families",
         "problems/goldberg-q5-1",
         "problems/goldberg-q5-2",
         "problems/huge-type-omission",
@@ -34,7 +35,7 @@
         "problems/slim-kurepa-consistency-strength",
         "problems/stable-core-non-idempotence"
       ],
-      "last_synced_main_commit": "a437dcca096b1ca1675d43853faaad0f85540667"
+      "last_synced_main_commit": "9f794c2b44ad946b65c58e6e62ae2dd2625eb449"
     },
     {
       "branch": "topics/set-theory",
