@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|大基数／高阶反射|Cody–Lambie-Hanson–Zhang Q5.8|4.4|3.0|[完整候选：规范函数与相干域给出高阶双基数导拓扑、同时强平稳以及高阶不可描述性反射](problems/two-cardinal-higher-diagonal-derived-topologies/PaperProof.md)；三条 Th3.16 与 Cor3.27 联合推广；非相干点孤立，低阶零标记作必要归一化。|
 |大基数／内模型绝对性|Asperó–Karagila Q9.2|4.6|3.7|[完整候选：普通 DC 保持 forcing 的 Chang 泛型绝对性，必传递至一切 DC 保持对称扩张](problems/chang-model-symmetric-absoluteness/PaperProof.md)；仅用原题假设，构造无新增可数序数串的共同桥梁。|
 |大基数／内模型|Apter–Friedman–Fuchs Q2.9|4.5|3.5|[完整候选：肯定回答强于 ineffability 的性质向下传递；完全 ineffable、super weakly Ramsey，额外幂集一致时 ω-Ramsey](problems/downward-complete-ineffability-weak-ramsey/PaperProof.md)；一般更高阶最优阈值不主张。 另证[每个内部可数迭代层级](problems/downward-complete-ineffability-weak-ramsey/paper/CountableIterability.md)。|
 |模型论／描述集合论|Schweber Q2（已有条件存在解）|4.3|3.0|[ZFC 强化补充](problems/strong-reducibility-vaught-zfc/PaperProof.md)：Borel strong reducibility 精确分类 Vaught 反例，不计原题新解；2026 Vaught 反例及原条件结论归功先案。另有 [Q1 ZFC Δ¹₂ 枚举强化](problems/strong-reducibility-vaught-zfc/ProjectiveEnumeration.md)（4.4，原大基数条件已有相关先案，不计新原题）。|
