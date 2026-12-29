@@ -9,6 +9,7 @@
       "entries": [
         "problems/aleph-omega-sigma1-undefinability",
         "problems/baby-measurability-rank-range",
+        "problems/benhamou-goldberg-magidor-maximal-lifts",
         "problems/blurry-hod-leaps-gch",
         "problems/choiceless-normal-measure-cardinality",
         "problems/cody-pre-ramsey",
@@ -42,7 +43,7 @@
         "problems/strong-compactness-in-ultrafilter-hod",
         "problems/successor-supercompact-dense-ideal"
       ],
-      "last_synced_main_commit": "e0880f96c45ee6538be0ac03ea36e3fb31b31771"
+      "last_synced_main_commit": "6e4952ada277dbb6d0481fddb3fe8b9611228ea3"
     },
     {
       "branch": "topics/set-theory",
