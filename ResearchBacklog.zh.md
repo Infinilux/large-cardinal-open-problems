@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|集合论／拓扑|Howard–Tachtsis [Topology Proceedings 55 (2020), p.295 的 ZF 问题](https://topology.nipissingu.ca/tp/reprints/v55/tp55020p1.pdf)|4.2|4.5|[完整候选](problems/choice-free-j-contraction/PaperProof.md)：纯 ZF 任意 continuum 的 J-contraction 有唯一不动点且统一吸引；满射版本等价于具有周期 clopen 基的同胚。用全部有限逆像尾集的紧致交代替依赖选择。|
 |集合论／无穷组合|Pelayo Gómez [Conj.6.8、P9.1、P9.3、P9.4](https://arxiv.org/pdf/2607.16572v1#page=26)|4.3|3.8|[完整候选](problems/chromatic-tree-ideal-katetov-classification/PaperProof.md)：Gₖ≤K Gₗ 当且仅当 k≥l；任意有限颜色词精确 Katětov/包含分类（压缩同色段与重着色子序列），任意映射非径向受紧化规范化限制。另 R<_K G₂，k≥3 不可比（P9.4）；P9.2 两问否定（严格 Fin′ω <K H<ω，且 H<ω 与 Finω 不可比）；P9.6 精确商强迫；P9.7 无条件正向函子性、反射一般失败；P9.8 严格包含网格（Katětov 网格仍开放）。|
 |集合论／无穷组合|Kihara–Ng [P5 游戏化部分、P7](https://arxiv.org/pdf/2602.08138v2#page=49)|4.2|4.0|[完整候选](problems/gamified-katotov-random-solecki/paper/PaperProof.md)：ZF 内 Rado、ED 两查询同于 Fin，Solecki 严格更高；P7 第二条对所有正限制已成立。经典 R≤K S 留待。|
 |数理逻辑／无穷逻辑|Hjorth–Souldatos [JSL 2009 Definition 32 后问题](https://arxiv.org/pdf/1012.3422#page=15)|4.2|4.0|[完整独立性候选](problems/generic-infinitary-independent-axiomatization/PaperProof.md)：CH 使所有可数语言理论有泛型 σ-filter 独立等价公理化；b>ω₁ 有严格 ω₂ 链反例；Borel σ-代数同结论。不声称普通语义问题已解。|
