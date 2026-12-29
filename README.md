@@ -46,7 +46,7 @@
 - [tianyuan-borel-fields](problems/tianyuan-borel-fields)
 - [bienvenu-sparse-intersectivity](problems/bienvenu-sparse-intersectivity)
 
-最近同步自 main：[`4219fd1e9f3f`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/4219fd1e9f3fc6e56d953a2c26f2e39b5f09979a)
+最近同步自 main：[`5f8c24793564`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/5f8c24793564bd18e4174cb1a6d1fe3aa83b146a)
 
 ## 全仓库及其他分类
 
