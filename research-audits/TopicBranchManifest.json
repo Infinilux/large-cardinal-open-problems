@@ -79,6 +79,7 @@
         "problems/gamified-katotov-density-summable",
         "problems/gamified-katotov-random-solecki",
         "problems/gamified-katotov-tukey-zf",
+        "problems/goodman-cfa-all-without-zero-sharp",
         "problems/ground-filter-hurewicz-product",
         "problems/hajnal-products-without-choice",
         "problems/hartogs-lindenbaum-regular-spectrum",
@@ -114,7 +115,7 @@
         "problems/weak-strong-ad-separation",
         "problems/well-splitting-almost-bounding"
       ],
-      "last_synced_main_commit": "d7eb8edf714937fbabfff19413a7e54c9319493a"
+      "last_synced_main_commit": "3e50c5301e9960c7ccb0be80f1c80139bff85219"
     },
     {
       "branch": "topics/logic-model-theory",
