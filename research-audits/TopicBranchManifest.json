@@ -59,6 +59,7 @@
         "problems/pseudo-model-adjacent-level-separation",
         "problems/ramsey-small-embedding-seed-traces",
         "problems/ramsey-uniformization-theta-threshold",
+        "problems/rank-to-rank-decreasing-binary-mitchell-tree",
         "problems/recognizable-closure-below-hod",
         "problems/recognizable-hull-collection",
         "problems/reflecting-ordinals-ccc-increase",
@@ -81,7 +82,7 @@
         "problems/virtual-lst-almost-remarkable",
         "problems/weakly-critical-rank-local-compactness"
       ],
-      "last_synced_main_commit": "e15412cdc276a5c182a78f9bb9e117a82a96e1d9"
+      "last_synced_main_commit": "a9bbb929ac5cf96d049cceb1a30d747387471a67"
     },
     {
       "branch": "topics/set-theory",
