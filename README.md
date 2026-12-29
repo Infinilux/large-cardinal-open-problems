@@ -2,11 +2,13 @@
 
 本分支是 `main` 的按领域筛选副本，保留完整的原始题目目录、证明、脚本和 Lean 代码（如有）。仅用于分类阅读，**不要将过滤后的分类分支反向合并到 main**；main 是全量研究记录和统一发布入口。
 
-来源快照：[`c48b90077ce9`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/c48b90077ce95f50d03f8f0af924f956a2353744)。此分支当前收录 57 个主题条目；类别不等于研究完成状态。请以每个证明的精确范围和核验状态为准。完全候选解、部分结果和已有结果的独立复证均明确区分，未同行评审的候选证明不声称已获学界确认。
+来源快照：[`c48b90077ce9`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/c48b90077ce95f50d03f8f0af924f956a2353744)。此分支当前收录 58 个主题条目；类别不等于研究完成状态。请以每个证明的精确范围和核验状态为准。完全候选解、部分结果和已有结果的独立复证均明确区分，未同行评审的候选证明不声称已获学界确认。
 
 ## 本领域目录
 
 ### problems
+
+- [Hjorth–Souldatos（2009）Definition 32 后问题：泛型独立公理化独立于 ZFC](problems/generic-infinitary-independent-axiomatization/PaperProof.md) ([main 6de73fe](https://github.com/Infinilux/xiaoti-kuangzuo/commit/6de73fe8fc9b281888362e933d294e2865b3a838)) — CH 肯定，b>ω₁ 否定。
 
 - [K4, S4, GL, Grz 的 Craig 插值式树大小 2^O(n log n) 与线性模态深度](problems/transitive-modal-craig-tree-size/PaperProof.md) ([main e0fb223](https://github.com/Infinilux/xiaoti-kuangzuo/commit/e0fb223a33da9e76ea1f44db5621bf7408d1db2d)) — [同题加强，Lyndon 树界与 GL、Grz 同时消元的深度上界](problems/transitive-modal-craig-tree-size/LyndonTreeBounds.md) ([main 3bd04fa](https://github.com/Infinilux/xiaoti-kuangzuo/commit/3bd04fa7e59ce9648d532284fdd4fa2282646894))
 
