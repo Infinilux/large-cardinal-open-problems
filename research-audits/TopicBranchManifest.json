@@ -126,6 +126,7 @@
         "problems/star-rothberger-generalized-psi",
         "problems/strong-ad-families-ldf",
         "problems/strong-density-like-ideal",
+        "problems/subcomplete-dsrp-unrestricted-separation",
         "problems/suslin-line-cut-choose",
         "problems/tianyuan-recursive-mad",
         "problems/tree-prikry-mathias-classification",
@@ -141,7 +142,7 @@
         "problems/wide-tree-noncohen-specialization",
         "problems/wob-ultrafilter-countable-choice-filter-extension"
       ],
-      "last_synced_main_commit": "24726f75fe096ced29b1509568a3aa4c7638d55f"
+      "last_synced_main_commit": "ef10247092af98b19ae25d8ed3a147c49a04fd5d"
     },
     {
       "branch": "topics/logic-model-theory",
