@@ -750,3 +750,5 @@
 - 2026-12-28 02:38：8442b86 Chen Q8.3 AC_WO明确子问1，严格台账297。
 
 - 2026-12-28 02:47：e0a93ef Hamkins–Stonestrom Q9/Q13 两题，严格台账299。
+
+|大基数／对称扩张|Karagila–Yuan Q4.4 补强（不另计原题）|4.5|3.2|[单可测基数 + 真正新的正规测度 ground trace；仅要求对称内部 δ-闭的限制定理](problems/karagila-yuan-critical-embeddings/paper/InternalClosureAndNewNormalTrace.md)；已有 Q4.4 证明保留。|
