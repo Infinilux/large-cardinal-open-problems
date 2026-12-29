@@ -9,6 +9,7 @@
 ### problems
 
 - [Cai–Tsaprounis Q3.17: C^(n)-global superstrong GCH preservation](problems/cn-global-superstrong-gch-preservation/PaperProof.md) ([main 994d949](https://github.com/Infinilux/xiaoti-kuangzuo/commit/994d94937f6d8e4edaefc1a9a152ba99d92faede))
+- [Cai–Tsaprounis Q3.17: second branch, C^(n)-ultrastrong GCH preservation](problems/cn-global-superstrong-gch-preservation/UltrastrongPreservation.md) ([main e78a18b](https://github.com/Infinilux/xiaoti-kuangzuo/commit/e78a18b289cd037dbc8ec3c9addc1129b4667530))
 
 - [Garti Q1.6: singular Jónsson omission threshold](problems/garti-singular-jonsson-omission-threshold/PaperProof.md) ([main d15cffe](https://github.com/Infinilux/xiaoti-kuangzuo/commit/d15cffe36f638f37115b4e9b9322593c697fdf56))
 
