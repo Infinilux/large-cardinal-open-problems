@@ -126,13 +126,14 @@
         "problems/truss-choice-fragment-separation",
         "problems/ultrafilter-exponentiation",
         "problems/ultrafilter-selecting-number",
+        "problems/uncountable-blass-branching-type-obstruction",
         "problems/upwards-homogeneity-limits",
         "problems/vector-space-mad-choice",
         "problems/weak-strong-ad-separation",
         "problems/well-splitting-almost-bounding",
         "problems/wide-tree-noncohen-specialization"
       ],
-      "last_synced_main_commit": "559a368de1943c5caa76342be42284ae3f3c6377"
+      "last_synced_main_commit": "63d94ea14b8cb83eb0783d9a0f303b784c94aaea"
     },
     {
       "branch": "topics/logic-model-theory",
