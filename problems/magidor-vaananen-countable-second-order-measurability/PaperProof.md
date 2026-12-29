@@ -86,3 +86,6 @@ Woodin's theorem that the Chang model satisfies $\mathrm{AD}^+$ under a proper c
 This answers §4 Q1 (not the different introductory Q1 about GCH) under a sufficient large-cardinal hypothesis. It gives no optimal lower bound and does not assert measurability of all larger ambient regular cardinals. In particular it does not solve §4 Q2 in general.
 
 As of 29 December 2026 the source arXiv has v2 as its latest version. Exact public searches using the source title, both authors, “measurable”, “Turing cone”, “Church–Kleene”, “Chang model”, and “Question 1” found no matching already-published application to this source question. Four direct Hexagon Math index searches, including the source title with the measurability question and the authors with Turing cones or the Martin measure, returned “No works match those fields.” A fresh recursive path search of the project main branch also found no earlier entry for this source. The known determinacy theorem and Martin measure argument are credited as above; the absence of matching search results is not an assertion of global priority.
+
+
+See [the literature/source consequences for §4 Q2 and Q6](paper/SourceConsequences.md). These are explicitly prior-derived and not new original-solution counts.
