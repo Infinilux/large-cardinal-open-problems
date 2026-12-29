@@ -14,6 +14,7 @@
         "problems/bilinsky-gitik-measurable-nonnormal-local-choice",
         "problems/blurry-hod-leaps-gch",
         "problems/canonical-two-cardinal-strong-stationarity",
+        "problems/chan-magidor-filter-completeness",
         "problems/chang-model-symmetric-absoluteness",
         "problems/choiceless-normal-measure-cardinality",
         "problems/class-fodor-definable-constructible",
@@ -62,7 +63,7 @@
         "problems/uniform-two-colour-class-ramsey",
         "problems/weakly-critical-rank-local-compactness"
       ],
-      "last_synced_main_commit": "54c9b4be12c0183ede85d59d593f02857690695a"
+      "last_synced_main_commit": "d9e26c1257fa9ee82a2eb5a3bc8c1ae9996ce269"
     },
     {
       "branch": "topics/set-theory",
