@@ -140,6 +140,8 @@
         "problems/gamified-katotov-tukey-zf",
         "problems/garti-shelah-ground-relative-diamond",
         "problems/gitik-set-extension-absoluteness-obstruction",
+        "problems/goldstern-c-sets",
+        "problems/goldstern-hausdorff-laver-consistency",
         "problems/goodman-cfa-all-without-zero-sharp",
         "problems/ground-filter-hurewicz-product",
         "problems/hajnal-products-without-choice",
@@ -188,10 +190,9 @@
         "problems/well-splitting-almost-bounding",
         "problems/wide-tree-noncohen-specialization",
         "problems/wob-ultrafilter-countable-choice-filter-extension",
-        "problems/zf-order-product-cancellation",
-        "problems/goldstern-c-sets"
+        "problems/zf-order-product-cancellation"
       ],
-      "last_synced_main_commit": "941339ab9f2f6c98f3f6f42fc74dd0e9e22d1faa"
+      "last_synced_main_commit": "cb74d393aea1bf00759e08fbe06d0d105adbaf2e"
     },
     {
       "branch": "topics/logic-model-theory",
