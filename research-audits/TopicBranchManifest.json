@@ -95,6 +95,7 @@
         "problems/finite-partition-choice-principles",
         "problems/finitely-additive-almost-translation-invariance",
         "problems/free-ultrafilter-wellorderable-bases",
+        "problems/galvin-failure-short-cofinality-closure",
         "problems/gamified-katotov-density-summable",
         "problems/gamified-katotov-random-solecki",
         "problems/gamified-katotov-tukey-zf",
@@ -147,7 +148,7 @@
         "problems/wide-tree-noncohen-specialization",
         "problems/wob-ultrafilter-countable-choice-filter-extension"
       ],
-      "last_synced_main_commit": "9aa52d7c8bfac2ff70ef2925b082e9de1e95d168"
+      "last_synced_main_commit": "d9fe1abea6a366fccf77542599fd457731b2df8c"
     },
     {
       "branch": "topics/logic-model-theory",
