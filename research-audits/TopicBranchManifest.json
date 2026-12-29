@@ -42,6 +42,7 @@
         "problems/karagila-yuan-critical-embeddings",
         "problems/magidor-vaananen-countable-second-order-measurability",
         "problems/mantle-hod-leapfrogging",
+        "problems/menas-finite-higher-stationarity-coding-range",
         "problems/minimal-recognizable-degrees",
         "problems/nonamalgamable-exact-pairs",
         "problems/outward-compactness",
@@ -60,7 +61,7 @@
         "problems/two-cardinal-higher-diagonal-derived-topologies",
         "problems/uniform-two-colour-class-ramsey"
       ],
-      "last_synced_main_commit": "b72dd4e6c8ba166fbc72dd8b5e53b1dee74da444"
+      "last_synced_main_commit": "700159143b79a79e9fda789fc5ca56ab019a01b7"
     },
     {
       "branch": "topics/set-theory",
