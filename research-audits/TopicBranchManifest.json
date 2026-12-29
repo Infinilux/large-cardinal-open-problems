@@ -14,6 +14,7 @@
         "problems/bilinsky-gitik-measurable-nonnormal-local-choice",
         "problems/blurry-hod-leaps-gch",
         "problems/choiceless-normal-measure-cardinality",
+        "problems/class-fodor-definable-constructible",
         "problems/cody-pre-ramsey",
         "problems/compact-cardinal-consistency-strength",
         "problems/constructible-reflecting-ordinals-collapse",
@@ -52,7 +53,7 @@
         "problems/strong-compactness-in-ultrafilter-hod",
         "problems/successor-supercompact-dense-ideal"
       ],
-      "last_synced_main_commit": "2dd3e5b2499726fa2320eec5ae4fe6a5affa00db"
+      "last_synced_main_commit": "2e7d6d7561f1f5e25c0991475c2d317fac5327f3"
     },
     {
       "branch": "topics/set-theory",
