@@ -246,9 +246,12 @@
         "problems/ultrapower-direct-power-universal-criterion",
         "problems/uv-space-products",
         "problems/weak-amalgamation-sop",
-        "problems/weak-o-minimal-exchange-cuts"
+        "problems/weak-o-minimal-exchange-cuts",
+        "research-audits/KudinovShapirovskyP3SubframeNoFMP.md",
+        "research-audits/KudinovShapirovskyP3ThreeStepCanonical.md",
+        "research-audits/KudinovShapirovskyP3UndecidableGrid.md"
       ],
-      "last_synced_main_commit": "e0fb223a33da9e76ea1f44db5621bf7408d1db2d"
+      "last_synced_main_commit": "108cb984a9594444a6a2176938d98de42bb1669f"
     },
     {
       "branch": "topics/infinite-combinatorics",
