@@ -1,0 +1,85 @@
+# An exact nonrecursive slice of the full Π¹₃ spectrum
+
+**Review draft (待审稿). Not externally reviewed.** Juan Pablo Aguilera and Fedor Pakhomov, *The spectrum of Π¹₃-soundness*, [DOI 10.1098/rsta.2022.0013](https://doi.org/10.1098/rsta.2022.0013), Definition 6.1, asks for an intrinsic classification of all full spectra O¹₃(T). Their Theorem 6.6 classifies the recursive restriction. Their Theorem 5.12 identifies constant dilators C_W in the full spectrum with order types ot(W) in o¹₂(T); their Theorem 5.11 discusses containment of finite sums of recursive dilators and arbitrary constant dilators, not the pointwise criterion below. See also their §2 for trace notation and §4 for closure via composition.
+
+We say **bounded trace arity**, not “finite dimensional.” Girard's latter phrase counts the total number of trace symbols (e.g. *Proof Theory and Logical Complexity*, Part III, §8.4.1). Here the trace may be countably infinite even in a single arity.
+
+## Statements
+
+Let T be any recursively enumerable extension of ACA₀ and D any genuine countable dilator.
+
+1. If the arities of trace symbols of D are at most k, for a finite k, then
+   D∈O¹₃(T) ⇔ C_{D(k)}∈O¹₃(T) ⇔ ot(D(k))∈o¹₂(T).
+
+2. More generally, suppose D is a countable wellordered sum of nonzero bounded-trace-arity dilators. The summands' finite bounds may be unbounded across the sum, and neither D, its summands, nor the decomposition is assumed recursive. Then
+   D∈O¹₃(T) ⇔ C_{D(ω)}∈O¹₃(T) ⇔ ot(D(ω))∈o¹₂(T).
+   The empty sum is allowed and also satisfies the assertion.
+
+The second result gives the whole restriction of each full Π¹₃ spectrum to this class once its ordinary ordinal cut o¹₂(T) is known, not an unconditional classification of the possible ordinal cuts or a solution to Definition 6.1.
+
+## Ingredients
+
+We use the independently verified full relative consistency criterion proved in the appendix below. Precisely, for any genuine E, with any real code e,
+E∈O¹₃(T) iff T + DIL(c) + the true Σ¹₁ sentences at c=e is syntactically consistent,
+where c is a fresh second-sort constant. Its proof uses the ACA₀-provable analytic trace-tree preptyx construction, not an assumption that proofs can name e by a recursive index. In particular:
+- if E∉O¹₃(T), there is a lightface analytic predicate A with A(e) true and T⊢ there is no genuine dilator F satisfying A(F). Indeed choose a failing T-provable ptyx P and let A(F) say ¬WO(P(F));
+- if W is a genuine wellorder, C_W∈O¹₃(T) implies T + WO(w) + all true Σ¹₁(w) at w=W is consistent. This follows from the criterion by the uniform arithmetical conversion W↔C_W(0), for which ACA₀ proves DIL(C_W) iff WO(W);
+- in the reverse direction, if E∈O¹₃(T) and α is a fixed recursive wellorder whose well-foundedness is provable in ACA₀, then C_{E(α)}∈O¹₃(T). One can precompose each T-ptyx with E↦C_{E(α)}: evaluating at α preserves directed colimits and pullbacks pointwise, and each E(α)-element depends on just one trace symbol. For an argument not relying on composition coding, any proof of inconsistency with a finite conjunction B of true Σ¹₁(w) at w=E(α) would yield inconsistency with DIL(c) and B(c(α)), a true Σ¹₁(c) condition at c=e. This is because ACA₀ proves DIL(c) implies WO(c(α)).
+
+### The ACA₀ bounded-arity lemma
+
+For a predilator E, say a trace term t of arity n is coordinatewise increasing (nonstrict) if t(a₀,…,a_{n−1})≤t(b₀,…,b_{n−1}) whenever the two tuples are strictly increasing and a_j≤b_j in each coordinate. This is an arithmetical condition on the trace code: check the comparison in every finite order/equality pattern between the two tuples. It is not a second-order well-foundedness assumption.
+
+Every genuine dilator has this property. First consider one changed coordinate j with a_j<b_j. If the finite pattern gave the reverse order of the two values, insert a copy of ω between fixed earlier and later coordinates in the wellorder j+ω+(n−j−1), keep all other coordinates fixed, and let the jth coordinate increase through that copy. Each pair has the same finite pattern, producing an infinite descending sequence. Thus a one-coordinate increase cannot reverse the order. For general componentwise increases update coordinates from right to left. At the moment j is updated its left neighbors are still the a_i and its right neighbors are already the b_i, so the tuple stays strictly increasing.
+
+ACA₀ proves uniformly for all natural k that, if E has arities at most k and all its trace terms are coordinatewise increasing, WO(E(k)) implies DIL(E). To prove it, suppose X is a wellorder and t_i(a^i) an infinite descending sequence in E(X). First pass to one arity n≤k by the finite infinite pigeonhole principle. Use Ramsey's theorem for pairs and finitely many colours, with colour of i<j the n-bit vector of the coordinates r for which a^i_r>a^j_r. Each homogeneous nonzero colour would give an infinite descending sequence in one coordinate of X, so the homogeneous colour must be zero. Along that subsequence, for i<j we have
+t_j(a^i) ≤ t_j(a^j) < t_i(a^i).
+The order embedding E(n)→E(X) induced by the tuple a^i reflects this strict comparison to t_j<t_i in E(n). Hence the trace labels give a descending sequence in E(n), contrary to its embedding into the wellorder E(k) by the finite inclusion n→k. This includes n=0.
+
+For completeness, the needed variable-finite-colour Ramsey statement for pairs is provable in ACA₀ without a collection or induction schema for set quantifiers. For a given c:[ℕ]²→r, recursively maintain an increasing finite sequence p₀,…,p_{m−1} and colours d₀,…,d_{m−1} with infinite common tail of x>p_{m−1} meeting every constraint c(p_j,x)=d_j. Choose the least p_m in that tail and the least colour d_m keeping the new tail infinite. These choices are arithmetical uniformly in the finite transcript (infinitude is the usual number-quantifier formula); finite pigeonhole ensures one exists. ACA₀ can collect the arithmetic choice tests and carry out the recursion. An infinitely frequent d_m gives an infinite homogeneous subsequence of the p_m. No iterated use of arithmetical comprehension of unbounded complexity is being assumed.
+
+## Proof of (1)
+
+Let W=D(k). Reverse implication from D good to C_W good is evaluation at the finite ordinal k as above. For the other implication assume C_W good but D bad. Fix a true A(D) with T proving no genuine F satisfies A(F) as above. The following is a true Σ¹₁ formula at W:
+there exist a predilator E satisfying A(E), with arities ≤k and coordinatewise increasing terms, and an order embedding E(k)→W.
+Use witness E=D and identity. Apart from A (itself analytic) the conditions are arithmetical with real witnesses; no DIL(E) condition is asserted. Under WO(W), the formula produces a genuine E by the ACA₀ lemma, contradicting T. This violates the consistency criterion for C_W. The o¹₂(T) equivalence follows from the source's Theorem 5.12.
+
+## Proof of (2)
+
+Let W=D(ω). Again D good implies C_W good by evaluation at the recursive provable wellorder ω. For the converse suppose C_W good but D bad and choose A as before. In the language with parameter w use the formula:
+there exist E with A(E) and an arithmetically valid predilator code; a linear order I; an assignment π from active trace symbols of E onto I; natural numbers k_i coded uniformly for i∈I; and an order embedding L→w, subject to the following arithmetical requirements.
+- The trace symbols in π⁻¹(i) have arities ≤k_i and are coordinatewise increasing.
+- Distinct trace blocks compare in the order of I, in every finite argument pattern. Within each block the trace rules are those of E. Thus the trace restriction E_i to π⁻¹(i) is a predilator, and E is exactly the ordinal-sum construction when I is wellordered.
+- L is the order sum Σ_{i∈I}E_i(k_i). Its domain consists of the block i, an active symbol assigned to i, and its strictly increasing finite tuple in k_i. Its order is arithmetical from the displayed data even without first assuming WO(I).
+
+This is a single Σ¹₁(w) formula: bundle I, π, the bounds, the embedding, and the witnesses for A into one real; all remaining checks involve number quantifiers and finite patterns. In particular neither WO(I) nor DIL(E_i) is smuggled into the witness.
+
+The formula holds at w=W: use the actual E=D, its given sum decomposition and any finite arity bounds, and on the ith block embed E_i(k_i)→E_i(ω) using k_i→ω. Concatenating yields an order embedding into Σ_i E_i(ω)=D(ω). This does not require computing the decomposition from W.
+
+Over ACA₀, assuming WO(w), this same existential formula implies the witnessing E is genuine. Since L embeds into w, its suborders E_i(k_i) are all wellordered. Each block is nonempty (π onto, and each assigned symbol has arity at most k_i). Choosing the least natural code of an element in each E_i(k_i) gives an order embedding of I in L, so I is wellordered. The uniform bounded-arity lemma applies to every E_i, hence each is genuine. For any wellordered X, the block indices of a putative descending sequence in E(X) are nonincreasing; they eventually stabilize, since otherwise arithmetic recursion extracts a strict descent in I. Then the tail is a descent within one E_i(X), impossible. The empty case has E empty and is automatic.
+
+As T proves no genuine E with A(E), we have an inconsistency of T+WO(w)+one true Σ¹₁(w) sentence at w=W. This contradicts C_W good. Apply Theorem 5.12 for the last equivalence.
+
+## Strict scope and priority check
+
+An explicit example in (2) beyond the test class of the source's Theorem 5.11(iv) is
+D(X) = (Σ_{x∈X} λ) + Σ_{n≥2} [X]^n_lex, where λ = ω₁^CK.
+Each increasing n-tuple in the second part is a single n-ary symbol evaluated at those arguments, with the lexicographic order. Each summand is a bounded-arity dilator and the arities are unbounded through the countable sum. In the first summand there is one unary symbol for each countable ordinal below λ; its unary trace, ordered in D(1), has order type λ. A finite sum of recursive and arbitrary constant dilators has a unary trace that is recursively presentable: ignore the nullary-only constant summands and take the finite ordered sum of unary traces of the recursive summands. Its type is <λ. A natural transformation preserves unary arities, so D cannot even naturally embed into any such test object, and cannot be naturally isomorphic to a recursive D. This makes the increased scope independent of presentation. An example outside the new slice is the nonzero part of the exponential dilator X↦ω^X: its trace has arbitrarily large arities, and for each pair of nonzero trace symbols one can make either smaller by putting all its input arguments before those of the other. No two nonzero symbols can therefore lie in two differently ordered summands of an invariant ordinal-sum decomposition.
+
+Girard's bounded patterns, monotonicity, and the Ramsey reasoning for finite trace sets are standard background; no priority claim for these techniques. Searching the exact Π¹₃-spectrum, bounded-arity and ordinal-sum statements surfaced no earlier pointwise description of this slice. The 2023 source Theorem 5.11 concerns equivalences for Boolean Π¹₂ soundness and containment of a narrower test class, and does not assert the pointwise tests above. The publisher’s abstract of the 2026 *Recursively Provable Dilators* preproof concerns the Π¹₂ norms of RCA₀ and its ω-model version. The full intrinsic classification remains open. No priority claim is made, and Definition 6.1 is not claimed solved.
+## Appendix: the relative consistency criterion for a nonrecursive input
+
+
+For an effective analytic A(F), there is a uniform recursive preptyx P_A such that ACA₀ proves, for each genuine D,
+¬WO(P_A(D)) ↔ ∃F [PRED(F) ∧ A(F) ∧ F↪D].
+In particular ACA₀ proves PTYX(P_A) ↔ ¬∃F[DIL(F)∧A(F)]. For the latter equivalence an F mapping into genuine D is itself genuine, and a genuine F can be used as D with the identity map. This is an analytic generalization of the fixed-input implication construction in source §3; the construction does not require A itself upward, but yields its upward saturation on DIL.
+
+Details of the construction and the formal base: Represent A(F) and the arithmetical PRED(F) by a recursive tree on finite guesses of the code for F and a witness, using the uniform existential Baire-space normal form in ACA₀. For an input D, additionally guess for each active F-symbol its target full-support D-symbol of identical arity. For a concrete synchronized tree, use at level n a fixed finite tuple of numerical guesses (the next entries of F and witness, and, if needed, the active flag/arity for symbol n), together with a dummy or one D-symbol. Invalid/contradictory finite data are rejected as soon as enough entries of the code have been supplied; test at stage n the first n checks whose required entries are present. Numerical flags and arities for any given slot are checked against the F-code once the requisite entries have been supplied. Every arity, active-domain, injectivity, and finite comparison rule check involves only finitely many F-code entries and finitely many trace terms of D, and can be scheduled to be checked in the limit. This yields a recursive tree relative to the presentation of D. Each branch yields the whole F, a witness to A(F) and its well-formedness, and a trace embedding into D; conversely these data give a branch.
+
+Order child letters by a fixed lexicographic product of the numerical tags (the same number of tags for every letter), the dummy/arity tag, then the native order of the trace at that arity in D(k). Do not compare the integer names of the target D-symbols: equality and native trace order are the only tests on them. On genuine D this alphabet is wellordered in ACA₀: a downward sequence eventually fixes the ordinary numerical tags and arity, then would have to descend in one D(k). Take the Kleene–Brouwer order (proper extensions earlier than prefixes; first difference compared with that alphabet). Its ill-foundedness is equivalent in ACA₀ to a branch. For the nontrivial direction, in a descending sequence, once a prefix is shared eventually, the single entry after it is nonincreasing and must eventually stabilize; the prefix itself occurs at most once. Each stabilized finite prefix of a given length is arithmetically recognizable from the descending sequence as the unique eventual prefix, so arithmetic comprehension gives the full branch without transfinite recursion or a choice scheme. A branch conversely gives the descending sequence of its finite prefixes.
+
+An embedding u:D→E acts on a node by keeping the numerical transcript and replacing every guessed D-trace term by its u-image. It preserves and reflects local admissibility, since arities, equalities and native finite trace comparisons are preserved and reflected. It preserves KB comparison even on nonrecursive D for precisely the same reason. For a directed colimit, any node in the colimit depends on finitely many D-trace terms, so lifts to a common stage, with all membership checks and comparisons preserved, and two lifts agree precisely when their finitely many trace terms agree at a common stage. For a pullback, nodes in the intersection of images have the identical numerical transcript and each of their target terms in the intersection of input trace images; uniquely lift every such term to the pullback. The local tests hold there because they reflect from the ambient D. Thus this gives a pullback/colimit preserving functor DIL→LO. It has a recursive 2-denotation presentation: for each finite valid transcript, annotate it with the canonical strongly finite trace dilator spanned by the finitely many used target symbols and their exact slots. Tests of well-formedness and comparisons on these finite dilators/finite amalgams are effective and verified in ACA₀ by source §2(c)–(d). A node's arity is minimal exactly when each trace symbol in the finite system is used. This constructs the stated preptyx with independent computation of the normal form from A.
+
+For any countable genuine D given with any real code d, write Σ¹₁(d)-true for all Σ¹₁ sentences in a language with one fresh second-sort constant c, true in the full model under c=d. Then
+D∈O¹₃(T) ⇔ Con(T + DIL(c) + Σ¹₁(d)-true).
+The right is syntactic consistency (with no claim of an ω-model). If a T-ptyx P fails at D, the true Σ¹₁(c) sentence ¬WO(P(c)) at c=d is inconsistent with DIL(c) and PTYX(P). Conversely an inconsistency uses finitely many true Σ¹₁(c) sentences. Form their conjunction A(c); by deduction and generalization on fresh c, T proves ¬∃F[DIL(F)∧A(F)], hence proves PTYX(P_A) by the ACA₀ prenormal form. Since A(d) is true, the identity gives ¬WO(P_A(D)). Arithmetic facts about d already belong to its true Σ¹₁ profile. This proves the relative nonrecursive extension of published Claim 6.7, which only names a recursive D. A short alternative proof of the Γ closure then follows by pulling any true Σ¹₁(Γ(d)) condition back along the uniform recursive operation Γ and using DIL(d)→DIL(Γ(d)) in ACA₀.
