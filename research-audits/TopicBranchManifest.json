@@ -78,9 +78,10 @@
         "problems/superineffability-downward-constructible",
         "problems/two-cardinal-higher-diagonal-derived-topologies",
         "problems/uniform-two-colour-class-ramsey",
+        "problems/virtual-lst-almost-remarkable",
         "problems/weakly-critical-rank-local-compactness"
       ],
-      "last_synced_main_commit": "edf452a5a92d87ceb1c0750beec1e69abed2a589"
+      "last_synced_main_commit": "43a2c37ba2804ecdddc2d0f193bed23cf37477fe"
     },
     {
       "branch": "topics/set-theory",
