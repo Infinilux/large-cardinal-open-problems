@@ -135,6 +135,7 @@
         "problems/countable-partition-wellorderable-closure",
         "problems/countable-support-tukey-supremum-counterexample",
         "problems/dense-set-katetov-independence",
+        "problems/derived-limits-arbitrary-coefficients",
         "problems/doubly-ordered-dedekind-finite-cardinals",
         "problems/e-luzin-dominating-image",
         "problems/feferman-levy-poset-dichotomies",
@@ -206,7 +207,7 @@
         "problems/zero-density-splitting-reaping",
         "problems/zf-order-product-cancellation"
       ],
-      "last_synced_main_commit": "a7534edab38964bf3217b09a85745601850c89e2"
+      "last_synced_main_commit": "b8395cca5de5400ba2f23d0b331d969e1ef87fb9"
     },
     {
       "branch": "topics/logic-model-theory",
