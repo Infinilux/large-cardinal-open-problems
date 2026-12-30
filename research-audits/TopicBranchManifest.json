@@ -34,6 +34,7 @@
         "problems/dimonte-iannella-luecke-perfect-sets",
         "problems/dimonte-icarus",
         "problems/dimonte-ld",
+        "problems/dko-critical-not-fully-critical",
         "problems/dko-q44-rank-berkeley-strength",
         "problems/dko-q55-quasi-strong-rank-berkeley",
         "problems/downward-complete-ineffability-weak-ramsey",
@@ -117,7 +118,7 @@
         "research-audits/GOP-Theorem-4.6-Radin-Projection.md",
         "research-audits/LuckeSchindlerSchlichtQ77Nonabsoluteness.md"
       ],
-      "last_synced_main_commit": "29700bf9b35b6d4ee2b103a3bcf9851ed9d39a93"
+      "last_synced_main_commit": "5ccaff5cec60d4b0923d0ce4b48c535e72a01de4"
     },
     {
       "branch": "topics/set-theory",
