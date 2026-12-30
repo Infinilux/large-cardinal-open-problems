@@ -4,12 +4,13 @@
 
 此分支供按领域浏览。研究文件与来源提交逐字一致。请在主库修改原件，保留本分支的独立历史。跨领域条目和公共工程链接到主库。
 
-收录 **107** 个主题条目，另有 4 个跨领域入口。一行代表一个目录或一份独立稿件。标题取自其中一份材料，源码数量只用于定位。
+收录 **108** 个主题条目，另有 4 个跨领域入口。一行代表一个目录或一份独立稿件。标题取自其中一份材料，源码数量只用于定位。
 
 ## 按问题查找
 
 | 问题 | 范围 | 入口 |
 |---|---|---|
+| [ADU Q5.5（预印本 Q5.4）· 同时违反 GCH 并保留全部超紧致](problems/apter-dimopoulos-usuba-global-supercompact-continuum) | 纸稿 · 完整 Th4.3 分支，非任意 Easton 函数 | [PaperProof.md](problems/apter-dimopoulos-usuba-global-supercompact-continuum/PaperProof.md) |
 | [Adkisson–Ben Neria Q69 · 秩伯克利与 Prikry 连续统](problems/adkisson-ben-neria-q69-tree-prikry-continuum) | 纸稿 · 部分解：强极限两种基数指标精确；一般统一上界 | [PaperProof.md](problems/adkisson-ben-neria-q69-tree-prikry-continuum/PaperProof.md) |
 | [Qi LTY Q3 · 无限临界切口比较序非良基](problems/qi-lty-critical-cut-height) | 纸稿 · 完整否定 | [PaperProof.md](problems/qi-lty-critical-cut-height/PaperProof.md) |
 | [Bahrke–Trang Q1](problems/determinacy-reaping) | 另有定理入口 | [README.md](problems/determinacy-reaping/lean-yesmetazfc/README.md) |
@@ -52,10 +53,11 @@
 | [Väänänen–Welch · PS1C 与超紧基数](problems/ps1c-supercompact-powerset-definability) | 已有分段检查 | [PS1CPreservation.lean](https://github.com/Infinilux/xiaoti-kuangzuo/blob/main/research-audits/PS1CPreservation.lean) |
 | [新导出模型的 Θ 上界](problems/pfa-derived-model) | 已有分段检查 | [README.md](https://github.com/Infinilux/xiaoti-kuangzuo/blob/main/research-audits/pfa-derived-model-lean/README.md) |
 
-## 原论文问题 · 102
+## 原论文问题 · 103
 
 | 研究材料 | 目录与源码 |
 |---|---|
+| [A simultaneous continuum violation preserving all supercompacts and their measurable limit points](problems/apter-dimopoulos-usuba-global-supercompact-continuum/PaperProof.md) | [目录](problems/apter-dimopoulos-usuba-global-supercompact-continuum) · 纸稿 |
 | [Uniform Hartogs and Lindenbaum bounds for bounded subsets in choiceless tree-Prikry extensions](problems/adkisson-ben-neria-q69-tree-prikry-continuum/PaperProof.md) | [目录](problems/adkisson-ben-neria-q69-tree-prikry-continuum) · 部分研究稿 |
 | [The comparison orders of Laver Table Yarns have greatest elements](problems/qi-lty-critical-cut-height/PaperProof.md) | [目录](problems/qi-lty-critical-cut-height) · 纸稿 |
 | [A cardinal-arithmetic sufficient condition for Question 4.18 of Benhamou–Thei–Weltsch](problems/prikry-predistributivity-cardinal-arithmetic/PaperProof.md) | [目录](problems/prikry-predistributivity-cardinal-arithmetic) |
