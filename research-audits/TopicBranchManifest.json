@@ -43,6 +43,7 @@
         "problems/goldberg-q5-1",
         "problems/goldberg-q5-2",
         "problems/hamkins-laver-nonmeasurable-domain",
+        "problems/hamkins-measurable-laver-ordinal-bound",
         "problems/hamkins-regular-diamond-laver-separation",
         "problems/higher-solovay-parameterized-partition-obstruction",
         "problems/huge-type-omission",
@@ -106,7 +107,7 @@
         "research-audits/FiniteAccessibleCopoweredCalibration.md",
         "research-audits/LuckeSchindlerSchlichtQ77Nonabsoluteness.md"
       ],
-      "last_synced_main_commit": "dafe6f5745acedb84423a1aed96abe9fa602e28f"
+      "last_synced_main_commit": "b00931c93e738386015da2b73e83b92ee3063d5a"
     },
     {
       "branch": "topics/set-theory",
