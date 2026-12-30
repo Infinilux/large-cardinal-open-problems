@@ -67,3 +67,16 @@ LEAN_PATH=. lean --trust=0 -DwarningAsError=true -DautoImplicit=false -o SixBoun
 LEAN_PATH=. leanchecker --fresh SixBound
 ```
 The three key endpoints use only propext, Classical.choice, and Quot.sound.
+
+## Seven-landmark certificate reduction (partially verified)
+
+`SevenProfiles.lean` proves that every graph with a seven-element generator and at least eleven vertices yields a sorted profile of seven internal and four exterior masks, with the precise separation and symmetry constraints. Sorting is by exterior column patterns and preserves the basis as a permutation; the bit-popcount correspondence is proved, not assumed.
+
+`SevenSearch.lean` defines a pruned exhaustive search for such profiles and proves `search_complete` (an actual profile forces the search to return true) and `order_bound_of_checked` (a checked false result implies the universal order bound). A diagnostic execution returned false, but **the kernel proof of the false result has not yet been obtained**. The separate order-ten removable-vertex certificate also remains. Thus E₄(7) is not yet a verified endpoint. Both reduction endpoints are strictly compiled using only propext and Quot.sound.
+
+With the preceding files built:
+```sh
+for f in SevenProfiles SevenSearch; do
+  LEAN_PATH=. lean --trust=0 -DwarningAsError=true -DautoImplicit=false -o "$f.olean" "$f.lean" || exit 1
+done
+```
