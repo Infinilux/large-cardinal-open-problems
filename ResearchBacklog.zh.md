@@ -9,7 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
-| 极端大基数 / 无选择 | [Duncan–Karagila–Osinski Q5.5](https://arxiv.org/pdf/2612.26418v1#page=10) | 4.7 | 2.0 | **完整相对一致性肯定候选**：分离⇒秩伯克利；RB+DC_λ 经保留 RB 的 tree-Prikry 分离；接受 [Goldberg 2025 讲义 p2](https://math.berkeley.edu/~goldberg/conference/Slides/goldberg.pdf#page=2) 已陈述的 Woodin collapse 归约则与 RB 等相容。[纸稿](problems/dko-q55-quasi-strong-rank-berkeley/PaperProof.md)，双独审，非证明 RB 相容。 |
+| 极端大基数 / 无选择 | [Duncan–Karagila–Osinski Q5.5](https://arxiv.org/pdf/2612.26418v1#page=10) | 4.7 | 2.0 | **完整相对一致性肯定候选**：分离⇒秩伯克利；RB+DC_λ 经保留 RB 的 tree-Prikry 分离；**纯 ZF 等相容加强已证**，用已发表 Goldberg 3.13/2.18 等，不再需要讲义归约或额外 DC。[加强证明](problems/dko-q55-quasi-strong-rank-berkeley/PureZFEquiconsistency.md)。[纸稿](problems/dko-q55-quasi-strong-rank-berkeley/PaperProof.md)，双独审，非证明 RB 相容。 |
 | 大基数 / 奇异基数分裂数 | [Uribe-Zapata Q3.25](https://arxiv.org/pdf/2611.15620v2#page=16) | 4.4 | 2.0 | **完整候选答案**：s_K<s_cf(K) 的非可数余共尾失败与 ¬SCH 等相容；o(μ)=μ⁺⁺ coherent sequence 足够，原文 o(μ)≥K⁺⁺ 降到精确下界。[纸稿](problems/uribe-zapata-q325-splitting-exact-consistency/PaperProof.md)，双内部审计。 |
 | 大基数 / 连续统函数 | [ADU 出版 Q5.5（预印本 Q5.4）](https://arxiv.org/pdf/1901.05313v3#page=13) | 4.5 | 2.0 | **完整独立 Th4.3 分支**：全局保留所有超紧致及其可测极限，同时各处 2κ=κ⁺⁺；取消唯一最高超紧致极限假设。延迟 lottery、独立局部可测性及 master lift；[纸稿](problems/apter-dimopoulos-usuba-global-supercompact-continuum/PaperProof.md)。任意 Easton 函数分支不计。独立审计。 |
 | 秩伯克利 / 无选择连续统 | [Adkisson–Ben Neria Q69](https://arxiv.org/pdf/2511.07622v1#page=22) | 原题 4.4 | 2.0 | **部分解，非全解**：任意载体统一 Hartogs / Lindenbaum 上界；强极限情形两指标精确，Goldberg 弱强极限 Hartogs 精确。[纸稿](problems/adkisson-ben-neria-q69-tree-prikry-continuum/PaperProof.md)；一般正则 ρ 的精确大小仍开。另 [Q66 对称模型的连续统上下界](problems/adkisson-ben-neria-q69-tree-prikry-continuum/SymmetricContinuumQ66.md)（补充，非全解）。 |
