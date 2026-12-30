@@ -8,6 +8,8 @@
 动态扩充榜单，主动搜索跨领域近期论文及其开放问题。较易攻题排在长期难题之前；开工前再次核对近期研究；已知、纯条件性及暂缓结论不计为完整解答。
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
+|---|---|---:|---:|---|
+|大基数／超积公理|Kaplan [arXiv:2507.20466v2 Q5.3](https://arxiv.org/pdf/2507.20466v2#page=25)|4.7|2.3|[显式两层可迭代核心条件归约](problems/weak-ua-nongch-separated-core/PaperProof.md)：双核验证从该核心推出 WUA+¬UA+可测处 ¬GCH，分别由高低两可测实现。核心存在性尚未从标准大基数假设确认，不计完整答案；同一点分裂也仍开。|
 |大基数／高阶 Solovay 模型|Poveda–Thei [arXiv:2509.18991v4 Q5 第一分问](https://arxiv.org/pdf/2509.18991v4#page=22)|4.8|3.1|[完整候选相对一致性](problems/poveda-thei-aleph-omega-measurable-relative-hod/PaperProof.md)：2^λ 超紧致 κ + 最小上方可测 λ + GCH，ZFC ambient 下 ℵω+1 在包含全部 P(ℵω) 的相对 HOD 中可测。Apter–Magidor、SVC、齐性选择恢复、高位编码与测度迹；独审，纯 L(P(ℵω)) 分问仍开。|
 |大基数／Laver diamond|Hamkins [arXiv:math/0211419v1 Q28](https://arxiv.org/pdf/math/0211419v1#page=30)|4.5|2.9|[完整相对反例](problems/hamkins-measurable-laver-ordinal-bound/PaperProof.md)：一个可测基数给完整 Laver 钻石及所有临界点 κ 类嵌入的统一序数预测上界。自然界限 2^κ 分问亦否定；双核复核。|
 |大基数／Ramsey rank|Carmody–Gitman–Habič [FM 2020 Q4.8](https://victoriagitman.github.io/files/MitchellOrderRamseyCards.pdf#page=28)|4.7|2.9|[完整候选](problems/ramsey-rank-approximation-truncated/PaperProof.md)：字面反例及最优截断修正；κ⁺ 一致时去掉无新可数序列假设。双核审计，Q4.10 未解决。|
@@ -350,6 +352,7 @@
 ## 已完成与暂缓（保留原记录）
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
+|---|---|---:|---:|---|
 |大基数／无选择超滤子|Usuba [arXiv:2501.14990v1 Q2.8](https://arxiv.org/pdf/2501.14990v1#page=7)|4.4|3.5|[完整候选](problems/usuba-finite-quantifier-block-los/PaperProof.md)：固定 U，条件性 Σ₂→初等等价精确等价 U-AC；进一步所有有限 n≥2 量词块均有 Σ_n／Π_{n+1} 分离，适用于可测临界基数的完整测度。双核复核，不将层级加强多计。|
 |内模型/二阶集合论|Gitman–Hamkins–Karagila Q25：0# 与 Def(L) 的类 Fodor|4.5|3.5|[纸面候选完全否定解](problems/class-fodor-definable-constructible/PaperProof.md)，无需 0#；甚至类 ω-Fodor 失败，限 Def(L) 而非外部所有类。|
 |图论／排列统计|[Yaqubi–Mirzavaziri Q8.5](https://arxiv.org/pdf/2612.39302#page=12)|4|5|**第二个明确问句完整肯定**：[最小方差给色数更尖锐整数下界](adjacent-math/graph-supported-excedances/paper/ChromaticNumberSharperVarianceBound.md)，K₄严格从原只能≥3提升到正确≥4。Q8.3已有Hexagon先案，不计；[multitheta子族Q8.4是否达N、多元最小和最大方差顺序完整分类](adjacent-math/graph-supported-excedances/paper/MultithetaPolynomialAndVariance.md) 作补充；一般图仍开。|
