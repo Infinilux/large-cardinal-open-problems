@@ -570,3 +570,9 @@ ZF 内分离蕴涵更大的秩伯克利基数；反向从 RB+DC_λ 以自足 Ula
 ### Carmody Q28 · 全部后继度数的相邻软杀加强
 
 [原问题](https://api-diamond-oa.lib.cam.ac.uk/server/api/core/bitstreams/b5226c7b-1d94-4e15-a3c9-e80b36123fec/content#page=15) · [0/1](../../problems/extendibility-target-soft-killing/ZeroVersusOne.md) · [非零后继 η](../../problems/extendibility-target-soft-killing/SuccessorDegreeSoftKilling.md)。对指定 ground (η+1)-target λ 保留 η-targets ≤λ 与 (η+1)-targets <λ；无更高目标。选择最小 λ 给严格相邻分离。正极限 η 和 η≥κ 不宣称解决；独立纸面审计通过，合并同一贡献3.66/5。
+
+
+<a id="boneyungerarithmetic"></a>
+### Boney–Unger Remark (1) · 驯顺性与大基数的无算术刻画
+
+[原题](https://arxiv.org/pdf/1509.01191v3#page=13) · [纸面证明（含 AP 加强）](../../problems/boney-unger-tameness-no-arithmetic/PaperProof.md)。去掉可数幂算术假设；固定 LS 阈值精确等价 σ⁺-强紧致，κ-locality 精确对应 cfκ 的 uniform 超滤子，改正奇异κ的原文表述。quasiessential set-tameness 对应强紧致；模型版本不冒称反向。弱紧致 base-size 及一般类别 size gap 未解。独立内部审计，v1.3 独评 4.42/5。

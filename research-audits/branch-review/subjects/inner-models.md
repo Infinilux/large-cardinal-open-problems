@@ -2,12 +2,13 @@
 
 [小题狂做](../../../README.md) · [核验范围](../README.md) · [按题号找定理](../questions.md) · [领域分支](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/inner-models)
 
-收录 **115** 个主题条目，另有 4 个跨领域入口。一行代表一个目录或一份独立稿件。标题取自其中一份材料，源码数量只用于定位。
+收录 **116** 个主题条目，另有 4 个跨领域入口。一行代表一个目录或一份独立稿件。标题取自其中一份材料，源码数量只用于定位。
 
 ## 按问题查找
 
 | 问题 | 范围 | 入口 |
 |---|---|---|
+| [Boney–Unger Remark (1) · 无算术大基数刻画](../../../problems/boney-unger-tameness-no-arithmetic) | 纸稿 · 固定 LS/AP 刻画及奇异局部性修正；宽泛原问的独立分问，独评 4.42/5 | [PaperProof.md](../../../problems/boney-unger-tameness-no-arithmetic/PaperProof.md) |
 | [Carmody Q28 · 全部后继度数精确相邻软杀](../../../problems/extendibility-target-soft-killing) | 纸稿 · 0 与非零后继 η<κ；正极限及 η≥κ未解，独评3.66 | [0/1](../../../problems/extendibility-target-soft-killing/ZeroVersusOne.md) · [后继度数](../../../problems/extendibility-target-soft-killing/SuccessorDegreeSoftKilling.md) |
 | [Karagila–Yuan Q4.3 · 分裂对称积闭包](../../../problems/karagila-yuan-critical-embeddings) | 纸稿 · 精确分裂积覆盖判据，非任意提升；独评 3.64/5 | [RelativeTailClosureCriterion.md](../../../problems/karagila-yuan-critical-embeddings/paper/RelativeTailClosureCriterion.md) |
 | [Kaplan Q5.5/Q5.6 · 高连续统下有界测度分裂](../../../problems/kaplan-bounded-easton-measure-splitting) | 纸稿 · 高强度范围限定；非原题全解，独评 3.36/5 | [PaperProof.md](../../../problems/kaplan-bounded-easton-measure-splitting/PaperProof.md) |
