@@ -55,7 +55,7 @@
 | [Väänänen–Welch · PS1C 与超紧基数](problems/ps1c-supercompact-powerset-definability) | 已有分段检查 | [PS1CPreservation.lean](https://github.com/Infinilux/xiaoti-kuangzuo/blob/main/research-audits/PS1CPreservation.lean) |
 | [新导出模型的 Θ 上界](problems/pfa-derived-model) | 已有分段检查 | [README.md](https://github.com/Infinilux/xiaoti-kuangzuo/blob/main/research-audits/pfa-derived-model-lean/README.md) |
 
-## 原论文问题 · 104
+## 原论文问题 · 105
 
 | 研究材料 | 目录与源码 |
 |---|---|
