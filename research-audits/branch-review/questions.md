@@ -434,6 +434,6 @@ ZFC鼠型模型中的不可数共尾度奇异基数，另含特定非 Hκ-strong
 
 ## Habič Q55 · 低共尾数强度的单 Laver 与联合 Laver 分离
 
-[候选纸证](../../problems/habic-singular-strongness-laver-nonjoint/PaperProof.md) · [原题第 26 页](https://arxiv.org/pdf/1708.02145v2#page=26) · [领域索引](subjects/inner-models.md)
+[候选纸证](../../problems/habic-singular-strongness-laver-nonjoint/PaperProof.md) · [任意极限强度补充](../../problems/habic-singular-strongness-laver-nonjoint/LowCofinalStrengthSupplement.md) · [原题第 26 页](https://arxiv.org/pdf/1708.02145v2#page=26) · [领域索引](subjects/inner-models.md)
 
 相对于 κ+ω-strong 的一致性，有单 Laver 函数却没有长度 ω 的联合 Laver 序列，更没有长度 κ 的联合序列；相同一致性强度。目标内递归避免 κ 序列闭合的困难，利用第二不完备定理；未声明一般低共尾数 θ 的全范围强迫。双核核验，未同行评审。
