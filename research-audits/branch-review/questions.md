@@ -4,7 +4,7 @@
 
 同一题的分问、不同工程、文献先例和保留假设分别列出。此表也包含便于比对的纸稿和其他工程。本批 18 组的准确范围见[核验记录](README.md)。
 
-[Abelian Nielsen–Schreier 与选择公理](#an) · [Bahrke–Trang Q1](#bt1) · [Bahrke–Trang Q3](#bt3) · [Ben-Neria–Hayut Q4.12](#bh) · [Ben-Neria–Müller Q5.1、Q5.2](#m) · [Boney–Osinski Q4.7](#bo) · [Brendle–Hrušák–Parente Q3.16](#10a) · [Cai–Tsaprounis Q3.17 · globally superstrong](#11a) · [Cai–Tsaprounis Q3.17 · ultrastrong](#11b) · [Cano–Di Prisco–Hrušák · 半选择余理想](#07) · [Chan–Jackson–Trang Q8.1(ii)](#cjt) · [C⁽ᵐ⁾-ultrahuge](#06c) · [Dimopoulos Q5.4](#12) · [Dimopoulos Q5.5](#dimopoulos55) · [DKO Q3.3 第二问](#d3) · [Duncan–Karagila–Osinski Q4.4](#04) · [Enayat–Hamkins Remark 3.8](#eh) · [Feller–Holy Q29(1)](#fh1) · [Feller–Holy Q29(4)](#fh4) · [Friedman–Gitman–Müller Q2](#sc) · [Friedman–Gitman–Müller Q3](#sc3) · [García 正则图伪有限性](#rg) · [Garti Q3.3 · 后继基数立方](#g) · [Garti–Hayut Q3.4](#05) · [GL 一致插值](#08a) · [Grz 一致插值](#08b) · [Guzmán–Todorčević P86](#h) · [Hamkins Q10 · 可测情形](#09) · [Hamkins–Stonestrom Q9、Q13](#hs) · [Hamkins–Yao Q18、Q19](#hy) · [Karagila–Yuan Q4.2](#ky) · [Karagila–Yuan Q4.2 · YesMetaZFC](#ky-y) · [Osinski Q7.3](#o3) · [Osinski Q7.4](#o4) · [Tsaprounis Q6.6 · super n-huge](#06b) · [Tsaprounis Q6.6 · ultrahuge](#06a) · [Usuba Q3.12](#ud) · [Väänänen–Welch · PS1C 与超紧基数](#ps) · [新导出模型的 Θ 上界](#pfa) · [约化随机代数的分裂数、收割数](#10b)
+[Abelian Nielsen–Schreier 与选择公理](#an) · [Bahrke–Trang Q1](#bt1) · [Bahrke–Trang Q3](#bt3) · [Ben-Neria–Hayut Q4.12](#bh) · [Ben-Neria–Müller Q5.1、Q5.2](#m) · [Boney–Osinski Q4.7](#bo) · [Brendle–Hrušák–Parente Q3.16](#10a) · [Cai–Tsaprounis Q3.17 · globally superstrong](#11a) · [Cai–Tsaprounis Q3.17 · ultrastrong](#11b) · [Carmody Q26](#carmody26) · [Cano–Di Prisco–Hrušák · 半选择余理想](#07) · [Chan–Jackson–Trang Q8.1(ii)](#cjt) · [C⁽ᵐ⁾-ultrahuge](#06c) · [Dimopoulos Q5.4](#12) · [Dimopoulos Q5.5](#dimopoulos55) · [DKO Q3.3 第二问](#d3) · [Duncan–Karagila–Osinski Q4.4](#04) · [Enayat–Hamkins Remark 3.8](#eh) · [Feller–Holy Q29(1)](#fh1) · [Feller–Holy Q29(4)](#fh4) · [Friedman–Gitman–Müller Q2](#sc) · [Friedman–Gitman–Müller Q3](#sc3) · [García 正则图伪有限性](#rg) · [Garti Q3.3 · 后继基数立方](#g) · [Garti–Hayut Q3.4](#05) · [GL 一致插值](#08a) · [Grz 一致插值](#08b) · [Guzmán–Todorčević P86](#h) · [Hamkins Q10 · 可测情形](#09) · [Hamkins–Stonestrom Q9、Q13](#hs) · [Hamkins–Yao Q18、Q19](#hy) · [Karagila–Yuan Q4.2](#ky) · [Karagila–Yuan Q4.2 · YesMetaZFC](#ky-y) · [Osinski Q7.3](#o3) · [Osinski Q7.4](#o4) · [Tsaprounis Q6.6 · super n-huge](#06b) · [Tsaprounis Q6.6 · ultrahuge](#06a) · [Usuba Q3.12](#ud) · [Väänänen–Welch · PS1C 与超紧基数](#ps) · [新导出模型的 Θ 上界](#pfa) · [约化随机代数的分裂数、收割数](#10b)
 
 <a id="an"></a>
 
@@ -333,3 +333,11 @@ question7_4_infinite_cardinal 使用统一常量扩张，不自动覆盖任意�
 [完整相对一致性候选纸稿](../../problems/woodin-strong-compactness-inaccessible-limits/PaperProof.md) · [领域索引](subjects/inner-models.md)
 
 原有 GCH 与真类 Vopěnka 假设下，不必在第一个不可达极限处截断；全部原不可达 Vopěnka 极限保留为 Woodin/WSC 类的不可达极限。任意预设结构与 5.2 分支不声称解决；尚未经 Lean 或同行审阅。
+
+<a id="carmody26"></a>
+
+### Carmody Q26
+
+[自然定义及软杀构造的完整候选纸稿](../../problems/carmody-hereditary-epsilon-inaccessible/PaperProof.md) · [领域索引](subjects/inner-models.md)
+
+原层级上的遗传 Ω 正规形扩张、每个 Mahlo 的非平凡性与严格层级，以及首个 ε₀ 层级的精确软杀；不声称唯一规范定义，尚未经 Lean 或同行审阅。
