@@ -15,7 +15,7 @@ private theorem single_size {n : Nat} (i : Fin n) :
   rw [he]
   exact size_contains [i] (by simp)
 
-private theorem remove_count {n : Nat} (P : Fin n → Bool) (i : Fin n) :
+theorem remove_count {n : Nat} (P : Fin n → Bool) (i : Fin n) :
     size (remove P i) + (if P i then 1 else 0) = size P := by
   have h := count_split (List.finRange n) P (fun z => decide (z = i))
   have h1 : (fun z => P z && !decide (z = i)) = remove P i := by

@@ -80,3 +80,17 @@ for f in SevenProfiles SevenSearch; do
   LEAN_PATH=. lean --trust=0 -DwarningAsError=true -DautoImplicit=false -o "$f.olean" "$f.lean" || exit 1
 done
 ```
+
+## Order-ten reduction and final conditional endpoint
+
+`TenProfiles.lean` formalizes relabeling every possible order-ten graph with a seven-element generator to a sorted ten-row bitvector profile, the exact safe deletion condition (old or universal vertex), and the passage from a validated safe vertex to a 4-generator of cardinality ten. `ExactSeven.lean` combines the two finite obligations into `Seven.exact_excess_seven_of_checks`, proving the complete numerical conclusion from the explicitly named premises.
+
+The remaining premises are (1) `Seven.bad = false`, and (2) every `Profile10` has a `safeOld` vertex or `safeLast`. Both SAT-encoded conditions and the pruned search passed computational diagnostics, but the SAT proofs use native compiler trust and direct kernel evaluation exhausted available memory. They are not included as verified theorems. The conditional endpoint and both reductions are strictly compiled and require only standard Lean axioms, with no sorry or admitted certificate. This isolates the remaining computational bottleneck rather than counting E₄(7) as solved in Lean.
+
+With the preceding files built:
+```sh
+for f in TenProfiles ExactSeven; do
+  LEAN_PATH=. lean --trust=0 -DwarningAsError=true -DautoImplicit=false -o "$f.olean" "$f.lean" || exit 1
+done
+LEAN_PATH=. leanchecker --fresh ExactSeven
+```

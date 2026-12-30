@@ -51,7 +51,7 @@ def B {n : Nat} (G : Graph n) (x : Fin n) : Fin n → Bool :=
 def A {n : Nat} (G : Graph n) (S : Fin n → Bool) (x : Fin n) : Fin n → Bool :=
   fun z => S z && B G x z
 
-private theorem dist_join_old {n : Nat} (G : Graph n) (x z : Fin n) :
+theorem dist_join_old {n : Nat} (G : Graph n) (x z : Fin n) :
     dist G.joinVertex x.castSucc z.castSucc = dist G x z := by
   have he : x.castSucc = z.castSucc ↔ x = z := ⟨fun h => Fin.ext (congrArg (fun a : Fin (n+1) => a.val) h), congrArg Fin.castSucc⟩
   simp [dist, Graph.joinVertex, x.isLt, z.isLt, he]
@@ -65,7 +65,7 @@ private theorem dist_join_last_old {n : Nat} (G : Graph n) (z : Fin n) :
     omega
   simp [dist, Graph.joinVertex, h]
 
-private theorem dist_join_old_last {n : Nat} (G : Graph n) (x : Fin n) :
+theorem dist_join_old_last {n : Nat} (G : Graph n) (x : Fin n) :
     dist G.joinVertex x.castSucc (Fin.last n) = 1 := by
   have h : x.castSucc ≠ Fin.last n := by
     intro e
@@ -74,7 +74,7 @@ private theorem dist_join_old_last {n : Nat} (G : Graph n) (x : Fin n) :
     omega
   simp [dist, Graph.joinVertex, x.isLt, h]
 
-private theorem sep_comm {n : Nat} (G : Graph n) (x y z : Fin n) :
+theorem sep_comm {n : Nat} (G : Graph n) (x y z : Fin n) :
     sep G x y z = sep G y x z := by simp [sep, ne_comm]
 
 def liftSet {n : Nat} (S : Fin n → Bool) : Fin (n+1) → Bool := Fin.lastCases true S
@@ -90,7 +90,7 @@ theorem size_lift {n : Nat} (S : Fin n → Bool) :
   rw [size, List.finRange_succ_last, List.countP_append, List.countP_map]
   simp [size, Function.comp_def]
 
-private theorem hits_join_old {n : Nat} (G : Graph n) (S : Fin n → Bool) (x y : Fin n) :
+theorem hits_join_old {n : Nat} (G : Graph n) (S : Fin n → Bool) (x y : Fin n) :
     hits G.joinVertex (liftSet S) x.castSucc y.castSucc = hits G S x y := by
   unfold hits size
   rw [List.finRange_succ_last, List.countP_append, List.countP_map]
