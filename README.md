@@ -10,7 +10,7 @@
 
 | 问题 | 范围 | 入口 |
 |---|---|---|
-| [Benhamou Q3.16 · 奇异点谱与 SCH 精确等价](problems/benhamou-point-spectrum-sch-equivalence) | 纸稿 · 完整相对否定 | [PaperProof.md](problems/benhamou-point-spectrum-sch-equivalence/PaperProof.md) |
+| [Benhamou Q3.16 · 奇异点谱与 SCH 精确等价](problems/benhamou-point-spectrum-sch-equivalence) | 纸稿 · 完整相对否定 | [PaperProof.md](problems/benhamou-point-spectrum-sch-equivalence/PaperProof.md) · [SSH 等价](problems/benhamou-point-spectrum-sch-equivalence/PseudopowerEquivalence.md) |
 | [Gitik Q4 · 精确与模小集合超滤子特征数相等](problems/gitik-exact-modulo-small-ultrafilter-character) | 纸稿 · 完整 ZFC 肯定 | [PaperProof.md](problems/gitik-exact-modulo-small-ultrafilter-character/PaperProof.md) |
 | [Gilton Q6.1、Q6.3 · Mahlo 下 PCF 与强 Tukey 谱分离](problems/gilton-mahlo-pcf-tukey-separation) | 纸稿 · 完整相对否定 | [PaperProof.md](problems/gilton-mahlo-pcf-tukey-separation/PaperProof.md) · [Q6.4](problems/gilton-mahlo-pcf-tukey-separation/StrongSpectrumAboveSupremum.md) · [渐进集强化](problems/gilton-mahlo-pcf-tukey-separation/ProgressiveStrongSpectrum.md) |
 | [Eisworth Q2 · 双参数伪幂谱有限性（有限后继块）](problems/eisworth-pseudopower-finite-successor-blocks) | 纸稿 · ZFC 特定范围 | [PaperProof.md](problems/eisworth-pseudopower-finite-successor-blocks/PaperProof.md) · [覆盖数补充](problems/eisworth-pseudopower-finite-successor-blocks/CoveringGapSupplement.md) |
