@@ -128,6 +128,7 @@
         "problems/arbitrary-vector-mad-nonmeager",
         "problems/basic-cohen-martin-axiom",
         "problems/benhamou-point-spectrum-sch-equivalence",
+        "problems/bnu-sch-reflection-subcompact-gaps",
         "problems/boolean-balanced-summable-ideals",
         "problems/boolean-tightly-filtered-quotients",
         "problems/bounded-borel-partition-independence",
@@ -255,7 +256,7 @@
         "research-audits/UniformCCC3IterationStrength.md",
         "research-audits/WeakGenericCompleteBoolean.md"
       ],
-      "last_synced_main_commit": "e83b386e78ab3315437d28a99a0a50064580ac8d"
+      "last_synced_main_commit": "0c7597a4ba312de61a543b4f0317c3862db0de0b"
     },
     {
       "branch": "topics/logic-model-theory",
