@@ -496,3 +496,6 @@ ZFC鼠型模型中的不可数共尾度奇异基数，另含特定非 Hκ-strong
 [完整 Th4.3 分支纸稿](../../problems/apter-dimopoulos-usuba-global-supercompact-continuum/PaperProof.md) · [原题](https://arxiv.org/pdf/1901.05313v3#page=13) · [出版版](https://doi.org/10.1016/j.apal.2021.103013) · [领域索引](subjects/inner-models.md)
 
 ZFC+GCH 上的全局延迟 lottery 迭代保留全部超紧致和可测超紧致极限点并使各靶点 2κ=κ⁺⁺；不要求唯一超紧致极限或最高不可达。Th4.1、4.2 任意 Easton 函数分支仍开。独立内部审计通过，无 Lean 或外部同行审稿。
+
+
+**Q66 相关补充：** [有限张量 Prikry 对称模型的连续统上下界](../../problems/adkisson-ben-neria-q69-tree-prikry-continuum/SymmetricContinuumQ66.md)。在原文 set-height 模型最后塌缩 ρ 到 ω 后，给出实数集 Hartogs 与 Lindenbaum 估计，统一 possible-value coding 在同一个高有限扩张中完成，并不假定所有坐标泛型的序列在对称模型内。非 Q66 完全分类。
