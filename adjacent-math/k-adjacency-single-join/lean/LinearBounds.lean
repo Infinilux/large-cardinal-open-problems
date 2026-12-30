@@ -11,7 +11,7 @@ private theorem count_mono {α : Type} (l : List α) (p q : α → Bool)
     have ha := h a
     cases hp : p a <;> cases hq : q a <;> simp_all <;> omega
 
-private theorem count_union {α : Type} (l : List α) (p q : α → Bool) :
+theorem count_union {α : Type} (l : List α) (p q : α → Bool) :
     l.countP (fun a => p a || q a) + l.countP (fun a => p a && q a) =
     l.countP p + l.countP q := by
   induction l with
@@ -19,7 +19,7 @@ private theorem count_union {α : Type} (l : List α) (p q : α → Bool) :
   | cons a l ih =>
     cases hp : p a <;> cases hq : q a <;> simp_all <;> omega
 
-private theorem count_split {α : Type} (l : List α) (p q : α → Bool) :
+theorem count_split {α : Type} (l : List α) (p q : α → Bool) :
     l.countP (fun a => p a && q a) + l.countP (fun a => p a && !q a) = l.countP p := by
   induction l with
   | nil => simp

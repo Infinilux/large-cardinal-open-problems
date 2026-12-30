@@ -41,7 +41,7 @@ The separate exact-value question for E₄(s) still requires the lower construct
 
 `SmallExcess.lean` verifies all three explicit lower witnesses from the companion small-excess paper, including their exact dimensions 5/6, 6/8, and 7/10. It also proves `Small.exact_excess_five` by a new short double-counting argument: six vertices have fifteen pairs requiring four witnesses each; a single landmark has at most one zero among the six distances, and distinguishes at most eleven pairs (the 3^6 ternary profiles are checked with kernel `decide`). Thus five landmarks cannot generate a graph of order six or larger.
 
-The **only remaining portions** of the E₄(s) exact-value question are the universal upper bounds at s=6 and 7. The finite certificates in the companion C++ proof for these two sizes have not yet been formalized. No claim of their Lean verification is made.
+The universal upper bounds at s=6 and 7 were initially left open; the next section resolves s=6 analytically. The finite certificate in the companion C++ proof for size seven is not yet formalized.
 
 Reproduce all files in dependency order (Lean 4.36.0):
 
@@ -54,3 +54,16 @@ LEAN_PATH=. leanchecker --fresh SmallExcess
 ```
 
 The new endpoints have only standard Lean axioms. No custom axioms, native evaluation, or sorry.
+
+## Exact excess for s = 6 (analytic proof)
+
+`SixBound.lean` eliminates two distinct exterior vertices for a six-element generator by an analytic signature argument, without enumerating any graphs. The two exterior signatures must differ in at least four coordinates. In fact they differ in exactly four, leaving exactly two equal coordinates e,f. At each of these two basis rows, the other equal coordinate must be opposite the common signature bit, and graph symmetry forces the common bits to agree. At every differing-coordinate row, both equal coordinates must be opposite that common value. Therefore e,f have identical incidences outside e,f, contradicting their requirement of four distinguishers.
+
+The resulting `Six.order_le_seven` shows every graph with a six-element generator has order at most seven. `Six.exact_excess_six` gives the attained maximum E₄(6)=2. This removes the previous small-graph exhaustive proof at s=6. The single remaining exact-excess case is the upper bound E₄(7)≤3.
+
+Add to the previous build commands:
+```sh
+LEAN_PATH=. lean --trust=0 -DwarningAsError=true -DautoImplicit=false -o SixBound.olean SixBound.lean
+LEAN_PATH=. leanchecker --fresh SixBound
+```
+The three key endpoints use only propext, Classical.choice, and Quot.sound.
