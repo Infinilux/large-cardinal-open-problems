@@ -320,13 +320,3 @@ theorem one_universal_closed_family {lam : V.{u}} (E₀ : RankExtender lam) :
     hu hr (ClosedOrder.cuts hr h color apart)⟩
 
 end Mitchell
-
-#print axioms Mitchell.one_universal_colored_family
-
-#print axioms Mitchell.ColoredHost.bits_injective
-#print axioms Mitchell.ColoredHost.branchEmbed_injective
-#print axioms Mitchell.standard_example_requires_countable
-
-#print axioms Mitchell.one_universal_closed_family
-
-#print axioms Mitchell.ColoredHost.colors_surjective

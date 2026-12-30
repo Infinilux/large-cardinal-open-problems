@@ -250,10 +250,3 @@ theorem grouped_question_5_2 {lam : V.{u}} (E₀ : RankExtender lam)
     grouped_rank_to_rank_universal E₀.rankToRank ⟨id,fun _ _ h => h⟩ hr.dual⟩
 
 end Mitchell
-
-#print axioms Mitchell.Ladder.groupedCode_read
-#print axioms Mitchell.Ladder.groupedCode_in_target_iff
-
-#print axioms Mitchell.Ladder.groupedCode_derived_iff
-#print axioms Mitchell.grouped_question_5_1
-#print axioms Mitchell.grouped_question_5_2

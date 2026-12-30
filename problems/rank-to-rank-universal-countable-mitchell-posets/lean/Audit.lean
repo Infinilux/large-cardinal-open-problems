@@ -68,3 +68,16 @@ import Mitchell.OrdinalSeeds
 #print axioms Mitchell.application_cancel
 #print axioms Mitchell.joint_relation_realization
 #print axioms Mitchell.countable_of_dense_wellfounded_slices
+#print axioms Mitchell.I2.tail_family_order
+#print axioms Mitchell.I2.tail_codes_separate
+#print axioms Mitchell.I2.continuum_standard_families
+#print axioms Mitchell.I2.continuum_standard_forbidden
+#print axioms Mitchell.I2.continuum_standard_disjoint
+#print axioms Mitchell.I2.quotientFamily_injective
+#print axioms Mitchell.I2.quotientFamily_order
+#print axioms Mitchell.I2.family_realize_masks
+#print axioms Mitchell.TailFamilies.member_countable
+#print axioms Mitchell.I2.familyOf_countable
+#print axioms Mitchell.I2.familyOf_compare_cofinal
+#print axioms Mitchell.Ladder.graphRecover_target
+#print axioms Mitchell.same_height_nontransitive

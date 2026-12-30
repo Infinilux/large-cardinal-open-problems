@@ -279,5 +279,3 @@ theorem finiteCode_in_target (hf : Good f) (hg : Good g)
 
 end Ladder
 end Mitchell
-
-#print axioms Mitchell.Ladder.finiteCode_in_target

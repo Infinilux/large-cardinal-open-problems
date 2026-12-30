@@ -3,7 +3,7 @@ import Mitchell.FiniteRead
 /-! # Bounded certificates for reconstructing the rank map from finite supports -/
 namespace Mitchell
 open V
-universe u
+universe u v
 
 def ImageOrd (E D L K B : V.{u}) : Prop :=
   Sub B L ∧ ∀ a, a ∈ᵥ L → (a ∈ᵥ B ↔ OrdinalRead E D a K)
@@ -321,7 +321,59 @@ theorem imageRead_iff {j : A.Carrier → A.Carrier} (hj : Start j)
       ((elementary_J hf).mem (transitive hf) _ _).mpr hxR,
       A.evalCandidate_actual hf hK ht hO,A.J_singEdge hf he⟩
 
-end Ladder
-end Mitchell
+/-- The rank map is recovered uniquely from the bounded image certificate.
+All ambient collapse/target recovery results below are consequences. -/
+theorem finiteCode_restrict_eq {j : A.Carrier → A.Carrier} (hj : Start j)
+    {g : A.Carrier → A.Carrier} (hf : Good f) (hg : Good g)
+    (he : A.finiteCode hf = A.finiteCode hg) : f = g := by
+  funext x
+  apply A.inc_inj
+  have h := (A.imageRead_iff hj hf (A.inside x)).mpr (rfl : J hf (A.inc x) = _)
+  rw [he] at h
+  have e := (A.imageRead_iff hj hg (A.inside x)).mp h
+  rwa [A.J_inc hf,A.J_inc hg] at e
 
-#print axioms Mitchell.Ladder.imageRead_iff
+theorem finiteCode_eq_iff {j : A.Carrier → A.Carrier} (hj : Start j)
+    {g : A.Carrier → A.Carrier} (hf : Good f) (hg : Good g) :
+    A.finiteCode hf = A.finiteCode hg ↔ f = g := by
+  constructor
+  · exact A.finiteCode_restrict_eq hj hf hg
+  · intro e
+    subst g
+    rfl
+
+theorem finiteCode_embedding_eq {j : A.Carrier → A.Carrier} (hj : Start j)
+    {g : A.Carrier → A.Carrier} (hf : Good f) (hg : Good g)
+    (he : A.finiteCode hf = A.finiteCode hg) : J hf = J hg := by
+  have e := A.finiteCode_restrict_eq hj hf hg he
+  subst g
+  rfl
+
+theorem finiteCode_target_eq {j : A.Carrier → A.Carrier} (hj : Start j)
+    {g : A.Carrier → A.Carrier} (hf : Good f) (hg : Good g)
+    (he : A.finiteCode hf = A.finiteCode hg) : Ult hf = Ult hg := by
+  have e := A.finiteCode_restrict_eq hj hf hg he
+  subst g
+  rfl
+
+theorem ordinal_collapse_eq {j : A.Carrier → A.Carrier} (hj : Start j)
+    {g : A.Carrier → A.Carrier} (hf : Good f) (hg : Good g)
+    (he : A.finiteCode hf = A.finiteCode hg)
+    (a : A.Carrier) (_ha : Ordinal (A.inc a)) (F : A.Carrier → V.{u}) :
+    Rep.collapse hf ⟨a,F⟩ = Rep.collapse hg ⟨a,F⟩ := by
+  have e := A.finiteCode_restrict_eq hj hf hg he
+  subst g
+  rfl
+
+end Ladder
+/-- Distinctness also holds for literal finite-support codes. -/
+theorem I2.finite_distinct {j : V.{u} → V.{u}} {M} {κ lam : V.{u}}
+    {P : Type v} {r : P → P → Prop} {c : P → Nat}
+    (H : I2 j M κ lam) (hc : Function.Injective c) (hr : Strict r) :
+    Function.Injective (fun s => H.ladder.finiteCode (H.realize c r s).good) := by
+  intro s t h
+  have e := H.ladder.finiteCode_embedding_eq H.start
+    (H.realize c r s).good (H.realize c r t).good h
+  exact H.distinct hc hr (congrArg (derived lam) e)
+
+end Mitchell

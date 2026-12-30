@@ -27,7 +27,7 @@ The proof uses the quadratic slots of the manuscript. [Extraction](Mitchell/Extr
 The formal code for a derived extender is the set of bounded tests (a,B) with a ∈ j(B), for a and B in V indexed below λ. [Membership](Mitchell/Membership.lean) and [OrdinalSeeds](Mitchell/OrdinalSeeds.lean) address the collapse and ordinal generators. The representation change to the finite-support domains of Appendix A is being checked in the same project:
 
 * [FiniteDomain](Mitchell/FiniteDomain.lean), [FiniteEvaluation](Mitchell/FiniteEvaluation.lean), and [FiniteComparison](Mitchell/FiniteComparison.lean) establish least support, actual finite domains, generation by genuine singleton evaluations, and membership/equality tests on common supports.
-* [FiniteRecovery](Mitchell/FiniteRecovery.lean) proves that identical finite-support codes have identical variable domains and singleton bounds, determine the same comparisons, give the same transitive collapse, and recover the entire ultrapower embedding and target. Under the same starting ladder, the literal finite codes are injectively indexed by the distinct constructed rank maps.
+* [FiniteRecovery](Mitchell/FiniteRecovery.lean) proves identical finite-support codes have identical variable domains, singleton bounds and comparisons. The later general internal recovery in FiniteGraph gives transitive collapse, embedding and target equality, and injectivity of the literal codes, as short consequences rather than a second reconstruction.
 * [TargetClosure](Mitchell/TargetClosure.lean) proves that the transitive target can perform bounded definable constructions with arbitrary parameters from that target (not merely parameters in the range of the embedding).
 
 * [FiniteInternal](Mitchell/FiniteInternal.lean) internally defines the finite-support measure-test code by bounded separation from the rank-test code. [FiniteRead](Mitchell/FiniteRead.lean) reads ordinal images and membership of actual singleton evaluations using only the ordinary measures.
@@ -75,3 +75,17 @@ factor, graph membership and bounded readability agree on this
 construction. The [dense obstruction](Mitchell/DenseObstruction.lean)
 checks a combinatorial consequence of the published bounded-critical
 well-foundedness theorem; that external theorem is explicitly an input.
+
+
+## Beyond pointwise partial orders
+
+[TailAndNontransitiveTheory.md](../TailAndNontransitiveTheory.md)
+records the two further extensions. [FamilyQuotient](Mitchell/FamilyQuotient.lean)
+gives an exact family-level copy of the dual order P(ω)/Fin, with
+countable, cofinally high, disjoint extender families and the
+continuum standard example. This is not a pointwise realization of
+that example. [Nontransitive](Mitchell/Nontransitive.lean) instead
+gives an actual same-height two-edge Mitchell path whose shortcut
+fails, by bounded recovery of a rank map from two application graphs.
+The general cofinal-orbit argument is shared with Height, avoiding
+duplicate least-fixed-point proofs.

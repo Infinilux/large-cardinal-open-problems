@@ -101,7 +101,3 @@ theorem BD.target_separate {j : V.{u} → V.{u}} {M} (hj : IsElementary j M)
     exact ⟨⟨i,e.symm ▸ h⟩,e⟩
 
 end Mitchell
-
-#print axioms Mitchell.BD.target_exists
-
-#print axioms Mitchell.BD.target_separate

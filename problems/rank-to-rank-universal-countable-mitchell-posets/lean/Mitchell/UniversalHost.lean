@@ -194,6 +194,3 @@ theorem one_universal_ranked_family {lam : V.{u}} (E₀ : RankExtender lam) :
       fun s t => hcrit _ _,fun s t => (hord _ _).trans (RankedHost.encode_order C grade rise s t)⟩⟩
 
 end Mitchell
-
-#print axioms Mitchell.grouped_closed_order
-#print axioms Mitchell.one_universal_ranked_family

@@ -170,8 +170,5 @@ theorem finite_question_5_2 {lam : V.{u}} (E₀ : RankExtender lam)
 
 end Mitchell
 
-#print axioms Mitchell.Ladder.finiteCode_in_target_iff
 #print axioms Mitchell.I2.finite_exact_order
 #print axioms Mitchell.finite_rank_to_rank_universal
-#print axioms Mitchell.finite_question_5_1
-#print axioms Mitchell.finite_question_5_2

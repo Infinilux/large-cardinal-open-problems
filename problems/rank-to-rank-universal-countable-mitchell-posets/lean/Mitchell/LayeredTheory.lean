@@ -236,11 +236,3 @@ theorem closed_incidence {lam : V.{u}} (E₀ : RankExtender lam)
   exact TwoLevel.realize p q E₀ id id (fun _ _ h => h) (fun _ _ h => h)
 
 end Mitchell
-
-#print axioms Mitchell.grouped_from_separating_downsets
-#print axioms Mitchell.grouped_all_orders_at_once
-#print axioms Mitchell.TwoLevel.cuts_iff_constraints
-#print axioms Mitchell.TwoLevel.realize
-#print axioms Mitchell.continuum_two_layer
-
-#print axioms Mitchell.closed_incidence

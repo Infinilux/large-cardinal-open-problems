@@ -23,6 +23,10 @@ theorem Start.anchorOrbit {X : Type u} [Rank X] {j : X → X} (hj : Start j)
   rw [e n]
   exact fun x hx => (hj.schedule S S).approx.expands _ _ (grow (by omega) hx)
 
+/-- The orbit of a rank map covers the original ladder cofinally. -/
+def CofinalOrbit {X : Type u} [Rank X] (f : X → X) (a : X) : Prop :=
+  ∀ n : Nat, ∃ k : Nat, ∀ x, x ∈ᵣ L[n] → x ∈ᵣ iter f a k
+
 namespace Ladder
 variable (A : Ladder.{u}) {f : A.Carrier → A.Carrier} (hf : Good f)
 
@@ -49,8 +53,8 @@ theorem J_iter (m n : Nat) :
 theorem ordinal_fixed (ho : Ordinal A.height) : J hf A.height = A.height :=
   (elementary_J hf).rank_ordinal (transitive hf) ho ho (A.J_height hf)
 
-theorem no_intermediate (ho : Ordinal A.height) (m : Nat)
-    (h : ∀ n x, x ∈ᵣ L[n] → x ∈ᵣ iter f L[m] n) :
+theorem no_intermediate_cofinal (ho : Ordinal A.height) (m : Nat)
+    (h : CofinalOrbit f L[m]) :
     ∀ x, A.κ m ∈ᵥ x → x ∈ᵥ A.height → J hf x ≠ x := by
   intro x hmx hx he
   have hstage : J hf (stage x) = stage x := by
@@ -70,15 +74,21 @@ theorem no_intermediate (ho : Ordinal A.height) (m : Nat)
   have hy' : y ∈ᵣ L[n] := by
     change A.inc y ∈ᵥ A.inc L[n]
     rwa [hy, A.inc_level]
-  have hm := h n y hy'
-  change A.inc y ∈ᵥ A.inc (iter f L[m] n) at hm
+  obtain ⟨k,hk⟩ := h n
+  have hm := hk y hy'
+  change A.inc y ∈ᵥ A.inc (iter f L[m] k) at hm
   rw [hy, ← A.J_iter hf] at hm
-  exact V.irr _ (stage_trans (ho.member hx).trans _ (ht n) _ hm)
+  exact V.irr _ (stage_trans (ho.member hx).trans _ (ht k) _ hm)
+
+theorem no_intermediate (ho : Ordinal A.height) (m : Nat)
+    (h : ∀ n x, x ∈ᵣ L[n] → x ∈ᵣ iter f L[m] n) :
+    ∀ x, A.κ m ∈ᵥ x → x ∈ᵥ A.height → J hf x ≠ x :=
+  A.no_intermediate_cofinal hf ho m (fun n => ⟨n,h n⟩)
 
 /-- No appeal to an identification of a generic fixed point with the
 first one. The orbit hypothesis supplies a direct proof. -/
-theorem J_i2 (ho : Ordinal A.height) {m : Nat} (ha : AtLevel f m)
-    (h : ∀ n x, x ∈ᵣ L[n] → x ∈ᵣ iter f L[m] n) :
+theorem J_i2_cofinal (ho : Ordinal A.height) {m : Nat} (ha : AtLevel f m)
+    (h : CofinalOrbit f L[m]) :
     I2 (J hf) (Ult hf) (A.κ m) A.height where
   trans := transitive hf
   elem := elementary_J hf
@@ -86,7 +96,7 @@ theorem J_i2 (ho : Ordinal A.height) {m : Nat} (ha : AtLevel f m)
   below := (A.union _).mpr ⟨_, A.next m⟩
   fixed := A.ordinal_fixed hf ho
   covers := A.J_covers hf
-  least := A.no_intermediate hf ho m h
+  least := A.no_intermediate_cofinal hf ho m h
   fixes x hx := by
     have he := (A.limit m).self_sub _ hx
     obtain ⟨y, rfl⟩ := A.exists_inc (A.level_sub m _ he)
@@ -106,6 +116,10 @@ theorem J_i2 (ho : Ordinal A.height) {m : Nat} (ha : AtLevel f m)
     have hm := ha.2
     rw [A.inc_inj hfix] at hm
     exact Rank.irr _ hm
+
+theorem J_i2 (ho : Ordinal A.height) {m : Nat} (ha : AtLevel f m)
+    (h : ∀ n x, x ∈ᵣ L[n] → x ∈ᵣ iter f L[m] n) : I2 (J hf) (Ult hf) (A.κ m) A.height :=
+  A.J_i2_cofinal hf ho ha (fun n => ⟨n,h n⟩)
 
 end Ladder
 end Mitchell

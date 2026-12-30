@@ -140,7 +140,3 @@ theorem memRead_iff (hf : Good f) {a b u v K R G : V.{u}}
 
 end Ladder
 end Mitchell
-
-#print axioms Mitchell.Ladder.ordinalRead_iff
-
-#print axioms Mitchell.Ladder.memRead_iff

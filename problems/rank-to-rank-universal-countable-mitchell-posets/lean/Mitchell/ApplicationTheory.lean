@@ -75,6 +75,3 @@ theorem joint_relation_realization {j : V.{u} → V.{u}} {M} {κ lam : V.{u}}
     C.unique_application_iff H.start hr s t,C.graph_iff H.start hr s t,C.readable_iff H.start hr s t⟩
 
 end Mitchell
-
-#print axioms Mitchell.application_cancel
-#print axioms Mitchell.joint_relation_realization

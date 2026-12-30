@@ -74,5 +74,3 @@ theorem countable_of_dense_wellfounded_slices {P : Type v} {r : P → P → Prop
   · exact False.elim ((total x z h).elim (no_equal hl hk) (no_equal hl.symm hk.symm))
 
 end Mitchell
-
-#print axioms Mitchell.countable_of_dense_wellfounded_slices
