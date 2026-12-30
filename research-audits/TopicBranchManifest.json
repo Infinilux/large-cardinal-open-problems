@@ -227,6 +227,7 @@
         "problems/uncountable-blass-branching-type-obstruction",
         "problems/uniform-two-colour-class-ramsey",
         "problems/upwards-homogeneity-limits",
+        "problems/uribe-zapata-q325-splitting-exact-consistency",
         "problems/vector-space-mad-choice",
         "problems/weak-strong-ad-separation",
         "problems/well-splitting-almost-bounding",
@@ -259,7 +260,7 @@
         "research-audits/UniformCCC3IterationStrength.md",
         "research-audits/WeakGenericCompleteBoolean.md"
       ],
-      "last_synced_main_commit": "0c7597a4ba312de61a543b4f0317c3862db0de0b"
+      "last_synced_main_commit": "6723b56f7b9fbd24577becc830148a366163a74d"
     },
     {
       "branch": "topics/logic-model-theory",
