@@ -1,5 +1,7 @@
 # Lean checks for nine preprint arguments
 
+[Nine draft preprints, individual PDFs and XeLaTeX sources](preprints/README.md) · [Collected PDF](preprints/Nine-Preprints.pdf)
+
 This package checks the new deductions in the linked manuscripts. It uses Lean 4.36.0 and Std. The statements are about specific mathematical constructions, with background results expressed as parameters. A kernel check of a conditional result establishes the implication. The interpretation of its parameters in a model of set theory remains a mathematical obligation.
 
 ## Reproduce

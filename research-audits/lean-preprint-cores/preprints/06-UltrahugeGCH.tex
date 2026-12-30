@@ -1,0 +1,341 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,top=29mm,bottom=29mm,left=30mm,right=30mm,headheight=15pt,headsep=15pt]{geometry}
+\usepackage{fontspec}
+\usepackage{mathtools,amsthm,amssymb}
+\setmainfont{texgyrepagella-regular.otf}[ItalicFont=texgyrepagella-italic.otf,BoldFont=texgyrepagella-bold.otf,BoldItalicFont=texgyrepagella-bolditalic.otf,Ligatures=TeX]
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\usepackage{fancyhdr,xcolor,microtype}
+\definecolor{links}{RGB}{32,66,91}
+\usepackage[bookmarksopen,pdfencoding=auto,colorlinks,linkcolor=links,urlcolor=links,citecolor=links]{hyperref}
+\urlstyle{same}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\providecommand{\pandocbounded}[1]{#1}
+\setlength{\parindent}{1.16em}
+\setlength{\parskip}{0pt plus .5pt}
+\setlength{\emergencystretch}{2.2em}
+\linespread{1.035}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\scshape Suhan Li}
+\fancyhead[R]{\small\itshape Ultrahugeness and global GCH}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{.28pt}
+\raggedbottom
+\clubpenalty=8500
+\widowpenalty=8500
+\displaywidowpenalty=8000
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{mainthm}{Theorem}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\providecommand{\restriction}{\upharpoonright}
+\DeclareMathOperator{\cf}{cf}
+\DeclareMathOperator{\otp}{otp}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Ult}{Ult}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\Ord}{\mathrm{Ord}}
+\newcommand{\Forc}{\mathbb P}
+\newcommand{\add}{\operatorname{Add}}
+\newcommand{\GCH}{\mathsf{GCH}}
+\newcommand{\Cclass}[1]{C^{(#1)}}
+\newcommand{\answerpart}[2]{\clearpage\phantomsection\pdfbookmark[0]{#1}{#1}\begin{center}{\normalsize\scshape #1\par}\vspace{5pt}{\Large\bfseries #2\par}\end{center}\medskip}
+\newcommand{\reference}[1]{\par\smallskip\noindent\hangindent=1.35em\hangafter=1 #1\par}
+\hypersetup{pdftitle={Preserving ultrahugeness by the canonical forcing for global GCH},pdfauthor={Suhan Li},pdfsubject={Large cardinals and class forcing}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\linespread{1.08}\selectfont Preserving ultrahugeness by the canonical forcing for global GCH\par}
+\vspace{12pt}
+{\large Suhan Li\par}
+\vspace{4pt}
+{\small Preprint draft\enspace\textperiodcentered\enspace 30 December 2026\par}
+\end{center}
+\vspace{2pt}
+\begin{abstract}
+We study the canonical class iteration adding a Cohen subset at each successor of an infinite cardinal. Starting with an ultrahuge cardinal, we give a preservation argument that groups dense requirements by a ground-model function while retaining all the rank generators in each group. A mixed-seed ultrapower derived from a lifted set prefix gives both the required rank inclusion and closure under sequences of length the image of the critical point. The argument concerns the ultrahuge clause of Tsaprounis' Question 6.6.
+\end{abstract}
+\medskip
+
+\section*{The preservation problem}
+
+K. Tsaprounis, \emph{Ultrahuge cardinals}, Math. Log. Quart. \textbf{62}(1--2) (2016), 77--87, DOI \href{https://doi.org/10.1002/malq.201400049}{10.1002/malq.201400049}, \href{https://myria.math.aegean.gr/~ktsap/ultrahuge_cardinals.pdf\#page=12}{author’s 2014 pre-peer-review version, Question 6.6, p. 12}. The first question asks whether ultrahugeness alone suffices for preservation by the canonical forcing for global GCH. The theorem below answers that first question affirmatively. No extra 2-hugeness or almost 2-hugeness hypothesis is used.
+
+\textbf{Theorem.} Every ultrahuge cardinal of a ground universe remains ultrahuge in every generic extension by the canonical class iteration for global GCH (Definition 6.4 of the source): the reverse Easton iteration that at stage \(\alpha\) forces with \(\operatorname{Add}(\alpha^+,1)\) in the intermediate universe if \(\alpha\) is an infinite cardinal there, and otherwise does trivial forcing.
+
+Under Definition 3.1, for every requested ordinal \(\lambda\ge\kappa\) we must produce an elementary embedding \(J:V[G]\to Q\) with transitive target, critical point \(\kappa\), \(J(\kappa)>\lambda\), closure under all \(J(\kappa)\)-sequences in the final universe, and full ambient \(V_{J(\lambda)}\) included in \(Q\). The proof recovers an ordinary set-sized coherent system of ultrafilters, so no construction of a target class generic or primitive amenable class embedding is required in the extension.
+
+\section*{1. Canonical forcing facts}
+
+We write \(\mathbb P_\rho\) for the initial set iteration below ordinal \(\rho\), and \(\mathbb P_{[\rho,\sigma)}\) for its tail in the relevant intermediate extension. Superscript \(M\) means the iteration computed internally in \(M\). Use the usual bounded-rank presentation of the set-stage names, or its corresponding dense presentation; the canonical forcing is unchanged up to forcing equivalence. We will use these standard properties, also employed in the proof of the source’s Theorem 6.5:
+
+\begin{itemize}
+\tightlist
+\item
+  If \(\rho\) is strongly inaccessible in the ground universe, the iteration uses a direct limit at \(\rho\), \(\mathbb P_\rho\) has size at most \(\rho\), and every condition can be presented in \(V_\rho\). Indeed, inductively the shorter stages and bounded-rank names for their conditions belong to \(V_\rho\), since each stage below \(\rho\) has size less than \(\rho\); regularity and the strong-limit property bound the ranks and sizes at that stage. Direct limits at inaccessible cutoffs give the claim. The analogous assertion holds internally in any transitive inner model.
+\item
+  The forcing preserves strong inaccessibility of such \(\rho\): for each \(\eta<\rho\), factor at a ground regular cutoff above \(\eta\) and below \(\rho\). The initial forcing has size less than \(\rho\), and the subsequent forcing has sufficient closure to add no \(\eta\)-sequences. This preserves the strong-limit property and excludes a new cofinal map into \(\rho\) of length less than \(\rho\). For the latter application the initial small set forcing preserves the regularity of \(\rho\). The regular cutoff need not itself be inaccessible, since the initial forcing through any ordinal below \(\rho\) has size less than \(\rho\).
+\item
+  In the extension by \(\mathbb P_\rho\), with \(\rho\) inaccessible, every interval of the tail starting at \(\rho\), including the progressively closed class tail, is \(\leq\rho\)-directed closed. At its nontrivial stages the Cohen poset has closure under directed sets of size at most \(\rho\); an induction on the iteration constructs a lower bound coordinatewise. The union of at most \(\rho\) supports is allowed by Easton support at regular limit cutoffs above \(\rho\) (where these supports remain bounded), and the support is empty below \(\rho\). For the class tail a set of conditions is contained in a bounded initial segment. Thus this tail adds no ordinal sequences of length \(\rho\) or less. The iteration is progressively closed and gives the usual ZFC class-forcing extension.
+\item
+  All these iterations and tails are weakly homogeneous. For preservation of an intermediate extension, if \(r\) is a condition of such a set tail, and \(K\) is generic over the intermediate universe, some automorphism \(e\) of that set tail in the intermediate universe gives a generic \(e[K]\) containing \(r\): the set of conditions potentially moved below \(r\) is dense by weak homogeneity. The two extensions are identical. One can then use the same generic for the remaining tail, which is defined canonically over that common intermediate extension. The source’s Definition 6.4 recalls the weak-homogeneity theorem of Dobrinen--Friedman.
+\end{itemize}
+
+Finally, the specific stage-\(\rho\) forcing matters. In the \(\mathbb P_\rho\)-extension, with \(\rho\) an inaccessible, its successor \(\rho^+\) is regular. The forcing \(\operatorname{Add}(\rho^+,1)\) has closure under sequences of length at most \(\rho\). A generic binary function on \(\rho^+\), read in disjoint blocks of length \(\rho\), enumerates every old subset of \(\rho\): for each such subset, a dense condition prescribes an unused whole block to equal that subset. There are \(\rho^+\) blocks and every condition has domain of size less than \(\rho^+\). In particular the old set of subsets of \(\rho\) has size at most \(\rho^+\) afterwards, even if its old cardinality was much larger. No new subsets of \(\rho\) are added by this forcing or the later tail. The relevant \(\rho^+\) is preserved by these closed forcings, and also by the preceding forcing of size at most \(\rho\). This is the usual mechanism behind the canonical global GCH forcing. In particular in the final extension the cardinality of the ground ordinal \((2^\rho)^V\) is at most the final \(\rho^+\).
+
+\section*{2. The combined hull in the ground model}
+Fix \(\lambda\ge\kappa\) and choose a Mahlo cardinal \(\mu>\lambda\).
+There are arbitrarily high choices. Ultrahugeness implies superhugeness,
+and closure at a huge target gives agreement on its subsets, so the
+target model's Mahloness computation is correct. Take a witness to
+\(\mu^{++}\)-ultrahugeness,
+\[
+ h:V\longrightarrow N,\qquad \theta=h(\kappa)>\mu^{++},\qquad
+ \rho=h(\mu),\qquad N^\theta\subseteq N,\qquad V_{h(\mu^{++})}\subseteq N .
+\]
+In particular \(\lambda<\mu<\theta<\rho\). The target regards
+\(\theta\) and \(\rho\) as inaccessible and \(\rho\) as Mahlo.
+The rank inclusion gives agreement on all the relevant sets, functions
+and clubs, so these facts also hold in \(V\).
+
+Write \(X=[\theta]^\kappa\) for the subsets of \(\theta\) of order
+type \(\kappa\) and put \(s_0=h''\theta\). The sequence closure of
+\(N\) gives \(s_0\in N\). Its order type is \(\theta=h(\kappa)\),
+hence \(s_0\in h(X)\). Inaccessibility gives
+\(|X|=|X\times V_\mu|=\theta\). Consider the hull
+\[
+ H=\{h(f)(s_0,a):f:X\times V_\mu\to V,\ a\in V_\rho\}.
+\]
+Here and below functions on the displayed domains are sets. This is the
+combined seed and rank construction of Tsaprounis, Proposition 3.2.
+To see that \(H\prec N\), encode the finitely many generators in any
+instance of the Tarski--Vaught test as one tuple in \(V_\rho\).
+On the common ground domain choose witnesses wherever the given formula
+has one, assigning the empty set elsewhere. Least ranks first bound the
+witnesses so that ordinary Choice suffices. Elementarity of \(h\) gives
+a witness at the joint seed.
+
+Coordinate projections and constant functions put \(V_\rho\) pointwise,
+\(s_0\) and \(h''V\) inside \(H\). Let \(\pi:H\to M\) be its transitive
+collapse and \(j=\pi\circ h\). The collapse fixes \(V_\rho\) pointwise.
+It also fixes \(\rho\), since \(\rho=h(\mu)\in H\) and all its predecessors
+belong to \(H\). Thus \(j(\kappa)=\theta\) and \(j(\mu)=\rho\).
+Every element of \(s_0\) lies in the hull, giving
+\(s=\pi(s_0)=j''\theta\). With \(I=X\times V_\mu\) we have
+\[
+       M=\{j(f)(s,a): f:I\to V,\ a\in V_\rho\}.                 \tag{H}
+\]
+The hull can equally be formed by the set-sized system of derived
+ultrafilters with the fixed first seed and finite rank supports.
+The evaluation map into \(N\) has range \(H\). In particular the
+restrictions of \(j\) to ground sets are sets, using also the ordinary
+set-extender presentation of the initial witness.
+
+\paragraph{External closure.}
+Given \(y_i=j(f_i)(s,a_i)\) for \(i<\theta\), choose the representations
+in \(V\), bounding the possible function ranks by least-rank choices.
+Regularity of \(\rho>\theta\) puts \(\langle a_i:i<\theta\rangle\)
+in \(V_\rho\subseteq M\). In \(M\) enumerate \(s\) increasingly by
+\(\sigma\), so \(\sigma(i)=j(i)\). The sequence is recovered there as
+\[
+ i\ \longmapsto\
+ j(\langle f_\xi:\xi<\theta\rangle)(\sigma(i))(s,a_i).
+\]
+In particular \(M^\theta\subseteq M\) in \(V\).
+
+\paragraph{The two sizes.}
+Set \(\delta=j(\theta)\), which is inaccessible in \(M\). We do not
+need inaccessibility of \(\delta\) in \(V\). For
+\(\zeta<j((2^\theta)^V)\), representation (H) allows us to replace
+all values of \(f\) outside \((2^\theta)^V\) by zero without changing
+the value at the specified seed. In \(V\) the number of possible
+functions so bounded is
+\[
+                (2^\theta)^{|I|}=(2^\theta)^\theta=2^\theta .
+\]
+For a fixed \(f\) the family of evaluations over all \(a\in V_\rho\)
+is formed \emph{inside} \(M\) and has internal size at most \(\rho\).
+We will count groups by the former estimate and handle their members by
+the latter. Also \(V_\rho\subseteq M\) and inaccessibility of \(\rho\)
+give \(\Forc_\rho^M=\Forc_\rho\), since the bounded presentations agree
+before the common direct limit.
+
+
+\section*{3. Rank agreement at the common prefix}
+
+We record also the rank agreement after this common forcing: \[
+ V_\rho^{M[G_\rho]}=V_\rho^{V[G_\rho]}=V_\rho^{V[G]}.
+ \tag{1}
+\] Indeed, \(\mathbb P_\rho\) is \(\rho\)-c.c. when \(\rho\) is Mahlo. To see this in the ground universe, suppose there are conditions \(\langle p_\alpha:\alpha<\rho\rangle\). On the stationary set of inaccessibles \(\alpha<\rho\), the restriction \(p_\alpha\restriction\alpha\) has bounded support below \(\alpha\), by the direct limit at \(\alpha\). Press down these strict bounds (above every active coordinate of the restriction) to one fixed stage \(\beta<\rho\), and thin to a stationary subset on which the restrictions below \(\beta\) coincide, using \(|\mathbb P_\beta|<\rho\) and the completeness of the nonstationary ideal. Take \(\alpha<\alpha'\) in that set with the support of \(p_\alpha\) bounded below \(\alpha'\). The two conditions agree on the common prefix, and \(p_{\alpha'}\) has no active coordinates between the common prefix and \(\alpha'\); the remaining supports are disjoint. The standard coordinatewise union of the two compatible-prefix conditions gives a common extension. Thus the sequence cannot be an antichain. The same argument holds internally in \(M\), where \(\rho=j(\mu)\) is Mahlo by elementarity.
+
+Now any element of \(V_\rho^{V[G_\rho]}\) is hereditarily of size less than \(\rho\), since \(\rho\) remains inaccessible. Code its transitive closure with a distinguished root by a well-founded extensional relation on some ordinal \(\eta<\rho\). A nice name for that relation uses fewer than \(\rho\) antichains, each of size less than \(\rho\) by the just-proved chain condition. All the conditions in those antichains have rank less than \(\rho\), so regularity makes the whole name have rank less than \(\rho\). This is a common name of \(V\) and \(M\). The relation interpreted by \(G_\rho\) and its transitive collapse are therefore in \(M[G_\rho]\), which yields the first equality in (1); the other inclusion is immediate. The equality with the final universe follows by induction on ranks below \(\rho\) from the closure of the tail starting at \(\rho\), which adds no ordinal sequences of length at most \(\rho\), and the fact that each lower-rank set has size less than \(\rho\) in \(V[G_\rho]\). (This induction may be applied within any bounded set-stage extension of that progressively closed tail.)
+
+\section*{4. Lift across the region of agreement}
+
+Start with an arbitrary full generic \(G\) for the canonical forcing. Since \(\mathbb P_\kappa\) is a direct limit with conditions in \(V_\kappa\), its conditions are fixed by \(j\), so the actual \(G_\theta\), generic for the common \(j(\mathbb P_\kappa)=\mathbb P_\theta\), gives the initial lift \[
+ j_0:V[G_\kappa]\longrightarrow M[G_\theta].
+\] The domain interval \(\mathbb P_{[\kappa,\mu)}\) maps to \(\mathbb P^M_{[\theta,\rho)}\), an actual ambient interval because the ground prefixes agree through \(\rho\). The image of its domain interval generic belongs to \(M[G_\theta]\) and has cardinality at most \(\mu\) there. For example use the ground restriction \(j\restriction\mathbb P_\mu\), which is in \(M\): its domain and values are in \(M\), and its size is at most \(\mu<\theta\) (enumerate its pairs using the ground closure). In the target model, evaluate the image quotient conditions via its target-prefix generic. The domain generic is already available in \(M[G_\theta]\), as the shorter ambient filter is read from \(G_\theta\). The image is a directed set and is of the stated size internally by the same ground enumeration. Target closure at \(\theta\) gives a master condition. Since \(\mathbb P_{[\theta,\rho)}^M\) agrees with the actual ambient interval, weak homogeneity permits adjustment of that interval’s generic to contain the master; the earlier prefix \(G_\theta\) is unchanged and the extension \(V[G_\rho]\) is unchanged. Reuse the remaining tail over that same extension. Hence with the adjusted generic, still denoted \(G\), the final \(V[G]\) is unchanged and the lift is \[
+ j_1:V[G_\mu]\longrightarrow W=M[G_\rho].
+ \tag{2}
+\] The target interval above \(\rho\) may no longer be the ambient interval, so the next step requires a different construction.
+
+\section*{5. Last target interval, grouped density bound}
+
+Under (2) the domain interval \(\mathbb P_{[\mu,\theta)}\) maps to \[
+ R=\mathbb P^M_{[\rho,\delta)},\qquad \delta=j(\theta).
+\] Again the directed image of the domain interval generic lies in \(W\) and has size at most \(\theta\) there, using the ground restriction \(j\restriction\mathbb P_\theta\in M\) and the domain generic read from \(G_\rho\). Since \(R\) is internally \(\leq\rho\)-directed closed in \(W\), choose a master condition \(r\in R\) below all these images.
+
+First, \(W\) is closed under \(\theta\)-sequences in \(V[G]\). At the common initial forcing \(\mathbb P_\theta\) of size at most \(\theta\), ground \(M\)’s sequence closure transfers to \(M[G_\theta]\) inside \(V[G_\theta]\) by the common-small-forcing closure argument (code a sequence of ground \(M\)-elements by \(\theta\)-many antichains and their values, then a sequence of \(M[G_\theta]\)-elements by a family of ground \(M\)-names). For a \(\theta\)-sequence in the final extension of elements of \(W=M[G_\rho]\), choose ground \(M\)-names for each entry, all for the set forcing \(\mathbb P_\rho\). There is no class-sized choice here: choose an ordinal \(\beta\) strictly bounding the ranks of the actual entries, and take a single ground \(M\)-name \(\dot Z\) whose value in \(M[G_\rho]\) is its rank segment \(V_\beta\) (the set-forcing theorem in \(M\) supplies such a name). The set of member names of \(\dot Z\) is a ground set; its interpretation relation \(\{(\tau,\tau^{G_\rho}):\tau\in\operatorname{dom}(\dot Z)\}\) is a set in \(M[G_\rho]\). Thus all the required names can be chosen in the final universe from this fixed ground set using ordinary Choice. The chosen sequence of ground objects is coded by a \(\theta\)-sequence of ordinals using a ground well-order of that set. The ambient tail starting at \(\theta\) adds no ordinal \(\theta\)-sequences, so this sequence of names is already in \(V[G_\theta]\), hence in \(M[G_\theta]\). Evaluating them using \(G_\rho\) in \(W\) gives the original sequence. This proves the closure assertion. This also gives closure under sequences of every ordinal length \(\eta<\theta^+\) of the final universe, using in \(W\) a reindexing surjection \(\theta\to\eta\) (and handling the empty sequence trivially).
+
+In ground \(M\), \(\delta=j(\theta)\) is inaccessible, so \(|\mathbb P_\delta^M|^M\le\delta\). Thus in \(W\) there is a dense quotient presentation of \(R\) of size at most \(\delta\). Every dense subset of this presentation is interpreted from an \(M\) nice \(\mathbb P_\rho\)-name for a subset of \(\mathbb P_\delta^M\), coded by one antichain for each potential member. There are at most \[
+ (2^\delta)^M=j((2^\theta)^V)
+\] such codes, as \(\mathbb P_\rho\) has internal size at most \(\rho<\delta\). Fix an enumeration of all such codes in \(M\) indexed by the ordinal \(j((2^\theta)^V)\), padding if necessary; in \(W\) use it to enumerate their interpretations. Keep those interpretations that are actual dense subsets of the dense presentation. A filter meeting all these will be generic for \(R\), since the downward closure of any dense subset of \(R\) restricts to a dense subset of the presentation, and filters are upward closed.
+
+Unlike the single-seed proof, we cannot bound the external number of these codes by the size of the old power set of \(\theta\). Instead, \textbf{group} them. By the mixed-seed representation, any index \(\zeta<j((2^\theta)^V)\) is of the form \[
+ \zeta=j(f)(s,a),\qquad f:I\to (2^\theta)^V,\quad a\in V_\rho.
+\] For the bound on the values of \(f\), start with any representing function \(I\to V\) and replace any value outside \((2^\theta)^V\) by 0; its evaluation at \((s,a)\) is the same by elementarity. The number of these ground functions is \((2^\theta)^\theta=2^\theta\) because \(|I|=\theta\). For a single fixed ground \(f\), the entire group of target dense sets with indices \(j(f)(s,a)\), \(a\in V_\rho\), belongs to \(W\): the index family is formed internally from \(j(f),s,V_\rho^M\in M\), and the interpretations are taken using the target prefix generic; discard nondense interpretations internally. This group has cardinality at most \(\rho\) inside \(W\), since \(M\) sees \(|V_\rho^M|=\rho\) and this bound persists to \(W\). By internal \(\leq\rho\)-closure of \(R\), below any given condition in \(R\) there exists a single condition extending a member of each dense set in the group: enumerate the group internally, successively meet its members, and take the lower bound of the at-most-\(\rho\)-long chain. We do not require the whole union of groups to have size \(\rho\), nor do we require \(W\) to contain the final external enumeration of the groups.
+
+The ground set of representing functions has final ambient size at most \(\theta^+\), because the canonical stage-\(\theta\) Cohen forcing collapses the size of the old power set of \(\theta\) to at most \(\theta^+\). This remains true after the generic adjustment of Section 4, because that adjustment leaves the extension of the entire interval and therefore the final universe unchanged; alternatively the adjusted stage-\(\theta\) generic itself has the same dense-block property. In the final ambient universe enumerate these functions by a sequence of length at most \(\theta^+\), and diagonalize below the master condition \(r\) across the corresponding groups. At each proper limit stage of this diagonalization, its chain of prior conditions has length less than \(\theta^+\) and hence belongs to \(W\) by its established closure; internally its size is at most \(\theta\). The internal closure of \(R\) supplies a lower bound. At a successor stage use the group operation just proved. The resulting filter \(H\) contains \(r\), meets all required dense sets, and is \(R\)-generic over \(W\) in the final ambient universe. Thus \(G^*_\delta=G_\rho*H\) is a target prefix generic over \(M\), and the lifting criterion yields \[
+ \bar j:A=V[G_\theta]\longrightarrow B=M[G^*_\delta].
+ \tag{3}
+\] No ambient generic beyond \(\rho\) is assumed to be generic for the target iteration.
+
+Finally, by (1) we already have ambient \(V_\rho\) agreement in the common prefix extension, and the target tail from \(\rho\) to \(\delta\) is \(\le\rho\)-closed within \(W\), so adds no lower-rank sets (the same size-and-rank induction as in (1), internal to \(W\)). Consequently \[
+ V_\rho^{B}=V_\rho^{M[G_\rho]}=V_\rho^{V[G]}.
+ \tag{4}
+\] This is the precise rank agreement needed by the mixed-seed extender recovered from (3) in the next section. The actual ambient tail beyond \(\theta\) adds no \(\theta\)-sequences of ordinals, so functions on the size-\(\theta\) set \(X'\times V_\mu^A\), where \(X'=\{x\subseteq\theta:\operatorname{otp}(x)=\kappa\}\), taking values in fixed sets of \(A\) are already in \(A\). Thus (3)--(4) are sufficient, without lifting through any target class tail.
+
+\section*{6. Recovery in the full extension}
+
+Write \(V'=V[G]\). The source \(A=V[G_\theta]\) of (3) and the final
+universe have the same sequences of ordinals of length at most
+\(\theta\). We have
+\(\bar j(\kappa)=\theta\), \(\bar j(\mu)=\rho\),
+\(s=\bar j''\theta\in B\), and \(V_\rho^{V'}=V_\rho^B\) by (4).
+Put
+\[
+ X'=[\theta]^\kappa,\qquad D=V_\mu^{V'},\qquad C=V_\rho^{V'}.
+\]
+As before, \(X'\) uses order type. The inaccessibility of \(\theta\),
+\(\mu\) and \(\rho\) persists. Both \(X'\) and \(D\) are computed
+correctly in \(A\). Every \(X'\times D^k\) for \(k<\omega\) has size
+\(\theta\), so all its subsets in \(V'\) belong to \(A\).
+A sequence of length at most \(\theta\) from any fixed \(A\)-set
+also belongs to \(A\), by coding it with an \(A\)-well-order. For a
+sequence of elements of \(A\) first bound the ranks of the entries.
+
+\paragraph{The coherent system.}
+Since \(s\in\bar j(X')\) and \(\bar j(D)=C\), define, for \(a\in C^k\),
+\[
+ E_a=\{Y\subseteq X'\times D^k:(s,a)\in\bar j(Y)\}.             \tag{E}
+\]
+For \(k=0\) the domain is \(X'\) and the seed is \(s\). All the test sets
+\(Y\) together belong to one bounded rank of \(A\). In \(V\) take a
+bounded set of \(\Forc_\theta\)-names covering this collection. The
+restriction of the normalized ground embedding to these names is a set.
+Evaluating at \(G_\theta\) and \(G^*_\delta\) therefore supplies the
+corresponding set restriction of \(\bar j\) in \(V'\). Separation and
+Replacement with this restriction and \(C,s\) give the full system
+\(E\) as a set. Elementarity yields proper ultrafilters coherent under
+finite coordinate projections that retain the first coordinate.
+
+Use functions \(f:X'\times D^k\to V'\) and classes \([f,a]\).
+For each finite comparison pass to a common support. The ordinary
+ultrafilter argument there proves Łoś's theorem, using Choice for
+witnessing functions. This also gives setlikeness, by restricting
+representatives of predecessors to the transitive closure of the
+values of the upper representative, with a fixed default off the
+relevant measure-one set.
+
+\paragraph{Well-foundedness.}
+Suppose we have a descending membership sequence of such classes.
+Enumerate their rank generators by a countable tuple \(\vec a\),
+using dummy entries if necessary. This tuple belongs to \(C\), since
+\(\rho\) is regular and uncountable. On the joint support of consecutive
+terms let \(Y_n\subseteq X'\times D^{k_n}\) be the membership test
+and let \(u_n:k_n\to\omega\) select its coordinates. We have
+\[
+ B\models (\forall n<\omega)\
+          (s,\vec a\circ u_n)\in\bar j(\langle Y_m:m<\omega\rangle)(n).
+\]
+Indeed the entire sequence of test sets, with the finite prescriptions
+\(u_n\), belongs to \(A\) by the small-domain calculation. The maps
+\(u_n\) are fixed. Reflect the single existential assertion witnessed by
+\(s,\vec a\) to obtain \(x\in X'\) and \(\vec d\in D^\omega\) satisfying
+all the original tests in \(A\). Evaluating the original representatives
+on these arguments gives an infinite membership descent in \(V'\),
+a contradiction. Only the domain tests and coordinate maps were needed
+in \(A\). The original functions may have arbitrarily high ranks in \(V'\).
+
+Let \(J:V'\to Q\) be the embedding into the transitive collapse.
+
+\paragraph{Rank agreement and the two ordinal images.}
+Use the same system on \(A\). Its small-function ultrapower identifies
+with a downward closed part \(Q_A\) of \(Q\). To see this, suppose
+\([g,b]\in[f,a]\) with \(f\in A\). On a common support, replace \(g\)
+by the empty set where the membership test fails. The modified function
+agrees with \(g\) modulo the measure and has values in a fixed rank
+of \(A\), by transitivity. Its domain has size \(\theta\), so it belongs
+to \(A\). Equality of the two membership calculations follows from (E).
+
+The elementary factor map is
+\[
+        k_A:Q_A\longrightarrow B,\qquad
+        k_A([f,a])=\bar j(f)(s,a).
+\]
+It sends \(J(x)\) to \(\bar j(x)\) for \(x\in A\). The coordinate
+projections put every member of \(V_\rho^{V'}\) in its range, and the
+image of \(J(\mu)\) is \(\rho\). Membership induction on this transitive
+cone shows that every such element is fixed. In detail, for \(k_A(x)=y\)
+the members of \(y\) have fixed preimages by induction. Conversely each
+member of \(x\) belongs to \(Q_A\), and its image in \(y\) already has
+a fixed preimage. Injectivity identifies those two preimages. Thus
+\(x=y\). Applying this to the ordinal constants gives
+\[
+ \operatorname{crit}(J)=\kappa,\qquad J(\kappa)=\theta>\lambda,\qquad
+ J(\mu)=\rho,\qquad V_{J(\lambda)}^{V'}\subseteq Q .
+\]
+
+\paragraph{Closure at the same target.}
+Write \(s'=[\mathrm{id}_{X'},\varnothing]\). Then \(s'\in Q_A\)
+and \(k_A(s')=s\). As \(s=\bar j''\theta\) and \(k_A(J(i))=\bar j(i)\)
+for \(i<\theta\), elementarity and injectivity give
+\(s'=J''\theta\). For the reverse inclusion in this comparison one
+uses downward closure of \(Q_A\) below \(s'\).
+
+Take any sequence \(\langle y_i:i<\theta\rangle\) of elements of \(Q\)
+in \(V'\). Choose representatives \([f_i,a_i]\), coding the finite
+supports by single generators if desired. The tuple of generators
+lies in \(V_\rho^{V'}\subseteq Q\). The increasing enumeration of \(s'\)
+in \(Q\) gives \(J(i)\) at \(i\). Evaluate the \(J(i)\)-th entry of
+\(J(\langle f_\xi:\xi<\theta\rangle)\) at the seed \(s'\) and the
+corresponding tuple \(a_i\). By the projection definitions this gives
+\(y_i\). Replacement in \(Q\) yields the sequence. Hence
+\(Q^{J(\kappa)}\subseteq Q\) in \(V'\), completing the argument for
+the arbitrary requested length. \(\square\)
+
+\section*{Relation to previous work}
+Tsaprounis' Theorem 6.5 starts from super \(2\)-hugeness.
+Proposition 3.2 already uses the mixed-seed hull. We also use the
+finite master-condition and homogeneity strategy of the earlier work.
+The role of grouping is to retain the full rank generators beyond
+the common prefix while reducing the external enumeration to the
+ground functions. For the related finite-iterate preservation problem
+see A. Lietz, \href{https://andreas-lietz.github.io/resources/PDFs/geology.pdf\#page=91}
+{\emph{Set-Theoretic Geology}, Theorem 6.5.1}.
+
+
+\section*{Verification and scope}
+\texttt{Ultrahuge.preserve} verifies the grouped diagonalization and the final recovery at a fixed requested length. Its inputs include the prefix forcing estimates, a master, the distinction between internal and external closure, and data for the set lift and mixed-seed system. The final well-foundedness, downward closure, identification of the seed and rank and sequence conclusions are checked. The class forcing construction and the interpretation of the inputs require a separate set-theoretic argument.
+
+\smallskip
+\noindent The \href{https://github.com/Infinilux/xiaoti-kuangzuo/tree/a5af990433909a298d9e17c79a1f07a3e8bef6e7/research-audits/lean-preprint-cores}{Lean 4.36 proof companion} includes the statements of the checked results and the assumptions used. OpenAI Codex assisted with mathematical reasoning, formalization and manuscript preparation. This draft has not been externally refereed.
+\end{document}

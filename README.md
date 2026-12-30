@@ -52,6 +52,8 @@ The complete, up-to-date archive is on `main`. The subject branches are browsing
 
 [分类清单与同步规则 / Subject manifest](research-audits/TopicBranchManifest.json) · [跨分支核对和按定理检索 / Branch review and theorem scope](research-audits/branch-review/README.md)
 
+[九篇预印本与 Lean 入口 / Nine drafts and Lean checks](research-audits/lean-preprint-cores/preprints/README.md) · [Mitchell 偏序预印本 / Countable Mitchell orders](problems/rank-to-rank-universal-countable-mitchell-posets/paper/Mitchell-CountableOrders.pdf)
+
 ## 证明核验 / Verification
 
 | 状态 / Status | 含义 / Meaning |

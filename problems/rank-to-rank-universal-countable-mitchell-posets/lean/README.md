@@ -1,5 +1,7 @@
 # Induced countable Mitchell orders in Lean
 
+[Preprint draft](../paper/Mitchell-CountableOrders.pdf) · [XeLaTeX source](../paper/Mitchell-CountableOrders.tex)
+
 A proof companion for [the countable-order manuscript](../PaperProof.md). The questions are in [Ben-Neria and Müller, §5](https://d-nb.info/1231684151/34#page=10). The two tree orientations are treated explicitly.
 
 ## Check

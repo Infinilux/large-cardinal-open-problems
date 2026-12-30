@@ -1,0 +1,173 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,top=29mm,bottom=29mm,left=30mm,right=30mm,headheight=15pt,headsep=15pt]{geometry}
+\usepackage{fontspec}
+\usepackage{mathtools,amsthm,amssymb}
+\setmainfont{texgyrepagella-regular.otf}[ItalicFont=texgyrepagella-italic.otf,BoldFont=texgyrepagella-bold.otf,BoldItalicFont=texgyrepagella-bolditalic.otf,Ligatures=TeX]
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\usepackage{fancyhdr,xcolor,microtype}
+\definecolor{links}{RGB}{32,66,91}
+\usepackage[bookmarksopen,pdfencoding=auto,colorlinks,linkcolor=links,urlcolor=links,citecolor=links]{hyperref}
+\urlstyle{same}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\providecommand{\pandocbounded}[1]{#1}
+\setlength{\parindent}{1.16em}
+\setlength{\parskip}{0pt plus .5pt}
+\setlength{\emergencystretch}{2.2em}
+\linespread{1.035}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\scshape Suhan Li}
+\fancyhead[R]{\small\itshape Second-order compactness in ZF}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{.28pt}
+\raggedbottom
+\clubpenalty=8500
+\widowpenalty=8500
+\displaywidowpenalty=8000
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{mainthm}{Theorem}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\providecommand{\restriction}{\upharpoonright}
+\DeclareMathOperator{\cf}{cf}
+\DeclareMathOperator{\otp}{otp}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Ult}{Ult}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\Ord}{\mathrm{Ord}}
+\newcommand{\Forc}{\mathbb P}
+\newcommand{\add}{\operatorname{Add}}
+\newcommand{\GCH}{\mathsf{GCH}}
+\newcommand{\Cclass}[1]{C^{(#1)}}
+\newcommand{\answerpart}[2]{\clearpage\phantomsection\pdfbookmark[0]{#1}{#1}\begin{center}{\normalsize\scshape #1\par}\vspace{5pt}{\Large\bfseries #2\par}\end{center}\medskip}
+\newcommand{\reference}[1]{\par\smallskip\noindent\hangindent=1.35em\hangafter=1 #1\par}
+\hypersetup{pdftitle={Chain compactness of full second-order logic implies compactness somewhere in ZF},pdfauthor={Suhan Li},pdfsubject={Set theory and model theory}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\linespread{1.08}\selectfont Chain compactness of full second-order logic implies compactness somewhere in ZF\par}
+\vspace{12pt}
+{\large Suhan Li\par}
+\vspace{4pt}
+{\small Preprint draft\enspace\textperiodcentered\enspace 30 December 2026\par}
+\end{center}
+\vspace{2pt}
+\begin{abstract}
+In ZF we show that three existence statements coincide for full finitary second-order logic. They assert chain compactness at an infinite cardinal, compactness at an infinite cardinal in the sense of Duncan, Karagila and Osinski, and the existence of a weakly extendible cardinal. The indices may differ. A recursion through the first failures of a rank-embedding property rules out the proposed separation. The proof distinguishes the ordinal named by the compactness diagram from the critical point of the embedding.
+\end{abstract}
+\medskip
+
+\textbf{Correction of 30 December 2026.} The answer to \href{https://arxiv.org/pdf/2612.26418v1\#page=7}{Duncan--Karagila--Osinski, Question 4.4, p. 7}, with infinite cardinal indices, is \textbf{no}. We withdraw the relative consistency argument in an earlier draft. Throughout the paper all compactness indices are infinite. A positive finite chain has a last stage, so that reading gives a different question.
+
+\textbf{Theorem (ZF).} For plain finitary second-order logic \(\mathcal L^2\) with full semantics, the following are equivalent.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  There is an infinite \(\kappa\) at which \(\mathcal L^2\) is \(\kappa\)-chain compact.
+\item
+  There is an infinite \(\lambda\) at which \(\mathcal L^2\) is \(\lambda\)-compact in the sense of DKO.
+\item
+  There is a weakly extendible cardinal \(\delta\) in the sense of DKO. For each \(a>\delta\) there is an elementary \(j:V_a\to V_b\) with critical point \(\delta\) for some \(b\).
+\end{enumerate}
+
+The proof allows different indices. The implication from 1 to 2 answers the question directly. It uses neither a consistency hypothesis nor a Vopěnka scheme.
+
+\section*{1. What the diagrams give}
+
+We use Hope Duncan, Asaf Karagila and Jonathan Osinski, \href{https://arxiv.org/abs/2612.26418v1}{\emph{Characterising large cardinals via compactness in ZF}, v1, 16 December 2026}, \href{https://arxiv.org/pdf/2612.26418v1\#page=3}{§2, pp. 3--4}. The chain index is an infinite initial ordinal, possibly singular. Every stage of an increasing chain must have a model. Ordinary \(\lambda\)-compactness asks for a model of \(T\) whenever every \(S\subseteq T\) with \(\aleph^*(S)\le\lambda\) has one. Here \(\aleph^*(S)\) is the least nonzero ordinal onto which \(S\) does not surject. For nonzero \(\lambda\) the displayed inequality is equivalent to the absence of a surjection \(S\to\lambda\), by composition with surjections onto smaller nonzero ordinals. Vocabularies and theories need not be well orderable.
+
+For ordinals \(\eta\) write
+
+\[
+ R(\eta)\quad\Longleftrightarrow\quad
+ \forall a>\eta\ \exists b\ \exists j:V_a\longrightarrow V_b
+ \quad(j\text{ elementary and }j(\eta)\ge a).
+\]
+
+All embeddings here are elementary for first-order membership. With the universal quantifier on \(a\), one can equivalently require \(j(\eta)>a\) by taking a witness on a sufficiently larger rank and restricting. For infinite cardinals \(\kappa\) put
+
+\[
+ D(\kappa)\quad\Longleftrightarrow\quad
+ \text{for unbounded }t,\ \exists\text{ elementary }
+ j:V_t\longrightarrow V_u
+ \text{ with }\sup j[\kappa]<j(\kappa).
+\]
+
+For \(D\) we require the source ranks to have, above each ordinal, two larger limit ordinals. This first-order condition transfers to the target. Below either height there is room above every \(a\) for \(a+\omega+\omega\), so the hierarchy through \(V_a\), all subsets of each given set, the graphs of maps between two given smaller ranks and the tables for first-order set satisfaction are present and absolute. In particular, \(j\restriction V_a:V_a\to V_{j(a)}\) is elementary for \(a<t\), by relativization. Also \(u\ge t\), since \(j\) is increasing on ordinals. In the definition of \(R\) we can always ask for witnesses on arbitrarily tall ranks with this closure.
+
+\textbf{Claim.} For each infinite cardinal \(\lambda\), ordinary \(\lambda\)-compactness is equivalent to \(R(\lambda)\). For each infinite cardinal \(\kappa\), chain compactness at \(\kappa\) is equivalent to \(D(\kappa)\).
+
+\emph{From the two compactness properties to embeddings.} For a sufficiently high \(t\) as above, take the full \textbf{first-order} elementary diagram of \((V_t,\in)\) with a constant \(c_x\) for each \(x\in V_t\). Add Magidor’s second-order sentence forcing the membership reduct to be isomorphic to some \((V_u,\in)\) for limit \(u\) \href{https://arxiv.org/pdf/2612.26418v1\#page=4}{DKO, Fact 2.2}. This use of a single sentence is possible in ZF. For example require well-foundedness using all subsets, extensionality, no last ordinal, realization of every external subset of each internal set, existence of the cumulative hierarchy through every internal ordinal, and that every element occur on some level. In the transitive collapse the subset clause makes the power sets correct, and induction identifies the levels with the true ones. Our tall source satisfies all these requirements. Any model of the diagram and the sentence gives \(j(x)=c_x^M\) after collapse.
+
+\begin{itemize}
+\tightlist
+\item
+  For the chain, choose \(t>\kappa\) and a new ordinal constant \(d\). At stage \(\alpha<\kappa\) impose \(c_i\in d\in c_\kappa\) for \(i<\alpha\). The identity interpretation with \(d=\alpha\) works. In a model of the union, \(d^M\) bounds \(j[\kappa]\) below \(j(\kappa)\). Every \(i<\kappa\) occurs because \(\kappa\) is a limit ordinal. This proves \(D(\kappa)\).
+\item
+  For ordinary compactness, given \(a>\lambda\) choose an initial ordinal \(\chi>a\) and \(t\) well above \(\chi\). With a new \(d\) add, for each \(i<\chi\), the conjunction of \(c_i\in d\) and the assertion that \(d\) injects into some ordinal below \(c_\lambda\). If a subtheory does not surject onto \(\lambda\), the set \(I\) of its displayed indices has order type below \(\lambda\). Otherwise its first \(\lambda\) distinct indexed sentences yield a surjection from the subtheory onto \(\lambda\), extending by a constant elsewhere. Thus \(d=I\) works in \(V_t\) with the identity constants, using the order isomorphism in that rank. In a model of all the sentences, \(i\mapsto j(i)\) injects \(\chi\) into \(d^M\), which injects into an ordinal below \(j(\lambda)\). Therefore \(j(\lambda)>\chi\). Restriction to \(V_a\) proves \(R(\lambda)\).
+\end{itemize}
+
+\emph{From embeddings back to compactness.} Choose a tall source containing the vocabulary, theory, index, and the given chain when applicable. It can contain a model for each required test theory. Bound the \textbf{least ranks} of witnesses over the set of tests by Replacement. There is no need to choose a family of models. Tests for smallness are absolute because all subsets and possible surjections between the indicated sets are present. Full finitary second-order truth on any given structure in these ranks is absolute as well. All relations of each finite arity on its domain, assignments, and the finite-formula satisfaction computations are present. This also justifies using a single first-order assertion about all tests.
+
+\begin{itemize}
+\tightlist
+\item
+  Given \(D(\kappa)\), apply \(j\) to the increasing sequence of satisfiable theories. In the target, stage \(\sup j[\kappa]<j(\kappa)\) of the image sequence is satisfiable and contains \(j[T]=\{j(\varphi):\varphi\in T\}\).
+\item
+  Given \(R(\lambda)\), choose the source also with \(t>\aleph^*(T)\), and \(j(\lambda)\ge t\). By elementarity the target sees that every subset of \(j(T)\) not surjecting onto \(j(\lambda)\) has a model. In particular \(j[T]\subseteq j(T)\) belongs to \(V_u\) by fullness. Externally \(j[T]\) is in bijection with \(T\), so it cannot surject onto \(j(\lambda)\ge t>\aleph^*(T)\). A surjection inside \(V_u\) would be a real one. Thus \(j[T]\) has a model.
+\end{itemize}
+
+In both cases take the reduct to the image of the vocabulary and relabel by the original symbols. Every formula is finite, so by induction its image is exactly its renaming. Natural number codes and finite arities are fixed. This step places no requirement that the critical point equal the compactness index. The resulting structure is a genuine model of \(T\). This proves the claim.
+
+\section*{2. The obstruction to separation}
+
+Suppose \(D(\kappa)\) and assume towards a contradiction that ordinary compactness fails at every infinite cardinal. Then \(R(\eta)\) fails for \textbf{every ordinal} \(\eta\), since if it held, restricting attention to heights above any infinite cardinal \(\lambda>\eta\) would yield \(R(\lambda)\).
+
+For each \(\eta\) let \(F(\eta)\) be the least \(a>\eta\) such that \textbf{no} elementary \(k:V_a\to V_b\) into any rank has \(k(\eta)\ge a\). Define a strictly increasing sequence \(s\) of length \(\kappa+2\) by
+
+\[
+ s_0=\omega,\qquad
+ s_{\xi+1}=F(s_\xi)\quad(\xi\le\kappa),\qquad
+ s_\delta=\sup_{\xi<\delta}s_\xi\quad(0<\delta\le\kappa\text{ limit}).
+\]
+
+\textbf{Bounded accuracy.} All sufficiently tall closed ranks of the kind used in §1 compute this recursion correctly through the original index \(\kappa+1\). Indeed, for every \(\xi\le\kappa\) and \(s_\xi<a<s_{\xi+1}\), take the least target ordinal \(b\) for which there is an elementary \(k:V_a\to V_b\) with \(k(s_\xi)\ge a\). There are set many pairs \((\xi,a)\), and these least ordinals are bounded by Replacement. Choose the threshold above them, above \(\kappa+2\), and above the rank of \(s\). All these positive tests then have their actual witnesses inside the rank, with correct satisfaction. At \(a=s_{\xi+1}\) no internal embedding can pass the test, since such an embedding would be a genuine one. Induction, with ordinary unions at limits, proves the accuracy assertion. No simultaneous choice of embeddings is involved.
+
+Take a witness \(j:V_t\to V_u\) to \(D(\kappa)\) above that threshold. In fact we now only need \(j(\kappa)>\kappa\), which follows from \(\sup j[\kappa]\ge\kappa\). By elementarity \(j(s)\) satisfies the same recursion with last index \(j(\kappa)+1\) in \(V_u\). The seed is fixed. The bounded accuracy just proved gives
+
+\[
+ j(s)\restriction(\kappa+2)=s .
+\]
+
+Nothing is assumed about external correctness of the rest of the recursion. Its strict increase is absolute. Consequently
+
+\[
+ j(s_\kappa)=j(s)_{j(\kappa)}
+       \ \ge\ j(s)_{\kappa+1}
+       \ =\ s_{\kappa+1}.
+\]
+
+Now \(j\restriction V_{s_{\kappa+1}}\) is an elementary embedding into \(V_{j(s_{\kappa+1})}\) taking \(s_\kappa\) at least to the height of its source. This contradicts the defining failure at \(s_{\kappa+1}=F(s_\kappa)\). The weak inequality in the test covers even the endpoint. This proves 1 implies 2.
+
+\section*{3. The role of the critical point}
+
+If \(R(\lambda)\) holds, the witnesses at arbitrarily large closed heights move \(\lambda\), hence have a critical point at most \(\lambda\). Such a critical point is an uncountable cardinal. It is a limit ordinal above \(\omega\), and a surjection from a smaller ordinal onto it would have unchanged domain and values but would have to surject onto the larger image ordinal. A single critical point \(\delta\le\lambda\) occurs at unbounded heights. Otherwise the least upper bounds for each possible critical point form a set, contradicting the unboundedness. Restriction to any specified height above \(\delta\) gives weak extendibility of \(\delta\). Conversely, witnesses to weak extendibility of \(\delta\) have \(\sup j[\delta]=\delta<j(\delta)\), so \(D(\delta)\) holds. This proves the rest of the theorem.
+
+The distinction between indices and critical points explains the correction. The last paragraph of the proof of \href{https://arxiv.org/pdf/2612.26418v1\#page=6}{DKO Proposition 4.2, printed p. 6} extracts a recurring critical point after dropping the infinitary part of the diagram. The large image guaranteed by that diagram is \(j(\lambda)\) for the \textbf{marked compactness index} \(\lambda\). The extraction by itself gives no bound \(j(\delta)>a\) at the recurring critical point \(\delta\) when \(\delta<\lambda\). That bound is needed for extendibility. The earlier draft used this step to pass from the absence of extendibles to the absence of ordinary compactness. Section 2 shows directly why this cannot produce the proposed separation in a universe with a weakly extendible cardinal. We make no use of the disputed least-cardinal inference and draw no conclusion here about the consistency of the large cardinals involved.
+
+\section*{Verification and scope}
+The theorem \texttt{DKO.corrected} checks the implication cycle, including the least-failure recursion and the comparison of its images. It takes the diagram, rank-elementarity and satisfaction facts as inputs. This is a verification of the deduction in a classical metatheory. A formal derivation in an axiomatized object theory of ZF is outside its scope.
+
+\smallskip
+\noindent The \href{https://github.com/Infinilux/xiaoti-kuangzuo/tree/a5af990433909a298d9e17c79a1f07a3e8bef6e7/research-audits/lean-preprint-cores}{Lean 4.36 proof companion} includes the statements of the checked results and the assumptions used. OpenAI Codex assisted with mathematical reasoning, formalization and manuscript preparation. This draft has not been externally refereed.
+\end{document}

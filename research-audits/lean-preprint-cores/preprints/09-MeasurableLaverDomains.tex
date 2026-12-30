@@ -1,0 +1,162 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,top=29mm,bottom=29mm,left=30mm,right=30mm,headheight=15pt,headsep=15pt]{geometry}
+\usepackage{fontspec}
+\usepackage{mathtools,amsthm,amssymb}
+\setmainfont{texgyrepagella-regular.otf}[ItalicFont=texgyrepagella-italic.otf,BoldFont=texgyrepagella-bold.otf,BoldItalicFont=texgyrepagella-bolditalic.otf,Ligatures=TeX]
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\usepackage{fancyhdr,xcolor,microtype}
+\definecolor{links}{RGB}{32,66,91}
+\usepackage[bookmarksopen,pdfencoding=auto,colorlinks,linkcolor=links,urlcolor=links,citecolor=links]{hyperref}
+\urlstyle{same}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\providecommand{\pandocbounded}[1]{#1}
+\setlength{\parindent}{1.16em}
+\setlength{\parskip}{0pt plus .5pt}
+\setlength{\emergencystretch}{2.2em}
+\linespread{1.035}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\scshape Suhan Li}
+\fancyhead[R]{\small\itshape Domains of measurable Laver functions}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{.28pt}
+\raggedbottom
+\clubpenalty=8500
+\widowpenalty=8500
+\displaywidowpenalty=8000
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{mainthm}{Theorem}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\providecommand{\restriction}{\upharpoonright}
+\DeclareMathOperator{\cf}{cf}
+\DeclareMathOperator{\otp}{otp}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Ult}{Ult}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\Ord}{\mathrm{Ord}}
+\newcommand{\Forc}{\mathbb P}
+\newcommand{\add}{\operatorname{Add}}
+\newcommand{\GCH}{\mathsf{GCH}}
+\newcommand{\Cclass}[1]{C^{(#1)}}
+\newcommand{\answerpart}[2]{\clearpage\phantomsection\pdfbookmark[0]{#1}{#1}\begin{center}{\normalsize\scshape #1\par}\vspace{5pt}{\Large\bfseries #2\par}\end{center}\medskip}
+\newcommand{\reference}[1]{\par\smallskip\noindent\hangindent=1.35em\hangafter=1 #1\par}
+\hypersetup{pdftitle={A measurable Laver diamond need not have a nonmeasurable-domain witness},pdfauthor={Suhan Li},pdfsubject={Large cardinals and inner models}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\linespread{1.08}\selectfont A measurable Laver diamond need not have a nonmeasurable-domain witness\par}
+\vspace{12pt}
+{\large Suhan Li\par}
+\vspace{4pt}
+{\small Preprint draft\enspace\textperiodcentered\enspace 30 December 2026\par}
+\end{center}
+\vspace{2pt}
+\begin{abstract}
+If a measurable Laver function at \(\kappa\) has domain contained in \(D\), then at least \(2^\kappa\) normal measures on \(\kappa\) concentrate on \(D\). For a domain consisting of nonmeasurable ordinals all these measures have Mitchell rank zero. Together with a theorem of Habič, this yields a relative counterexample to the first part of Hamkins' Question 10 in a canonical pure-measure model.
+\end{abstract}
+\medskip
+
+\section*{The domain question}
+
+Joel David Hamkins, \emph{A class of strong diamond principles}, \href{https://arxiv.org/abs/math/0211419}{arXiv:math/0211419v1}, 2002, p. 15, Question 10, first sentence (and the first equivalence in the paragraph immediately following it).
+
+Write \(\Delta^{\mathrm{meas}}_\kappa\) for Hamkins’ measurable Laver diamond, and write \(\Delta^{\mathrm{meas}}_\kappa(D)\) for the assertion that a witness can be chosen to have domain contained in \(D\). Put
+
+\[
+N=\{\alpha<\kappa:\alpha\text{ is a nonmeasurable cardinal}\}.
+\]
+
+The first independently stated question is whether \(\Delta^{\mathrm{meas}}_\kappa\) implies \(\Delta^{\mathrm{meas}}_\kappa(N)\). We give a relative-consistency counterexample. In fact we exclude a Laver function with domain contained in the \emph{larger} set of all nonmeasurable ordinals below \(\kappa\). We do not settle the independently stated weak-compactness version of Question 10.
+
+The result is a consequence of two published ingredients: the description of normal measures in Mitchell models and Habič’s Laver-diamond theorem for canonical extender models. We credit both ingredients; the additional argument identifies the particular domain obstruction asked about by Hamkins.
+
+\section*{1. A necessary cardinality bound for a prescribed domain}
+
+Let \(V\models\mathrm{ZFC}\), let \(\kappa\) be measurable, and let \(D\subseteq\kappa\). Denote by
+
+\[
+\mathcal U_D=\{U:U\text{ is a normal nonprincipal }\kappa\text{-complete ultrafilter on }\kappa,\ D\in U\}.
+\]
+
+\textbf{Lemma 1.} If \(\ell:\kappa\rightharpoonup V_\kappa\) is a measurable Laver function whose domain is contained in \(D\), then \(|\mathcal U_D|\geq 2^\kappa\).
+
+\textbf{Proof.} Hamkins’ definition (pp. 3--4) quantifies over elementary embeddings \(j:V\to M\) with critical point \(\kappa\), and explicitly permits replacing each such embedding by its derived normal-measure ultrapower when guessing targets in \(H_{\kappa^+}\). Here is the factor argument, including its domain condition.
+
+If \(j(\ell)(\kappa)=a\), set \(U=\{X\subseteq\kappa:\kappa\in j(X)\}\), let \(i:V\to M_U=\operatorname{Ult}(V,U)\) be the transitive normal ultrapower, and let \(k:M_U\to M\) be the elementary factor map, with \(k([f]_U)=j(f)(\kappa)\). In particular \(k(\kappa)=\kappa\), since the normal-ultrapower representative for \(\kappa\) is the identity function. The map \(k\) fixes all ordinals up to \(\kappa\) and satisfies \(k\circ i=j\).
+
+As \(\kappa\in j(\operatorname{dom}\ell)\subseteq j(D)\), we have \(D\in U\) and \(\kappa\in i(\operatorname{dom}\ell)\). Evaluation gives
+
+\[
+k(i(\ell)(\kappa))=a.
+\]
+
+For the subfamily of targets \(a\subseteq\kappa\), elementarity of \(k\) and \(k(\kappa)=\kappa\) imply that \(i(\ell)(\kappa)\subseteq\kappa\). The factor map fixes each such subset in its domain pointwise and as a set: its image is also a subset of \(\kappa\), and membership of each \(\xi<\kappa\) is preserved. Therefore \(i(\ell)(\kappa)=a\). A single normal ultrafilter in \(\mathcal U_D\) produces at most one value of \(i(\ell)(\kappa)\). Choosing all \(2^\kappa\) subsets of \(\kappa\) as targets proves the bound. \(\square\)
+
+This argument works without any restrictions on the range of \(\ell\) other than those in the original definition. For a finite obstruction in place of the full cardinality bound, the targets \(\varnothing\) and \(\{0\}\) already suffice if \(|\mathcal U_D|\leq 1\).
+
+\section*{2. Which normal measures can guess from nonmeasurable stages?}
+
+For a normal measure \(U\) on \(\kappa\), let \(o(U)\) be its Mitchell rank, where \(W\triangleleft U\) means \(W\in M_U\). Let
+
+\[
+B=\{\alpha<\kappa:\alpha\text{ is measurable in }V\},\qquad D^*=\kappa\setminus B.
+\]
+
+\textbf{Lemma 2.} \(D^*\in U\) if and only if \(o(U)=0\).
+
+\textbf{Proof.} By normality and Łoś’s theorem, \(B\in U\) if and only if \(M_U\models\) ``\(\kappa\) is measurable.'' The normal ultrapower \(M_U\) contains all \(\kappa\)-sequences of its elements that exist in \(V\). In particular it has the same subsets of \(\kappa\) as \(V\), and it contains every \(<\kappa\)-sequence of such subsets and every regressive function on a subset of \(\kappa\). Consequently a normal measure on \(\kappa\) in \(M_U\) is an actual normal measure on \(\kappa\) in \(V\): ultrafilterhood, \(\kappa\)-completeness, and normality are all tested by objects already in \(M_U\). Conversely, a normal measure from \(V\) on \(\kappa\) which belongs to \(M_U\) is a normal measure there. Thus \(M_U\models\) ``\(\kappa\) is measurable'' if and only if \(U\) has a strict Mitchell predecessor. Since \(U\) is an ultrafilter, exactly one of \(B,D^*\) belongs to it, proving the equivalence. \(\square\)
+
+Combining the lemmas, a measurable Laver diamond with nonmeasurable domain entails at least \(2^\kappa\) \textbf{Mitchell-rank-zero} normal measures. Full Laver diamond without a domain restriction only entails at least \(2^\kappa\) normal measures of arbitrary ranks. In particular, in any model in which the normal-measure Mitchell order on \(\kappa\) is linear, no nonmeasurable-domain measurable Laver witness can exist: the well-founded linear order has a unique least element.
+
+\section*{3. The canonical-model counterexample}
+
+For precision, the inner-model hypothesis used is that there is an iterable pure-normal-measure model with a measurable \(\kappa\) of Mitchell rank at least \(\kappa^+\). Such models are the standard Mitchell models \(L[\vec U]\), equivalently in their Jensen-indexed fine-structural presentation \(L[\vec E]\). We take the minimal model with this rank. In this model every normal measure on \(\kappa\) appears in the coherent sequence; all computations of \(\kappa^+\) and Mitchell rank are internal to this model.
+
+This is a standard available relative-consistency hypothesis, not a new fine-structure theorem in this note. Mitchell’s construction from a measurable cardinal of sufficiently high Mitchell rank yields a model of this form. More explicitly, Mitchell’s \emph{Inner Models for Large Cardinals}, discussion of coherent measures on pp. 7--8, states the construction from rank \(\delta\) giving either coherent length \(\delta\), or length \((\kappa^{++})^{L[\vec U]}<\delta\), with all normal measures on the sequence. Taking \(\delta\geq(\kappa^+)^V\) suffices in both cases for a model with rank at least its own \(\kappa^+\). One may also assume directly the existence of this canonical model. The first two facts in the next paragraph are the familiar coherent-sequence properties of this model.
+
+Work inside \(W=L[\vec U]\). The distinct normal measures on \(\kappa\) are exactly \(U_{\kappa,\beta}\), \(\beta<o(\kappa)\), where \(U_{\kappa,\beta}\) has Mitchell rank \(\beta\). The defining coherence guarantees \(U_{\kappa,\gamma}\in\operatorname{Ult}(W,U_{\kappa,\beta})\) for \(\gamma<\beta\); the absence of off-sequence measures gives the precise ranks and uniqueness at rank zero. Therefore exactly one normal measure belongs to \(\mathcal U_{D^*}\), namely \(U_{\kappa,0}\), by Lemma 2.
+
+For the positive unrestricted side we use Habič, \emph{Joint diamonds and Laver diamonds}, \href{https://arxiv.org/pdf/1708.02145v2\#page=16}{arXiv:1708.02145v2}, Theorem 28 (p. 16), published in \emph{J. Symbolic Logic} \textbf{84} (2019), \href{https://doi.org/10.1017/jsl.2019.3}{DOI 10.1017/jsl.2019.3}. That theorem applies to a canonical extender model in which all normal measures on \(\kappa\) appear on the extender sequence, and proves that \(o(\kappa)\geq\kappa^+\) entails the full measurable Laver diamond. Its proof uses \(\xi\mapsto o(\xi)\) to anticipate all ordinals below \(\kappa^+\), then uses the canonical well-order, which is preserved on the needed initial segments by the coherent Jensen-indexed extender ultrapowers (Habič Lemma 26 and Corollary 27), to anticipate arbitrary elements of \(H_{\kappa^+}\). Immediately after its statement Habič explicitly singles out the least inner model with the required number of measures. Our chosen pure-measure canonical model is such an application.
+
+Hence \(W\) satisfies
+
+\[
+\Delta^{\mathrm{meas}}_\kappa\quad\wedge\quad
+|\mathcal U_{D^*}|=1.
+\]
+
+Lemma 1 now gives \(W\models\neg\Delta^{\mathrm{meas}}_\kappa(D^*)\), and since the original set \(N\) is contained in \(D^*\), also \(W\models\neg\Delta^{\mathrm{meas}}_\kappa(N)\). This is the required negative relative-consistency answer to the first part of Hamkins’ Question 10. \(\square\)
+
+\section*{4. Boundaries and attribution}
+
+The counterexample is local to one cardinal. It does not contradict Hamkins’ Lemma 9.1, whose hypothesis is a \emph{universal} measurable Laver function working at every measurable cardinal, including those strictly below \(\kappa\). That universal hypothesis is stronger than the local hypothesis in Question 10. Likewise, no claim is made about whether the domain can be restricted to the non-weakly compact cardinals in the weak compactness version, or about the optimal consistency strength of failure of the local implication.
+
+The needed canonical-model and unrestricted-Laver-diamond theorems are known, and their authors deserve credit. The only new implication claimed here is the domain-specific obstruction and its application to the precise first implication in Hamkins’ question. It is not a claim to have first constructed measurable Laver functions in Mitchell models.
+
+\clearpage\section*{References}
+
+\begin{itemize}\small
+\tightlist
+\item
+  J. D. Hamkins, \emph{A class of strong diamond principles}, \href{https://arxiv.org/abs/math/0211419}{arXiv:math/0211419v1}, especially pp. 3--4, Lemma 9.1 and Question 10 (p. 15).
+\item
+  M. E. Habič, \emph{Joint diamonds and Laver diamonds}, \href{https://arxiv.org/abs/1708.02145}{arXiv:1708.02145v2}, pp. 14--16, Lemma 25, Lemma 26, Corollary 27, and Theorem 28; \href{https://doi.org/10.1017/jsl.2019.3}{journal DOI}, 2019.
+\item
+  W. J. Mitchell, \emph{Sets constructed from sequences of measures: Revisited}, \href{https://doi.org/10.2307/2273452}{DOI 10.2307/2273452}; and Mitchell, \href{https://people.clas.ufl.edu/wjm/files/inner_model_history.pdf}{\emph{Inner Models for Large Cardinals}}, pp. 7--8 of the manuscript, explanation of coherent sequences, rank realization, and exhaustion of the normal measures in \(L[\vec U]\). See also the original core-model paper \href{https://doi.org/10.1017/S030500410006151X}{Cambridge publication}.
+\end{itemize}
+
+\section*{Verification and scope}
+\texttt{Laver.canonical} proves the domain obstruction from the evaluation and factor rules, absoluteness tests for normal measures, and the coherent exhaustive measure sequence. Habič's theorem provides the unrestricted positive conclusion. This argument concerns the measurable clause of Question 10.
+
+\smallskip
+\noindent The \href{https://github.com/Infinilux/xiaoti-kuangzuo/tree/a5af990433909a298d9e17c79a1f07a3e8bef6e7/research-audits/lean-preprint-cores}{Lean 4.36 proof companion} includes the statements of the checked results and the assumptions used. OpenAI Codex assisted with mathematical reasoning, formalization and manuscript preparation. This draft has not been externally refereed.
+\end{document}
