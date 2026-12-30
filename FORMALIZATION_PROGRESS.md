@@ -14,4 +14,6 @@ Updated 2026-12-30. Work branches only; this is not an inventory of all mathemat
 
 | Kaplan §3 ordinary Ketonen filter conjecture | `problems/kaplan-ordinary-ketonen-filter-obstruction/lean/DiagonalCapture.lean`; ground diagonal lemma, all finite critical intervals, partition–intersection completeness and precise trace extension, no-proper-filter conditional endpoint | Actual finite normal ultrapower construction and source forcing-model incomparability / internal-model interfaces remain. |
 
-Next pass: choose another precise original question without a completed Lean proof on latest main (prioritize high-value set theory/logic if the available foundations support it). E₄(7) finite certificate remains deferred due to pure-kernel memory bottleneck. Mathlib targeted cache attempt was blocked by network policy; use existing Std/authorized local libraries without bypassing access restrictions.
+| Otto Research Problem 3.1(b) | `adjacent-math/translucent-word-automata/lean/Translucent.lean`, full independent deterministic prefix-code global-mode nonsemilinear counterexample; actual scanner, acceptance and Parikh proofs. | Complete original semilinearity subquestion. Other parts of 3.1 not claimed. |
+
+Next pass: prioritize additional important original questions with complete, self-contained Lean endpoints; check latest main before beginning. E₄(7) finite certificate remains deferred due to pure-kernel memory bottleneck. Mathlib cache was blocked by network policy; do not bypass. Other completed conditional proofs retain documented source-model hypotheses.
