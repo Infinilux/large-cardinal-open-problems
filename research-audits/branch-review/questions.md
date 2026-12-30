@@ -459,4 +459,4 @@ ZFC鼠型模型中的不可数共尾度奇异基数，另含特定非 Hκ-strong
 <a id="giltonq64"></a>
 ## Gilton Q6.4 · 上确界以上的强 Tukey 谱
 
-[完整候选纸证](../../problems/gilton-mahlo-pcf-tukey-separation/StrongSpectrumAboveSupremum.md) · [原问题](https://arxiv.org/pdf/2211.13361v1#page=16)。独立编号问题；超紧致相对一致反例。
+[完整候选纸证](../../problems/gilton-mahlo-pcf-tukey-separation/StrongSpectrumAboveSupremum.md) · [可数渐进集强化](../../problems/gilton-mahlo-pcf-tukey-separation/ProgressiveStrongSpectrum.md) · [原问题](https://arxiv.org/pdf/2211.13361v1#page=16)。独立编号问题；超紧致相对一致反例。
