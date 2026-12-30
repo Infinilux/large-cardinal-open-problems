@@ -9,6 +9,8 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|PCF／奇异基数超滤子|Gitik [2019 Q4](https://www.math.tau.ac.il/~gitik/str-spectrum2.pdf#page=6)|4.7|3.2|[完整 ZFC 肯定](problems/gitik-exact-modulo-small-ultrafilter-character/PaperProof.md)：任意无限 κ 上每个 uniform U 的精确与模 [κ]^{<κ} 特征数相同。固定异常大小后有界分支划分下降；极限阶段以有限历史控制细胞总数。双核审计，Wu 2026 及 Kanamori 先例注明。|
+|PCF／强 Tukey 谱|Gilton [FM 2024 Q6.4](https://arxiv.org/pdf/2211.13361v1#page=16)|4.6|3.2|[完整相对否定](problems/gilton-mahlo-pcf-tukey-separation/StrongSpectrumAboveSupremum.md)：从超紧致出发，以 Cohen 强迫使低端 PCF 谱扩张，上尾由旧函数逐点支配；λ>sup A 且 λ∈pcf A\spec* A。双核审计；不依赖 GCH。|
 |PCF／内模型|Gilton [FM 2024 Q6.1、Q6.3](https://arxiv.org/pdf/2211.13361v1#page=16)|4.6|3.4|[完整相对否定](problems/gilton-mahlo-pcf-tukey-separation/PaperProof.md)：一 Mahlo 入 L，任意平稳正则基数集 A⊂κ，κ∈spec* A 而 κ∉pcf A；Donder 核心模型超滤子正则性、逐点有限对角化。双核审计，同一证明回答两编号问题；progressive Q6.2 未解。|
 |PCF／伪幂|Eisworth [JSL 2023 §7.4 Q2](https://arxiv.org/pdf/2101.12687v2#page=25)|4.2|3.0|[范围内肯定](problems/eisworth-pseudopower-finite-successor-blocks/PaperProof.md)：ZFC 下 cf μ < ℵ_(ω²) 时双参数伪幂谱有限，涵盖原文明确的首个非平凡情形 ℵ_(ω+1)。[补充](problems/eisworth-pseudopower-finite-successor-blocks/CoveringGapSupplement.md)：有限个覆盖数间隙即足够，包括共尾数以下 GCH 或强极限的有限后继。一般 Q2、后续代表性问题及 Q3 未解，不计完整。|
 |大基数／Laver diamond|Habič [arXiv:1708.02145v2 Q55](https://arxiv.org/pdf/1708.02145v2#page=26)|4.6|3.0|[完整相对否定](problems/habic-singular-strongness-laver-nonjoint/PaperProof.md)：仅 κ+ω-strong 即可强迫单 Laver；目标内规范递归重建短序列，不需全 κ 序列闭合。任意长度 ω 联合序列由源 Th57 推出 Con(T)，用 Gödel II+强迫得到等一致反例。独立复核；2017 论文初版技巧及 2019 缺口已注明。[补充](problems/habic-singular-strongness-laver-nonjoint/LowCofinalStrengthSupplement.md)：任意极限强度均可从该强度本身强迫单 Laver，不限制共尾数，不另计。|
