@@ -32,7 +32,7 @@
 | [Friedman–Gitman–Müller Q3](problems/stable-core-non-idempotence) | 纸稿 · 部分 | [StableCoreNonIdempotence.md](problems/stable-core-non-idempotence/paper/StableCoreNonIdempotence.md) |
 | [Garti–Hayut Q3.4](problems/magidor-i0-nonlimit) | 条件推理 | [Magidor.common_condition](https://github.com/Infinilux/xiaoti-kuangzuo/blob/main/research-audits/lean-preprint-cores/Cores/Magidor.lean#L365) |
 | [Hamkins Q10 · 可测情形](problems/hamkins-laver-nonmeasurable-domain) | 条件推理 | [Laver.canonical](https://github.com/Infinilux/xiaoti-kuangzuo/blob/main/research-audits/lean-preprint-cores/Cores/Laver.lean#L121) |
-| [Hamkins Q10 · 弱紧致情形](problems/hamkins-laver-nonmeasurable-domain) | 纸稿 · 相对反例 | [WeakCompactDomain.md](problems/hamkins-laver-nonmeasurable-domain/WeakCompactDomain.md) |
+| [Hamkins Q10 · 弱紧致情形](problems/hamkins-laver-nonmeasurable-domain) | 纸稿 · 相对反例 | [WeakCompactDomain.md](problems/hamkins-laver-nonmeasurable-domain/WeakCompactDomain.md) · [精确一致性强度](problems/hamkins-laver-nonmeasurable-domain/WeakCompactStrength.md) |
 | [Hamkins Q57 · 普通钻石与弱紧致 Laver 钻石](problems/hamkins-regular-diamond-laver-separation) | 纸稿 · 完整相对反例 | [PaperProof.md](problems/hamkins-regular-diamond-laver-separation/PaperProof.md) · [最优强度](problems/hamkins-regular-diamond-laver-separation/WeakCompactStrength.md) |
 | [Hamkins Q28 · 可测 Laver 钻石的序数预测上界](problems/hamkins-measurable-laver-ordinal-bound) | 纸稿 · 完整相对反例 | [PaperProof.md](problems/hamkins-measurable-laver-ordinal-bound/PaperProof.md) |
 | [CGH Q4.8 · Ramsey M-rank 的覆盖逼近保持](problems/ramsey-rank-approximation-truncated) | 纸稿 · 原题否定及最优修正 | [PaperProof.md](problems/ramsey-rank-approximation-truncated/PaperProof.md) |
