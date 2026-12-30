@@ -78,3 +78,6 @@ The example has \(|A|=\kappa\), so is not progressive. It gives no decision of Q
 
 
 **Literature note.** Gilton Q6.7 has an independent published answer by Assaf Rinot, *May the successor of a singular cardinal be Jónsson?*, [DOI 10.1007/s40574-025-00525-z](https://doi.org/10.1007/s40574-025-00525-z), Proposition 2.6. It is not part of our new answers.
+
+
+**Strengthening / updated scope.** [SuslinStrongSpectrum.md](SuslinStrongSpectrum.md) proves a ZFC tail-surjective strong-spectrum witness from any κ-Souslin tree, lowers the consistency upper bound for the specified regular-limit nonstationary separation to one inaccessible (exact equiconsistency for this configuration), and gives a scoped Q6.6 characterization in L and preservation under κ-Knaster forcing. Q6.6 in arbitrary models remains open; Q6.1/Q6.3 still count as the same mathematical contribution. Combined strengthened rating 3.44/5 (previous 3.20).

@@ -560,3 +560,8 @@ ZF 内分离蕴涵更大的秩伯克利基数；反向从 RB+DC_λ 以自足 Ula
 ### Karagila–Yuan Q4.3 · 分裂积相对闭包加强
 
 [原题](https://pmc.ncbi.nlm.nih.gov/articles/PMC13736446/pdf/#page=8) · [精确闭包判据](../../problems/karagila-yuan-critical-embeddings/paper/RelativeTailClosureCriterion.md)。在分裂对称积、源覆盖性质下，尾模型的 λ 序列闭包与提升目标在源对称模型中的 λ 序列闭包及环境小集合捕获精确等价。非任意对称提升全解，独评3.64/5。
+
+
+### Gilton Q6.1/Q6.3 的不可达上界及 Q6.6 的部分加强
+
+[原问题](https://arxiv.org/pdf/2211.13361v1#page=17) · [新纸稿](../../problems/gilton-mahlo-pcf-tukey-separation/SuslinStrongSpectrum.md)：κ-Souslin 树使每个无界 A 都有 κ∈spec*(A) 的逐尾满射；将非驻 regular-limit 分离上界降至一不可达，并得到该配置等相容。Q6.6 在 L 及 κ-Knaster 扩展有局部刻画，任意模型的相容性下界仍未解。独评 3.44/5（原贡献加强，不重复计）。
