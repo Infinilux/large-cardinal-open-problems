@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|极端大基数／LTY|Qi [arXiv:2501.06733v4 Q3](https://arxiv.org/pdf/2501.06733v4#page=41)|4.3|3.4|[完整否定](problems/qi-lty-critical-cut-height/PaperProof.md)：所有固定临界切口比较序有最大类，且无限 LTY 高度时存在严格下降链，并非良序；有限时恰为 2^α。原文 I2 序列提供无限例。双核审计；不涉及 Q4 整体序数或 F₁ 全定义性。|
 |PCF／奇异基数超滤子|Gitik [2019 Q4](https://www.math.tau.ac.il/~gitik/str-spectrum2.pdf#page=6)|4.7|3.2|[完整 ZFC 肯定](problems/gitik-exact-modulo-small-ultrafilter-character/PaperProof.md)：任意无限 κ 上每个 uniform U 的精确与模 [κ]^{<κ} 特征数相同。固定异常大小后有界分支划分下降；极限阶段以有限历史控制细胞总数。双核审计，Wu 2026 及 Kanamori 先例注明。|
 |PCF／强 Tukey 谱|Gilton [FM 2024 Q6.4](https://arxiv.org/pdf/2211.13361v1#page=16)|4.6|3.2|[完整相对否定](problems/gilton-mahlo-pcf-tukey-separation/StrongSpectrumAboveSupremum.md)：从超紧致出发，以 Cohen 强迫使低端 PCF 谱扩张，上尾由旧函数逐点支配；λ>sup A 且 λ∈pcf A\spec* A。双核审计；不依赖 GCH。[强化](problems/gilton-mahlo-pcf-tukey-separation/ProgressiveStrongSpectrum.md)：同一强度可使 A 可数且渐进，Q6.2 仍未解。|
 |PCF／内模型|Gilton [FM 2024 Q6.1、Q6.3](https://arxiv.org/pdf/2211.13361v1#page=16)|4.6|3.4|[完整相对否定](problems/gilton-mahlo-pcf-tukey-separation/PaperProof.md)：一 Mahlo 入 L，任意平稳正则基数集 A⊂κ，κ∈spec* A 而 κ∉pcf A；Donder 核心模型超滤子正则性、逐点有限对角化。双核审计，同一证明回答两编号问题；progressive Q6.2 未解。|
