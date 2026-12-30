@@ -37,27 +37,54 @@ boundary and monomial Koszul matrices.
   homogeneous cutoff exactness; combined endpoint
   `tangent_cone_bidegree_core`.
 
+- `Cohomology.lean`: actual degree-indexed relative and ordinary cocycle
+  quotients modulo coboundaries, explicit mutually inverse maps and
+  exactness of homogeneous primitives (including the augmentation).
+- `Series.lean`, `Graded.lean`, `SeriesRing.lean`: actual semigroup formal
+  power series as coefficient functions with finite convolution at each
+  exponent. Prove associativity, commutativity over commutative
+  coefficients, unit and distributivity, and closure of the semigroup
+  support. The order filtration equals the finite sums of products of
+  exactly d generator monomials times semigroup series
+  (`filtered_idealPower`); the exact-degree coefficient quotient is
+  precisely the quotient modulo the next ideal power
+  (`graded_quotient_iff`). Each piece has the finite monomial expansion
+  and its multiplication, including the action of every minimal
+  generator, is the actual initial form of convolution.
+- `LinearCohomology.lean`: addition and scalar multiplication descend
+  to both actual quotients and commute with the inverse comparison.
+- `PolynomialKoszul.lean`: actual polynomial exponent/wedge multidegree
+  bijection, multiplication by the deleted variable yields the signed
+  simplex boundary, exact nonzero-multidegree **dual** components by an
+  explicit simplex contraction, and the zero multidegree consists of
+  exactly the scalar empty wedge.
+- `FiniteCohomology.lean`: explicit finite list of the 2^(e+1) possible
+  ordered faces; actual ordinary cohomology quotients are trivial
+  above the uniform semigroup cutoff or outside the degree bounds.
+
 **Scope:** the exact finite combinatorial/Koszul-matrix reduction,
-relative-to-ordinary cone-attachment comparison, and explicit finite
-cutoff are kernel-verified in the concrete dual coordinate model.
-The standard commutative-algebra identification of the completed
-semigroup-ring associated graded with the monomial model, the
-polynomial-ring Koszul free resolution computing Tor, and finite field
-linear-algebra duality/rank-to-Betti interpretation are not internalized
-in this Std development. Thus no claim that the entire ring-theoretic
-Tor theorem or the additional characteristic-independence consequences
-are internally verified. All combinatorial cutoff and signed-matrix
-arguments themselves are proved.
+relative-to-ordinary cohomology quotient comparison (linear over
+coefficients), finite cutoff, and completed semigroup series
+associated-graded description are kernel-verified in concrete
+coordinate models. The polynomial Koszul multidegree matrices and their
+dual exactness are also verified. The remaining standard links are the
+finite-dimensional field rank/homology-cohomology duality, realization
+of the polynomial complex as a free resolution and its identification
+with Tor, and passage from quotient dimensions to Betti numbers.
+Thus no claim that the entire ring-theoretic Tor theorem or the
+additional characteristic-independence/excess consequences are
+internally verified; no theorem equivalent to the desired Betti
+formula is assumed.
 
 ## Verification
 From this directory with Lean 4.36.0:
 ```sh
 set -eu
 export LEAN_PATH=.
-for f in Semigroup Cutoff Filtration Boundary Relative Ordinary Monomial; do
+for f in Semigroup Cutoff Filtration Boundary Relative Ordinary Monomial Cohomology Series Graded SeriesRing LinearCohomology PolynomialKoszul FiniteCohomology; do
   lean --trust=0 -DwarningAsError=true -DautoImplicit=false -o "$f.olean" "$f.lean"
 done
-leanchecker --fresh Monomial
+leanchecker --fresh FiniteCohomology
 ```
 Printed endpoint axiom sets contain only standard Lean axioms
 (`propext`, `Classical.choice`, `Quot.sound`, or subsets).
