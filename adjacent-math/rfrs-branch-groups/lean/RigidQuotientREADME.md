@@ -30,24 +30,39 @@ automorphisms in [the source paper, §4](https://arxiv.org/html/2612.40770v1).
   `nonbranch_from_abelianization` proves infinitely many distinct
   rigid cosets using only the source abelianization, not Lemma 22.
 
-**Scope:** this proves the entire new quotient calculation and negative
-answer **relative to the two previously proved source results**.
-`AbelianizationInput` is the exact labelled exponent-sum relator
-property of Lemma 18(iii)/Corollary 20. `RigidLiftInput` is the
-coordinate lift consequence of Lemma 22 and Corollary 20, for section
-words with zero exponent. These source facts are explicit hypotheses,
-not custom axioms. Their proofs from the recursive automorphisms have
-not themselves been internalized; the new argument, including the
-Schreier image and group/quotient construction, is fully proved.
-All endpoint axiom sets contain only standard Lean axioms.
+- `RigidLift.lean`: source Lemma 21/22 lift construction internalized.
+  The three generator commutators have explicit rigid witnesses;
+  normality under conjugation follows from actual first-coordinate
+  fractality. Arbitrary zero-exponent words are reduced by permutation
+  and inverse-pair cancellation, using the actual commutator lifts.
+  Transport to all three coordinates proves `rigid_lift_proved`.
+- `Abelianization.lean`: source Lemma 18(iii)/Corollary 20 internalized.
+  Nonempty positive/negative relators are excluded by strictly shorter
+  nonempty sections (including pure generator powers). A mixed relator
+  cyclically rotates to a negative–positive pair, whose three sections
+  can be shortened by actual cancellation. The exponent-sum transform
+  is injective, proving `abelianization_proved`.
+- `CompleteQ23.lean`: truly unconditional `q23_exact`,
+  `q23_kernel`, and `q23_not_branch`, with actual group quotient
+  projection and no finite first-level coset cover of the entire G3.
+  Also proves depth/prefix preservation of the recursive action.
+
+**Scope:** **full original Q23 negative answer and strengthened exact
+quotient**, now in the explicit recursive ternary rooted-tree group,
+with both previously imported source inputs independently proved.
+No external mathematical hypotheses, custom axioms, sorry, or trusted
+native computation in the unconditional endpoints. Printed axiom sets
+contain only standard Lean axioms. The concrete development does not
+depend on a Mathlib group API; words are quotiented by their actual
+actions on all finite vertices, not by an assumed presentation.
 
 ## Verify
 From this directory:
 ```sh
 set -eu
 export LEAN_PATH=.
-for f in RigidLattice Schreier TreeAction ExactRigidQuotient; do
+for f in RigidLattice Schreier TreeAction ExactRigidQuotient RigidLift Abelianization CompleteQ23; do
   lean --trust=0 -DwarningAsError=true -DautoImplicit=false -o "$f.olean" "$f.lean"
 done
-leanchecker --fresh ExactRigidQuotient
+leanchecker --fresh CompleteQ23
 ```
