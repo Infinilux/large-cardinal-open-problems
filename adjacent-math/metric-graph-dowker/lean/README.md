@@ -18,3 +18,5 @@ leanchecker --fresh BarcodeBounds
 ```
 
 All endpoint audits use standard Lean axioms only, no sorry or native-decision axioms.
+
+See [LANDMARKS.md](LANDMARKS.md) for the OP1.4 witness-containment homotopy theorem, same-radius C6 obstruction, and weight perturbation interleaving.
