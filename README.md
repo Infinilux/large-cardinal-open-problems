@@ -16,10 +16,13 @@ Kaplan 增补稿来源：[7afa21e](https://github.com/Infinilux/xiaoti-kuangzuo/
 
 KY Q4.3 加强稿来源：[cfe7f7c](https://github.com/Infinilux/xiaoti-kuangzuo/commit/cfe7f7cdb2650c0e7b9d46e32421e4b26b69c1b6)。
 
+Carmody Q28 加强稿来源：[9c5b14a](https://github.com/Infinilux/xiaoti-kuangzuo/commit/9c5b14aefae8707dba48c4e0a2065a72fac1f628)。
+
 ## 按问题查找
 
 | 问题 | 范围 | 入口 |
 |---|---|---|
+| [Carmody Q28 · 全部后继度数相邻软杀](problems/extendibility-target-soft-killing) | 纸稿 · 0/非零后继 η<κ，极限未解；合并独评3.66/5 | [0/1](problems/extendibility-target-soft-killing/ZeroVersusOne.md) · [后继度数](problems/extendibility-target-soft-killing/SuccessorDegreeSoftKilling.md) |
 | [Karagila–Yuan Q4.3 · 分裂对称积闭包](problems/karagila-yuan-critical-embeddings) | 纸稿 · 精确分裂积覆盖判据，非全解，独评 3.64/5 | [RelativeTailClosureCriterion.md](problems/karagila-yuan-critical-embeddings/paper/RelativeTailClosureCriterion.md) |
 | [Kaplan Q5.5/Q5.6 · 高连续统下有界测度分裂](problems/kaplan-bounded-easton-measure-splitting) | 纸稿 · 限定范围；非全解，独评 3.36/5 | [PaperProof.md](problems/kaplan-bounded-easton-measure-splitting/PaperProof.md) |
 | [Goldberg Q4.5 第一独立问 · Mantle 无参定义复杂度](problems/goldberg-mantle-definability-sigma3) | 相对 ZFC，排除任意预定秩界内 Σ₂ 参数；第二问未解；独评 3.6856/5 | [PaperProof.md](problems/goldberg-mantle-definability-sigma3/PaperProof.md) · [BoundedParameters.md](problems/goldberg-mantle-definability-sigma3/BoundedParameters.md) |
