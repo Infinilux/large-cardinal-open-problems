@@ -29,13 +29,37 @@ Lean 4.36.0, Std only. No `sorry`, custom axioms, or unproved arithmetic-gadget 
   reconstructed from the input system. Unused auxiliary lengths do not affect the
   candidate language.
 
-**Scope:** nonregularity and the positive arithmetic circuit → DSL reduction are
-proved. The source's remaining undecidability argument uses the external
-Davis–Putnam–Robinson–Matiyasevich theorem and the polynomial-to-positive-circuit
-normalization; these are not yet internalized in Lean. No claim that a Lean
-`Decidable` instance by itself is an effective algorithm. Fixed universal
-Diophantine predicate, machine-level undecidability and r.e.-completeness likewise
-remain outside this batch.
+- `Polynomial.lean`: shift nonnegative variables and express natural
+  polynomial expressions as differences of positive expressions; compile
+  positive expressions into finite addition/multiplication/constant circuits
+  using indexed shared subterms, with both directions of correctness. The
+  endpoint `polynomial_synthesis_iff` is the full polynomial solvability
+  reduction, and `positive_circuit_fixed` preserves a chosen input value.
+- `Computability.lean`: explicit executable finite-register-machine
+  syntax, bounded execution, code injection and exhaustive program
+  enumeration; `selfAcceptStage` is a bounded stage predicate for diagonal
+  self-acceptance, and `selfAccept_undecidable` proves no total decision
+  machine exists by complementing a putative decider on its own code.
+- `FixedInput.lean`: exact regular meta-language with one prescribed input
+  comb length; all learning examples/circuit stay fixed as the parameter
+  varies. `fixed_polynomial_synthesis`, `diophantine_fixed_family`,
+  `fixedSynthesis_stage_iff` provide the parameterized reduction and
+  executable bounded-stage enumeration of solutions.
+  `fixed_DSL_effective_boundary` derives the undecidable enumerable fixed
+  family in the explicit machine model from `DPRM_SelfAcceptance`.
+
+**Scope:** nonregularity, arithmetic/polynomial reduction, fixed-input
+regular meta-language, exact finite candidate solver, executable stage
+enumeration, and the diagonal undecidability theorem are proved. The only
+external substantive mathematical theorem in the machine-level fixed
+family undecidability endpoint is the indicated instance of the classical
+Davis–Putnam–Robinson–Matiyasevich theorem (DPRM), represented as an explicit
+propositional hypothesis, not an axiom or a claim of DSL undecidability.
+The stage predicate is an executable bounded computation; the full theorem
+that such computations are Diophantine and machine compilation of the
+general finite tree automaton instance are not internalized. General
+many-one r.e.-hardness follows using DPRM via the proved
+`diophantine_fixed_family`; the external theorem remains unformalized.
 
 ## Verification
 
@@ -43,10 +67,10 @@ From this directory with Lean 4.36.0:
 ```sh
 set -eu
 export LEAN_PATH=.
-for f in ParseTreeSize Automata FiniteGrammar; do
+for f in ParseTreeSize Automata FiniteGrammar Polynomial Computability FixedInput; do
   lean --trust=0 -DwarningAsError=true -DautoImplicit=false -o "$f.olean" "$f.lean"
 done
-leanchecker --fresh FiniteGrammar
+leanchecker --fresh FixedInput
 ```
 The endpoint `#print axioms` reports only standard Lean axioms
 (`propext`, `Classical.choice`, `Quot.sound`, or subsets).
