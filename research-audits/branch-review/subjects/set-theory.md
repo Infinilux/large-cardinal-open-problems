@@ -2,12 +2,13 @@
 
 [小题狂做](../../../README.md) · [核验范围](../README.md) · [按题号找定理](../questions.md) · [领域分支](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/set-theory)
 
-收录 **133** 个主题条目，另有 14 个跨领域入口。一行代表一个目录或一份独立稿件。标题取自其中一份材料，源码数量只用于定位。
+收录 **134** 个主题条目，另有 14 个跨领域入口。一行代表一个目录或一份独立稿件。标题取自其中一份材料，源码数量只用于定位。
 
 ## 按问题查找
 
 | 问题 | 范围 | 入口 |
 |---|---|---|
+| [Benhamou Q3.16 · 奇异点谱与 SCH 精确等价](../../../problems/benhamou-point-spectrum-sch-equivalence) | 纸稿 · 完整相对否定 | [PaperProof.md](../../../problems/benhamou-point-spectrum-sch-equivalence/PaperProof.md) |
 | [Gitik Q4 · 精确与模小集合超滤子特征数相等](../../../problems/gitik-exact-modulo-small-ultrafilter-character) | 纸稿 · 完整 ZFC 肯定 | [PaperProof.md](../../../problems/gitik-exact-modulo-small-ultrafilter-character/PaperProof.md) |
 | [Gilton Q6.1、Q6.3 · Mahlo 下 PCF 与强 Tukey 谱分离](../../../problems/gilton-mahlo-pcf-tukey-separation) | 纸稿 · 完整相对否定 | [PaperProof.md](../../../problems/gilton-mahlo-pcf-tukey-separation/PaperProof.md) · [Q6.4](../../../problems/gilton-mahlo-pcf-tukey-separation/StrongSpectrumAboveSupremum.md) · [渐进集强化](../../../problems/gilton-mahlo-pcf-tukey-separation/ProgressiveStrongSpectrum.md) |
 | [Eisworth Q2 · 双参数伪幂谱有限性（有限后继块）](../../../problems/eisworth-pseudopower-finite-successor-blocks) | 纸稿 · ZFC 特定范围 | [PaperProof.md](../../../problems/eisworth-pseudopower-finite-successor-blocks/PaperProof.md) · [覆盖数补充](../../../problems/eisworth-pseudopower-finite-successor-blocks/CoveringGapSupplement.md) |
@@ -16,10 +17,11 @@
 | [Enayat–Hamkins Remark 3.8](../../../problems/definable-ordinal-pair-partition-failure) | 条件推理 | [OrdinalColouring.remark38 / OrdinalColouring.both_colours](../../../problems/definable-ordinal-pair-partition-failure/lean/OrdinalColouring.lean#L389) |
 | [约化随机代数的分裂数、收割数](../../../problems/random-algebra-almost-refinement) | 条件推理 | [RandomPart.Coin.reduced_power](../../lean-preprint-cores/Cores/ReducedPower.lean#L80) |
 
-## 原论文问题 · 108
+## 原论文问题 · 109
 
 | 研究材料 | 目录与源码 |
 |---|---|
+| [Singular-cardinal arithmetic exactly controls a point-spectrum question](../../../problems/benhamou-point-spectrum-sch-equivalence/PaperProof.md) | [目录](../../../problems/benhamou-point-spectrum-sch-equivalence) · 纸稿 |
 | [Exact and modulo-small character of every uniform ultrafilter coincide](../../../problems/gitik-exact-modulo-small-ultrafilter-character/PaperProof.md) | [目录](../../../problems/gitik-exact-modulo-small-ultrafilter-character) · 纸稿 |
 | [Separating the strong Tukey spectrum from possible cofinalities in a constructible Mahlo model](../../../problems/gilton-mahlo-pcf-tukey-separation/PaperProof.md) | [目录](../../../problems/gilton-mahlo-pcf-tukey-separation) · 纸稿 |
 | [Finiteness of the two-parameter pseudopower spectrum for finitely many successor blocks](../../../problems/eisworth-pseudopower-finite-successor-blocks/PaperProof.md) | [目录](../../../problems/eisworth-pseudopower-finite-successor-blocks) · 纸稿（部分解） |
