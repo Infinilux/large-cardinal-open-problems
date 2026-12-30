@@ -1,5 +1,7 @@
 # Problem 9.6: exact algebraic quotient forcing
 
+**Follow-up:** [PRESENTATION.md](PRESENTATION.md) supersedes the earlier pending presentation, homogeneity and core-characterization inputs below.
+
 Source: Pelayo Gómez, [arXiv:2607.16572v1](https://arxiv.org/pdf/2607.16572v1#page=26), Problem 9.6, Theorems 3.3 and 8.2–8.6; [repository candidate, §8.3](https://github.com/Infinilux/xiaoti-kuangzuo/blob/ddcd5860574afe4d570b523b7c9ffe5c1d6b10f9/problems/chromatic-tree-ideal-katetov-classification/PaperProof.md).
 
 * `TraceLocalEquation.lean`: actual countable point-set traces on the branch dictionary, full rooted infinitely branching subtrees, their local positivity equation, literal sections, and small-set ideal laws including finite union closure. The proof of union closure explicitly prunes the union witness to avoid all positive subtrees of either part.

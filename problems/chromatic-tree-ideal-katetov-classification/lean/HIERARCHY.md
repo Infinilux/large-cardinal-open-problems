@@ -1,5 +1,7 @@
 # Problem 9.7: functoriality and failure of unrestricted reflection
 
+**Follow-up:** [PRESENTATION.md](PRESENTATION.md) supersedes the earlier pending presentation, homogeneity and core-characterization inputs below.
+
 Source: Pelayo Gómez, [arXiv:2607.16572v1](https://arxiv.org/pdf/2607.16572v1#page=26), Definition 3.1, Theorem 3.3, Problem 9.7; [repository candidate §§8.1–8.2](https://github.com/Infinilux/xiaoti-kuangzuo/blob/f21e544cbdacf62b8a3c5fffc1a63a7defaf836d/problems/chromatic-tree-ideal-katetov-classification/PaperProof.md).
 
 * `IdealDerivative.lean`: actual ideal, Katětov and Fubini product definitions; monotone contractive tree derivative, greatest post-fixed core, direct pair-block core equality for prefix-closed original trees, and forward derivative and core simulation.

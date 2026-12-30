@@ -21,7 +21,7 @@ Source: J. de J. Pelayo Gómez, [*Tree-derived ideals: Fubini iterations, limit 
 * `PatternObstruction.lean`: simultaneous block-pattern Ramsey homogeneity, finite rows of arbitrarily large sizes, positivity of the resultant two-level lattice, and obstruction to any binary graph ideal reducing to a chromatic ideal with three distinct splitting colors.
 * `RadoConcrete.lean`: explicit binary-digit random graph on natural numbers; prove its extension property. `concrete_random_comparison` completes original **Problem 9.4**: $\mathcal R <_K G_2$ and $\mathcal R\parallel_K G_k$ for every $k\ge 3$. `arbitrary_word_random_comparison` proves the stronger arbitrary nonconstant finite-word comparison: the random ideal is strictly below exactly the two-valued words, incomparable with all words using at least three colors.
 
-See [QUOTIENT.md](QUOTIENT.md) for the independently verified algebraic quotient-forcing calculation in P9.6 and its precise remaining source-model inputs. See [HIERARCHY.md](HIERARCHY.md) for the full-ideal nonreflection counterexample and forward hierarchy functoriality, with exact representation scope. No claim for Problems 9.2, 9.5, 9.8 or the other parts of 9.7.
+See [QUOTIENT.md](QUOTIENT.md) for the independently verified algebraic quotient-forcing calculation in P9.6 and its precise remaining source-model inputs. See [HIERARCHY.md](HIERARCHY.md) for the full-ideal nonreflection counterexample and forward hierarchy functoriality, with exact representation scope. [PRESENTATION.md](PRESENTATION.md) closes the previous presentation/homogeneity inputs and computes the actual trace algebra quotient via its support projection. No claim for Problems 9.2, 9.5, 9.8 or the other parts of 9.7.
 
 ## Reproduce
 
