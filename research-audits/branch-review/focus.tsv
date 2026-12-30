@@ -1,0 +1,37 @@
+key	entry	name	form	anchor	limits
+04	problems/dko-q44-rank-berkeley-strength	Duncan–Karagila–Osinski Q4.4	条件推理	C:DKO.corrected	修订稿 §§1–3。存在指标下的链紧致、紧致与弱可延拓等价，指标可不同。图式与语义转移为输入。旧秩伯克利等一致性论证已撤回。
+05	problems/magidor-i0-nonlimit	Garti–Hayut Q3.4	条件推理	C:Magidor.common_condition	同时主条件、提升和反 Magidor 着色，迭代与扩张数据为输入。结论是相对一致性。
+06a	problems/super-n-huge-global-gch-preservation	Tsaprounis Q6.6 · ultrahuge	条件推理	C:Grouping.preserve	分组对角化及混合种子恢复。固定度数，保留前缀、闭包、提升与塌缩等输入。
+06b	problems/super-n-huge-global-gch-preservation	Tsaprounis Q6.6 · super n-huge	纸稿	PaperProof.md	同一题的另一分支。第 6 项原清单只指 ultrahuge。
+06c	problems/super-n-huge-global-gch-preservation	C⁽ᵐ⁾-ultrahuge	纸稿	CnUltrahugePreservation.md	补强稿。需要核对正确性反射与基数阶段迭代的结合。
+07	research-audits/CanoDiPriscoHrusakSemiselectiveZFCCounterexample.md	Cano–Di Prisco–Hrušák · 半选择余理想	条件推理	C:Decoration.coideal	从 ω₁ 及平稳余平稳集的基本性质导出树、稀疏化、融合与 P-point 障碍。主归属建议为无穷组合，交叉集合论。
+08a	research-audits/TenCateKuijerWolterGLUniformSize.md	GL 一致插值	有限框架全界	C:ModalBounds.gl_grz	GL 有限严格传递偏序语义下，上下界均已证明。复杂度计不同子公式数。语法证明系统另用完备性。
+08b	research-audits/TenCateKuijerWolterGrzUniformSize.md	Grz 一致插值	有限框架全界	C:ModalBounds.gl_grz	Grz 有限自反偏序语义。与 GL 合用一个最坏情形定理和一份合刊。与 Craig 插值树大小区分。
+09	problems/hamkins-laver-nonmeasurable-domain	Hamkins Q10 · 可测情形	条件推理	C:Laver.canonical	在给定正规测度、因子、相干列与无限制定理下推出指定定义域反例。仅首个独立问。
+10a	problems/random-algebra-almost-refinement	Brendle–Hrušák–Parente Q3.16	条件推理	C:Tukey.equivalence	Part* 的反向映射与等价。输入含概率估计、Borel–Cantelli、定位定理与文献下界。random-algebra-tukey 是另一问。
+10b	problems/random-algebra-almost-refinement	约化随机代数的分裂数、收割数	纸稿	PaperProof.md	§§5–6 同题推论。需另查密度振荡、约化幂与复合关系。
+11a	problems/cn-global-superstrong-gch-preservation	Cai–Tsaprounis Q3.17 · globally superstrong	条件推理	C:Correct.global	反射到固定集合强迫与正确性保持。地面复杂度、真值与提升为输入。
+11b	problems/cn-global-superstrong-gch-preservation	Cai–Tsaprounis Q3.17 · ultrastrong	条件推理	C:FiniteLift.ultrastrong	有限临界轨道和外延子恢复。与上一分支共用正确性引理。
+12	problems/woodin-limit-strong-compactness-identity-crisis	Dimopoulos Q5.4	条件推理	C:Crisis.reduction	按正文意图降低定理 4.2 的假设，保留 GCH。原问字面指 4.1。强迫和下降背景见接口。
+M	problems/rank-to-rank-universal-countable-mitchell-posets	Ben-Neria–Müller Q5.1、Q5.2	有界编码	lean/Mitchell/Answer.lean	单个 I2 或秩到秩输入。有界编码实现任意可数偏序，同一证明覆盖两问。有限支撑另有分段计算，需区分两套表示。
+G	problems/all-successors-cube-in-cube-negative	Garti Q3.3 · 后继基数立方	原题形式	lean/Cube.lean	Cube.not_cic_succ 和 Cube.successor_cubes 只假设 κ 无限。与 Q3.4 的 I0 结果区分，含奇异情形。
+PS	problems/ps1c-supercompact-powerset-definability	Väänänen–Welch · PS1C 与超紧基数	已有分段检查	R:PS1CPreservation.lean	独立检查覆盖编码与保持论证等部分，另有两份压缩包。需核实接口能否实例化及衔接。
+AN	problems/abelian-nielsen-schreier-choice	Abelian Nielsen–Schreier 与选择公理	已有分段检查	R:AbelianTorsionBasisCheck.lean	共用 ThreeSetTheoryLeanChecks.zip，另有核、基、截面、收缩等独立文件。
+PFA	problems/pfa-derived-model	新导出模型的 Θ 上界	已有分段检查	R:pfa-derived-model-lean/README.md	覆盖假设下的推论。PFA 应用限可数共尾情形，正文与 Lean 分置两处。
+H	research-audits/GuzmanTodorcevicHigherHensonClosure.md	Guzmán–Todorčević P86	已有分段检查	R:GuzmanTodorcevicHigherHensonLean.zip	Henson 图锚点、博弈、商序与闭包等。外部文献定理未重做。
+BH	research-audits/BenNeriaHayutOmegaTwo.md	Ben-Neria–Hayut Q4.12	已有分段检查	R:BenNeriaHayutOmegaTwoClub.lean	只查 §§4–5 中的极限融合和 club 迹二分，没有验证相对一致性全链。
+KY	problems/karagila-yuan-critical-embeddings	Karagila–Yuan Q4.2	已有分段检查	lean-yesmetazfc/README.md	Mathlib 与 YesMetaZFC 两条独立路线。预备模型和对称系统有证明。完整上界仍须补足。
+BT1	problems/determinacy-reaping	Bahrke–Trang Q1	另有定理入口	lean-yesmetazfc/README.md	可数共尾的 reaping 问题已有代码。
+BT3	problems/determinacy-reaping	Bahrke–Trang Q3	纸稿	paper/MaximalIndependenceWithoutDC.md	同目录的 Q1 代码无法覆盖无 DC 的极大独立族问题。
+O3	problems/choiceless-sort-logic	Osinski Q7.3	另有定理入口	lean-club-berkeley-native/README.md	固定外部有限层的 club Berkeley 刻画。见 question7_3_full_carrier。
+O4	problems/choiceless-sort-logic	Osinski Q7.4	另有定理入口	lean-ultraexacting-native/README.md	question7_4_infinite_cardinal 使用统一常量扩张，不自动覆盖任意词汇版。
+D3	problems/choiceless-sort-logic	DKO Q3.3 第二问	另有定理入口	lean-yesmetazfc/README.md	良基性表达与 DC，区别于 Q4.4 和 Q3.3 另外两问。
+BO	problems/huge-type-omission	Boney–Osinski Q4.7	另有定理入口	lean/FirstOrderHugeCompactness.lean	HugeOmission.question4_7 给出原题的 huge 测度表述。
+HS	problems/ce-consistency-preorder-universality	Hamkins–Stonestrom Q9、Q13	另有定理入口	lean-ffl/README.md	两个方向引用同一核心定理。镜像清单漏收。
+RG	problems/regular-graph-pseudofiniteness	García 正则图伪有限性	另有定理入口	lean/README.md	同一无限五正则图处理两种充分性问法。另稿加强版本须单独判断。
+UD	problems/simultaneous-generic-extendibility	Usuba Q3.12	纸稿	PaperProof.md	大基数与强迫，题目目录未见对应 Lean。
+CJT	problems/determinacy-supercompact-measure-los-failure	Chan–Jackson–Trang Q8.1(ii)	纸稿	PaperProof.md	AD⁺ 下的 Łoś 反例。相对一致性，只针对指定子问。
+EH	problems/definable-ordinal-pair-partition-failure	Enayat–Hamkins Remark 3.8	纸稿	PaperProof.md	所有 ZF 模型中的无参数着色。主论证与后加 §4 分开。
+HY	problems/iterated-hod-grounds	Hamkins–Yao Q18、Q19	纸稿	paper/IteratedHODGroundsShortProof.md	选合并稿，后继和极限部分共用主证明。Q20 不包含在内。
+SC	problems/stable-core-non-idempotence	Friedman–Gitman–Müller Q2、Q3	纸稿	paper/StableCoreNonIdempotence.md	稳定核心的非幂等性。另有单测度补充。
+FH	problems/compact-cardinal-consistency-strength	Feller–Holy Q29(4)	纸稿	paper/WeakCompactInL.md	L 中下界。主稿与加强分开核对。

@@ -50,7 +50,7 @@ The complete, up-to-date archive is on `main`. The subject branches are browsing
 | 分析、概率、动力系统、优化 / Analysis, probability and dynamical systems | [analysis-probability](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/analysis-probability) |
 | 算法、计算复杂性、自动机 / Algorithms, complexity and automata | [algorithms-complexity](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/algorithms-complexity) |
 
-[分类清单与同步规则 / Subject manifest](research-audits/TopicBranchManifest.json)
+[分类清单与同步规则 / Subject manifest](research-audits/TopicBranchManifest.json) · [跨分支核对和按定理检索 / Branch review and theorem scope](research-audits/branch-review/README.md)
 
 ## 证明核验 / Verification
 

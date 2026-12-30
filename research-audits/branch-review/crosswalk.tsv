@@ -1,0 +1,28 @@
+path	primary	also	reason
+adjacent-math/symmetric-product-spin	geometry-topology	algebra-number-theory	两稿的目标分别是非定向曲面对称积的 spin 覆盖和序列拓扑复杂度，使用上同调环。
+adjacent-math/statistically-characterized-subgroups	geometry-topology	set-theory,algebra-number-theory	核心对象是紧拓扑群和理想收敛，也涉及解析 P-理想。
+problems/definable-ordinal-pair-partition-failure	set-theory	logic-model-theory,inner-models	结论讨论任意 ZF 模型上的可定义序数类着色，论证使用内部语法与反射。
+problems/uniform-two-colour-class-ramsey	set-theory	logic-model-theory,inner-models	处理类 Ramsey 原理的颜色与元数，适合由类集合论检索。
+problems/strong-limit-first-uniform-ultrafilter-gap	set-theory	inner-models	主问题是无选择时均匀超滤子谱的缺口，证明用对称扩张。
+problems/tianyuan-recursive-mad	logic-model-theory	set-theory,infinite-combinatorics	可计算性条件是结论的关键，组合对象为极大近不交族。
+problems/graphing-cycle-matroid-extreme-points	infinite-combinatorics	graph-combinatorics,analysis-probability	对象为可测图与拟阵测度，在 treeing 等情形下给出部分答案。
+problems/choiceless-sort-logic	logic-model-theory	inner-models,set-theory	同一目录含 club Berkeley、ultraexacting 和无选择逻辑的不同问题。
+problems/dko-q44-rank-berkeley-strength	inner-models	logic-model-theory,set-theory	修订后的目标是 ZF 下二阶逻辑紧致性，并刻画弱可延拓基数。
+problems/compact-cardinal-consistency-strength	inner-models	logic-model-theory	无穷逻辑紧致性的内模型下界。
+problems/ps1c-supercompact-powerset-definability	inner-models	logic-model-theory	超紧基数与带 Card 谓词的幂集可定义性。
+problems/magidor-i0-nonlimit	inner-models	set-theory,infinite-combinatorics	秩入秩嵌入保持、部分平方强迫与 Magidor 着色。
+problems/super-n-huge-global-gch-preservation	inner-models	set-theory	超大基数与全局 GCH 类强迫。
+problems/cn-global-superstrong-gch-preservation	inner-models	set-theory	超强基数层级保持与类强迫。
+problems/woodin-limit-strong-compactness-identity-crisis	inner-models	set-theory	Woodin 化与强迫下降。
+problems/hamkins-laver-nonmeasurable-domain	inner-models	set-theory	可测 Laver 钻石与 Mitchell 序。
+problems/random-algebra-almost-refinement	set-theory	infinite-combinatorics,analysis-probability	用测度论构造研究随机代数关系系统，主目标为基数特征。
+problems/all-successors-cube-in-cube-negative	infinite-combinatorics	set-theory	任意无限基数的后继处三维分割关系。
+research-audits/CanoDiPriscoHrusakSemiselectiveZFCCounterexample.md	infinite-combinatorics	set-theory	余理想、P-point 和平稳集构造。
+problems/abelian-nielsen-schreier-choice	set-theory	algebra-number-theory	阿贝尔群上的自由性与选择公理间的归约。
+problems/regular-graph-pseudofiniteness	logic-model-theory	graph-combinatorics	核心问题是图的伪有限性。
+problems/determinacy-supercompact-measure-los-failure	inner-models	logic-model-theory,set-theory	决定性和超幂中的 Łoś 失效。
+problems/determinacy-reaping	inner-models	infinite-combinatorics	决定性公理下的分裂数、收割数与独立族。
+problems/random-algebra-tukey	set-theory	infinite-combinatorics	CH 下的超滤子问题，和同名随机代数上的分割序区分。
+adjacent-math/graph-eppa	logic-model-theory	graph-combinatorics	图上部分自同构延拓，亦有有限组合的定量问题。
+problems/choice-compatible-modal-switches	set-theory	logic-model-theory	强迫模态逻辑与无选择。
+adjacent-math/random-graph-property-xx	algebra-number-theory	logic-model-theory	随机图自同态半群的 Green 关系。
