@@ -33,6 +33,7 @@
         "problems/dimonte-ld",
         "problems/dko-q44-rank-berkeley-strength",
         "problems/downward-complete-ineffability-weak-ramsey",
+        "problems/exacting-successor-extendible-zfc",
         "problems/extendibility-target-soft-killing",
         "problems/extendible-pi1-almost-disjoint-families",
         "problems/garti-singular-jonsson-omission-threshold",
@@ -101,7 +102,7 @@
         "research-audits/FiniteAccessibleCopoweredCalibration.md",
         "research-audits/LuckeSchindlerSchlichtQ77Nonabsoluteness.md"
       ],
-      "last_synced_main_commit": "1c223da9f75270bf868e2e8d3c10531e9d2da1cb"
+      "last_synced_main_commit": "4899176d96554ae532e810fa65c164e361c59437"
     },
     {
       "branch": "topics/set-theory",
