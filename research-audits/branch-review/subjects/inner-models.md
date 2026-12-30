@@ -2,7 +2,7 @@
 
 [小题狂做](../../../README.md) · [核验范围](../README.md) · [按题号找定理](../questions.md) · [领域分支](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/inner-models)
 
-收录 **105** 个主题条目，另有 4 个跨领域入口。一行代表一个目录或一份独立稿件。标题取自其中一份材料，源码数量只用于定位。
+收录 **106** 个主题条目，另有 4 个跨领域入口。一行代表一个目录或一份独立稿件。标题取自其中一份材料，源码数量只用于定位。
 
 ## 按问题查找
 
@@ -155,10 +155,11 @@
 | [Łoś's theorem can fail for a supercompactness measure under AD⁺](../../../problems/determinacy-supercompact-measure-los-failure/PaperProof.md) | [目录](../../../problems/determinacy-supercompact-measure-los-failure) · [Lean × 1](../../../problems/determinacy-supercompact-measure-los-failure/lean/LosFailure.lean) |
 | [稳定核心的非幂等性及构造宇宙集合强迫扩张的精确实现](../../../problems/stable-core-non-idempotence/paper/StableCoreNonIdempotence.md) | [目录](../../../problems/stable-core-non-idempotence) · [Lean × 1](../../../problems/stable-core-non-idempotence/lean/StableCore.lean) |
 
-## 独立研究稿 · 4
+## 独立研究稿 · 5
 
 | 研究材料 | 目录与源码 |
 |---|---|
+| [GOP Theorem 4.6 · 投影 Radin 闭无界集证明审计](../../GOP-Theorem-4.6-Radin-Projection.md) | 源证明不相容审计；非定理反例 |
 | [A negative instance of the remaining Galvin threshold for supercompact measures](../../BenhamouWeltschQ319Negative.md) | 独立稿件 |
 | [Failure of boldface Σ₁ absoluteness while preserving a supercompact cardinal](../../LuckeSchindlerSchlichtQ77Nonabsoluteness.md) | 独立稿件 |
 | [One measurable and the ω-club ultrafilter at ω₂](../../BenNeriaHayutOmegaTwo.md) | [BenNeriaHayutOmegaTwoClub.lean](../../BenNeriaHayutOmegaTwoClub.lean) |
