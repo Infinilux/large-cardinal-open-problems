@@ -6,10 +6,13 @@
 
 收录 **136** 个主题条目，另有 14 个跨领域入口。一行代表一个目录或一份独立稿件。标题取自其中一份材料，源码数量只用于定位。
 
+Gilton 加强稿来源：[d10aa67](https://github.com/Infinilux/xiaoti-kuangzuo/commit/d10aa678cdf307ec6e267f2aa937920a8e490910)。
+
 ## 按问题查找
 
 | 问题 | 范围 | 入口 |
 |---|---|---|
+| [Gilton Q6.1/Q6.3 · 一不可达上界及 Q6.6 局部加强](problems/gilton-mahlo-pcf-tukey-separation) | 同一贡献加强，非 Q6.6 全解；独评 3.44/5 | [SuslinStrongSpectrum.md](problems/gilton-mahlo-pcf-tukey-separation/SuslinStrongSpectrum.md) |
 | [Uribe-Zapata Q3.25 · 分裂数余共尾归约失败的精确强度](problems/uribe-zapata-q325-splitting-exact-consistency) | 纸稿 · 与 ¬SCH 等相容 | [PaperProof.md](problems/uribe-zapata-q325-splitting-exact-consistency/PaperProof.md) |
 | [BNU Q1.5 · SCH 失败与驻集反射的有界次紧致上界](problems/bnu-sch-reflection-subcompact-gaps) | 纸稿 · 范围内强度改善 | [PaperProof.md](problems/bnu-sch-reflection-subcompact-gaps/PaperProof.md) |
 | [Benhamou Q3.16 · 奇异点谱与 SCH 精确等价](problems/benhamou-point-spectrum-sch-equivalence) | 纸稿 · 完整相对否定 | [PaperProof.md](problems/benhamou-point-spectrum-sch-equivalence/PaperProof.md) · [SSH 等价](problems/benhamou-point-spectrum-sch-equivalence/PseudopowerEquivalence.md) |
