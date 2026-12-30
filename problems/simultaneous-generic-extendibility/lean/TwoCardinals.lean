@@ -46,12 +46,22 @@ structure Setting (O : Type u) (S : Type v) where
   satisfies the required theory. -/
   target : World S → World S → S → O → Prop
   full : World S → World S → Prop
-  /-- The restriction of the indicated map is a set in the outer world. -/
-  internal : World S → World S → World S → Map O S → Prop
+  /-- A code for the domain, target and graph of the map on that domain. -/
+  graph : World S → World S → Map O S → S → Prop
   countable : World S → World S → Prop
   size : World S → World S → O → Prop
 
 variable (A : Setting O S)
+
+/-- The map on the displayed domain actually belongs to the indicated world. -/
+def Setting.internal (Y M N : World S) (j : Map O S) :=
+  ∃ s, Y s ∧ A.graph M N j s
+
+omit [LT O] [LE O] [IsLinearOrder O] [LawfulOrderLT O] in
+theorem internal_up {Y Y' M N : World S} {j : Map O S} (h : Below Y Y')
+    (e : A.internal Y M N j) : A.internal Y' M N j := by
+  obtain ⟨s, hs, g⟩ := e
+  exact ⟨s, h s hs, g⟩
 
 def Cut (V : World S) (a : O) : World S := fun x => V x ∧ A.rank x < a
 def Gen (V : World S) (P g : S) :=
@@ -63,7 +73,7 @@ def Critical (j : Map O S) (κ : O) := κ < j.ord κ ∧ ∀ i, i < κ → j.ord
 
 def AtRank (V : World S) (κ a : O) :=
   ∃ W b j, A.ext V W ∧ a < b ∧ A.elem (Cut A V a) (Cut A W b) j ∧
-    Critical j κ ∧ a < j.ord κ
+    A.internal W (Cut A V a) (Cut A W b) j ∧ Critical j κ ∧ a < j.ord κ
 
 def GE (V : World S) (κ : O) := ∀ a, κ < a → AtRank A V κ a
 
@@ -112,6 +122,7 @@ structure Preparation (V : World S) (P : S) (θ κ a : O) where
   lower : Below (Cut A V α) M
   upper : Below M V
   height : A.tall M α
+  verifierIn : A.tall M θ
   first : A.first M = κ
   firstCut : A.first (Cut A V γ) = κ
   forcing : A.poset M P
@@ -130,6 +141,7 @@ structure Image (W Z N : World S) (j : Map O S) (P : S) (θ α : O) : Prop where
   inW : Below N W
   small : Small A W (j.obj P) (j.ord α)
   forcing : A.poset N (j.obj P)
+  forcingZ : A.poset Z (j.obj P)
   lower : Below (Cut A W (j.ord α)) N
 
 /-- The ingredients of the lifting argument. In the Jensen clause
@@ -146,6 +158,8 @@ structure Rules : Prop where
   mono : ∀ {M W j b}, A.elem M W j → A.tall M b → ∀ i a, i < a → a ≤ b → j.ord i < j.ord a
   restrict : ∀ {M W j b}, A.elem M W j → A.tall M b → ∀ a, a ≤ b →
     A.elem (Cut A M a) (Cut A W (j.ord a)) j
+  restrictGraph : ∀ {Y M W j b}, A.internal Y M W j → A.elem M W j → A.tall M b →
+    ∀ a, a ≤ b → A.internal Y (Cut A M a) (Cut A W (j.ord a)) j
   height : ∀ {M P g b}, A.poset M P → Gen A M P g → A.tall M b → A.tall (A.adjoin M g) b
   /-- Applying the image of a countable enumeration introduces no new
   elements in an ordinal below the domain's ω₁. -/
@@ -169,6 +183,7 @@ structure Rules : Prop where
   parameters. The target rank is full in W. -/
   image : ∀ {V P θ a W β j} (B : Preparation A V P θ (A.first V) a),
     A.ext V W → B.γ < β → A.elem (Cut A V B.γ) (Cut A W β) j →
+    A.internal W (Cut A V B.γ) (Cut A W β) j →
     A.target (Cut A V B.γ) B.M P θ → ∃ N, A.elem B.M N j ∧ A.internal (Cut A W β) B.M N j ∧
       Image A W (Cut A W β) N j P θ B.α
   collapseSize : ∀ {Z M τ}, A.size Z M τ → τ < A.first Z → A.countable Z M
@@ -178,14 +193,18 @@ structure Rules : Prop where
   outerGen : ∀ {W P}, A.poset W P → ∀ q, A.cond P q → ∃ G, Through A W P G q
   jensen : ∀ {Z M N j P θ g}, A.verifies Z (j.obj P) (j.ord θ) →
     A.target Z N (j.obj P) (j.ord θ) → A.full Z M → A.countable Z M →
-    A.elem M N j → A.internal Z M N j → A.poset M P → Z g → Gen A M P g →
+    A.elem M N j → A.internal Z M N j → A.tall M θ → A.poset M P → Z g → Gen A M P g →
     ∀ κ α, κ < α → A.tall M α →
     ∃ q, A.cond (j.obj P) q ∧ ∀ G, Through A Z (j.obj P) G q →
-      ∃ e, A.elem M N e ∧ e.obj P = j.obj P ∧ e.ord θ = j.ord θ ∧
+      ∃ e, A.elem M N e ∧ A.internal (A.adjoin Z G) M N e ∧ e.obj P = j.obj P ∧ e.ord θ = j.ord θ ∧
         e.ord κ = j.ord κ ∧ e.ord α = j.ord α ∧ ∀ x, A.contains g x → A.contains G (e.obj x)
-  lift : ∀ {M N e P Q g G}, A.elem M N e → A.poset M P → A.poset N Q → e.obj P = Q →
+  /-- The ordinary name-by-name lift, performed in Z[G] using g ∈ Z. -/
+  lift : ∀ {Z M N e P Q g G}, A.elem M N e → A.internal (A.adjoin Z G) M N e →
+    A.poset Z Q → Z g → Gen A Z Q G → A.poset M P → A.poset N Q → e.obj P = Q →
     Gen A M P g → Gen A N Q G → (∀ x, A.contains g x → A.contains G (e.obj x)) →
-    ∃ k, A.elem (A.adjoin M g) (A.adjoin N G) k ∧ ∀ b, A.tall M b → ∀ i, i ≤ b → k.ord i = e.ord i
+    ∃ k, A.elem (A.adjoin M g) (A.adjoin N G) k ∧
+      A.internal (A.adjoin Z G) (A.adjoin M g) (A.adjoin N G) k ∧
+      ∀ b, A.tall M b → ∀ i, i ≤ b → k.ord i = e.ord i
   preserveFirst : ∀ {V P θ g}, A.verifies V P θ → Gen A V P g → A.first (A.adjoin V g) = A.first V
   /-- The forcing theorem, for a decided ordinal witnessing failure. -/
   decideFailure : ∀ {V P g κ a}, A.poset V P → Gen A V P g →
@@ -264,7 +283,7 @@ theorem witness (unbd : A.unbounded V) (sc : A.verifies V P θ)
   obtain ⟨B⟩ := R.prepare unbd sc a ka
   have kα := lt_trans ka B.above
   have aγ := lt_trans B.above (lt_trans B.gap B.room)
-  obtain ⟨W,β,j,vw,γβ,el,_,big⟩ := ge B.γ (lt_trans ka aγ)
+  obtain ⟨W,β,j,vw,γβ,el,ownedJ,_,big⟩ := ge B.γ (lt_trans ka aγ)
   let Z := Cut A W β
   have zw : Below Z W := fun _ hx => hx.1
   have first : A.first Z = j.ord (A.first V) := (R.firstImage el).trans (congrArg j.ord B.firstCut)
@@ -273,15 +292,19 @@ theorem witness (unbd : A.unbounded V) (sc : A.verifies V P θ)
   have count : A.countable Z B.M :=
     R.collapseSize size (by rw [first]; exact lt_trans B.room big)
   have verifier : A.verifies Z (j.obj P) (j.ord θ) := R.transfer el (R.localize B B.large sc)
-  obtain ⟨N,res,inZ,T⟩ := R.image B vw γβ el B.target
+  obtain ⟨N,res,inZ,T⟩ := R.image B vw γβ el ownedJ B.target
   obtain ⟨g,zg,hg⟩ := R.countGen count B.forcing p hp
   have vg := ground_generic R B.small B.lower hg.1
-  obtain ⟨q,pq,modified⟩ := R.jensen verifier T.target full count res inZ B.forcing
+  obtain ⟨q,pq,modified⟩ := R.jensen verifier T.target full count res inZ B.verifierIn B.forcing
     zg hg.1 _ _ kα B.height
   obtain ⟨G,outer⟩ := R.outerGen T.small.2.1 q pq
   have targetGen := down T.inW outer.1
-  obtain ⟨e,ee,ep,_,ek,ea,filt⟩ := modified G ⟨down zw outer.1,outer.2⟩
-  obtain ⟨k,ke,agree⟩ := R.lift ee B.forcing T.forcing ep hg.1 targetGen filt
+  have zGen := down zw outer.1
+  obtain ⟨e,ee,ownedE,ep,_,ek,ea,filt⟩ := modified G ⟨zGen,outer.2⟩
+  obtain ⟨k,ke,ownedK,agree⟩ := R.lift ee ownedE T.forcingZ zg zGen B.forcing
+    T.forcing ep hg.1 targetGen filt
+  have incl := R.subextension zw T.forcingZ T.small.2.1 zGen outer.1
+  have outerK := internal_up A incl ownedK
   have initial := R.genExt B.small.2.1 vg
   have last := R.genExt T.small.2.1 outer.1
   have composite := R.compose vw last
@@ -295,11 +318,12 @@ theorem witness (unbd : A.unbounded V) (sc : A.verifies V P θ)
   have iα := mono _ _ B.above (le_refl _)
   have moved : a < k.ord (A.first V) := by rw [kk]; exact lt_trans aγ big
   have endmap := R.restrict ke ht _ (le_of_lt B.above)
+  have endgraph := R.restrictGraph outerK ke ht _ (le_of_lt B.above)
   -- Restrict the exact α-cut to a. Only ordinals ≤ α are prescribed.
   rw [αeq] at iα
   rw [trim B.above (exact_cut R B.upper B.lower B.small B.forcing vg),
-      trim iα (exact_cut R T.inW T.lower T.small T.forcing outer.1)] at endmap
-  refine ⟨g,⟨vg,hg.2⟩,_,_,k,mid,lt_trans moved ia,endmap,⟨lt_trans ka moved,?_⟩,moved⟩
+      trim iα (exact_cut R T.inW T.lower T.small T.forcing outer.1)] at endmap endgraph
+  refine ⟨g,⟨vg,hg.2⟩,_,_,k,mid,lt_trans moved ia,endmap,endgraph,⟨lt_trans ka moved,?_⟩,moved⟩
   intro i hi
   have sm : i < A.first B.M := by rwa [B.first]
   have up : A.first B.M < B.α := by rwa [B.first]
@@ -341,6 +365,7 @@ theorem q312 (U : Inputs A) {lam : O} (lt : κ < lam)
   exact ⟨_, R.compose vm (R.genExt pm gen), eq.trans fst, snd,
     by rw [eq]; exact low, by rw [snd]; exact upper⟩
 
+#print axioms internal_up
 #print axioms range_regular
 #print axioms ground_generic
 #print axioms exact_cut

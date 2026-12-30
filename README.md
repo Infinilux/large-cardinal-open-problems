@@ -1,6 +1,6 @@
 # 内模型、大基数与集合论地质学
 
-[小题狂做](https://github.com/Infinilux/xiaoti-kuangzuo/blob/main/README.md) · [核验范围](https://github.com/Infinilux/xiaoti-kuangzuo/blob/main/research-audits/branch-review/README.md) · [按题号找定理](https://github.com/Infinilux/xiaoti-kuangzuo/blob/main/research-audits/branch-review/questions.md) · [来源 c16d987d03](https://github.com/Infinilux/xiaoti-kuangzuo/commit/c16d987d036a9379445fc74acd3263606625de05)
+[小题狂做](https://github.com/Infinilux/xiaoti-kuangzuo/blob/main/README.md) · [核验范围](https://github.com/Infinilux/xiaoti-kuangzuo/blob/main/research-audits/branch-review/README.md) · [按题号找定理](https://github.com/Infinilux/xiaoti-kuangzuo/blob/main/research-audits/branch-review/questions.md) · [来源 762924dd72](https://github.com/Infinilux/xiaoti-kuangzuo/commit/762924dd72bbc3dfc9d6cf7e0a01540decf6ce57)
 
 此分支供按领域浏览。研究文件与来源提交逐字一致。请在主库修改原件，保留本分支的独立历史。跨领域条目和公共工程链接到主库。
 
@@ -32,7 +32,7 @@
 | [Karagila–Yuan Q4.2 · YesMetaZFC](problems/karagila-yuan-critical-embeddings) | 已有分段检查 | [README.md](problems/karagila-yuan-critical-embeddings/lean-yesmetazfc/README.md) |
 | [Tsaprounis Q6.6 · super n-huge](problems/super-n-huge-global-gch-preservation) | 条件推理 | [SuperHuge.preserve](https://github.com/Infinilux/xiaoti-kuangzuo/blob/main/research-audits/lean-preprint-cores/Cores/SuperHuge.lean#L207) |
 | [Tsaprounis Q6.6 · ultrahuge](problems/super-n-huge-global-gch-preservation) | 条件推理 | [Ultrahuge.preserve](https://github.com/Infinilux/xiaoti-kuangzuo/blob/main/research-audits/lean-preprint-cores/Cores/Grouping.lean#L153) |
-| [Usuba Q3.12](problems/simultaneous-generic-extendibility) | 条件推理 | [TwoCardinals.q312](problems/simultaneous-generic-extendibility/lean/TwoCardinals.lean#L332) |
+| [Usuba Q3.12](problems/simultaneous-generic-extendibility) | 条件推理 | [TwoCardinals.q312](problems/simultaneous-generic-extendibility/lean/TwoCardinals.lean#L356) |
 | [Väänänen–Welch · PS1C 与超紧基数](problems/ps1c-supercompact-powerset-definability) | 已有分段检查 | [PS1CPreservation.lean](https://github.com/Infinilux/xiaoti-kuangzuo/blob/main/research-audits/PS1CPreservation.lean) |
 | [新导出模型的 Θ 上界](problems/pfa-derived-model) | 已有分段检查 | [README.md](https://github.com/Infinilux/xiaoti-kuangzuo/blob/main/research-audits/pfa-derived-model-lean/README.md) |
 
