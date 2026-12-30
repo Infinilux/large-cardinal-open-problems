@@ -8,7 +8,7 @@
 
 | 问题 | 范围 | 入口 |
 |---|---|---|
-| [Eisworth Q2 · 双参数伪幂谱有限性（有限后继块）](../../../problems/eisworth-pseudopower-finite-successor-blocks) | 纸稿 · ZFC 特定范围 | [PaperProof.md](../../../problems/eisworth-pseudopower-finite-successor-blocks/PaperProof.md) |
+| [Eisworth Q2 · 双参数伪幂谱有限性（有限后继块）](../../../problems/eisworth-pseudopower-finite-successor-blocks) | 纸稿 · ZFC 特定范围 | [PaperProof.md](../../../problems/eisworth-pseudopower-finite-successor-blocks/PaperProof.md) · [覆盖数补充](../../../problems/eisworth-pseudopower-finite-successor-blocks/CoveringGapSupplement.md) |
 | [Abelian Nielsen–Schreier 与选择公理](../../../problems/abelian-nielsen-schreier-choice) | 已有分段检查 | [AbelianTorsionBasisCheck.lean](../../AbelianTorsionBasisCheck.lean) |
 | [Brendle–Hrušák–Parente Q3.16](../../../problems/random-algebra-almost-refinement) | 条件推理 | [RandomPart.equivalence](../../lean-preprint-cores/Cores/Tukey.lean#L139) |
 | [Enayat–Hamkins Remark 3.8](../../../problems/definable-ordinal-pair-partition-failure) | 条件推理 | [OrdinalColouring.remark38 / OrdinalColouring.both_colours](../../../problems/definable-ordinal-pair-partition-failure/lean/OrdinalColouring.lean#L389) |
