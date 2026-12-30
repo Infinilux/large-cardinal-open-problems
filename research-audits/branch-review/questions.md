@@ -362,7 +362,7 @@ I2 同一假设下，把原 Th1.9 的 ZF 模型加强为 ZFC，保留 exacting �
 
 ### Hamkins Q10 · 弱紧致情形
 
-[完整相对反例纸稿](../../problems/hamkins-laver-nonmeasurable-domain/WeakCompactDomain.md) · [领域索引](subjects/inner-models.md)
+[完整相对反例纸稿](../../problems/hamkins-laver-nonmeasurable-domain/WeakCompactDomain.md) · [精确一致性强度](../../problems/hamkins-laver-nonmeasurable-domain/WeakCompactStrength.md) · [领域索引](subjects/inner-models.md)
 
 从 GCH 与超紧 κ 出发，保留超紧且在 κ 以下不可达非弱紧致基数上杀掉 diamond，从而否定弱紧致 Laver 函数一律可限制到非弱紧致域。修复 DH 的 generic-dependent swap 隐患：全 ladder 产品与地面统一置换。两问均有候选相对反例。未经 Lean 或同行审阅。
 
