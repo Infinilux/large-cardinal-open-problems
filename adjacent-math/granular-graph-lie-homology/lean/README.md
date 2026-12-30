@@ -1,14 +1,14 @@
-# Cycle granularity: verified weight-cube cancellation
+# Cycle granularity: complete proof in the graph-Lie exterior basis
 
 Source: Hanlon–Moon–Park Conjecture 6.3; [candidate paper proof](https://github.com/Infinilux/xiaoti-kuangzuo/blob/9c5b14aefae8707dba48c4e0a2065a72fac1f628/adjacent-math/granular-graph-lie-homology/paper/CyclesAreGranular.md).
 
 Lean 4.36.0 with Std only:
 ```bash
 export LEAN_PATH=.
-for m in AdditiveCancellation SignedCube WeightCube MixedElimination Grading ReducedCoordinates Collapse CollapseDegree CollapseDifferential LocalTransition TwistEquivalence ShortenedComplex FirstPair IndependentPath PathConcentration CubeSlices UniformCycle UpperPair DualPath DualConcentration DualCycle Rotation CycleStructure MixedCycles CycleConcentration; do
+for m in AdditiveCancellation SignedCube WeightCube MixedElimination Grading ReducedCoordinates Collapse CollapseDegree CollapseDifferential LocalTransition TwistEquivalence ShortenedComplex FirstPair IndependentPath PathConcentration CubeSlices UniformCycle UpperPair DualPath DualConcentration DualCycle Rotation CycleStructure MixedCycles CycleConcentration LowerPair ForcedFirst WeightedPaths ForcedCycles LieWeight LieSigns LieHomology; do
   lean --trust=0 -DwarningAsError=true -DautoImplicit=false -o "$m.olean" "$m.lean"
 done
-leanchecker --fresh CycleConcentration
+leanchecker --fresh LieHomology
 ```
 
 - `AdditiveCancellation`: abstract abelian coefficient group, additive coordinate maps, square-zero differential and contracting pair. Projection and exact correspondence of cycle representatives and boundary primitives.
@@ -29,4 +29,10 @@ leanchecker --fresh CycleConcentration
 - `Rotation`: explicit cyclic coordinate bijection, exterior sign correction, chain map and degreewise vanishing equivalence.
 - `CycleStructure`, `MixedCycles`, `CycleConcentration`: rotate an arbitrary mixed type pattern to a 1→2 pivot, identify all shortened constraints, treat cycles of length one and two, and use strong induction to prove `cyclic_12_concentration`, for every cyclic type-1/type-2 weight vector and every coefficient additive group.
 
-No sorry or custom axioms; coefficient group parameterized by standard additive identities. **Not yet the full original Conjecture 6.3:** arbitrary mixed cyclic weight masks with every weight 1 or 2 are completely covered. Forced weights 0 or 3 and nonrealizable weights, path-weight concentration or source path theorem bridge, and the original graph Lie exterior differential/sign normalization remain.
+- `LowerPair`, `ForcedFirst`, `WeightedPaths`: arbitrary unary/binary path weight constraints, including forced and impossible weights. Recursive elimination from the endpoint proves concentration for every weighted path (the cited prior path result is not an assumption).
+- `ForcedCycles`: rotate 0/3 constraints to the initial pair, delete the forced bits after adjusting the endpoint weights, and use weighted-path concentration. Handles impossible weights and proves `weight_cube_concentration` for every natural weight on a cycle of length at least three.
+- `LieWeight`: actual exterior basis indexed by vertex and central-edge wedges, exact weight and homological degree, residual vertex/edge bijection, predecessor correspondence and weight preservation.
+- `LieSigns`: verifies CE signs for nonwrap and wrapped edges using actual selected vertex positions, parity of total weight and basis rescaling.
+- `LieHomology`: signed cycle graph basis bracket with central output, alternation/skew and nested-bracket zero; actual coordinate Chevalley–Eilenberg differential; weight-preserving signed chain isomorphism with the cube, square zero on each weight, and homogeneous boundary primitives.
+
+**Main endpoint:** `cycle_lie_graded_granular` proves the original Conjecture 6.3 in the explicitly implemented graph-Lie exterior coordinate complex: for every simple cycle length ≥3 and every natural weight, there is at most one degree with nonzero weight homology. The proof is over an arbitrary abelian additive coefficient group (so the identities apply to the additive group of the source field C); the Std-only coefficient interface is explicit, not a separately imported mathlib Lie homology API. No sorry, no custom axioms; `#print axioms` uses only standard Lean axioms. The separate tree/cograph classification and total Betti number formula are not claimed by this endpoint.
