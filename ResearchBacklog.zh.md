@@ -9,7 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
-|PCF／点谱|Benhamou [arXiv:2603.00305v1 Q3.16](https://arxiv.org/pdf/2603.00305v1#page=12)|4.8|3.0|[完整相对否定](problems/benhamou-point-spectrum-sch-equivalence/PaperProof.md)；[任意奇异基数精确强化](problems/benhamou-point-spectrum-sch-equivalence/PseudopowerEquivalence.md)：局部蕴含 iff pp(λ)=λ⁺，全局 iff SSH。PCF 生成子、Gilton 渐进谱控制与 Benhamou 3.15；不使用 cov–pp 猜想。双核核查，不重复计数。|
+|PCF／点谱|Benhamou [arXiv:2603.00305v1 Q3.16](https://arxiv.org/pdf/2603.00305v1#page=12)|2.5|3.0|[完整相对否定](problems/benhamou-point-spectrum-sch-equivalence/PaperProof.md)；[任意奇异基数精确强化](problems/benhamou-point-spectrum-sch-equivalence/PseudopowerEquivalence.md)：局部蕴含 iff pp(λ)=λ⁺，全局 iff SSH。PCF 生成子、Gilton 渐进谱控制与 Benhamou 3.15；不使用 cov–pp 猜想。双核核查；重要性复评：短注级完整结果，不计入 ≥4.2 高重要性成果。|
 |极端大基数／LTY|Qi [arXiv:2501.06733v4 Q3](https://arxiv.org/pdf/2501.06733v4#page=41)|4.3|3.4|[完整否定](problems/qi-lty-critical-cut-height/PaperProof.md)：所有固定临界切口比较序有最大类，且无限 LTY 高度时存在严格下降链，并非良序；有限时恰为 2^α。原文 I2 序列提供无限例。双核审计；不涉及 Q4 整体序数或 F₁ 全定义性。|
 |PCF／奇异基数超滤子|Gitik [2019 Q4](https://www.math.tau.ac.il/~gitik/str-spectrum2.pdf#page=6)|4.7|3.2|[完整 ZFC 肯定](problems/gitik-exact-modulo-small-ultrafilter-character/PaperProof.md)：任意无限 κ 上每个 uniform U 的精确与模 [κ]^{<κ} 特征数相同。固定异常大小后有界分支划分下降；极限阶段以有限历史控制细胞总数。双核审计，Wu 2026 及 Kanamori 先例注明。|
 |PCF／强 Tukey 谱|Gilton [FM 2024 Q6.4](https://arxiv.org/pdf/2211.13361v1#page=16)|4.6|3.2|[完整相对否定](problems/gilton-mahlo-pcf-tukey-separation/StrongSpectrumAboveSupremum.md)：从超紧致出发，以 Cohen 强迫使低端 PCF 谱扩张，上尾由旧函数逐点支配；λ>sup A 且 λ∈pcf A\spec* A。双核审计；不依赖 GCH。[强化](problems/gilton-mahlo-pcf-tukey-separation/ProgressiveStrongSpectrum.md)：同一强度可使 A 可数且渐进，Q6.2 仍未解。|
