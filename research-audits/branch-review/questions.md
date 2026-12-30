@@ -540,3 +540,9 @@ ZF 内分离蕴涵更大的秩伯克利基数；反向从 RB+DC_λ 以自足 Ula
 ### Goldberg Q4.2 · Mantle 保留强紧致性
 
 [原问题](https://math.berkeley.edu/~goldberg/Papers/UsubasTheoremIsOptimal.pdf#page=15) · [纸面证明](../../problems/goldberg-mantle-strong-compactness/PaperProof.md)。第二个独立分问得到肯定候选：可延拓 κ 在 mantle 中强紧致，且 mantle 满足 κ-cover 和 κ-approximation；第一问仍未获解。已独立审计，未 Lean 核验；v1.3 独评为 3.40/5。
+
+
+<a id="goldberg45mantle"></a>
+### Goldberg Q4.5 · Mantle 无参可定义性层级
+
+[原问题](https://math.berkeley.edu/~goldberg/Papers/UsubasTheoremIsOptimal.pdf#page=16) · [纸面证明](../../problems/goldberg-mantle-definability-sigma3/PaperProof.md)。相对 ZFC，第一独立问无参数版本有肯定候选：mantle 为 Σ₃ 可定义却非 Σ₂ 可定义。允许序数/集合参数的版本和第二问不主张解决。独立内部审计通过；v1.3 独评 3.548/5，未 Lean 核验。
