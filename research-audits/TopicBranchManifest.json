@@ -35,6 +35,7 @@
         "problems/dimonte-icarus",
         "problems/dimonte-ld",
         "problems/dko-q44-rank-berkeley-strength",
+        "problems/dko-q55-quasi-strong-rank-berkeley",
         "problems/downward-complete-ineffability-weak-ramsey",
         "problems/exacting-successor-extendible-zfc",
         "problems/extendibility-target-soft-killing",
@@ -116,7 +117,7 @@
         "research-audits/GOP-Theorem-4.6-Radin-Projection.md",
         "research-audits/LuckeSchindlerSchlichtQ77Nonabsoluteness.md"
       ],
-      "last_synced_main_commit": "776ea1330090a215e8ccbeb2fa62dfa8fd9fb637"
+      "last_synced_main_commit": "6b0685fa34f48b26c029866cb4b65c15983502da"
     },
     {
       "branch": "topics/set-theory",
