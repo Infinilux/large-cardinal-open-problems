@@ -46,14 +46,43 @@ Key endpoints: `prime_separation`, `equalBool_iff`,
 The concrete algorithms take the input diagrams/operations as parameters.
 No `sorry` or custom axioms.
 
-**Scope:** the algebraic construction, executable presentation algorithms,
-relative isomorphism transport and pointwise relation transport are proved.
-The full formal theory of oracle Turing degrees, d-computable isomorphism
-classes/cardinal dimensions, and intrinsic c.e. relation spectra is not
-yet internalized. In particular the source's Heyting HKSS theorem
-(Bazhenov–Ng Thm. 1.6) and Knight's exact-spectrum theorem are external results;
-this batch does not claim a kernel-internal unconditional HKSS-completeness
-theorem. The next step is a precise formal transport of all HKSS invariants.
+- `RoundTrip.lean`: executable formulae for natural comparison isomorphisms
+  on both the Heyting-to-closure-to-Heyting and closure-to-Heyting-to-closure
+  round trips; effective term map for the numerical envelope; decidable
+  order computed from the meet operation.
+- `Invariants.lean`: precise oracle-function and predicate interface,
+  computable copies, exact quotients of d-computable copies modulo
+  d-computable isomorphism; explicit encode/decode maps on these quotients
+  and inverse identities. Proves equality of oracle presentation spectra
+  and bijection of computation-dimension quotient types.
+- `Named.lean`: the same quotient bijections for expansions by any finite
+  tuple of named elements, with comparisons proved to preserve the names.
+- `Spectra.lean`: copied unary relation is precisely the open-part image;
+  actual relative preimage and image reductions, equivalence of intrinsic
+  c.e. across all base-computable copies, and equality of relation degree
+  spectra represented by all-oracle equivalence.
+- `HKSS.lean`: packages all HKSS invariants, including exact structure
+  degree spectra under the explicit Knight bridge, cardinal equality via
+  actual bijections, all named dimensions, relation degree spectra and
+  intrinsic c.e., and proves transfer from a matching original profile.
+
+**Scope:** all the algebraic, effective presentation, isomorphism, and
+invariant-transfer arguments of the candidate solution are represented
+and proved. In the computability layer `OracleRules` is a precise
+explicit hypothesis recording closure of an oracle's function and
+predicate classes under composition, preimage/image, and the concrete
+algorithms proved in the preceding modules (normalization, terminating
+search, extension/restriction, rank and open-part decoding). The full
+machine-level proof that actual oracle Turing computation satisfies
+these rules is not internalized. `ExactSpectrumBridge` is the
+explicit external Knight exact-spectrum theorem instance; nontriviality
+of the closure copy is proved here. The source Bazhenov–Ng Heyting HKSS
+theorem is likewise an external fact: the matching-profile theorems
+transport its conclusions but do not reproduce its proof or formalize
+all possible graph originals. Thus `hkss_invariant_transfer` is a
+kernel-checked transfer relative to those standard external premises,
+not an unconditional kernel-internal proof of all of computability
+theory. No custom axioms.
 
 ## Reproduce
 
@@ -61,10 +90,10 @@ From this directory with Lean 4.36.0:
 ```sh
 set -eu
 export LEAN_PATH=.
-for f in PrimeFilters Envelope Closure Isomorphism Coding Presentation Recovery Reindex Transfer; do
+for f in PrimeFilters Envelope Closure Isomorphism Coding Presentation Recovery Reindex Transfer RoundTrip Invariants Named Spectra HKSS; do
   lean --trust=0 -DwarningAsError=true -DautoImplicit=false -o "$f.olean" "$f.lean"
 done
-leanchecker --fresh Transfer
+leanchecker --fresh HKSS
 ```
 The printed endpoint axiom sets contain only standard Lean axioms
 (`propext`, `Classical.choice`, `Quot.sound`, or subsets).
