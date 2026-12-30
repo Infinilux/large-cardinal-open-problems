@@ -1,0 +1,4 @@
+Independent fresh strict replay of all five modules, Lean 4.36.0 / Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842, --trust=0 -DwarningAsError=true, exit 0.
+'Subfactors.problem322' depends on axioms: [propext, Classical.choice, Quot.sound]
+P3.2: all nine modules independently compiled fresh with --trust=0 -DwarningAsError=true, exit 0.
+'Subfactors.problem32' depends on axioms: [propext, Classical.choice, Quot.sound]

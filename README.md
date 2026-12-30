@@ -1,65 +1,66 @@
-# 小题狂做｜代数、群论、交换代数与数论
+# 代数、群论、交换代数与数论
 
-本分支是 `main` 的按领域筛选副本，保留完整的原始题目目录、证明、脚本和 Lean 代码（如有）。仅用于分类阅读，**不要将过滤后的分类分支反向合并到 main**；main 是全量研究记录和统一发布入口。
+[小题狂做](https://github.com/Infinilux/xiaoti-kuangzuo/blob/main/README.md) · [核验范围](https://github.com/Infinilux/xiaoti-kuangzuo/blob/main/research-audits/branch-review/README.md) · [按题号找定理](https://github.com/Infinilux/xiaoti-kuangzuo/blob/main/research-audits/branch-review/questions.md) · [来源 c16d987d03](https://github.com/Infinilux/xiaoti-kuangzuo/commit/c16d987d036a9379445fc74acd3263606625de05)
 
-来源快照：[`c48b90077ce9`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/c48b90077ce95f50d03f8f0af924f956a2353744)。此分支当前收录 33 个主题条目；类别不等于研究完成状态。请以每个证明的精确范围和核验状态为准。完全候选解、部分结果和已有结果的独立复证均明确区分，未同行评审的候选证明不声称已获学界确认。
+此分支供按领域浏览。研究文件与来源提交逐字一致。请在主库修改原件，保留本分支的独立历史。跨领域条目和公共工程链接到主库。
 
-最近同步自 main：[`de879a5dbc73`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/de879a5dbc739fa6025329f6ff0de6dd2408516b)
+收录 **36** 个主题条目，另有 3 个跨领域入口。一行代表一个目录或一份独立稿件。标题取自其中一份材料，源码数量只用于定位。
 
-## 本领域目录
+## 原论文问题 · 3
 
-### problems
+| 研究材料 | 目录与源码 |
+|---|---|
+| [A dense complex subfield which is the graph of a total real function](problems/evasive-fields/paper/TotalGraphField.md) | [目录](problems/evasive-fields) · [Lean × 5](problems/evasive-fields/lean) |
+| [Defective moduli for Fibonacci-weighted block differences](problems/ding-defective-moduli/paper/DefectiveModuli.md) | [目录](problems/ding-defective-moduli) |
+| [Exact maximal subfactor spectra for periodic rational intervals and tails of squares](problems/hooshmand-subfactor-spectra/paper/RationalIntervalsAndSquareTails.md) | [目录](problems/hooshmand-subfactor-spectra) · [Lean × 9](problems/hooshmand-subfactor-spectra/lean) |
 
-- [ding-defective-moduli](problems/ding-defective-moduli)
-- [hooshmand-subfactor-spectra](problems/hooshmand-subfactor-spectra)
-- [evasive-fields](problems/evasive-fields)
+## 相关研究 · 29
 
-### adjacent-math
+| 研究材料 | 目录与源码 |
+|---|---|
+| [A Frobenius contracted monoid algebra with a nonideal character stabilizer set](adjacent-math/finite-monoid-determinant/paper/FrobeniusNonideal.md) | [目录](adjacent-math/finite-monoid-determinant) · [Lean × 1](adjacent-math/finite-monoid-determinant/lean/FrobeniusNonideal.lean) |
+| [A prime object among all idempotent semigroups](adjacent-math/prime-semigroups/paper/PrimeBand.md) | [目录](adjacent-math/prime-semigroups) · [Lean × 1](adjacent-math/prime-semigroups/lean/PrimeBand.lean) |
+| [A regularity obstruction to the root-clique construction](adjacent-math/binomial-edge-v-number/paper/RootCliqueObstruction.md) | [目录](adjacent-math/binomial-edge-v-number) |
+| [Abelian cases of the skew-line finite group realization problem](adjacent-math/pgl2-skew-line-groups/paper/FiniteAbelianRealization.md) | [目录](adjacent-math/pgl2-skew-line-groups) |
+| [All local v-numbers of cycle binomial edge ideals (Kumar–Pomeroy–Tran Question 5.10)](adjacent-math/binomial-edge-ideals/paper/CycleLocalVNumbers.md) | [目录](adjacent-math/binomial-edge-ideals) |
+| [Cancellation of arbitrary zero-algebra direct summands](adjacent-math/multiplicative-bases/paper/ZeroSummandCancellation.md) | [目录](adjacent-math/multiplicative-bases) · [Lean × 1](adjacent-math/multiplicative-bases/lean/ZeroSummandCancellation.lean) |
+| [Cancellation of arbitrary zero-product direct summands for multiplicative bases](adjacent-math/multiplicative-basis-algebras/paper/ZeroSummandCancellation.md) | [目录](adjacent-math/multiplicative-basis-algebras) · [Lean × 2](adjacent-math/multiplicative-basis-algebras/lean) |
+| [Classification of granular cographs](adjacent-math/granular-graph-lie-homology/paper/GranularCographs.md) | [目录](adjacent-math/granular-graph-lie-homology) |
+| [Complete mappings of countable and limit-cardinal Rees zero-matrix semigroups](adjacent-math/semigroup-complete-mappings/paper/LimitCardinalReesZero.md) | [目录](adjacent-math/semigroup-complete-mappings) · [Lean × 4](adjacent-math/semigroup-complete-mappings/lean) |
+| [Connected chordal counterexample to sequential Cohen–Macaulayness of whisker matching-free complexes](adjacent-math/whisker-matching-complex/paper/ConnectedChordalCounterexample.md) | [目录](adjacent-math/whisker-matching-complex) · [Lean × 3](adjacent-math/whisker-matching-complex/lean) |
+| [Coproducts of weak-split extensions of topological Abelian groups](adjacent-math/weak-split-extensions/paper/CoproductSections.md) | [目录](adjacent-math/weak-split-extensions) · [Lean × 1](adjacent-math/weak-split-extensions/lean/CoproductSections.lean) |
+| [Degree of the differential-circle prolongations](adjacent-math/differential-algebra-open-questions/paper/ProlongationDegreeExample.md) | [目录](adjacent-math/differential-algebra-open-questions) |
+| [Derived length three is exactly the threshold for non-square-free power-law gaps](adjacent-math/power-equation-gaps/paper/DerivedLengthThree.md) | [目录](adjacent-math/power-equation-gaps) · [Lean × 1](adjacent-math/power-equation-gaps/lean/SupportLemma.lean) |
+| [Effective matrix coefficient actions over finitely generated commutative function fields](adjacent-math/ore-coefficients/paper/FunctionFieldCoefficientBackend.md) | [目录](adjacent-math/ore-coefficients) |
+| [Exact ordinary and symbolic square v-numbers of edge ideals](adjacent-math/edge-ideal-v-numbers/paper/ExactSquareClassification.md) | [目录](adjacent-math/edge-ideal-v-numbers) |
+| [Graph-theoretic formulas for the two v-number bounds without the noncomplete-component hypothesis](adjacent-math/binomial-edge-ideal-v-numbers/paper/CutsetBoundaryProfiles.md) | [目录](adjacent-math/binomial-edge-ideal-v-numbers) |
+| [Localization can destroy the image-multiplication property of a finitely generated module](adjacent-math/image-multiplication-modules/paper/LocalizationCounterexample.md) | [目录](adjacent-math/image-multiplication-modules) |
+| [Ordinary and squarefree powers of the edge ideal of a path (Conjecture 1)](adjacent-math/path-edge-ideal-powers/paper/OrdinarySquarefreeVNumber.md) | [目录](adjacent-math/path-edge-ideal-powers) |
+| [Ordinary unions of lengths in reduced finitary power monoids are intervals](adjacent-math/power-monoid-arithmetic/paper/OrdinaryUnionsOfLengths.md) | [目录](adjacent-math/power-monoid-arithmetic) |
+| [Orthogonal associative operations on p and p² points; simultaneous mappings of finite rings and lattices](adjacent-math/complete-mappings/paper/PrimeSquareOrthogonalityAndRings.md) | [目录](adjacent-math/complete-mappings) |
+| [Polynomial-time decision procedure for relative degree of rational series](adjacent-math/rational-series-relative-degree/paper/PolynomialDecisionProcedure.md) | [目录](adjacent-math/rational-series-relative-degree) |
+| [Property XX need not hold on the top Green J-class](adjacent-math/random-graph-property-xx/paper/PropertyXXNotTopJ.md) | [目录](adjacent-math/random-graph-property-xx) |
+| [Simplicial homology computes all Betti numbers of numerical semigroup tangent cones](adjacent-math/numerical-semigroup-relations/paper/TangentConeSimplicialHomology.md) | [目录](adjacent-math/numerical-semigroup-relations) |
+| [The cyclic Cayley host gap is unbounded](adjacent-math/abelian-cayley-hosts/paper/UnboundedCyclicGap.md) | [目录](adjacent-math/abelian-cayley-hosts) · [Lean × 1](adjacent-math/abelian-cayley-hosts/lean/CartesianProductSavings.lean) |
+| [The faithful trace is the conductor in dimension one; the multiplicity maximum can fail](adjacent-math/faithful-trace/paper/ConductorAndMultiplicity.md) | [目录](adjacent-math/faithful-trace) |
+| [The group G₃ in the RFRS branch paper is not branch](adjacent-math/rfrs-branch-groups/paper/FirstLevelRigidQuotient.md) | [目录](adjacent-math/rfrs-branch-groups) · [Lean × 29](adjacent-math/rfrs-branch-groups/two-generators) |
+| [The two truncated Leibniz bimodule tensor products can differ](adjacent-math/leibniz-bimodule-tensors/paper/TwoTruncationsCounterexample.md) | [目录](adjacent-math/leibniz-bimodule-tensors) · [Lean × 2](adjacent-math/leibniz-bimodule-tensors/lean) |
+| [Triangular maximal-growth modules over free group algebras](adjacent-math/maximal-growth-actions/paper/TriangularFreeGroupModules.md) | [目录](adjacent-math/maximal-growth-actions) |
+| [Two conjectures on diagonalizable groups: Helly dimension and separating monomials](adjacent-math/diagonalizable-helly/paper/SparseRelationLattices.md) | [目录](adjacent-math/diagonalizable-helly) |
 
-- [abelian-cayley-hosts](adjacent-math/abelian-cayley-hosts)
-- [binomial-edge-ideal-v-numbers](adjacent-math/binomial-edge-ideal-v-numbers)
-- [binomial-edge-ideals](adjacent-math/binomial-edge-ideals)
-- [binomial-edge-v-number](adjacent-math/binomial-edge-v-number)
-- [complete-mappings](adjacent-math/complete-mappings)
-- [diagonalizable-helly](adjacent-math/diagonalizable-helly)
-- [differential-algebra-open-questions](adjacent-math/differential-algebra-open-questions)
-- [edge-ideal-v-numbers](adjacent-math/edge-ideal-v-numbers)
-- [faithful-trace](adjacent-math/faithful-trace)
-- [finite-monoid-determinant](adjacent-math/finite-monoid-determinant)
-- [granular-graph-lie-homology](adjacent-math/granular-graph-lie-homology)
-- [image-multiplication-modules](adjacent-math/image-multiplication-modules)
-- [leibniz-bimodule-tensors](adjacent-math/leibniz-bimodule-tensors)
-- [maximal-growth-actions](adjacent-math/maximal-growth-actions)
-- [multiplicative-bases](adjacent-math/multiplicative-bases)
-- [multiplicative-basis-algebras](adjacent-math/multiplicative-basis-algebras)
-- [numerical-semigroup-relations](adjacent-math/numerical-semigroup-relations)
-- [ore-coefficients](adjacent-math/ore-coefficients)
-- [path-edge-ideal-powers](adjacent-math/path-edge-ideal-powers)
-- [pgl2-skew-line-groups](adjacent-math/pgl2-skew-line-groups)
-- [power-equation-gaps](adjacent-math/power-equation-gaps)
-- [power-monoid-arithmetic](adjacent-math/power-monoid-arithmetic)
-- [prime-semigroups](adjacent-math/prime-semigroups)
-- [rational-series-relative-degree](adjacent-math/rational-series-relative-degree)
-- [rfrs-branch-groups](adjacent-math/rfrs-branch-groups)
-  - [双序弱分支群的最小生成元数为 2](adjacent-math/rfrs-branch-groups/two-generators/README.md) · [main 提交](https://github.com/Infinilux/xiaoti-kuangzuo/commit/c19352374488ee7e90645a31ea6f9bef22e6a786)
-- [semigroup-complete-mappings](adjacent-math/semigroup-complete-mappings)
-- [statistically-characterized-subgroups](adjacent-math/statistically-characterized-subgroups)
-- [symmetric-product-spin](adjacent-math/symmetric-product-spin)
-- [weak-split-extensions](adjacent-math/weak-split-extensions)
-- [whisker-matching-complex](adjacent-math/whisker-matching-complex)
+## 独立研究稿 · 4
 
-## 全仓库及其他分类
+| 研究材料 | 目录与源码 |
+|---|---|
+| [Even factorability of finite abelian groups](research-audits/EvenFactorabilityFiniteAbelianGroups.md) | 独立稿件 |
+| [Group-number doubling under multiplication by a prime square](research-audits/GroupNumberPrimeSquareDoubling.md) | 独立稿件 |
+| [Labeled even factorability of finite abelian groups](research-audits/EvenFactorabilityLabeledAbelianGroups.md) | 独立稿件 |
+| [McNulty's four-state automatic algebra is not dualizable](research-audits/McNultyFourStateAutomaticAlgebra.md) | 独立稿件 |
 
-- [main 全量仓库](https://github.com/Infinilux/xiaoti-kuangzuo/tree/main)
-- [完整研究榜单](https://github.com/Infinilux/xiaoti-kuangzuo/blob/main/ResearchBacklog.zh.md)
-- [逐题计数台账](https://github.com/Infinilux/xiaoti-kuangzuo/blob/main/research-audits/2026-12-27-count-ledger.md)
-- [Dot 新成果台账](https://github.com/Infinilux/xiaoti-kuangzuo/blob/main/research-audits/Dot-2026-12-27.md)
-- [内模型、大基数与集合论地质学](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/inner-models)
-- [集合论、选择公理、强迫与基数不变量](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/set-theory)
-- [数理逻辑、模型论及可计算结构](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/logic-model-theory)
-- [描述集合论、Borel 与无穷组合](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/infinite-combinatorics)
-- [图论、有限组合与极值问题](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/graph-combinatorics)
-- [代数、群论、交换代数与数论](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/algebra-number-theory)
-- [几何、拓扑与分形](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/geometry-topology)
-- [分析、概率、动力系统与优化](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/analysis-probability)
-- [算法、计算复杂性与自动机](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/algorithms-complexity)
+## 交叉阅读
+
+| 主领域 | 相关条目 | 关联 |
+|---|---|---|
+| [几何、拓扑与分形](https://github.com/Infinilux/xiaoti-kuangzuo/blob/main/research-audits/branch-review/subjects/geometry-topology.md) | [Every characterized subgroup is I-characterized for analytic P-ideals](https://github.com/Infinilux/xiaoti-kuangzuo/tree/main/adjacent-math/statistically-characterized-subgroups) | 核心对象是紧拓扑群和理想收敛，也涉及解析 P-理想。 |
+| [几何、拓扑与分形](https://github.com/Infinilux/xiaoti-kuangzuo/blob/main/research-audits/branch-review/subjects/geometry-topology.md) | [Spin coverings of symmetric products of nonorientable surfaces](https://github.com/Infinilux/xiaoti-kuangzuo/tree/main/adjacent-math/symmetric-product-spin) | 两稿的目标分别是非定向曲面对称积的 spin 覆盖和序列拓扑复杂度，使用上同调环。 |
+| [集合论、选择公理、强迫与基数不变量](https://github.com/Infinilux/xiaoti-kuangzuo/blob/main/research-audits/branch-review/subjects/set-theory.md) | [Abelian Nielsen–Schreier implies Choice, even for congruence subgroups](https://github.com/Infinilux/xiaoti-kuangzuo/tree/main/problems/abelian-nielsen-schreier-choice) | 阿贝尔群上的自由性与选择公理间的归约。 |
