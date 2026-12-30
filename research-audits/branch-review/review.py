@@ -204,7 +204,7 @@ def scan(refs):
             path = CORE + file + ".lean"
             assert re.search(r"\btheorem\s+" + re.escape(th) + r"\b", content[dev.get(path, main.get(path))].decode("utf-8-sig")), a
             spaces = {"Decoration":"Cano.Stationary", "ModalBounds":"Modal", "Grouping":"Ultrahuge",
-                      "Tukey":"RandomPart", "Crisis":"WSC"}
+                      "Tukey":"RandomPart", "Crisis":"WSC", "ReducedPower":"RandomPart.Coin"}
             r["theorem"] = spaces.get(file, file) + "." + th
             r["target"] = path
         elif a.startswith("R:"):
@@ -213,6 +213,9 @@ def scan(refs):
             r["target"] = p + "/" + a
         assert r["target"] in snap, r
         r["dev"] = main.get(r["target"]) != dev.get(r["target"]) and r["target"] in dev
+        if r["key"] == "HY":
+            assert all("theorem " + decl + " " in source(r["target"]) for decl in ("q18", "q19"))
+            r["theorem"] = "HODGrounds.q18 / q19"
         if unit(r["target"]) != p and r["target"].endswith(".lean"):
             art[p].add(r["target"])
         detail[p].append(r)
@@ -260,6 +263,7 @@ def scan(refs):
                          subject=primary, also=also, reason=row.get("reason",""), changedSubject=tag!=primary,
                          topics=by_topic, files=len(files), md=len(sources),
                          lean=len(local), extraLean=len(own), external=other,
+                         localFiles=sorted(local), devFiles=sorted(own),
                          focus=detail[p], ranks=scores[p]))
     return dict(branches=lists, labels=labels, units=inventory, archives=archives,
                 differences=delta, duplicateEntries={u: v for u, v in registry.items() if len(v)>1},

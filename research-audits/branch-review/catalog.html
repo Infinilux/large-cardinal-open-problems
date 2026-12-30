@@ -88,7 +88,7 @@ let view="focus",page=0;
 for(const [k,t] of buttons){const b=e("button",$("views"),t);b.dataset.view=k;b.onclick=()=>{view=k;page=0;render()}}
 e("option",$("subj"),"全部领域").value="";
 for(const [id,t] of Object.entries(labels))e("option",$("subj"),t).value=id;
-for(const [k,v] of [["","所有代码位置"],["same","正本同路径"],["other","题外文件或压缩包"],["dev","开发分支新增"],["none","未匹配到代码"]])e("option",$("kind"),v).value=k;
+for(const [k,v] of [["","所有代码位置"],["same","正本同路径"],["other","目录外文件或压缩包"],["dev","开发分支新增"],["none","未匹配到代码"]])e("option",$("kind"),v).value=k;
 
 function show(u,f){
  const card=e("article",$("cards")),box=e("div",card),side=e("aside",card);
@@ -104,6 +104,14 @@ function show(u,f){
   link(box,u.sample,u.sample).className="mono"
  }
  if(u.reason)e("p",box,u.reason,"sub extra");
+ if(u.lean||u.extraLean){
+  const det=e("details",box);e("summary",det,"同路径 Lean 源码 "+(u.lean+u.extraLean)+" 份","sub");
+  det.addEventListener("toggle",()=>{
+   if(!det.open||det.childElementCount>1)return;
+   for(const p of u.localFiles)link(e("div",det),p.slice(u.path.length+1),p).className="mono";
+   for(const p of u.devFiles)link(e("div",det),p.slice(u.path.length+1)+" （开发分支）",p,dev).className="mono"
+  })
+ }
  if(u.external.length){
   const det=e("details",box);e("summary",det,"另存材料 "+u.external.length+" 处","sub");
   for(const p of u.external)link(e("div",det),p,p,u.focus.some(r=>r.dev&&r.target===p)?dev:"main").className="mono"
@@ -130,9 +138,9 @@ function render(){
  const kw=$("search").value.toLowerCase().trim().split(/\s+/),s=$("subj").value,k=$("kind").value;
  const vals=(view==="focus"?focus:units.map(u=>({u}))).filter(({u,f})=>{
   if(s&&u.subject!==s&&!u.also.includes(s))return false;
-  if(k==="same"&&!u.lean||k==="other"&&!u.external.length||k==="dev"&&!u.extraLean||k==="none"&&(u.lean||u.extraLean||u.external.length))return false;
+  if(k==="same"&&!u.lean||k==="other"&&!u.external.length||k==="dev"&&!(f?f.dev:u.extraLean||u.focus.some(r=>r.dev))||k==="none"&&(u.lean||u.extraLean||u.external.length))return false;
   if(view==="reassign"&&!u.changedSubject||view==="missing"&&Object.keys(u.topics).length||view==="lag"&&!gone(u)||view==="outside"&&!outside(u)||view==="rank"&&!u.ranks.length)return false;
-  const hay=[u.reason,...u.also.map(x=>labels[x]),u.path,u.sample,u.title,u.subject,labels[u.subject],...u.external,JSON.stringify(f||u.focus)].join(" ").toLowerCase();
+  const hay=[u.reason,...u.also.map(x=>labels[x]),u.path,u.sample,u.title,u.subject,labels[u.subject],...u.localFiles,...u.devFiles,...u.external,JSON.stringify(f||u.focus)].join(" ").toLowerCase();
   return kw.every(x=>hay.includes(x));
  });
  $("total").textContent=vals.length+(view==="focus"?" 条范围记录":" 个路径");

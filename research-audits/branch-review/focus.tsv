@@ -2,14 +2,14 @@ key	entry	name	form	anchor	limits
 04	problems/dko-q44-rank-berkeley-strength	Duncan–Karagila–Osinski Q4.4	条件推理	C:DKO.corrected	修订稿 §§1–3。存在指标下的链紧致、紧致与弱可延拓等价，指标可不同。图式与语义转移为输入。旧秩伯克利等一致性论证已撤回。
 05	problems/magidor-i0-nonlimit	Garti–Hayut Q3.4	条件推理	C:Magidor.common_condition	同时主条件、提升和反 Magidor 着色，迭代与扩张数据为输入。结论是相对一致性。
 06a	problems/super-n-huge-global-gch-preservation	Tsaprounis Q6.6 · ultrahuge	条件推理	C:Grouping.preserve	分组对角化及混合种子恢复。固定度数，保留前缀、闭包、提升与塌缩等输入。
-06b	problems/super-n-huge-global-gch-preservation	Tsaprounis Q6.6 · super n-huge	纸稿	PaperProof.md	同一题的另一分支。第 6 项原清单只指 ultrahuge。
+06b	problems/super-n-huge-global-gch-preservation	Tsaprounis Q6.6 · super n-huge	条件推理	C:SuperHuge.preserve	同题第二问。对所有正整数 n，验证最后区间的对角化及原始临界序列恢复。预设早期提升和超幂等背景。
 06c	problems/super-n-huge-global-gch-preservation	C⁽ᵐ⁾-ultrahuge	纸稿	CnUltrahugePreservation.md	补强稿。需要核对正确性反射与基数阶段迭代的结合。
 07	research-audits/CanoDiPriscoHrusakSemiselectiveZFCCounterexample.md	Cano–Di Prisco–Hrušák · 半选择余理想	条件推理	C:Decoration.coideal	从 ω₁ 及平稳余平稳集的基本性质导出树、稀疏化、融合与 P-point 障碍。主归属建议为无穷组合，交叉集合论。
 08a	research-audits/TenCateKuijerWolterGLUniformSize.md	GL 一致插值	有限框架全界	C:ModalBounds.gl_grz	GL 有限严格传递偏序语义下，上下界均已证明。复杂度计不同子公式数。语法证明系统另用完备性。
 08b	research-audits/TenCateKuijerWolterGrzUniformSize.md	Grz 一致插值	有限框架全界	C:ModalBounds.gl_grz	Grz 有限自反偏序语义。与 GL 合用一个最坏情形定理和一份合刊。与 Craig 插值树大小区分。
 09	problems/hamkins-laver-nonmeasurable-domain	Hamkins Q10 · 可测情形	条件推理	C:Laver.canonical	在给定正规测度、因子、相干列与无限制定理下推出指定定义域反例。仅首个独立问。
 10a	problems/random-algebra-almost-refinement	Brendle–Hrušák–Parente Q3.16	条件推理	C:Tukey.equivalence	Part* 的反向映射与等价。输入含概率估计、Borel–Cantelli、定位定理与文献下界。random-algebra-tukey 是另一问。
-10b	problems/random-algebra-almost-refinement	约化随机代数的分裂数、收割数	纸稿	PaperProof.md	§§5–6 同题推论。需另查密度振荡、约化幂与复合关系。
+10b	problems/random-algebra-almost-refinement	约化随机代数的分裂数、收割数	条件推理	C:ReducedPower.reduced_power	§§5–6 同题推论。验证振荡集合、商上的分裂和收割、序列复合，结论按指标族表述。密度定理等为输入。
 11a	problems/cn-global-superstrong-gch-preservation	Cai–Tsaprounis Q3.17 · globally superstrong	条件推理	C:Correct.global	反射到固定集合强迫与正确性保持。地面复杂度、真值与提升为输入。
 11b	problems/cn-global-superstrong-gch-preservation	Cai–Tsaprounis Q3.17 · ultrastrong	条件推理	C:FiniteLift.ultrastrong	有限临界轨道和外延子恢复。与上一分支共用正确性引理。
 12	problems/woodin-limit-strong-compactness-identity-crisis	Dimopoulos Q5.4	条件推理	C:Crisis.reduction	按正文意图降低定理 4.2 的假设，保留 GCH。原问字面指 4.1。强迫和下降背景见接口。
@@ -32,6 +32,6 @@ RG	problems/regular-graph-pseudofiniteness	García 正则图伪有限性	另有�
 UD	problems/simultaneous-generic-extendibility	Usuba Q3.12	纸稿	PaperProof.md	大基数与强迫，题目目录未见对应 Lean。
 CJT	problems/determinacy-supercompact-measure-los-failure	Chan–Jackson–Trang Q8.1(ii)	纸稿	PaperProof.md	AD⁺ 下的 Łoś 反例。相对一致性，只针对指定子问。
 EH	problems/definable-ordinal-pair-partition-failure	Enayat–Hamkins Remark 3.8	纸稿	PaperProof.md	所有 ZF 模型中的无参数着色。主论证与后加 §4 分开。
-HY	problems/iterated-hod-grounds	Hamkins–Yao Q18、Q19	纸稿	paper/IteratedHODGroundsShortProof.md	选合并稿，后继和极限部分共用主证明。Q20 不包含在内。
+HY	problems/iterated-hod-grounds	Hamkins–Yao Q18、Q19	条件推理	lean/HODGrounds.lean	HODGrounds.q18 处理后继与极限的地基问题，HODGrounds.q19 从基岩推出各世界的稳定化。相对迭代等文献结果为输入。未处理 Q20。
 SC	problems/stable-core-non-idempotence	Friedman–Gitman–Müller Q2、Q3	纸稿	paper/StableCoreNonIdempotence.md	稳定核心的非幂等性。另有单测度补充。
 FH	problems/compact-cardinal-consistency-strength	Feller–Holy Q29(4)	纸稿	paper/WeakCompactInL.md	L 中下界。主稿与加强分开核对。

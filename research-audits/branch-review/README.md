@@ -1,6 +1,6 @@
 # 全分支核对与形式化入口
 
-本页核对 2026 年 12 月 30 日的 [main 正本](https://github.com/Infinilux/xiaoti-kuangzuo/tree/10f5bbb8ef2d7f3a357bff32fa20b7b6d748b881)、[开发分支](https://github.com/Infinilux/xiaoti-kuangzuo/tree/017b063337a995317c0ecf3a57d55d65d00f6063) 和全部 9 个领域镜像。精确版本见 [snapshot.json](snapshot.json)。[逐题表](focus.tsv) 记录题号、具体分支、Lean 入口和假设范围。后续记录随新增证明更新，下面的文件数保留首次盘点的口径。
+本页核对 2026 年 12 月 30 日的 [main 正本](https://github.com/Infinilux/xiaoti-kuangzuo/tree/27d6272105ea4f6893bdc27ea3587c1be432cd22)、[开发分支](https://github.com/Infinilux/xiaoti-kuangzuo/tree/20c295db4ffca87f5b37916498181366f6c0cb64) 和全部 9 个领域镜像。精确版本见 [snapshot.json](snapshot.json)。[逐题表](focus.tsv) 记录题号、具体分支、Lean 入口和假设范围。本轮已纳入 [main 新增的 16 个文件](https://github.com/Infinilux/xiaoti-kuangzuo/commit/27d6272105ea4f6893bdc27ea3587c1be432cd22)。每条记录可展开查看同路径的实际源码。
 
 ## 选题时先分开三个问题
 
@@ -15,20 +15,26 @@
 | 镜像 | 清单条目 | 仓库正本 .lean | 镜像 .lean | 少的 .lean | 看不到 |
 |---|---:|---:|---:|---:|---:|
 | inner-models | 89 | 1,255 | 655 | 600 | 3 |
-| set-theory | 103 | 163 | 2 | 161 | 33 |
-| logic-model-theory | 58 | 196 | 8 | 188 | 12 |
-| infinite-combinatorics | 50 | 46 | 1 | 45 | 16 |
-| graph-combinatorics | 51 | 78 | 76 | 2 | 1 |
-| algebra-number-theory | 33 | 60 | 39 | 21 | 6 |
+| set-theory | 103 | 167 | 2 | 165 | 37 |
+| logic-model-theory | 58 | 199 | 8 | 191 | 15 |
+| infinite-combinatorics | 50 | 47 | 1 | 46 | 17 |
+| graph-combinatorics | 51 | 80 | 76 | 4 | 3 |
+| algebra-number-theory | 33 | 63 | 39 | 24 | 9 |
 | geometry-topology | 27 | 35 | 12 | 23 | 4 |
 | analysis-probability | 38 | 22 | 16 | 6 | 4 |
-| algorithms-complexity | 26 | 13 | 11 | 2 | 2 |
-| 合计 | 475 | 1,868 | 820 | 1,048 | 81 |
+| algorithms-complexity | 26 | 16 | 11 | 5 | 5 |
+| 合计 | 475 | 1,884 | 820 | 1,064 | 97 |
 
-- 正本共有 1,946 个 .lean 文件，另有 78 个不在上述清单路径内。开发分支基于正本，新增了 Garti Q3.3 的 4 个 .lean 文件。两分支的共同代码只算一次。
-- 475 个路径的分配无重叠，与镜像实际路径相符。88 个条目有文件差异。镜像共少 1,203 个文件，另有 2 个文件内容不同，均属于 Karagila–Yuan 的说明与检查脚本。共同路径上的 Lean 源码无内容差异。集合论镜像首页标 104 项，实际与清单同为 103 项。分析镜像的首页没列出 invariant-sigma-algebra-periodicity 和 stone-perfect-measures，算法镜像的首页没列出 tree-admissible-matchings。
+- 正本共有 1,962 个 .lean 文件，其中 78 个在上述清单路径之外。开发分支有 1,957 个 .lean 文件。两分支按路径取并集为 1,973 个。正本独有 16 个，开发分支独有 11 个，两边都有的文件中有两份内容不同（公共工程的入口与审计）。
+- 475 个路径的分配无重叠，与镜像实际路径相符。104 个条目有文件差异。镜像共少 1,219 个文件，另有 2 个文件内容不同，均属于 Karagila–Yuan 的说明与检查脚本。共同路径上的 Lean 源码无内容差异。集合论镜像首页标 104 项，实际与清单同为 103 项。分析镜像的首页没列出 invariant-sigma-algebra-periodicity 和 stone-perfect-measures，算法镜像的首页没列出 tree-admissible-matchings。
 - 5 个 ZIP 共 98 份 Lean 源码，按原始字节去重 96 份。两个 PS1C 包里的 PS1CProofCheck 与 PS1CLiftCheck 各重复一次。另有 17 个条目同路径无源码，在公共工程、其他目录或压缩包能找到关联证明。
 - 额外 7 个目录和 130 份独立研究稿没有进入原清单。另排除 10 份台账。合计 612 个检索路径。原稿、加强稿、源码目录、同题多份子稿可能分别占行，不能换算成解决题数。
+
+## 开发分支中单独核对的题目
+
+- [Garti Q3.3](../../problems/all-successors-cube-in-cube-negative/lean/Cube.lean) 的后继基数立方结论只需基数无限。独立工程有 4 个 Lean 源文件。
+- [Hamkins–Yao Q18、Q19](../../problems/iterated-hod-grounds/lean/README.md) 共用同一份证明。给定相对迭代定理和地基背景，验证普通迭代的极限步骤及有基岩时的稳定性。未把 Q20 计入。
+- 公共工程增加了 6 个 Lean 文件。其中 [Q6.6 的 super n-huge 分问](../lean-preprint-cores/Cores/SuperHuge.lean) 与原清单的 ultrahuge 分开。另 5 个给出 [Q3.16 的约化幂推论](../lean-preprint-cores/Cores/ReducedPower.lean)，不另计原问题。
 
 ## 会影响研究判断的几处更正
 
