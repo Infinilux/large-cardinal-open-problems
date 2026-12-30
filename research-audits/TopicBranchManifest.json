@@ -154,6 +154,7 @@
         "problems/derived-limits-arbitrary-coefficients",
         "problems/doubly-ordered-dedekind-finite-cardinals",
         "problems/e-luzin-dominating-image",
+        "problems/eisworth-pseudopower-finite-successor-blocks",
         "problems/feferman-levy-poset-dichotomies",
         "problems/finitary-partition-no-finite-to-one",
         "problems/finite-chromatic-ideal",
@@ -250,7 +251,7 @@
         "research-audits/UniformCCC3IterationStrength.md",
         "research-audits/WeakGenericCompleteBoolean.md"
       ],
-      "last_synced_main_commit": "c16d987d036a9379445fc74acd3263606625de05"
+      "last_synced_main_commit": "2b949fb08f06fcd46310c071869e3408a68edee0"
     },
     {
       "branch": "topics/logic-model-theory",
