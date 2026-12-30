@@ -2,7 +2,7 @@
 
 [小题狂做](../../../README.md) · [核验范围](../README.md) · [按题号找定理](../questions.md) · [领域分支](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/inner-models)
 
-收录 **102** 个主题条目，另有 4 个跨领域入口。一行代表一个目录或一份独立稿件。标题取自其中一份材料，源码数量只用于定位。
+收录 **103** 个主题条目，另有 4 个跨领域入口。一行代表一个目录或一份独立稿件。标题取自其中一份材料，源码数量只用于定位。
 
 ## 按问题查找
 
@@ -36,6 +36,7 @@
 | [Poveda–Thei Q5 · 首奇异基数后继在相对 HOD 中可测](../../../problems/poveda-thei-aleph-omega-measurable-relative-hod) | 纸稿 · 第一独立分问完整相对一致性 | [PaperProof.md](../../../problems/poveda-thei-aleph-omega-measurable-relative-hod/PaperProof.md) |
 | [Usuba Q2.8 · Łoś 定理的有限量词层级](../../../problems/usuba-finite-quantifier-block-los) | 纸稿 · 完整固定超滤子刻画 | [PaperProof.md](../../../problems/usuba-finite-quantifier-block-los/PaperProof.md) |
 | [Kaplan Q5.3 · 弱 UA 与可测基数 GCH 失败（条件归约）](../../../problems/weak-ua-nongch-separated-core) | 纸稿 · 显式两层核心假设 | [PaperProof.md](../../../problems/weak-ua-nongch-separated-core/PaperProof.md) |
+| [CHEESE Q22 · 任意高强迫提升 Reinhardt 嵌入](../../../problems/reinhardt-arbitrarily-large-tree-prikry-lift) | 纸稿 · 完整肯定方法及初始秩保持 | [PaperProof.md](../../../problems/reinhardt-arbitrarily-large-tree-prikry-lift/PaperProof.md) |
 | [CGH Q4.8 · Ramsey M-rank 的覆盖逼近保持](../../../problems/ramsey-rank-approximation-truncated) | 纸稿 · 原题否定及最优修正 | [PaperProof.md](../../../problems/ramsey-rank-approximation-truncated/PaperProof.md) |
 | [Hamkins–Yao Q18、Q19](../../../problems/iterated-hod-grounds) | 条件推理 | [HODGrounds.q18 / HODGrounds.q19](../../../problems/iterated-hod-grounds/lean/HODGrounds.lean#L124) |
 | [Karagila–Yuan Q4.2](../../../problems/karagila-yuan-critical-embeddings) | 另有定理入口 | [KYGroundModel.Q42Composition.karagila_yuan_Q42_relative_consistency](../../../problems/karagila-yuan-critical-embeddings/lean/KYPortableQ42Complete.lean#L87) |
@@ -46,7 +47,7 @@
 | [Väänänen–Welch · PS1C 与超紧基数](../../../problems/ps1c-supercompact-powerset-definability) | 已有分段检查 | [PS1CPreservation.lean](../../PS1CPreservation.lean) |
 | [新导出模型的 Θ 上界](../../../problems/pfa-derived-model) | 已有分段检查 | [README.md](../../pfa-derived-model-lean/README.md) |
 
-## 原论文问题 · 98
+## 原论文问题 · 99
 
 | 研究材料 | 目录与源码 |
 |---|---|
@@ -142,6 +143,7 @@
 | [A measurable aleph_(omega+1) in relative HOD](../../../problems/poveda-thei-aleph-omega-measurable-relative-hod/PaperProof.md) | [目录](../../../problems/poveda-thei-aleph-omega-measurable-relative-hod) · 纸稿 |
 | [Finite quantifier hierarchy and Łoś's theorem without choice](../../../problems/usuba-finite-quantifier-block-los/PaperProof.md) | [目录](../../../problems/usuba-finite-quantifier-block-los) · 纸稿 |
 | [Weak UA without UA and failure of GCH at a measurable](../../../problems/weak-ua-nongch-separated-core/PaperProof.md) | [目录](../../../problems/weak-ua-nongch-separated-core) · 条件归约 |
+| [Arbitrarily large tree-Prikry forcing preserving Reinhardt embeddings](../../../problems/reinhardt-arbitrarily-large-tree-prikry-lift/PaperProof.md) | [目录](../../../problems/reinhardt-arbitrarily-large-tree-prikry-lift) · 纸稿 |
 | [Two consecutive blurry-HOD leaps at the first failure of GCH](../../../problems/blurry-hod-leaps-gch/paper/BlurryHODLeapsWithoutGCH.md) | [目录](../../../problems/blurry-hod-leaps-gch) |
 | [Two nontrivial Delta-logic inner models which omit reals](../../../problems/delta-logic-missing-reals/paper/DeltaLogicMissingReals.md) | [目录](../../../problems/delta-logic-missing-reals) |
 | [Two restrictions on possible Icarus and I0 counterexamples](../../../problems/dimonte-icarus/paper/ThetaAndMeasureModelBounds.md) | [目录](../../../problems/dimonte-icarus) |
