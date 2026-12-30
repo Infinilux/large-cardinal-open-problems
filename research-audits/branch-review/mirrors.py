@@ -29,14 +29,30 @@ def manifest_for(source):
     data["source_main_commit"] = source
     subjects = {x["path"]: x["subject"] for x in rows("subjects.tsv")}
     require(len(subjects) == len(rows("subjects.tsv")), "duplicate path in subjects.tsv")
-    actual = {unit(f) for f in tree(source) if on_main(f)}
+    files = tree(source)
+    sources = {source: files}
+    actual = {unit(f) for f in files if on_main(f)}
     require(actual == set(subjects), f"Check subjects.tsv for {sorted(actual ^ set(subjects))}")
     names = {b["branch"].removeprefix("topics/") for b in data["branches"]}
     require(set(subjects.values()) <= names | {"ledger"}, "unknown subject")
     for b in data["branches"]:
-        b["last_synced_main_commit"] = source
         key = b["branch"].removeprefix("topics/")
-        b["entries"] = sorted(p for p, slug in subjects.items() if slug == key)
+        paths = {p for p, slug in subjects.items() if slug == key}
+        # Keep the recorded source of unchanged topic files. Releasing one
+        # paper must not write a new date-only README on eight other branches.
+        prior = b.get("last_synced_main_commit")
+        changed = paths != set(b["entries"]) or not prior
+        if not changed and prior != source:
+            if prior not in sources:
+                sources[prior] = tree(prior)
+
+            def selected(t):
+                return {p: h for p, h in t.items() if unit(p) in paths or p == "PROVENANCE.md"}
+
+            changed = selected(sources[prior]) != selected(files)
+        if changed:
+            b["last_synced_main_commit"] = source
+        b["entries"] = sorted(paths)
     for r in rows("crosswalk.tsv"):
         require(subjects[r["path"]] == r["primary"], f"check primary for {r['path']}")
         other = r["also"].split(",")
@@ -205,9 +221,10 @@ def main():
     pages = {ROOT / MANIFEST: json.dumps(manifest, ensure_ascii=False, indent=2)+"\n",
              HERE / "questions.md": questions(data)}
     readmes = {}
-    for slug in data["labels"]:
+    for b in manifest["branches"]:
+        slug = b["branch"].removeprefix("topics/")
         pages[HERE / "subjects" / (slug+".md")] = render(source, data, slug, False)
-        readmes["topics/"+slug] = render(source, data, slug, True)
+        readmes[b["branch"]] = render(b["last_synced_main_commit"], data, slug, True)
     for path, content in pages.items():
         if args.write_index:
             path.parent.mkdir(parents=True, exist_ok=True)

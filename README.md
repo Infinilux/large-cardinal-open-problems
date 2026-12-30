@@ -8,7 +8,7 @@
 
 | 原问 | 论文中的关键推理 | 核验入口 |
 |---|---|---|
-| [Usuba Q3.12](problems/simultaneous-generic-extendibility/PaperProof.md) | 从两个虚可延拓基数出发，检查保持与提升步骤，得到同一扩张中 ω₁、ω₂ 都泛型可延拓。 | [范围与前提](problems/simultaneous-generic-extendibility/lean/README.md) · [`q312`](problems/simultaneous-generic-extendibility/lean/TwoCardinals.lean#L332) |
+| [Usuba Q3.12](problems/simultaneous-generic-extendibility/PaperProof.md) | 从两个虚可延拓基数出发，检查保持与提升步骤，得到同一扩张中 ω₁、ω₂ 都泛型可延拓。 | [范围与前提](problems/simultaneous-generic-extendibility/lean/README.md) · [`q312`](problems/simultaneous-generic-extendibility/lean/TwoCardinals.lean#L356) |
 | [Enayat–Hamkins Remark 3.8](problems/definable-ordinal-pair-partition-failure/PaperProof.md) | 从假设的齐次类推出理论稳定，再由最小新序数项导出真谓词矛盾。 | [范围与前提](problems/definable-ordinal-pair-partition-failure/lean/README.md) · [`both_colours`](problems/definable-ordinal-pair-partition-failure/lean/OrdinalColouring.lean#L433) |
 | [Friedman–Gitman–Müller Q2](problems/stable-core-non-idempotence/paper/StableCoreNonIdempotence.md) | 用编码强迫的弱齐次性计算两次稳定核心，得到严格包含 SC(SC(U)) ⊊ SC(U)。 | [范围与前提](problems/stable-core-non-idempotence/lean/README.md) · [`question2`](problems/stable-core-non-idempotence/lean/StableCore.lean#L329) |
 

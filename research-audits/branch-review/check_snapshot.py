@@ -58,7 +58,8 @@ def links(refs):
 
 
 def check():
-    assert __debug__, "run without -O"
+    if not __debug__:
+        raise SystemExit("Run without -O to enable assertions.")
     refs = json.loads((HERE / "snapshot.json").read_text(encoding="utf8"))
     d = scan(refs)
     branches, entries = d["branches"], d["units"]

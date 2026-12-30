@@ -294,9 +294,9 @@ question7_4_infinite_cardinal 使用统一常量扩张，不自动覆盖任意�
 
 ### Usuba Q3.12
 
-[条件推理 · `TwoCardinals.q312`](../../problems/simultaneous-generic-extendibility/lean/TwoCardinals.lean#L332) · [原目录或稿件](../../problems/simultaneous-generic-extendibility) · [领域索引](subjects/inner-models.md)
+[条件推理 · `TwoCardinals.q312`](../../problems/simultaneous-generic-extendibility/lean/TwoCardinals.lean#L356) · [原目录或稿件](../../problems/simultaneous-generic-extendibility) · [领域索引](subjects/inner-models.md)
 
-给定两个虚可延拓基数，检查次完全强迫中的提升、秩段相等及同一扩张中 ω₁、ω₂ 的结论。采用有界编码、Jensen 子模型条件和 Usuba 的迭代定理。
+给定两个虚可延拓基数，检查次完全提升、嵌入的图属于目标扩张、秩段相等及同一扩张中 ω₁、ω₂ 的结论。采用有界编码、Jensen 子模型条件和 Usuba 的迭代定理。
 
 <a id="ps"></a>
 

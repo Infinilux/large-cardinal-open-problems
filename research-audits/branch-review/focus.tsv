@@ -30,7 +30,7 @@ D3	problems/choiceless-sort-logic	DKO Q3.3 第二问	另有定理入口	lean-yes
 BO	problems/huge-type-omission	Boney–Osinski Q4.7	另有定理入口	lean/FirstOrderHugeCompactness.lean	HugeOmission.question4_7 给出原题的 huge 测度表述。
 HS	problems/ce-consistency-preorder-universality	Hamkins–Stonestrom Q9、Q13	另有定理入口	lean-ffl/README.md	两个方向引用同一核心定理。镜像清单漏收。
 RG	problems/regular-graph-pseudofiniteness	García 正则图伪有限性	另有定理入口	lean/README.md	同一无限五正则图处理两种充分性问法。另稿加强版本须单独判断。
-UD	problems/simultaneous-generic-extendibility	Usuba Q3.12	条件推理	lean/TwoCardinals.lean	给定两个虚可延拓基数，检查次完全强迫中的提升、秩段相等及同一扩张中 ω₁、ω₂ 的结论。采用有界编码、Jensen 子模型条件和 Usuba 的迭代定理。
+UD	problems/simultaneous-generic-extendibility	Usuba Q3.12	条件推理	lean/TwoCardinals.lean	给定两个虚可延拓基数，检查次完全提升、嵌入的图属于目标扩张、秩段相等及同一扩张中 ω₁、ω₂ 的结论。采用有界编码、Jensen 子模型条件和 Usuba 的迭代定理。
 CJT	problems/determinacy-supercompact-measure-los-failure	Chan–Jackson–Trang Q8.1(ii)	条件推理	lean/LosFailure.lean	由单个代表元取得一致化，再用序数可定义性反证 Łoś 的两个实例。导出模型和传递因子是输入。只针对 (ii)。
 EH	problems/definable-ordinal-pair-partition-failure	Enayat–Hamkins Remark 3.8	条件推理	lean/OrdinalColouring.lean	同时验证两色、层稳定、最小新项、旧见证及真谓词矛盾。使用模型内部的反射、集合满足与可定义性，未假设外部良序。不含 §4。
 HY	problems/iterated-hod-grounds	Hamkins–Yao Q18、Q19	条件推理	lean/HODGrounds.lean	HODGrounds.q18 处理后继与极限的地基问题，HODGrounds.q19 从基岩推出各世界的稳定化。相对迭代等文献结果为输入。未处理 Q20。

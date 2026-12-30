@@ -1,5 +1,5 @@
 {
-  "source_main_commit": "c16d987d036a9379445fc74acd3263606625de05",
+  "source_main_commit": "762924dd72bbc3dfc9d6cf7e0a01540decf6ce57",
   "policy": "main is the full archive. Each research entry has one primary subject. Cross-listings are links. topics/* are read-only filtered views of main. Retain provenance and branch history. Never merge a filtered view back into main or force-push. See research-audits/branch-review/ for the rebuild and comparison commands.",
   "branches": [
     {
@@ -99,7 +99,7 @@
         "research-audits/FiniteAccessibleCopoweredCalibration.md",
         "research-audits/LuckeSchindlerSchlichtQ77Nonabsoluteness.md"
       ],
-      "last_synced_main_commit": "c16d987d036a9379445fc74acd3263606625de05"
+      "last_synced_main_commit": "762924dd72bbc3dfc9d6cf7e0a01540decf6ce57"
     },
     {
       "branch": "topics/set-theory",

@@ -15,7 +15,7 @@
 | Bahrke–Trang Q3 | [无限独立族的严格扩张](../../problems/determinacy-reaping/lean-q3/README.md) | [1bca626a](https://github.com/Infinilux/xiaoti-kuangzuo/commit/1bca626a7d47f38cbabd9eb2fbe58972720c6f8f) |
 | Feller–Holy Q29(1)、(4) | [排除 ℵ_{ω₁} 与 L 中的不可达下界](../../problems/compact-cardinal-consistency-strength/lean/README.md) | [e3835b39](https://github.com/Infinilux/xiaoti-kuangzuo/commit/e3835b39e81690738d6f6f717d181e6ded782d28) |
 | Chan–Jackson–Trang Q8.1(ii) | [超积的 Łoś 障碍](../../problems/determinacy-supercompact-measure-los-failure/lean/README.md) | [fdab304b](https://github.com/Infinilux/xiaoti-kuangzuo/commit/fdab304bbf713f6295eb76eb0b4fcaec764e1bc4) |
-| Usuba Q3.12 | [次完全提升与两个泛型可延拓基数](../../problems/simultaneous-generic-extendibility/lean/README.md) · [定理](../../problems/simultaneous-generic-extendibility/lean/TwoCardinals.lean#L332) | [c90fda32](https://github.com/Infinilux/xiaoti-kuangzuo/commit/c90fda32b76dc5346ff7e83d567c06af43502c1b) |
+| Usuba Q3.12 | [次完全提升与两个泛型可延拓基数](../../problems/simultaneous-generic-extendibility/lean/README.md) · [定理](../../problems/simultaneous-generic-extendibility/lean/TwoCardinals.lean#L356) | [762924dd](https://github.com/Infinilux/xiaoti-kuangzuo/commit/762924dd72bbc3dfc9d6cf7e0a01540decf6ce57) |
 | Enayat–Hamkins Remark 3.8 | [序数对着色、旧见证与真谓词矛盾](../../problems/definable-ordinal-pair-partition-failure/lean/README.md) · [定理](../../problems/definable-ordinal-pair-partition-failure/lean/OrdinalColouring.lean#L433) | [b3132542](https://github.com/Infinilux/xiaoti-kuangzuo/commit/b31325423d47fe1168971d08b7b2fd788e9d13ac) |
 | Friedman–Gitman–Müller Q2 | [稳定核心的严格下降](../../problems/stable-core-non-idempotence/lean/README.md) · [定理](../../problems/stable-core-non-idempotence/lean/StableCore.lean#L329) | [00f85aaf](https://github.com/Infinilux/xiaoti-kuangzuo/commit/00f85aaf9c9c54d2883c3f9b0de7f27696961f2d) |
 
@@ -38,7 +38,7 @@
 
 ## 全库查找
 
-2026 年 12 月 30 日整理时以 [c16d987d](https://github.com/Infinilux/xiaoti-kuangzuo/commit/c16d987d036a9379445fc74acd3263606625de05) 为研究文件来源。版本见 [snapshot.json](snapshot.json)，[整理前的比较](https://github.com/Infinilux/xiaoti-kuangzuo/blob/a53aa1a168f93aff5c80e0690be6b599573fb044/research-audits/branch-review/README.md) 可追溯此前的遗漏和两边独有的工作。
+2026 年 12 月 30 日整理时以 [762924dd](https://github.com/Infinilux/xiaoti-kuangzuo/commit/762924dd72bbc3dfc9d6cf7e0a01540decf6ce57) 为研究文件来源。未改动的领域保留前次内容一致的来源提交。版本见 [snapshot.json](snapshot.json)，[整理前的比较](https://github.com/Infinilux/xiaoti-kuangzuo/blob/a53aa1a168f93aff5c80e0690be6b599573fb044/research-audits/branch-review/README.md) 可追溯此前的遗漏和两边独有的工作。
 
 | 范围 | 核对结果 |
 |---|---|

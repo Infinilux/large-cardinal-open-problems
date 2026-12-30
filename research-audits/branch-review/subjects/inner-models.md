@@ -30,7 +30,7 @@
 | [Karagila–Yuan Q4.2 · YesMetaZFC](../../../problems/karagila-yuan-critical-embeddings) | 已有分段检查 | [README.md](../../../problems/karagila-yuan-critical-embeddings/lean-yesmetazfc/README.md) |
 | [Tsaprounis Q6.6 · super n-huge](../../../problems/super-n-huge-global-gch-preservation) | 条件推理 | [SuperHuge.preserve](../../lean-preprint-cores/Cores/SuperHuge.lean#L207) |
 | [Tsaprounis Q6.6 · ultrahuge](../../../problems/super-n-huge-global-gch-preservation) | 条件推理 | [Ultrahuge.preserve](../../lean-preprint-cores/Cores/Grouping.lean#L153) |
-| [Usuba Q3.12](../../../problems/simultaneous-generic-extendibility) | 条件推理 | [TwoCardinals.q312](../../../problems/simultaneous-generic-extendibility/lean/TwoCardinals.lean#L332) |
+| [Usuba Q3.12](../../../problems/simultaneous-generic-extendibility) | 条件推理 | [TwoCardinals.q312](../../../problems/simultaneous-generic-extendibility/lean/TwoCardinals.lean#L356) |
 | [Väänänen–Welch · PS1C 与超紧基数](../../../problems/ps1c-supercompact-powerset-definability) | 已有分段检查 | [PS1CPreservation.lean](../../PS1CPreservation.lean) |
 | [新导出模型的 Θ 上界](../../../problems/pfa-derived-model) | 已有分段检查 | [README.md](../../pfa-derived-model-lean/README.md) |
 
