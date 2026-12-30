@@ -2,12 +2,13 @@
 
 [小题狂做](../../../README.md) · [核验范围](../README.md) · [按题号找定理](../questions.md) · [领域分支](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/inner-models)
 
-收录 **110** 个主题条目，另有 4 个跨领域入口。一行代表一个目录或一份独立稿件。标题取自其中一份材料，源码数量只用于定位。
+收录 **111** 个主题条目，另有 4 个跨领域入口。一行代表一个目录或一份独立稿件。标题取自其中一份材料，源码数量只用于定位。
 
 ## 按问题查找
 
 | 问题 | 范围 | 入口 |
 |---|---|---|
+| [Tsaprounis Q7.1 · 超巨基数与宇宙编码](../../../problems/tsaprounis-q71-ultrahuge-continuum-coding) | 纸稿 · 完整具体构造，保留同阶 C^n-ultrahuge，非全部强迫分类 | [PaperProof.md](../../../problems/tsaprounis-q71-ultrahuge-continuum-coding/PaperProof.md) |
 | [DKO §2 注2 · 临界与全临界](../../../problems/dko-critical-not-fully-critical) | 纸稿 · 完整否定，精确一个可测基数等相容 | [PaperProof.md](../../../problems/dko-critical-not-fully-critical/PaperProof.md) |
 | [DKO Q5.5 · 准强临界与强临界的秩伯克利阈值](../../../problems/dko-q55-quasi-strong-rank-berkeley) | 纸稿 · 完整精确等相容（ZF，无 DC 归约） | [PaperProof.md](../../../problems/dko-q55-quasi-strong-rank-berkeley/PaperProof.md) · [纯 ZF 等相容](../../../problems/dko-q55-quasi-strong-rank-berkeley/PureZFEquiconsistency.md) |
 | [ADU Q5.5（预印本 Q5.4）· 同时违反 GCH 并保留全部超紧致](../../../problems/apter-dimopoulos-usuba-global-supercompact-continuum) | 纸稿 · 完整 Th4.3 分支，非任意 Easton 函数 | [PaperProof.md](../../../problems/apter-dimopoulos-usuba-global-supercompact-continuum/PaperProof.md) |
@@ -53,10 +54,11 @@
 | [Väänänen–Welch · PS1C 与超紧基数](../../../problems/ps1c-supercompact-powerset-definability) | 已有分段检查 | [PS1CPreservation.lean](../../PS1CPreservation.lean) |
 | [新导出模型的 Θ 上界](../../../problems/pfa-derived-model) | 已有分段检查 | [README.md](../../pfa-derived-model-lean/README.md) |
 
-## 原论文问题 · 105
+## 原论文问题 · 106
 
 | 研究材料 | 目录与源码 |
 |---|---|
+| [Continuum coding and preservation of the finite ultrahuge hierarchy](../../../problems/tsaprounis-q71-ultrahuge-continuum-coding/PaperProof.md) | [目录](../../../problems/tsaprounis-q71-ultrahuge-continuum-coding) · 纸稿 |
 | DKO §2 注2 · 临界与全临界 | [PaperProof.md](../../../problems/dko-critical-not-fully-critical/PaperProof.md) |
 | [Separating quasi strong criticality from strong criticality at rank-Berkeley strength](../../../problems/dko-q55-quasi-strong-rank-berkeley/PaperProof.md) | [目录](../../../problems/dko-q55-quasi-strong-rank-berkeley) · 纸稿 |
 | [A simultaneous continuum violation preserving all supercompacts and their measurable limit points](../../../problems/apter-dimopoulos-usuba-global-supercompact-continuum/PaperProof.md) | [目录](../../../problems/apter-dimopoulos-usuba-global-supercompact-continuum) · 纸稿 |
