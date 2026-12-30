@@ -25,6 +25,7 @@
         "problems/cohen-transfinite-diagonal-stationarity",
         "problems/compact-cardinal-consistency-strength",
         "problems/constructible-reflecting-ordinals-collapse",
+        "problems/cover-exacting-from-partial-wellfounded-i3",
         "problems/delta-logic-missing-reals",
         "problems/determinacy-reaping",
         "problems/determinacy-supercompact-measure-los-failure",
@@ -102,7 +103,7 @@
         "research-audits/FiniteAccessibleCopoweredCalibration.md",
         "research-audits/LuckeSchindlerSchlichtQ77Nonabsoluteness.md"
       ],
-      "last_synced_main_commit": "4899176d96554ae532e810fa65c164e361c59437"
+      "last_synced_main_commit": "b8428c0ab78b5ac1b2b32d9a095f7dbded6979dc"
     },
     {
       "branch": "topics/set-theory",
