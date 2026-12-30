@@ -21,7 +21,7 @@ Source: J. de J. Pelayo Gómez, [*Tree-derived ideals: Fubini iterations, limit 
 * `PatternObstruction.lean`: simultaneous block-pattern Ramsey homogeneity, finite rows of arbitrarily large sizes, positivity of the resultant two-level lattice, and obstruction to any binary graph ideal reducing to a chromatic ideal with three distinct splitting colors.
 * `RadoConcrete.lean`: explicit binary-digit random graph on natural numbers; prove its extension property. `concrete_random_comparison` completes original **Problem 9.4**: $\mathcal R <_K G_2$ and $\mathcal R\parallel_K G_k$ for every $k\ge 3$. `arbitrary_word_random_comparison` proves the stronger arbitrary nonconstant finite-word comparison: the random ideal is strictly below exactly the two-valued words, incomparable with all words using at least three colors.
 
-No claim for the other problems in §9 (9.2, 9.5–9.8).
+See [QUOTIENT.md](QUOTIENT.md) for the independently verified algebraic quotient-forcing calculation in P9.6 and its precise remaining source-model inputs. No claim for Problems 9.2, 9.5, 9.7–9.8.
 
 ## Reproduce
 
