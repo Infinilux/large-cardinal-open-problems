@@ -42,6 +42,7 @@
         "problems/gitman-nielsen-virtual-hierarchy-q61",
         "problems/goldberg-q5-1",
         "problems/goldberg-q5-2",
+        "problems/habic-singular-strongness-laver-nonjoint",
         "problems/hamkins-laver-nonmeasurable-domain",
         "problems/hamkins-measurable-laver-ordinal-bound",
         "problems/hamkins-regular-diamond-laver-separation",
@@ -111,7 +112,7 @@
         "research-audits/FiniteAccessibleCopoweredCalibration.md",
         "research-audits/LuckeSchindlerSchlichtQ77Nonabsoluteness.md"
       ],
-      "last_synced_main_commit": "28af04b640a385f0625ff75ff9bdb1655333f95b"
+      "last_synced_main_commit": "02d288e07b6b36511f8f8940837a7380cb81338e"
     },
     {
       "branch": "topics/set-theory",
