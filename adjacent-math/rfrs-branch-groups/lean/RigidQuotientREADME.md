@@ -1,0 +1,53 @@
+# Fariña-Asategui–Merladet Urigüen–Ng Question 23
+
+This Lean 4.36.0 / Std development formalizes the exact first-level
+rigid-stabilizer quotient calculation in
+[FirstLevelRigidQuotient.md](../paper/FirstLevelRigidQuotient.md), using
+the actual ternary rooted-tree action of the three recursive
+automorphisms in [the source paper, §4](https://arxiv.org/html/2612.40770v1).
+
+- `RigidLattice.lean`: seven integer coordinates, nine section
+  exponents, injectivity, the three exact axis intersections,
+  integer relation lattice, explicit Smith normal form and quotient
+  isomorphism (four free integers and two residues modulo 2).
+- `Schreier.lean`: actual six-letter word sections under the stated
+  wreath recursion, including inverses; computes the finite Schreier
+  correction table and telescoping identity. The full image of
+  first-level stabilizer words is exactly the seven-vector lattice.
+  Both inclusions are proved, including explicit words for arbitrary
+  signed integer combinations.
+- `TreeAction.lean`: actual action at arbitrary finite vertex depth,
+  concatenation, inverse, equivalence by actions on all vertices,
+  sections, and first-level stabilizer group operations/laws.
+  Rigid stabilizers use triviality on the other entire subtrees.
+- `ExactRigidQuotient.lean`: genuine rigid lifts and cancellation of
+  unwanted sections, preimage of the axis-sum lattice, equality of
+  actual cosets iff the normal forms agree, quotient of the actual
+  tree-action stabilizer, explicit mutually inverse maps preserving
+  multiplication to the literal product type
+  `Int × Int × Int × Int × Fin 2 × Fin 2`, and infinite index.
+  The main endpoint is `exact_quotient`; the separate
+  `nonbranch_from_abelianization` proves infinitely many distinct
+  rigid cosets using only the source abelianization, not Lemma 22.
+
+**Scope:** this proves the entire new quotient calculation and negative
+answer **relative to the two previously proved source results**.
+`AbelianizationInput` is the exact labelled exponent-sum relator
+property of Lemma 18(iii)/Corollary 20. `RigidLiftInput` is the
+coordinate lift consequence of Lemma 22 and Corollary 20, for section
+words with zero exponent. These source facts are explicit hypotheses,
+not custom axioms. Their proofs from the recursive automorphisms have
+not themselves been internalized; the new argument, including the
+Schreier image and group/quotient construction, is fully proved.
+All endpoint axiom sets contain only standard Lean axioms.
+
+## Verify
+From this directory:
+```sh
+set -eu
+export LEAN_PATH=.
+for f in RigidLattice Schreier TreeAction ExactRigidQuotient; do
+  lean --trust=0 -DwarningAsError=true -DautoImplicit=false -o "$f.olean" "$f.lean"
+done
+leanchecker --fresh ExactRigidQuotient
+```
