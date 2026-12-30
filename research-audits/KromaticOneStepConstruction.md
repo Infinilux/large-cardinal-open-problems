@@ -1,0 +1,31 @@
+# A one-step deletion–contraction construction of equal Kromatic functions
+
+**Scope.** The construction branch of [Laura Pierson and Soham Samanta, Question 2.24, p. 17](https://arxiv.org/pdf/2508.17682#page=17) asks whether the deletion–contraction relation for the Kromatic symmetric function can produce more pairs of nonisomorphic graphs with equal Kromatic symmetric functions. Yes: the following infinite family uses one application per graph and does not presuppose any equal-Kromatic pair. It does not address the separate explanatory branch of that question concerning the authors' original examples.
+
+Write \(\bar X_F\) for the Kromatic symmetric function, with unit weights unless otherwise indicated. Write \(J(F)\) for the graph obtained from \(F\) by adding a universal vertex of weight 2, with all old vertices of weight 1.
+
+**Construction from a common vertex-deleted card.** Let \(x\ne y\) be vertices of an unweighted graph \(H\) such that \(H-x\cong H-y\). Take an isolated new vertex \(w\), put \(B=\overline{H\sqcup\{w\}}\), and define \(G_z=B-zw\) for \(z\in\{x,y\}\). Here the bar on a graph denotes complementation. We claim \(\bar X_{G_x}=\bar X_{G_y}\).
+
+Apply [Crew–Pechenik–Spirkl, Proposition 3.6, equation (3.1)](https://arxiv.org/pdf/2301.02177#page=8) to the nonedge \(zw\) of \(G_z\). Adding \(zw\) yields \(B\). The contracted weight-2 vertex is universal, since \(w\) was already adjacent to every vertex other than \(z\) and itself, so the contraction term is \(J(B-\{z,w\})\). Keeping both old vertices while moving the common colors to a new weight-2 vertex yields \(J(B)\) for the same reason. Of the two intermediate terms, making \(z\) the weight-2 vertex adds all the neighbors of \(w\) to \(z\), giving \(J(B-z)\); making \(w\) the weight-2 vertex gives \(J(B-w)\) since \(w\) becomes universal upon adding \(zw\). Hence
+\[
+\bar X_{G_z}=\bar X_{B}+\bar X_{J(B)}+\bar X_{J(B-z)}+\bar X_{J(B-w)}+\bar X_{J(B-\{z,w\})}.
+\]
+For \(z=x,y\) all five summands agree: the only potentially varying terms match by \(H-x\cong H-y\), taking complements and keeping the universal vertex \(w\) when present. This proves the claim.
+
+**Infinitely many nonisomorphic pairs.** Fix an integer \(m\ge3\). Form \(H_m\) from the cyclically ordered 9-cycle
+\[
+r_0,a_0,b_0,r_1,a_1,b_1,r_2,a_2,b_2
+\]
+by adding a leaf to each \(a_i\), and adding \(m+1,m+1,m\) leaves to \(r_0,r_1,r_2\), respectively. Choose a leaf \(x\) at \(r_0\) and a leaf \(y\) at \(r_1\). The root leaf counts in \(H_m-x\) and \(H_m-y\) are \((m,m+1,m)\) and \((m+1,m,m)\), so rotating the root cycle and matching the leaves gives an isomorphism between these cards.
+
+In \(H_m\), the roots \(r_i\) are recognizable as the vertices of degree at least 5. Starting from a root, following its degree-3 cycle neighbor and then a degree-2 vertex determines the next root \(r_{i+1}\). Thus on roots every automorphism acts by a cyclic rotation, which must be the identity because \(r_2\) alone has fewer leaves. In particular no automorphism sends \(x\) to \(y\).
+
+The complement of \(G_x\) is \(H_m\) with a new leaf \(w\) at \(x\). The vertex \(x\) is now the sole degree-2 vertex adjacent to a leaf: the other degree-2 vertices are the \(b_i\) and their neighbors have degree at least 3. The corresponding vertex in the complement of \(G_y\) is \(y\). Any isomorphism of these complements must send \(x\) to \(y\), and then send their unique leaf neighbors to one another. Removing these leaf neighbors would give an automorphism of \(H_m\) sending \(x\) to \(y\), a contradiction. Thus \(G_x,G_y\) are nonisomorphic, with equal Kromatic symmetric functions by the preceding construction. Their order is \(3m+15\), giving pairs of arbitrarily large distinct orders. \(\square\)
+
+## Stronger family: 2-connected complements
+
+The same calculation works when \(w\) is not universal in \(B\). It suffices that every other vertex of \(G_z\) be adjacent to at least one of \(w,z\), and that \(B-x\cong B-y\) and \(B-\{w,x\}\cong B-\{w,y\}\). Indeed, the common-color vertex in each of the four non-disjoint cases is adjacent to the union of the neighbors of the two endpoints, and to any retained copy of an endpoint. It is therefore universal, while the graph on the retained unit-weight vertices is the indicated induced subgraph of \(B\). All five terms of the displayed formula still agree.
+
+Here is an explicit family for these hypotheses with 2-connected complements. Fix \(m\ge2\), start with the cyclically ordered 9-cycle above, and add \(w\) adjacent to \(a_0,a_1,a_2\). For each \(i\) modulo 3 add an independent set \(S_i\) with each of its vertices adjacent exactly to \(r_i,r_{i+1}\). Let \((|S_0|,|S_1|,|S_2|)=(m+1,m+1,m)\), and call the resulting graph \(L\). Choose \(x\in S_0\), \(y\in S_1\), put \(B=\overline L\), and use \(G_z=B-wz\) for \(z=x,y\). The neighbor sets of \(w,z\) in \(L\) are disjoint, so every other vertex of \(G_z\) is adjacent to at least one of them. A cyclic rotation of the 9-cycle matches \(L-x\) with \(L-y\), fixes \(w\), and matches the remaining \(S_i\)'s by cardinality. The required two card isomorphisms follow by taking complements.
+
+Each graph \(L+wz\) is 2-connected: start with the cycle, then add the vertices one at a time with at least two distinct earlier neighbors. To see that \(L+wx\not\cong L+wy\), the vertex \(w\) is uniquely recognizable by degree 4, the roots by degree at least 5, and \(z\) as the unique degree-3 vertex with two root neighbors. An isomorphism would therefore send \(w\) to \(w\) and \(x\) to \(y\). Removing the edge \(wz\) on each side would produce an automorphism of \(L\) with these properties. With \(w\) fixed, its neighbors are exactly the \(a_i\); each \(a_i\) has a unique root neighbor \(r_i\) and a unique degree-2 neighbor \(b_i\), which in turn has unique root neighbor \(r_{i+1}\). Thus any such automorphism acts on the roots by a cyclic rotation. Since \(S_2\) is the unique smallest set of degree-2 common neighbors of successive roots, the rotation is the identity, ruling out \(x\mapsto y\). This family has order \(3m+12\) and also gives equal Kromatic symmetric functions using one deletion–contraction step per graph.

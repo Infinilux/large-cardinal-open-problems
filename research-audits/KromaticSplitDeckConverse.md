@@ -1,0 +1,13 @@
+# Recovering the edge-subset degree polynomial of a split graph
+
+This supplements [the classical Kromatic constructions](KromaticClassicalConstructions.md). For a simple graph \(F\) with \(n\) vertices and \(m\) edges, let \(\operatorname{sp}(F)\) have an \(n\)-vertex clique and one independent hat per edge, adjacent to its two endpoints. The Kromatic symmetric function (KSF) of \(\operatorname{sp}(F)\) is determined by the edge-subset degree polynomial \(D(F)\) defined in that note. Conversely, the split graph's KSF determines \(D(F)\) once \(n\) is known.
+
+By [Pierson–Samanta, Theorem 1.3](https://arxiv.org/pdf/2508.17682#page=3), the KSF determines the multiset of independence polynomials of all induced subgraphs. The entry for clique subset \(S\) and hat subset \(T\) is
+\[
+P(S,T)=(1+q)^t+q\sum_{v\in S}(1+q)^{t-\deg_T(v)},\qquad t=|T|.
+\]
+Its linear coefficient is \(|S|+t\). Recover the \(t\)-layers of \(D(F)\) in descending order starting at \(m\). At stage \(t\), subtract the contributions of the previously recovered layers from the multiset, with multiplicity. In the remaining multiset, entries of linear coefficient \(n+t\) come exactly from \(S=V(F)\) and \(|T|=t\): smaller layers cannot reach that order. From each such entry, \((P-(1+q)^t)/q\) expanded in powers of \(1+q\) reveals the full degree histogram of \(T\). A histogram having \(h_j\) vertices of degree \(j\) in \(T\) regenerates all the polynomials in this layer: choose \(s_j\) such vertices for \(S\) in \(\prod_j\binom{h_j}{s_j}\) ways, yielding \((1+q)^t+q\sum_j s_j(1+q)^{t-j}\). Hence the layer can be removed, and the induction recovers \(D(F)\).
+
+Except for one small ambiguity, \(n\) itself is determined. The full split graph has \(N=n+m\) vertices and \(E=\binom n2+2m\) edges. Both are read from the unique largest-order independence polynomial (its quadratic coefficient is \(\binom N2-E\)). The difference \(E-2N=\binom n2-2n\) is strictly increasing with \(n\ge3\); when \(N\ge4\), simplicity requires \(n\ge3\). For \(N\le3\) the only ambiguous pair is \(\operatorname{sp}(K_2)=\operatorname{sp}(3K_1)=K_3\).
+
+In particular, for \(n\ge3\) the coefficient of \(X_2^3X_0^{n-3}\) in \(D(F)\) is the number of triangles in \(F\): the only simple graph on three nonisolated vertices all of degree two is the triangle. For two proposed nonedges \(ab,cd\) of a common graph \(G\), their insertion adds respectively \(|N_G(a)\cap N_G(b)|\) and \(|N_G(c)\cap N_G(d)|\) triangles. If those numbers differ, the two split graphs have different KSFs. This yields the obstruction without the additional degree or order conditions in the cited paper's Theorem 4.2. It makes no assertion when the two common-neighbor counts are equal.
