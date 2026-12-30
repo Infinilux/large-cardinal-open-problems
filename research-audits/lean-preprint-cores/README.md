@@ -1,0 +1,35 @@
+# Lean checks for nine preprint arguments
+
+This package checks the new deductions in the linked manuscripts. It uses Lean 4.36.0 and Std. The statements are about specific mathematical constructions, with background results expressed as parameters. A kernel check of a conditional result establishes the implication. The interpretation of its parameters in a model of set theory remains a mathematical obligation.
+
+## Reproduce
+
+From this directory run the following commands with the pinned Lean distribution.
+
+~~~sh
+lake build
+lake env lean --trust=0 -DwarningAsError=true -DautoImplicit=false Audit.lean
+lake env leanchecker -v Cores
+~~~
+
+[Audit.lean](Audit.lean) lists the entry points and intermediate lemmas with their axiom audits. For an optional replay of the dependency closure in a fresh environment run `lake env leanchecker --fresh Cores`. The Lean declarations carry their mathematical hypotheses in their types, so `#print axioms` alone cannot audit the scope of a theorem.
+
+## Scope by manuscript
+
+| Item | Result checked | Input boundary |
+| --- | --- | --- |
+| 4 · [DKO Q4.4](../../problems/dko-q44-rank-berkeley-strength/PaperProof.md) | [DKO.corrected](Cores/DKO.lean) constructs the failure recursion, verifies agreement and the ordinal contradiction, and connects chain compactness, ordinary compactness and weak extendibility at existential infinite indices. | Rank facts, diagrams, ordinal comparison and transfer of full satisfaction. The marked ordinal can exceed the critical point. Only the revised theorem in §§1–3 is used. |
+| 5 · [Garti–Hayut Q3.4](../../problems/magidor-i0-nonlimit/PaperProof.md) | [Magidor.common_condition](Cores/Magidor.lean) proves the cofinal-endpoint contradiction, union and simultaneous master construction, image-filter inclusion, capture of new subsets, and the coloring obstruction. | Stage data include support, cover, name bounds, density, directed image families and mixing. Extension data include distributivity, the lifting criterion, coherence/club facts and the Magidor obstruction. |
+| 6 · [Tsaprounis Q6.6](../../problems/super-n-huge-global-gch-preservation/UltrahugePreservation.md) | [Ultrahuge.preserve](Cores/Grouping.lean) groups dense sets, constructs a generic through a master, and applies [mixed-seed recovery](Cores/Ultrahuge.lean) for a fixed requested degree, obtaining rank inclusion and sequence closure in one target. | The adjusted prefix, master, internal enumeration, two closure bounds, set lift, elementary trace, collapse and factor data are inputs. The other super-n-huge branch is outside this check. |
+| 7 · [Cano–Di Prisco–Hrušák](../../research-audits/CanoDiPriscoHrusakSemiselectiveZFCCounterexample.md) | [Cano.counterexample](Cores/Cano.lean) proves partition regularity, the selector, the full dense-set diagonal and the P-point contradiction for a labelled club tree. | This entry point takes Tree and Fusion. It uses actual subsets of ℕ and distinguishes literal from almost inclusion. |
+| 8 · [GL](../../research-audits/TenCateKuijerWolterGLUniformSize.md) and [Grz](../../research-audits/TenCateKuijerWolterGrzUniformSize.md) | [Modal.gl_grz](Cores/ModalBounds.lean) verifies both bounds for each budget m ≥ 12, from 2^⌊(m−12)/60⌋ − 1 to 2^(20m+60), counting distinct subformulas. [Modal.tight](Cores/Lower.lean) gives the linear-size hard family. | No problem-specific assumptions. Finite strict transitive frames and finite reflexive partial orders are the semantics. The bridge to Hilbert systems is the usual finite-frame completeness theorem. Exact signature and consequences with fresh atoms are included. |
+| 9 · [Hamkins Q10](../../problems/hamkins-laver-nonmeasurable-domain/PaperProof.md) | [Laver.canonical](Cores/Laver.lean) proves the prescribed-domain obstruction by injecting subsets into concentrating measures and identifying Mitchell rank zero. | Normal-measure tests, factor maps and Łoś, the exhaustive coherent sequence and Habič's unrestricted positive result are inputs. Only the measurable question is addressed. |
+| 10 · [Brendle–Hrušák–Parente Q3.16](../../problems/random-algebra-almost-refinement/PaperProof.md) | [RandomPart.reverse](Cores/Tukey.lean) proves the new reduction for almost refinement via admissible slalom edges, stabilization and the common [partition fold](Cores/Random.lean). The equivalence and both invariant transfers follow. | Borel probability facts, geometric Borel–Cantelli, dense labels, the localization comparison and the published lower map. No CH premise. |
+| 11 · [Cai–Tsaprounis Q3.17, global](../../problems/cn-global-superstrong-gch-preservation/PaperProof.md) and [ultrastrong](../../problems/cn-global-superstrong-gch-preservation/UltrastrongPreservation.md) | [Correct.global](Cores/Correct.lean) and [FiniteLift.ultrastrong](Cores/FiniteLift.lean) prove correctness by reflection to a fixed set forcing and handle the finite critical orbit and rank-extender recovery. | Syntax and ground complexity, rank names, truth, homogeneity, Friedman's lift and the respective quotient and collapse facts. The ultrastrong argument does not require the first image to exceed the requested length. |
+| 12 · [Dimopoulos Q5.4](../../problems/woodin-limit-strong-compactness-identity-crisis/PaperProof.md) | [WSC.reduction](Cores/Crisis.lean) combines local prediction, singular prefix coding, two Woodin preservation arguments, isolated lifts, nonreflection and descent at a common critical point. | GCH is retained. The iteration and embedding data, arithmetic outside the two singular checks, coding, lifting and gap theorems are explicit hypotheses. The endpoint is Theorem 4.2. The [printed question](https://arxiv.org/pdf/1710.05743v4#page=19) refers to 4.1. |
+
+## Reading the formalizations
+
+The smallest self-contained entry point is [Modal.gl_grz](Cores/ModalBounds.lean). For the forcing arguments start with each top-level theorem and expand the structures used in its hypotheses. In particular, [the inner recursion](Cores/Grouping.lean) needs only internal closure for a single group. The [outer recursion](Cores/Diagonal.lean) uses bounds for proper initial segments. In [WSC.descend](Cores/Descent.lean) the strong and strongly compact witnesses have the same critical point, but can be different embeddings. The approximation/cover version uses the gap parameter ω₁ after a closure point at ω, following [Hamkins, Theorems 3 and 31](https://arxiv.org/pdf/math/0307229).
+
+The Lean metatheory uses classical reasoning. In particular the DKO proof chooses unique ordinal bounds and never selects a simultaneous family of models. An object-language derivation from ZF, verification of the cited literature, peer review and claims of priority are separate issues.
