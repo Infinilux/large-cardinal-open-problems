@@ -101,3 +101,6 @@ This is a ZFC consequence of published PCF theorems, not a construction conditio
 
 
 **Independent check.** A second reader verified the exact hypotheses of Corollary 5.2.2 and Theorem 5.3.1 against arXiv v2 and the first cofinality singled out in §7.4. The bounded targeted follow-up search, including an indexed Hexagon search, did not identify a prior explicit solution of this scoped case. This is not independent human review or a claim of priority.
+
+
+[Covering-gap supplement](CoveringGapSupplement.md): this extends the finiteness conclusion to any cofinality with finitely many specified large covering gaps, in particular under GCH below the cofinality or at finite successors of a strong limit. General Q2 remains open.
