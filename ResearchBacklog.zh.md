@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|内模型／可定义组合|Schlutzenberg [NDJFL 2026 Q3](https://arxiv.org/html/2401.01979v4#S11)|4.4|2.8|[完整限定情形](problems/singular-definable-mad-mif-mice/PaperProof.md)：ZFC mice 中的 cfκ>ω 或 cfκ=ω 非 Hκ-strong 极限，Π₁(κ,m) maximal AD 与 maximal independent，规模κ⁺。真初段 Σ₁ 认证、奇异基数槽位/基数预算与阶段位次保护；广泛Q3不计全解。|
 |大基数／Laver diamond|Hamkins [arXiv:math/0211419v1 Q10 第二独立问题](https://arxiv.org/pdf/math/0211419v1#page=15)|4.7|2.8|[完整相对反例](problems/hamkins-laver-nonmeasurable-domain/WeakCompactDomain.md)：保持 κ 超紧和 GCH，在 κ 下所有不可达非弱紧致基数上消除 diamond；地面统一置换修复 generic-dependent swap，小模型局部弱紧致去除大嵌入 master 障碍。两问均有候选负解，双核审计。|
 |极端大基数|Lücke–Poveda [arXiv:2611.20299v1 Q2](https://arxiv.org/html/2611.20299v1)|4.7|2.8|[完整强度上界加强](problems/cover-exacting-from-partial-wellfounded-i3/PaperProof.md)：I3_wf(0) 的临界点经 derived normal Prikry 即 self-cover exacting，严格弱于早期 I2 上界；原 I2 相对分离已可由先前结果推出。Q2 反向与精确强度仍开放，非原题全解。独审通过。|
 |极端大基数／HOD|Lücke–Poveda [arXiv:2609.32338v1 Q9](https://arxiv.org/pdf/2609.32338v1#page=46)|4.8|3.0|[完整相对一致性候选](problems/exacting-successor-extendible-zfc/PaperProof.md)：I2 即有 ZFC 传递模型，λ exacting 且每个 x⊂λ 的 HOD_x 中 λ⁺ 可延拓；OD 齐次 <μ 闭枚举强迫恢复 AC 且不增 Vλ+1，CCA 与有界投影保 HOD。双核核验。|
