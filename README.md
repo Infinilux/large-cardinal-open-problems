@@ -38,7 +38,7 @@
 | [Poveda–Thei Q5 · 首奇异基数后继在相对 HOD 中可测](problems/poveda-thei-aleph-omega-measurable-relative-hod) | 纸稿 · 第一独立分问完整相对一致性 | [PaperProof.md](problems/poveda-thei-aleph-omega-measurable-relative-hod/PaperProof.md) |
 | [Usuba Q2.8 · Łoś 定理的有限量词层级](problems/usuba-finite-quantifier-block-los) | 纸稿 · 完整固定超滤子刻画 | [PaperProof.md](problems/usuba-finite-quantifier-block-los/PaperProof.md) |
 | [Kaplan Q5.3 · 弱 UA 与可测基数 GCH 失败（条件归约）](problems/weak-ua-nongch-separated-core) | 纸稿 · 显式两层核心假设 | [PaperProof.md](problems/weak-ua-nongch-separated-core/PaperProof.md) |
-| [CHEESE Q22 · 任意高强迫提升 Reinhardt 嵌入](problems/reinhardt-arbitrarily-large-tree-prikry-lift) | 纸稿 · 完整肯定方法及初始秩保持 | [PaperProof.md](problems/reinhardt-arbitrarily-large-tree-prikry-lift/PaperProof.md) |
+| [CHEESE Q22 · 任意高强迫提升 Reinhardt 嵌入](problems/reinhardt-arbitrarily-large-tree-prikry-lift) | 纸稿 · 完整肯定方法及初始秩保持 | [PaperProof.md](problems/reinhardt-arbitrarily-large-tree-prikry-lift/PaperProof.md) · [秩伯克利保持](problems/reinhardt-arbitrarily-large-tree-prikry-lift/RankBerkeleyPreservation.md) |
 | [CGH Q4.8 · Ramsey M-rank 的覆盖逼近保持](problems/ramsey-rank-approximation-truncated) | 纸稿 · 原题否定及最优修正 | [PaperProof.md](problems/ramsey-rank-approximation-truncated/PaperProof.md) |
 | [Hamkins–Yao Q18、Q19](problems/iterated-hod-grounds) | 条件推理 | [HODGrounds.q18 / HODGrounds.q19](problems/iterated-hod-grounds/lean/HODGrounds.lean#L124) |
 | [Karagila–Yuan Q4.2](problems/karagila-yuan-critical-embeddings) | 另有定理入口 | [KYGroundModel.Q42Composition.karagila_yuan_Q42_relative_consistency](problems/karagila-yuan-critical-embeddings/lean/KYPortableQ42Complete.lean#L87) |
