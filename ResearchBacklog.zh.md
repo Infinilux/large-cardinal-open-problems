@@ -9,8 +9,9 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|大基数／Laver diamond|Hamkins [arXiv:math/0211419v1 Q28](https://arxiv.org/pdf/math/0211419v1#page=30)|4.5|2.9|[完整相对反例](problems/hamkins-measurable-laver-ordinal-bound/PaperProof.md)：一个可测基数给完整 Laver 钻石及所有临界点 κ 类嵌入的统一序数预测上界。自然界限 2^κ 分问亦否定；双核复核。|
 |大基数／Ramsey rank|Carmody–Gitman–Habič [FM 2020 Q4.8](https://victoriagitman.github.io/files/MitchellOrderRamseyCards.pdf#page=28)|4.7|2.9|[完整候选](problems/ramsey-rank-approximation-truncated/PaperProof.md)：字面反例及最优截断修正；κ⁺ 一致时去掉无新可数序列假设。双核审计，Q4.10 未解决。|
-|大基数／Laver diamond|Hamkins [arXiv:math/0211419v1 Q57](https://arxiv.org/pdf/math/0211419v1#page=52)|4.7|2.8|[完整相对反例](problems/hamkins-regular-diamond-laver-separation/PaperProof.md)：从超紧+GCH 得弱紧致 κ，普通钻石在非 Mahlo 不可达集上成立而 Mahlo 集上失败，故两种普通钻石皆不推出弱紧致 Laver 钻石。Hellsten 相关技术及 in preparation 项已注明，双核审计。|
+|大基数／Laver diamond|Hamkins [arXiv:math/0211419v1 Q57](https://arxiv.org/pdf/math/0211419v1#page=52)|4.7|2.8|[完整相对反例](problems/hamkins-regular-diamond-laver-separation/PaperProof.md)：从超紧+GCH 得弱紧致 κ，普通钻石在非 Mahlo 不可达集上成立而 Mahlo 集上失败，故两种普通钻石皆不推出弱紧致 Laver 钻石。Hellsten 相关技术及 in preparation 项已注明，双核审计。 [最优强度加强](problems/hamkins-regular-diamond-laver-separation/WeakCompactStrength.md)：仅一个弱紧致基数即可，独立复核。|
 |内模型／可定义组合|Schlutzenberg [NDJFL 2026 Q3](https://arxiv.org/html/2401.01979v4#S11)|4.4|2.8|[完整限定情形](problems/singular-definable-mad-mif-mice/PaperProof.md)：ZFC mice 中的 cfκ>ω 或 cfκ=ω 非 Hκ-strong 极限，Π₁(κ,m) maximal AD 与 maximal independent，规模κ⁺。真初段 Σ₁ 认证、奇异基数槽位/基数预算与阶段位次保护；广泛Q3不计全解。|
 |大基数／Laver diamond|Hamkins [arXiv:math/0211419v1 Q10 第二独立问题](https://arxiv.org/pdf/math/0211419v1#page=15)|4.7|2.8|[完整相对反例](problems/hamkins-laver-nonmeasurable-domain/WeakCompactDomain.md)：保持 κ 超紧和 GCH，在 κ 下所有不可达非弱紧致基数上消除 diamond；地面统一置换修复 generic-dependent swap，小模型局部弱紧致去除大嵌入 master 障碍。两问均有候选负解，双核审计。|
 |极端大基数|Lücke–Poveda [arXiv:2611.20299v1 Q2](https://arxiv.org/html/2611.20299v1)|4.7|2.8|[完整强度上界加强](problems/cover-exacting-from-partial-wellfounded-i3/PaperProof.md)：I3_wf(0) 的临界点经 derived normal Prikry 即 self-cover exacting，严格弱于早期 I2 上界；原 I2 相对分离已可由先前结果推出。Q2 反向与精确强度仍开放，非原题全解。独审通过。|
