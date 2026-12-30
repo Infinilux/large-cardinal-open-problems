@@ -2,7 +2,7 @@
 
 [小题狂做](../../../README.md) · [核验范围](../README.md) · [按题号找定理](../questions.md) · [领域分支](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/inner-models)
 
-收录 **96** 个主题条目，另有 4 个跨领域入口。一行代表一个目录或一份独立稿件。标题取自其中一份材料，源码数量只用于定位。
+收录 **97** 个主题条目，另有 4 个跨领域入口。一行代表一个目录或一份独立稿件。标题取自其中一份材料，源码数量只用于定位。
 
 ## 按问题查找
 
@@ -31,6 +31,7 @@
 | [Garti–Hayut Q3.4](../../../problems/magidor-i0-nonlimit) | 条件推理 | [Magidor.common_condition](../../lean-preprint-cores/Cores/Magidor.lean#L365) |
 | [Hamkins Q10 · 可测情形](../../../problems/hamkins-laver-nonmeasurable-domain) | 条件推理 | [Laver.canonical](../../lean-preprint-cores/Cores/Laver.lean#L121) |
 | [Hamkins Q10 · 弱紧致情形](../../../problems/hamkins-laver-nonmeasurable-domain) | 纸稿 · 相对反例 | [WeakCompactDomain.md](../../../problems/hamkins-laver-nonmeasurable-domain/WeakCompactDomain.md) |
+| [Hamkins Q57 · 普通钻石与弱紧致 Laver 钻石](../../../problems/hamkins-regular-diamond-laver-separation) | 纸稿 · 完整相对反例 | [PaperProof.md](../../../problems/hamkins-regular-diamond-laver-separation/PaperProof.md) |
 | [Hamkins–Yao Q18、Q19](../../../problems/iterated-hod-grounds) | 条件推理 | [HODGrounds.q18 / HODGrounds.q19](../../../problems/iterated-hod-grounds/lean/HODGrounds.lean#L124) |
 | [Karagila–Yuan Q4.2](../../../problems/karagila-yuan-critical-embeddings) | 另有定理入口 | [KYGroundModel.Q42Composition.karagila_yuan_Q42_relative_consistency](../../../problems/karagila-yuan-critical-embeddings/lean/KYPortableQ42Complete.lean#L87) |
 | [Karagila–Yuan Q4.2 · YesMetaZFC](../../../problems/karagila-yuan-critical-embeddings) | 已有分段检查 | [README.md](../../../problems/karagila-yuan-critical-embeddings/lean-yesmetazfc/README.md) |
@@ -40,7 +41,7 @@
 | [Väänänen–Welch · PS1C 与超紧基数](../../../problems/ps1c-supercompact-powerset-definability) | 已有分段检查 | [PS1CPreservation.lean](../../PS1CPreservation.lean) |
 | [新导出模型的 Θ 上界](../../../problems/pfa-derived-model) | 已有分段检查 | [README.md](../../pfa-derived-model-lean/README.md) |
 
-## 原论文问题 · 92
+## 原论文问题 · 93
 
 | 研究材料 | 目录与源码 |
 |---|---|
@@ -130,6 +131,7 @@
 | [A ZFC version of Lücke–Poveda's exacting-cardinal successor theorem](../../../problems/exacting-successor-extendible-zfc/PaperProof.md) | [目录](../../../problems/exacting-successor-extendible-zfc) · 纸稿 |
 | [Cover exactingness strictly below I2](../../../problems/cover-exacting-from-partial-wellfounded-i3/PaperProof.md) | [目录](../../../problems/cover-exacting-from-partial-wellfounded-i3) · 纸稿 |
 | [Definable maximal almost-disjoint and independent families at singular cardinals with a Sigma1-authenticated mouse stack](../../../problems/singular-definable-mad-mif-mice/PaperProof.md) | [目录](../../../problems/singular-definable-mad-mif-mice) · 纸稿 |
+| [Regular-set diamond does not imply the weakly compact Laver diamond](../../../problems/hamkins-regular-diamond-laver-separation/PaperProof.md) | [目录](../../../problems/hamkins-regular-diamond-laver-separation) · 纸稿 |
 | [Two consecutive blurry-HOD leaps at the first failure of GCH](../../../problems/blurry-hod-leaps-gch/paper/BlurryHODLeapsWithoutGCH.md) | [目录](../../../problems/blurry-hod-leaps-gch) |
 | [Two nontrivial Delta-logic inner models which omit reals](../../../problems/delta-logic-missing-reals/paper/DeltaLogicMissingReals.md) | [目录](../../../problems/delta-logic-missing-reals) |
 | [Two restrictions on possible Icarus and I0 counterexamples](../../../problems/dimonte-icarus/paper/ThetaAndMeasureModelBounds.md) | [目录](../../../problems/dimonte-icarus) |
