@@ -5,10 +5,10 @@ Source: Hanlon–Moon–Park Conjecture 6.3; [candidate paper proof](https://git
 Lean 4.36.0 with Std only:
 ```bash
 export LEAN_PATH=.
-for m in AdditiveCancellation SignedCube WeightCube MixedElimination Grading ReducedCoordinates Collapse CollapseDegree CollapseDifferential LocalTransition TwistEquivalence ShortenedComplex FirstPair IndependentPath PathConcentration CubeSlices UniformCycle; do
+for m in AdditiveCancellation SignedCube WeightCube MixedElimination Grading ReducedCoordinates Collapse CollapseDegree CollapseDifferential LocalTransition TwistEquivalence ShortenedComplex FirstPair IndependentPath PathConcentration CubeSlices UniformCycle UpperPair DualPath DualConcentration DualCycle Rotation CycleStructure MixedCycles CycleConcentration; do
   lean --trust=0 -DwarningAsError=true -DautoImplicit=false -o "$m.olean" "$m.lean"
 done
-leanchecker --fresh UniformCycle
+leanchecker --fresh CycleConcentration
 ```
 
 - `AdditiveCancellation`: abstract abelian coefficient group, additive coordinate maps, square-zero differential and contracting pair. Projection and exact correspondence of cycle representatives and boundary primitives.
@@ -24,4 +24,9 @@ leanchecker --fresh UniformCycle
 - `FirstPair`, `IndependentPath`, `PathConcentration`: actual first-vertex contraction of the path independence cube; exact three-position recurrence and base cases, homogeneous vanishing concentration for every path length.
 - `CubeSlices`, `UniformCycle`: actual two-coordinate-slice argument on the differential, zero-endpoint link identification and full homogeneous concentration for every uniform type-1 cycle of length at least three.
 
-No sorry or custom axioms; coefficient group parameterized by standard additive identities. **Not yet the original Conjecture 6.3:** uniform type-2 complement duality, rotation/reordering and arbitrary mixed cyclic induction, forced-weight path reduction and the source Lie exterior bridge remain. The local mixed reduction and uniform type-1 concentration are complete.
+- `UpperPair`: actual projection and quotient for a first-bit contractible pair on an upward-closed set of coordinates.
+- `DualPath`, `DualConcentration`, `DualCycle`: uniform type-2 path/cycle concentration directly via shifted path reduction and the two-slice exact argument (no external duality assumption).
+- `Rotation`: explicit cyclic coordinate bijection, exterior sign correction, chain map and degreewise vanishing equivalence.
+- `CycleStructure`, `MixedCycles`, `CycleConcentration`: rotate an arbitrary mixed type pattern to a 1→2 pivot, identify all shortened constraints, treat cycles of length one and two, and use strong induction to prove `cyclic_12_concentration`, for every cyclic type-1/type-2 weight vector and every coefficient additive group.
+
+No sorry or custom axioms; coefficient group parameterized by standard additive identities. **Not yet the full original Conjecture 6.3:** arbitrary mixed cyclic weight masks with every weight 1 or 2 are completely covered. Forced weights 0 or 3 and nonrealizable weights, path-weight concentration or source path theorem bridge, and the original graph Lie exterior differential/sign normalization remain.
