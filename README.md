@@ -4,7 +4,7 @@
 
 此分支供按领域浏览。研究文件与来源提交逐字一致。请在主库修改原件，保留本分支的独立历史。跨领域条目和公共工程链接到主库。
 
-收录 **116** 个主题条目，另有 4 个跨领域入口。一行代表一个目录或一份独立稿件。标题取自其中一份材料，源码数量只用于定位。
+收录 **117** 个主题条目，另有 4 个跨领域入口。一行代表一个目录或一份独立稿件。标题取自其中一份材料，源码数量只用于定位。
 
 最近增补来源：[5384278](https://github.com/Infinilux/xiaoti-kuangzuo/commit/538427843edb3db0892f7540790e645cb421ed39)（以下增补稿与 main 逐字一致）。
 
@@ -20,10 +20,13 @@ Carmody Q28 加强稿来源：[9c5b14a](https://github.com/Infinilux/xiaoti-kuan
 
 最新增补来源：[b24872c](https://github.com/Infinilux/xiaoti-kuangzuo/commit/b24872c82b889ac42a9e7c90fc3524810e95472d)。
 
+最新增补来源：[2d148a7](https://github.com/Infinilux/xiaoti-kuangzuo/commit/2d148a7b11c473027ce4682ac7b94bc967739a01)。
+
 ## 按问题查找
 
 | 问题 | 范围 | 入口 |
 |---|---|---|
+| [Goldberg §3.4 · 秩导出超积内部捕获逆命题](problems/goldberg-rank-derived-ultrapower-range) | 纸稿 · 一般集合相对否定，P(ε⁺)/传递集合未解；独评4.14（待定） | [PaperProof.md](problems/goldberg-rank-derived-ultrapower-range/PaperProof.md) |
 | [Boney–Unger Remark (1) · 无算术驯顺性与大基数刻画](problems/boney-unger-tameness-no-arithmetic) | 纸稿 · 固定 LS/AP 刻画、奇异局部性修正；独立分问全解，独评 4.42/5 | [PaperProof.md](problems/boney-unger-tameness-no-arithmetic/PaperProof.md) |
 | [Carmody Q28 · 全部后继度数相邻软杀](problems/extendibility-target-soft-killing) | 纸稿 · 0/非零后继 η<κ，极限未解；合并独评3.66/5 | [0/1](problems/extendibility-target-soft-killing/ZeroVersusOne.md) · [后继度数](problems/extendibility-target-soft-killing/SuccessorDegreeSoftKilling.md) |
 | [Karagila–Yuan Q4.3 · 分裂对称积闭包](problems/karagila-yuan-critical-embeddings) | 纸稿 · 精确分裂积覆盖判据，非全解，独评 3.64/5 | [RelativeTailClosureCriterion.md](problems/karagila-yuan-critical-embeddings/paper/RelativeTailClosureCriterion.md) |
