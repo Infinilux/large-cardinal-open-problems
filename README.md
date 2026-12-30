@@ -4,7 +4,7 @@
 
 此分支供按领域浏览。研究文件与来源提交逐字一致。请在主库修改原件，保留本分支的独立历史。跨领域条目和公共工程链接到主库。
 
-收录 **114** 个主题条目，另有 4 个跨领域入口。一行代表一个目录或一份独立稿件。标题取自其中一份材料，源码数量只用于定位。
+收录 **115** 个主题条目，另有 4 个跨领域入口。一行代表一个目录或一份独立稿件。标题取自其中一份材料，源码数量只用于定位。
 
 最近增补来源：[5384278](https://github.com/Infinilux/xiaoti-kuangzuo/commit/538427843edb3db0892f7540790e645cb421ed39)（以下增补稿与 main 逐字一致）。
 
@@ -12,10 +12,13 @@
 
 Q4.5 加强稿来源：[68bfcbf](https://github.com/Infinilux/xiaoti-kuangzuo/commit/68bfcbfc01f8f503bb5c34ccc7dcbd4b37322558)。
 
+Kaplan 增补稿来源：[7afa21e](https://github.com/Infinilux/xiaoti-kuangzuo/commit/7afa21ee496ed4c6d078cade7c18b6707434fa13)。
+
 ## 按问题查找
 
 | 问题 | 范围 | 入口 |
 |---|---|---|
+| [Kaplan Q5.5/Q5.6 · 高连续统下有界测度分裂](problems/kaplan-bounded-easton-measure-splitting) | 纸稿 · 限定范围；非全解，独评 3.36/5 | [PaperProof.md](problems/kaplan-bounded-easton-measure-splitting/PaperProof.md) |
 | [Goldberg Q4.5 第一独立问 · Mantle 无参定义复杂度](problems/goldberg-mantle-definability-sigma3) | 相对 ZFC，排除任意预定秩界内 Σ₂ 参数；第二问未解；独评 3.6856/5 | [PaperProof.md](problems/goldberg-mantle-definability-sigma3/PaperProof.md) · [BoundedParameters.md](problems/goldberg-mantle-definability-sigma3/BoundedParameters.md) |
 | [Goldberg Q4.2 第二独立问 · Mantle 保留强紧致性](problems/goldberg-mantle-strong-compactness) | 纸稿 · 第二问肯定；第一问未解；独评 3.40/5 | [PaperProof.md](problems/goldberg-mantle-strong-compactness/PaperProof.md) |
 | [EFHS Q3 · 可数闭相互嵌入与序数作用相同](problems/efhs-q3-closed-mutual-embeddability) | 纸稿 · 完整相对一致性肯定，+2-strong 上界 | [PaperProof.md](problems/efhs-q3-closed-mutual-embeddability/PaperProof.md) |
