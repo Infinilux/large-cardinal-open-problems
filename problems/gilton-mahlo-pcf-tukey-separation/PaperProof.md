@@ -75,3 +75,6 @@ The example has \(|A|=\kappa\), so is not progressive. It gives no decision of Q
 
 
 **Separate question.** [Q6.4](StrongSpectrumAboveSupremum.md) is answered by a different construction from one supercompact, in which a possible cofinality above the supremum does not belong to the strong spectrum.
+
+
+**Literature note.** Gilton Q6.7 has an independent published answer by Assaf Rinot, *May the successor of a singular cardinal be Jónsson?*, [DOI 10.1007/s40574-025-00525-z](https://doi.org/10.1007/s40574-025-00525-z), Proposition 2.6. It is not part of our new answers.
