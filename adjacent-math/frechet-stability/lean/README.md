@@ -58,19 +58,46 @@ No `sorry` or custom axioms.
   sample-window containment; `grid_limit_agrees` proves the limit
   agrees with function values on every finer-grid node already included.
 
-**Scope:** the exact coset argument (§2) conditional on the continuous
-fibre extensions is proved. Substantial additional §1 machinery is
-now internalized: full finite coarse/fine estimate, actual one-level
-refinement and geometric uniform convergence of interpolants, exact
-agreement on grid nodes, and continuous ordinary polynomial interpolation.
-Remaining analytic work includes eventual sample-window containment on
-interior compact intervals, continuity of the actual glued interpolants
-and uniform limit, assembling one continuous extension per dense coset
-on the full interval (with the dyadic kernel equality), global extension
-of the local generalized polynomial, and the mixed Hölder product bound
-(§3). Sequential completeness and geometric modulus decay are explicit
-standard real-analysis properties, not custom axioms. No full original
-Remark 5.2 claim is made yet.
+- `Gluing.lean`: actual continuity of the piecewise Lagrange grid
+  interpolants, including seams where both adjacent polynomials take the
+  exact same original sample value, and continuity of a controlled
+  uniform limit.
+- `FibreExtension.lean`: eventual containment of all sample windows on
+  any compact segment internal to the open interval; local continuous
+  extensions with exact dyadic-node agreement; patch agreement on
+  overlaps and assembly into one continuous extension on each dense
+  coset. `full_local_decomposition` removes the preceding batch's
+  continuous-extension premise.
+- `GlobalPolynomial.lean`: signed-step reversal, true radial dyadic
+  interpolation and stabilization, gluing of radial ordinary polynomials
+  by dyadic ray uniqueness, construction of a global generalized
+  polynomial agreeing with the local one, and proof of all global pure
+  difference equations.
+- `Polarization.lean`: explicit Djoković polarization argument using
+  two-parameter differences, proving pure-to-mixed vanishing for all
+  functions without an external identity.
+- `DyadicQuotient.lean`: the actual additive quotient by dyadic rational
+  multiples, its IntModule instance and exact kernel/surjection, and
+  `global_decomposition` proving the first original subquestion:
+  arbitrary f decomposes on the open interval as the restriction of a
+  genuine global generalized polynomial (pure and mixed differences
+  vanish) plus a continuous r satisfying exactly the original bound.
+- `MixedScales.lean`: actual uniform two-sided geometric tail sum,
+  retaining one factor of a normalized product, passage of the estimate
+  to the convergent mixed differences (`mixed_from_smoothing`).
+
+**Scope:** the first (decomposition) question in the homogeneous
+finite-difference formulation is verified for a sequentially complete
+Archimedean ordered field and a modulus with the stated continuity and
+dyadic-geometric decay properties. These are standard real-field and
+power-modulus properties (not custom axioms); a real-rpow library
+instantiation is not internalized. In particular no assumption of
+continuous fibre extensions, global polynomial extension, quotient
+existence, or pure-to-mixed identity remains. The mixed product bound
+(second question) is still partial: the per-scale derivative/product
+estimate and convergent Whitney smooth approximation construction of §3
+are analytic inputs to the now fully verified scale summation and mixed
+limit theorem. No claim of having verified that full second question.
 
 ## Verification
 
@@ -78,10 +105,10 @@ From this directory in Lean 4.36.0:
 ```sh
 set -eu
 export LEAN_PATH=.
-for f in Discrete Difference Limits Cosets ArrayEstimate Interpolation GridUniqueness GridEstimate Refinement PolynomialLimit Reproduction DyadicGrid UniformLimit; do
+for f in Discrete Difference Limits Cosets ArrayEstimate Interpolation GridUniqueness GridEstimate Refinement PolynomialLimit Reproduction DyadicGrid UniformLimit Gluing FibreExtension GlobalPolynomial Polarization DyadicQuotient MixedScales; do
   lean --trust=0 -DwarningAsError=true -DautoImplicit=false -o "$f.olean" "$f.lean"
 done
-leanchecker --fresh UniformLimit
+leanchecker --fresh MixedScales
 ```
 Endpoint `#print axioms` sets contain only standard Lean axioms
 (`propext`, `Classical.choice`, `Quot.sound`, or subsets).
