@@ -1,7 +1,7 @@
 import Cores.DKO
 import Cores.Magidor
 import Cores.Grouping
-import Cores.Cano
+import Cores.Decoration
 import Cores.ModalBounds
 import Cores.Laver
 import Cores.Tukey

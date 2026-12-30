@@ -47,6 +47,21 @@ import Cores
 #print axioms Cano.every_level
 #print axioms Cano.no_point
 #print axioms Cano.counterexample
+#print axioms Cano.eventually_read
+#print axioms Cano.choose_fiber
+#print axioms Cano.siblings_apart
+#print axioms Cano.children
+#print axioms Cano.pseudo_chain
+#print axioms Cano.Stationary.forced_limit
+#print axioms Cano.Stationary.first_split
+#print axioms Cano.Stationary.limit_node
+#print axioms Cano.Stationary.no_branch
+#print axioms Cano.Stationary.append_exists
+#print axioms Cano.Stationary.hull
+#print axioms Cano.Stationary.nested
+#print axioms Cano.Stationary.different
+#print axioms Cano.Stationary.tree_fusion
+#print axioms Cano.Stationary.coideal
 
 #print axioms Modal.uniform
 #print axioms Modal.upper
