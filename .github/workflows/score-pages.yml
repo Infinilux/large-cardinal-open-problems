@@ -1,10 +1,6 @@
 name: Deploy research score archive
+# Manual fallback: switch Pages Source to GitHub Actions before dispatching.
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'score-site/**'
-      - '.github/workflows/score-pages.yml'
   workflow_dispatch:
 permissions:
   contents: read
