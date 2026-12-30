@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|大基数／PCF／驻集反射|Ben-Neria–Hayut–Unger [JSL Q1.5](https://doi.org/10.1017/jsl.2023.80)|4.2|2.4|[范围内强度上界改善](problems/bnu-sch-reflection-subcompact-gaps/PaperProof.md)：原构造各间隙由全超紧致替换为普通 λ⁺-subcompact，保持原 coherent extender 数据所需条件，通过高下限局部反射准备与 cc head 小嵌入。三重核查；新版单个部分超紧致仍未解，不计完整；Oren 2026 仅反射先例明确。|
 |PCF／点谱|Benhamou [arXiv:2603.00305v1 Q3.16](https://arxiv.org/pdf/2603.00305v1#page=12)|2.5|3.0|[完整相对否定](problems/benhamou-point-spectrum-sch-equivalence/PaperProof.md)；[任意奇异基数精确强化](problems/benhamou-point-spectrum-sch-equivalence/PseudopowerEquivalence.md)：局部蕴含 iff pp(λ)=λ⁺，全局 iff SSH。PCF 生成子、Gilton 渐进谱控制与 Benhamou 3.15；不使用 cov–pp 猜想。双核核查；重要性复评：短注级完整结果，不计入 ≥4.2 高重要性成果。|
 |极端大基数／LTY|Qi [arXiv:2501.06733v4 Q3](https://arxiv.org/pdf/2501.06733v4#page=41)|4.3|3.4|[完整否定](problems/qi-lty-critical-cut-height/PaperProof.md)：所有固定临界切口比较序有最大类，且无限 LTY 高度时存在严格下降链，并非良序；有限时恰为 2^α。原文 I2 序列提供无限例。双核审计；不涉及 Q4 整体序数或 F₁ 全定义性。|
 |PCF／奇异基数超滤子|Gitik [2019 Q4](https://www.math.tau.ac.il/~gitik/str-spectrum2.pdf#page=6)|4.7|3.2|[完整 ZFC 肯定](problems/gitik-exact-modulo-small-ultrafilter-character/PaperProof.md)：任意无限 κ 上每个 uniform U 的精确与模 [κ]^{<κ} 特征数相同。固定异常大小后有界分支划分下降；极限阶段以有限历史控制细胞总数。双核审计，Wu 2026 及 Kanamori 先例注明。|
