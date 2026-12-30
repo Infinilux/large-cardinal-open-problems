@@ -10,11 +10,13 @@
 
 新增稿来源：[c9f5014](https://github.com/Infinilux/xiaoti-kuangzuo/commit/c9f5014427137597c7a6edad42c8de2ca20e95b2)。
 
+Q4.5 加强稿来源：[68bfcbf](https://github.com/Infinilux/xiaoti-kuangzuo/commit/68bfcbfc01f8f503bb5c34ccc7dcbd4b37322558)。
+
 ## 按问题查找
 
 | 问题 | 范围 | 入口 |
 |---|---|---|
-| [Goldberg Q4.5 第一独立问 · Mantle 无参定义复杂度](problems/goldberg-mantle-definability-sigma3) | 相对 ZFC，Σ₃ 非 Σ₂（无参）；第二问未解；独评 3.548/5 | [PaperProof.md](problems/goldberg-mantle-definability-sigma3/PaperProof.md) |
+| [Goldberg Q4.5 第一独立问 · Mantle 无参定义复杂度](problems/goldberg-mantle-definability-sigma3) | 相对 ZFC，排除任意预定秩界内 Σ₂ 参数；第二问未解；独评 3.6856/5 | [PaperProof.md](problems/goldberg-mantle-definability-sigma3/PaperProof.md) · [BoundedParameters.md](problems/goldberg-mantle-definability-sigma3/BoundedParameters.md) |
 | [Goldberg Q4.2 第二独立问 · Mantle 保留强紧致性](problems/goldberg-mantle-strong-compactness) | 纸稿 · 第二问肯定；第一问未解；独评 3.40/5 | [PaperProof.md](problems/goldberg-mantle-strong-compactness/PaperProof.md) |
 | [EFHS Q3 · 可数闭相互嵌入与序数作用相同](problems/efhs-q3-closed-mutual-embeddability) | 纸稿 · 完整相对一致性肯定，+2-strong 上界 | [PaperProof.md](problems/efhs-q3-closed-mutual-embeddability/PaperProof.md) |
 | [Tsaprounis Q7.1 · 超巨基数与宇宙编码](problems/tsaprounis-q71-ultrahuge-continuum-coding) | 纸稿 · 完整具体构造，保留同阶 C^n-ultrahuge，非全部强迫分类 | [PaperProof.md](problems/tsaprounis-q71-ultrahuge-continuum-coding/PaperProof.md) |
