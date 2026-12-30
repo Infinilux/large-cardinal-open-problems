@@ -4,21 +4,23 @@
 
 此分支供按领域浏览。研究文件与来源提交逐字一致。请在主库修改原件，保留本分支的独立历史。跨领域条目和公共工程链接到主库。
 
-收录 **130** 个主题条目，另有 14 个跨领域入口。一行代表一个目录或一份独立稿件。标题取自其中一份材料，源码数量只用于定位。
+收录 **131** 个主题条目，另有 14 个跨领域入口。一行代表一个目录或一份独立稿件。标题取自其中一份材料，源码数量只用于定位。
 
 ## 按问题查找
 
 | 问题 | 范围 | 入口 |
 |---|---|---|
+| [Eisworth Q2 · 双参数伪幂谱有限性（有限后继块）](problems/eisworth-pseudopower-finite-successor-blocks) | 纸稿 · ZFC 特定范围 | [PaperProof.md](problems/eisworth-pseudopower-finite-successor-blocks/PaperProof.md) |
 | [Abelian Nielsen–Schreier 与选择公理](problems/abelian-nielsen-schreier-choice) | 已有分段检查 | [AbelianTorsionBasisCheck.lean](https://github.com/Infinilux/xiaoti-kuangzuo/blob/main/research-audits/AbelianTorsionBasisCheck.lean) |
 | [Brendle–Hrušák–Parente Q3.16](problems/random-algebra-almost-refinement) | 条件推理 | [RandomPart.equivalence](https://github.com/Infinilux/xiaoti-kuangzuo/blob/main/research-audits/lean-preprint-cores/Cores/Tukey.lean#L139) |
 | [Enayat–Hamkins Remark 3.8](problems/definable-ordinal-pair-partition-failure) | 条件推理 | [OrdinalColouring.remark38 / OrdinalColouring.both_colours](problems/definable-ordinal-pair-partition-failure/lean/OrdinalColouring.lean#L389) |
 | [约化随机代数的分裂数、收割数](problems/random-algebra-almost-refinement) | 条件推理 | [RandomPart.Coin.reduced_power](https://github.com/Infinilux/xiaoti-kuangzuo/blob/main/research-audits/lean-preprint-cores/Cores/ReducedPower.lean#L80) |
 
-## 原论文问题 · 105
+## 原论文问题 · 106
 
 | 研究材料 | 目录与源码 |
 |---|---|
+| [Finiteness of the two-parameter pseudopower spectrum for finitely many successor blocks](problems/eisworth-pseudopower-finite-successor-blocks/PaperProof.md) | [目录](problems/eisworth-pseudopower-finite-successor-blocks) · 纸稿（部分解） |
 | [A Cantor family of independent Hausdorff gauge profiles](problems/slaman-independent-gauge-profiles/PaperProof.md) | [目录](problems/slaman-independent-gauge-profiles) |
 | [A choice-free basis of the countable tensor power of the three-element field](problems/choice-free-infinite-tensor-basis/paper/ChoiceFreeInfiniteTensorBasis.md) | [目录](problems/choice-free-infinite-tensor-basis) |
 | [A choice-free topological Banach fixed-point theorem](problems/choice-free-j-contraction/PaperProof.md) | [目录](problems/choice-free-j-contraction) |
