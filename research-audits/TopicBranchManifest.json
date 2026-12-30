@@ -70,6 +70,7 @@
         "problems/prikry-projection-large-density",
         "problems/ps1c-supercompact-powerset-definability",
         "problems/pseudo-model-adjacent-level-separation",
+        "problems/ramsey-rank-approximation-truncated",
         "problems/ramsey-small-embedding-seed-traces",
         "problems/ramsey-uniformization-theta-threshold",
         "problems/rank-to-rank-decreasing-binary-mitchell-tree",
@@ -105,7 +106,7 @@
         "research-audits/FiniteAccessibleCopoweredCalibration.md",
         "research-audits/LuckeSchindlerSchlichtQ77Nonabsoluteness.md"
       ],
-      "last_synced_main_commit": "6fc8c1d15757c504d2473b6cce9d99960f5a75a3"
+      "last_synced_main_commit": "dafe6f5745acedb84423a1aed96abe9fa602e28f"
     },
     {
       "branch": "topics/set-theory",
