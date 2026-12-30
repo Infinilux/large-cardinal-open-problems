@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+| 集合论／大基数地质学 | [Goldberg Q4.2 第二独立问](https://math.berkeley.edu/~goldberg/Papers/UsubasTheoremIsOptimal.pdf#page=15) | 成果 3.40（v1.3） | — | **完整肯定候选（仅第二问）**：可延拓 κ 在 mantle 中强紧致；且 mantle 有 κ-cover 与 κ-approximation。来源原文 κ⁺-cc，利用 κ 正则性改善 cover，结合既有传递定理。第一问仍开；独立纸面审计通过，非优先线成果。[纸稿](problems/goldberg-mantle-strong-compactness/PaperProof.md) |
 | 大基数 / 内模型 | [EFHS Q3](https://arxiv.org/pdf/2108.12355v1#page=15) | 4.4 | 2.0 | **完整相对一致性肯定候选**：GCH+一个 +2-strong 足以构造两个不同 κ-闭相互初等嵌入内模型，映射在所有序数上相同。单有限种子、交换 Cohen 列、共同迭代与 tree-Prikry 恢复闭包；[纸稿](problems/efhs-q3-closed-mutual-embeddability/PaperProof.md)。双内部审计，未求精确强度；Gitik Q2 非重复。 |
 | 极端大基数 / 类强迫 | [Tsaprounis Q7.1](https://myria.math.aegean.gr/~ktsap/ultrahuge_cardinals.pdf#page=12) | 4.6 | 2.0 | **完整具体构造候选（开放式原问）**：非齐性类编码得 V=HOD+GA、无界 ¬GCH，同时保所有有限阶 C^(n)-ultrahuge，不降一级；[纸稿](problems/tsaprounis-q71-ultrahuge-continuum-coding/PaperProof.md)。内部双审。非穷尽所有强迫；Q7.2 仍开。 |
 | 大基数 / 无选择 | [DKO §2 注2](https://arxiv.org/pdf/2612.26418v1#page=3) | 4.4 | 3.0 | **完整相对一致性否定候选**：临界不必全临界，即使 DC_{<κ}；任意预设秩段可保留，精确等相容一个可测基数，DC_κ 恢复蕴涵。高秩成对选择障碍排除所有传递目标，而非仅排除超积或闭目标。[纸稿](problems/dko-critical-not-fully-critical/PaperProof.md)，内部双审。 |

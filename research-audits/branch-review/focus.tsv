@@ -38,3 +38,4 @@ SC	problems/stable-core-non-idempotence	Friedman–Gitman–Müller Q2	条件推
 SC3	problems/stable-core-non-idempotence	Friedman–Gitman–Müller Q3	纸稿 · 部分	paper/StableCoreNonIdempotence.md	给出构造宇宙集合强迫扩张等正例。尚无任意宇宙的完整刻画，Q2 的 Lean 终点不覆盖 Q3。
 FH1	problems/compact-cardinal-consistency-strength	Feller–Holy Q29(1)	条件推理	lean/Selector.lean	用可数位模式合并共尾多个反例，排除 ℵ_{ω₁}。使用原文定理 2 及词汇扩张、语义背景。
 FH4	problems/compact-cardinal-consistency-strength	Feller–Holy Q29(4)	条件推理	lean/FellerHoly.lean	外部可数交推出超幂良基，临界点在 L 中不可达。滤子扩张、小模型与初等性为输入。未计弱紧等一致加强。
+goldberg42mantle	problems/goldberg-mantle-strong-compactness	Goldberg Q4.2 第二独立问	纸稿	PaperProof.md	ZFC 完整肯定第二问；第一问未解，独评 3.40/5。

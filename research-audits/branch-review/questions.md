@@ -534,3 +534,9 @@ ZF 内分离蕴涵更大的秩伯克利基数；反向从 RB+DC_λ 以自足 Ula
 ## Eskew–Friedman–Hayut–Schlutzenberg Q3
 
 [原文第 15 页](https://arxiv.org/pdf/2108.12355v1#page=15) · [完整纸稿](../../problems/efhs-q3-closed-mutual-embeddability/PaperProof.md)。由 GCH 与一个 +2-strong 基数出发，经集合强迫构造两个不同、甚至包含关系不可比的 κ-序列闭 ZFC 内模型，彼此初等嵌入且两映射在全部序数上完全相同。精确回答 Q3 的相对一致性问题，不主张最佳强度；Gitik 2025 已解决 Q2，明确署源。双重内部审计，未 Lean 或同行评审。
+
+
+<a id="goldberg42mantle"></a>
+### Goldberg Q4.2 · Mantle 保留强紧致性
+
+[原问题](https://math.berkeley.edu/~goldberg/Papers/UsubasTheoremIsOptimal.pdf#page=15) · [纸面证明](../../problems/goldberg-mantle-strong-compactness/PaperProof.md)。第二个独立分问得到肯定候选：可延拓 κ 在 mantle 中强紧致，且 mantle 满足 κ-cover 和 κ-approximation；第一问仍未获解。已独立审计，未 Lean 核验；v1.3 独评为 3.40/5。
