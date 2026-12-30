@@ -127,6 +127,7 @@
         "problems/amorphous-projective-dual-finiteness",
         "problems/arbitrary-vector-mad-nonmeager",
         "problems/basic-cohen-martin-axiom",
+        "problems/benhamou-point-spectrum-sch-equivalence",
         "problems/boolean-balanced-summable-ideals",
         "problems/boolean-tightly-filtered-quotients",
         "problems/bounded-borel-partition-independence",
@@ -254,7 +255,7 @@
         "research-audits/UniformCCC3IterationStrength.md",
         "research-audits/WeakGenericCompleteBoolean.md"
       ],
-      "last_synced_main_commit": "a88f42b2ac6300c277c775a85c3ceaf0bb1af9da"
+      "last_synced_main_commit": "9c94a9d5f84ec4254dee75938a08a6b8401f0d90"
     },
     {
       "branch": "topics/logic-model-theory",
