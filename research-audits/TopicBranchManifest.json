@@ -111,9 +111,10 @@
         "research-audits/BenNeriaHayutOmegaTwo.md",
         "research-audits/BenhamouWeltschQ319Negative.md",
         "research-audits/FiniteAccessibleCopoweredCalibration.md",
+        "research-audits/GOP-Theorem-4.6-Radin-Projection.md",
         "research-audits/LuckeSchindlerSchlichtQ77Nonabsoluteness.md"
       ],
-      "last_synced_main_commit": "fa8273ba6f1d096880ccae29fa54d9b7fc768403"
+      "last_synced_main_commit": "9c216740c0075a7dd7a02d33eebb0f4585dfb19c"
     },
     {
       "branch": "topics/set-theory",
