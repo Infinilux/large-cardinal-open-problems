@@ -10,7 +10,7 @@
 
 | 问题 | 范围 | 入口 |
 |---|---|---|
-| [DKO Q5.5 · 准强临界与强临界的秩伯克利阈值](problems/dko-q55-quasi-strong-rank-berkeley) | 纸稿 · 完整相对一致性肯定，等相容依赖既有归约 | [PaperProof.md](problems/dko-q55-quasi-strong-rank-berkeley/PaperProof.md) |
+| [DKO Q5.5 · 准强临界与强临界的秩伯克利阈值](problems/dko-q55-quasi-strong-rank-berkeley) | 纸稿 · 完整精确等相容（ZF，无 DC 归约） | [PaperProof.md](problems/dko-q55-quasi-strong-rank-berkeley/PaperProof.md) · [纯 ZF 等相容](problems/dko-q55-quasi-strong-rank-berkeley/PureZFEquiconsistency.md) |
 | [ADU Q5.5（预印本 Q5.4）· 同时违反 GCH 并保留全部超紧致](problems/apter-dimopoulos-usuba-global-supercompact-continuum) | 纸稿 · 完整 Th4.3 分支，非任意 Easton 函数 | [PaperProof.md](problems/apter-dimopoulos-usuba-global-supercompact-continuum/PaperProof.md) |
 | [Adkisson–Ben Neria Q69 · 秩伯克利与 Prikry 连续统](problems/adkisson-ben-neria-q69-tree-prikry-continuum) | 纸稿 · 部分解：强极限两种基数指标精确；一般统一上界 | [PaperProof.md](problems/adkisson-ben-neria-q69-tree-prikry-continuum/PaperProof.md) · [Q66 连续统上下界](problems/adkisson-ben-neria-q69-tree-prikry-continuum/SymmetricContinuumQ66.md) |
 | [Qi LTY Q3 · 无限临界切口比较序非良基](problems/qi-lty-critical-cut-height) | 纸稿 · 完整否定 | [PaperProof.md](problems/qi-lty-critical-cut-height/PaperProof.md) |
