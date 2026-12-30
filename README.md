@@ -2,7 +2,7 @@
 
 从文献中的具体问题出发，整理原题、候选证明、反例和 Lean 核验。重点方向是集合论、内模型、大基数、数理逻辑与模型论。
 
-[**已公开预印本合订本 · 第一卷（22 页）**](collected-papers/Collected-Preprints.pdf) · [分篇目录与 Hexagon 原版](collected-papers/README.md)
+[**预印本合订本 · 第一卷（5 篇，34 页）**](collected-papers/Collected-Preprints.pdf) · [目录与 Hexagon 状态（2 篇公开，3 篇已提交）](collected-papers/README.md)
 
 [按题号找定理](research-audits/branch-review/questions.md) · [18 组推理核验](research-audits/branch-review/README.md) · [预印本 PDF 与 TeX](research-audits/lean-preprint-cores/preprints/README.md) · [研究记录](ResearchBacklog.zh.md) · [来源与归属](PROVENANCE.md) · [English](#english-introduction)
 
