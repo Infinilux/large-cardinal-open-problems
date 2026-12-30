@@ -1,8 +1,144 @@
 # Lean formalization status
 
-This directory contains pieces of the paper proof in
+This directory formalizes the Q4.2 construction in
 [UniformSupportConstruction.md](../paper/UniformSupportConstruction.md).
-**A conditional whole-model theorem answering the mathematical construction in Q4.1 is checked. The nonvacuous forcing interpretation and Q4.2 relative-consistency statement are not complete.**
+It does not attempt to formalize the whole paper.
+
+## Paper prefix: verified coverage
+
+| Item | What is checked | What is not claimed |
+| --- | --- | --- |
+| §2.2, Theorem 2.3 | `simplified_lift_of_native_split` proves the elementary lift, target end copy and all owned restrictions for a generic native split system with a target-owned factor graph. | Arbitrary forcing presentations have not yet been transported into this native inclusion-order representation. The factor graph must be owned by the target. This is not the more general iterated lifting theorem cited in the paper. |
+| Theorem 2.5 | `KYOriginalSpectorOwned.spector_theorem_2_5_owned`: all four equivalences for every model-owned ultrafilter in an arbitrary model of ZF. | No well-foundedness or completeness assumption is used. |
+| Corollary 2.6 | `KYCor26Complete.corollary_2_6_relative_consistency`: U-choice and failure of countable choice in one ZF model, with κ still measurable. | The verified small forcing is a single Add(α,α) stage below κ with finite row support, not the first Cohen model. |
+| Theorem 2.7 | `KYOriginalRudinKeislerZF.theorem_2_7_owned`: the choice implication for an owned Rudin–Keisler map on any model ordinal, with model-owned least-fiber graphs. | No external well-foundedness or Choice inside the model is assumed. |
+| Corollaries 2.8–2.9 | `KYOriginalRudinKeislerSeed`: from the function representing the κ-cut, its pushforward is the derived normal measure; the choice implication and the elementary factor are checked. | This module takes the original representative of κ via its exact cut; it does not independently derive such a representative from every external ultrapower presentation. |
+| Theorem 3.1 | `KYOriginalSection3Complete.theorem_3_1_relative_consistency`: the single internal first-order sentence from one measurable cardinal, using the original Add(α,α) finite-row Easton construction. | The result is not limited to external standard-formula elementarity. |
+| Remark 3.2 | `remark32_relative_consistency`: from consistency of ZFC plus a measurable cardinal, one symmetric ZF model has a rank-critical κ, DC below an ordinal λ with ω < λ < κ, and no measure on κ admits U-choice. | λ is selected from the prepared ground's inaccessible stages for the existential theorem. The local DC argument works for every regular floor in the stated range. |
+| Theorem 3.3 | `KYOriginal33OriginalComplete.theorem_3_3_relative_consistency_original`: the exact first-order conclusion from one measurable cardinal. | Uses the original Add(α,α) Dedekind-finite-row argument; the alternative uniform-support endpoint remains available. |
+| Q4.1/Q4.2 | See the precise endpoints and hypotheses below. | A conditional endpoint and a closed relative-consistency argument are not interchangeable. |
+
+The exact §3 endpoints certify internal satisfaction in the same symmetric
+model even when its natural numbers are externally nonstandard. They
+construct native syntax and declaration sets, assignment pools, and truth
+tables by internal recursion; compare the lifted tables on the actual
+image assignments; then form the critical graph. The audit for both
+endpoints reports only `propext`, `Classical.choice`, and `Quot.sound`.
+
+Original Theorem 3.3 uses the same literal Add(α,α) finite-row Easton
+symmetric model as Theorem 3.1.
+
+- `ExactSystem.actual_successor_cardinal` and
+  `ExactSystem.all_actual_active_stages_initial` prove, in that model,
+  preservation of κ⁺ and of every active stage. The second result uses a
+  least active floor, a short head, and an owned descent on the closed tail.
+- `ExactSystem.owned_family_with_minima_and_reads` constructs the exact row
+  incidence family, with a witness of every minimum β < α at active α.
+- `original33_candidate_has_high_surjection` transfers this family on
+  V_(κ+1) and derives a surjection from a subset of an image row onto an
+  ordinal above the true κ⁺.
+- `ExactSystem.actual_dedekind_image_cannot_cover` checks the original
+  deciding-triple counting obstruction: a Dedekind-finite domain cannot
+  cover the checked old κ⁺. The enumeration and counting are done in the
+  ground model; no choice for the rows is postulated in the symmetric model.
+- `ExactSystem.original_row_no_omega` proves that every literal source
+  row set is Dedekind finite. A local transposition forces every value
+  of a hypothetical ω-injection to lie on its finite support. An owned
+  graph numbers the protected rows, and internal finite pigeonhole applies.
+- `ExactSystem.negative_original_rank33` combines these results with
+  the transfer of the source row test under arbitrary rank-critical
+  candidates. Countable closure would make the image row Dedekind finite
+  in the ambient symmetric model, contradicting the high-stage surjection.
+- `theorem_3_3_relative_consistency_original` assembles both sides with
+  the original lift at the checked κ, then proves the same internal
+  first-order conclusion using the native truth-table witnesses. No
+  alternate uniform-support model is used for this endpoint.
+
+Corollary 2.6 is verified over an arbitrary internal ground measure U
+on the given measurable κ (ground well-ordering is used in the selection
+of names). In the literal small symmetric quotient, the extension of U
+is exactly the filter generated by checked ground U-sets. The decided
+partitions and the ground intersection argument establish the full
+internal measure, including κ-completeness. For U-choice, one support
+and one condition work on a checked old U-large set; the corresponding
+single name bucket has an owned ordinal enumeration, with no choice
+of enumerations for all supports in the symmetric model. The same
+quotient has an infinite Dedekind-finite row set, so countable choice
+fails. The closed first-order endpoint is checked in Lean 4.36.0 with
+`--trust=0 -DwarningAsError=true` and only the standard Lean axioms.
+
+Theorem 2.3's split-product construction is now checked without Easton
+forcing or a ground ultrapower for a native-coded symmetric system.
+The same given head and tail filters produce the target generic.
+The product factor is a model-owned graph, not necessarily a union map.
+The pullback of support subgroups gives an actual hereditary slicing
+map on names. The atomic comparison constructs all four target-owned
+dense decision sets and proves exact eventual equality after slicing.
+The resulting elementary lift has an end copy inside the head symmetric
+quotient, and every set-sized restriction is owned there. The represented
+ground class map is required to have its bounded graph restrictions,
+and the factor graph itself is required in the target. These are explicit
+interfaces in `KYSimplifiedLiftNativeComplete`.
+
+Remark 3.2 uses the original literal Add(α,α) Easton pool restricted to
+active stages α > λ. Model-owned descending histories below λ⁺ have
+lower bounds. The short row-key support base is λ-complete for every
+regular infinite λ in scope: internal finite products and the least
+bad infinite initial ordinal argument give all required ordinal
+packings. The actual union uses least occurrences, and the subgroup
+system is closed under conjugation.
+
+In the prepared model the high factor above κ is unchanged by the
+restriction. The proof reuses the same owned high filter and obtains
+the paired projection and the source-supported interpretation of each
+target name. The literal critical cut then gives a `NativeRankLift` at
+the checked old κ in the same symmetric ZF model.
+
+The ordinary extension uses the same filter. The symmetric model is
+an end submodel of that extension, with the same interpretations of
+checked names. Given a short ordinary function into a symmetric set,
+ordinary Choice selects one ground child-name code at each index.
+Each selected code is decided in the closed forcing; the full selection
+graph belongs to the ground. Its names have a common short support,
+so their evaluated graph belongs to the same symmetric model.
+The model-theoretic proof then gives full-history DC below the checked
+λ, and countable choice when ω < λ. At the checked κ the fresh-row
+swap still excludes U-choice for every complete measure.
+
+`KYGroundModel.Q42Composition.remark32_relative_consistency` chooses λ strictly
+between ω and κ from an active inaccessible stage of the prepared
+ground. It combines the above statements and internal Tarski
+elementarity of the owned rank embedding into one pure first-order
+conclusion. No choice principle is assumed inside the symmetric
+quotient and no additional consistency assumption has been introduced.
+
+The parameter-preserving theorem
+`KYGroundModel.Q42Composition.remark32_at_regular_floor` instead starts with a
+specified regular λ of the prepared ground, with ω < λ < κ. It proves the
+open formula `remark32At` of the actual checked λ and κ in one symmetric ZF
+model. The existential closure is definitionally the previous sentence.
+This statement requires regularity of λ in the ground; it does not assert
+a separate regularity-preservation result.
+
+The verified Q4.2 entry point is unchanged.
+
+## Q4.2: relative consistency
+
+The entry point is
+`KYGroundModel.Q42Composition.karagila_yuan_Q42_relative_consistency`
+in [KYPortableQ42Complete.lean](KYPortableQ42Complete.lean). It proves
+`SyntacticallyConsistent sourceTheory → SyntacticallyConsistent targetTheory`:
+from consistency of ZFC with a measurable cardinal, it gives consistency
+of ZF with the original sentence `PhiKY false`. In the same model of ZF,
+one uncountable cardinal is critical for a global ultrapower, but no such
+ultrapower at that cardinal has a relatively κ⁺-closed target.
+
+The theorem uses neither an assumed transitive ground model nor an assumed
+external forcing generic. The preparatory construction, literal Easton
+factor and same-model comparison are part of the proof. With the pinned
+Mathlib environment and Lean 4.36.0, check the dependency closure with
+`lake env python /path/to/this/directory/check.py KYPortableQ42Complete`.
+The endpoint uses only `propext`, `Classical.choice`, and `Quot.sound`.
 
 ### Q4.2: checked arbitrary-model components
 
@@ -22,9 +158,7 @@ ordinary measurable-cardinal input for the proper transitive prior-ground
 result. The collapse modules build the owned poset and prove its dense
 domain, dense range, closure, and same-powerset measure transfer.
 
-These components do not yet show that the preparatory forcing or the
-concrete symmetric forcing produces the required models from bare
-syntactic consistency.
+These components are combined with the concrete construction in the Q4.2 endpoint above.
 
 | Paper step | Lean entry point | Scope |
 | --- | --- | --- |
@@ -185,3 +319,153 @@ the preparatory forcing must yield local GCH while preserving the
 measured cardinal, and the actual symmetric forcing must produce the
 positive and negative conclusions in the same model over an arbitrary
 countable prepared ground.
+
+### Q4.2: internal well-order types and finite-row names
+
+`KYSyntacticInternalOrderType` constructs the ordinal and its ordered
+comparison graph inside an arbitrary first-order ZF model, using
+internal Foundation, Separation, and Replacement. It does not use
+external well-foundedness. In
+`KYSyntacticCardinalPreservationInternal` the order-type premise is now
+discharged: if an end extension adds no subsets of the measured
+ordinal and the old shorter squares inject into it by ground-owned
+maps, the extension cannot create a new shorter bijection to the old
+cardinal. The preparatory forcing still has to establish these inputs.
+
+`KYFiniteOrbitNameGuard` and `KYFiniteOrbitEvaluation` check the actual
+hereditary-symmetry guard of the finite-row orbit root and its evaluation
+in the ordinary generic quotient, from the stated root-label and atomic
+code hypotheses. This is not yet the full symmetric-model obstruction
+or the forced target sentence. The exact Q4.2 relative consistency
+statement remains unfinished.
+
+### Q4.2: preparatory collapse and internal orbit construction
+
+`KYPriorCollapseNoNewSubsets.evaluated_subset_owned_native` proves that
+the literal preparatory collapse adds no subsets of κ in the supplied
+transitive-ground presentation. The proof decides every membership bit
+with a ground-coded descending history and obtains the actual old
+subset by Separation. This is not the corresponding arbitrary-model
+forcing theorem. `KYSyntacticMeasurePreservation` supplies the distinct
+arbitrary-model preservation direction: in a ZF end extension with no
+new subsets of κ and its square, the ground's same normal complete
+measure is still normal and complete. The proof recovers internally
+coded short families via their old incidence graphs.
+
+The portable name-move and orbit modules construct the actual
+hereditarily symmetric orbit and its value in one generic quotient,
+under the explicit native action and canonical-selector inputs.
+`KYFiniteOrbitReplacement` assembles the bounded orbit by Replacement
+inside that model and derives the exact negative conclusion from the
+stated selector, cofinality, and bounded-tail facts. The remaining
+literal Easton inputs, positive construction and overall Q4.2 relative
+consistency endpoint are not asserted here.
+
+### Q4.2: actual internal histories, check names, and seed factors
+
+`KYSyntacticInternalHistory.internal_formula_history_recursion` gives
+a model-owned history for a finite-formula recursive rule in an arbitrary
+ZF model. The step rule's totality remains explicit. The four
+`KYPortableCheck*` modules construct and evaluate actual check names
+in the same ordinary generic quotient without an external well-founded
+ground. `KYPortableSliceRootEval` similarly reads arbitrary labelled
+admitted roots. These statements do not construct the entire forcing
+extension from the source theory.
+
+`KYSyntacticMeasuredSquare` constructs a ground-owned injection
+κ×κ → κ from the model's own complete nonprincipal measure.
+`KYSyntacticMeasuredPreservation` therefore preserves the very same
+normal measure from no-new-subsets at κ alone in a ZF end extension.
+`KYSyntacticSuccessorSmallness` extracts old injections d → κ below the
+old successor cardinal directly from the source formulas. For the
+actual preparatory collapse, proving no-new-subsets at κ in arbitrary
+models remains a separate obligation.
+
+`KYSyntacticSeedMeasure` and `KYSyntacticSeedFactor` prove the
+same-model derived measure and exact seed factor relations from an
+actual elementary lift with the stated internal restriction graph.
+`KYPortableSelectorOrbitNegative` connects the actual orbit construction
+to the exact negative clause with the stated literal source inputs.
+Neither the positive lift and its restriction graph nor the complete
+relative-consistency conclusion is asserted by these modules.
+
+### Q4.2: prepared-theory obligations in arbitrary models
+
+`KYPortableNormalizeMeasure.source_models_normal` derives an actual
+normal measure at the same measurable κ from the exact source theory
+in any first-order model. `KYSyntacticCollapseReady` builds and
+internally well-orders the literal collapse conditions, and proves the
+required closure for model-owned descending histories. The ordinary
+check-name quotient preserves P(κ) by the checked decision/trace
+argument of `KYSyntacticCollapseCheckedPowerset`, conditional on
+the ordinary generic, its native code/ground-dense meeting interfaces,
+and the explicit target-model/embedding inputs.
+
+`KYSyntacticSuccessorPreservation` proves that the old κ⁺ stays κ⁺
+when no subsets of κ are added. `KYSyntacticCollapseBijection`
+recovers the exact `normalGCHSentence` from an actual generic
+surjection onto P(κ), under the stated end-extension and no-new-subset
+conditions. Establishing the ordinary extension and its surjection
+from the constructed native frame is distinct from that implication.
+
+The new slice and forcing modules build the actual internal
+P(κ)-restriction graph from a model-owned slice table and verify
+Foundation and Extensionality for the native ranked forcing names.
+The literal slice table and full lifted construction, as well as the
+whole Q4.2 relative-consistency statement, are not claimed here.
+
+### Q4.2: one ordinary preparatory quotient; only Replacement remains there
+
+The actual internal κ⁺ is now constructed by Hartogs rather than
+supplied. The literal preparatory condition set has both dense domain
+and dense range, and the same ordinary generic yields an actual
+surjection of the old κ⁺ onto the unchanged P(κ). The internal generic
+uses the real singleton action/name system and is chosen to meet all
+old dense sets. From the same quotient's ZF proof, Choice follows from
+the old well-order of constituent names by taking least preimages.
+
+The exact interface
+`sourcePreparation_of_ordinary_replacement` now reduces preparation
+from the original one-measurable source to forcing the standard
+Replacement schemas in this literal ordinary frame. This reduction
+uses verified Extensionality, Foundation, Empty Set, Pairing, Union,
+Infinity, Power Set and all standard Separation instances in that
+frame. It does not assume these eight axioms as additional model
+inputs. The missing Replacement construction and the distinct main
+symmetric construction still prevent a complete Q4.2 result.
+
+### Q4.2: completed preparatory transfer; literal symmetric quotient
+
+`KYSyntacticNativeZF` now proves every ZF axiom in the native hereditary-symmetry quotient under the stated actual condition-action and support interfaces. `KYPortableNativeActualZF` supplies the required name-rank bound from the source ZF itself. It can use an already given generic that meets the source-owned dense sets, or produce such a generic for a countable source; it does not assume that the quotient satisfies ZF. `KYPortableOrdinaryReplacement` specializes the Replacement construction to the preliminary trivial action and instantiates it with the same internal rank bound. `KYPortableQ42Prepared.sourcePreparation` is now proved for every countable model of the source theory, with no assumption that the source is externally well-founded. `relative_Con_of_prepared_forcing` leaves only the separate main symmetric-forcing transfer as an input.
+
+`KYSyntacticLiteralEastonStagePacks` constructs the literal condition pool and proves the required sparse extensions and compatible unions using the actual strongly inaccessible stage bounds. `KYPortableCohenOrbitNegative` proves the literal same-model no-successor-closure implication with its stated group, orbit and arbitrary candidate-ultrapower inputs. `KYPortableTailEventual` compares the genuine recursive atoms of the same head generic and its literal product with the chosen tail, under the explicitly stated tail-decision and atom-interpretation inputs.
+
+`KYPortableExactQ42Target` combines the positive witness and the universal negative clause on the same cardinal, in a single model, in the existing sentence `PhiKY false`. The inputs to this final combination have not yet all been supplied. In particular, this batch does **not** prove the unconditional relative-consistency implication in Q4.2.
+
+### Q4.2: actual ground ultrapower and proof clauses
+
+`KYPortableGroundUltraCollapse` constructs the genuine internally coded normal ground ultrapower as a transitive subclass of the same arbitrary ground model. The bounded charts are self-contained internally well-founded extensional relations, and their owned Mostowski maps are coherent. The map is elementary for every standard first-order formula; no external well-foundedness or Choice in the eventual symmetric quotient is assumed.
+
+`KYSyntacticLiteralEastonSystem` constructs the literal source conditions, permutations, action, and support incidence from the stated stage geometry. `KYPortableCohenCandidateNegative` removes the extra embedding and range assumptions from the negative candidate: they follow for *any* candidate satisfying the original pure `globalCriticalUltrapowerAt` formula. Its forcing-side hypotheses are still explicit.
+
+`KYPortableSameHeadAmenable` supplies the elementary quotient lift and an actual owned graph on bounded sets for the exact same head generic, given the displayed literal context, condition-image, and action/projection hypotheses. `KYPortableTailTargetEquality` derives the paired name comparison from target-owned genericity. The tail generic and GCH enumeration constructions give separate checked interfaces for the actual tail comparison. `KYPortableBucketSequence` constructs the entire source bucket sequence on the internal naturals. `KYPortableBucketChoice` proves the pure U-choice clause whenever those buckets have the displayed internal cover and enumeration properties.
+
+The remaining task is to instantiate the outstanding main-forcing data and derive both precise clauses in the very same symmetric model. These modules do not assert the final relative-consistency implication.
+
+### Q4.2: internal omega buckets, actual high-tail closure, and factor geometry
+
+`KYPortableBucketNativeChoice` proves the exact `choiceAt` sentence in the same actual symmetric model, by the original uniform-block-support proof. It constructs the family of buckets on the model's internal omega and the actual ordinal enumeration of each bucket. It does not assume Choice in the symmetric extension.
+
+`KYPortableSameHeadNativeSystemDiagonal` proves the literal group-action projection needed for the lift, using the source group's actual bounded supports. `KYPortableTailQuotientEnd` makes the sliced target an end substructure of the same source quotient. `KYPortableDerivedFactor` uses an owned image graph of the lift to prove internal well-foundedness of every bounded derived ultrapower chart, and `KYPortablePositiveCertificate` assembles the pure positive candidate prerequisites when the measure and its U-choice clause are supplied.
+
+`KYPortableActualChartSeed` identifies the actual normal identity seed with the old measurable, and `KYPortableTailShortRanges` proves genuine ownership of histories of length below the source successor cardinal. `KYPortableActualHighClosure` constructs the actual union lower bound of a target-owned high-tail descending history using the literal stage-size and cutoff clauses. The exact stage, successor, and regular cutoff tables, and the source/target comparison at the measured cardinal, are separately verified.
+
+These are still components of the main forcing argument. The final literal factorization, high generic over the actual target, and assembly of the positive and negative clauses are not asserted complete here.
+
+### Q4.2: exact Easton factor and genuine target genericity
+
+`KYPortableActualLiteralFactorGeometry` proves the literal union order factorization, with the old head forcing and the actual high pool, from the explicit old/target geometry. `KYPortableChartLiteralMahlo` verifies in the actual normal ultrapower that the literal measurable is Mahlo and is not an active coordinate. `KYPortableActualSameHeadHigh` constructs the model-owned high filter from the original prepared data and proves that the same old head filter and this high filter meet the target product dense sets. The source condition pool has the required model-owned size bound; neither a closure axiom nor a separate high generic is supplied.
+
+`KYPortableActualProductGeneric` proves literal ordinary target genericity and every internal dense read on the specified product. `KYPortableReindexedRootReader` and `KYPortableActualTargetSlice` give exact root reads and actual hereditary symmetry of the target-name slices. The lifted seed cut and the exact positive witness in the same symmetric model are verified with their displayed paired-lift data. `KYSyntacticActualSourceCandidateNegative` proves the original universal negative clause in the literal source quotient, and `KYPortableActualSourceTarget` combines the two original clauses at the same checked cardinal.
+
+The remaining work is to pass the single concrete factor, generic and atomic comparisons to the paired lift and close the final relative-consistency theorem. The unchecked remainder is not claimed as a theorem in this batch.

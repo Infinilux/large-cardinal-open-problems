@@ -1,0 +1,10 @@
+name = "bahrke-trang-question-three"
+version = "0.1.0"
+defaultTargets = ["Independence"]
+
+[leanOptions]
+warningAsError = true
+autoImplicit = false
+
+[[lean_lib]]
+name = "Independence"
