@@ -7,3 +7,4 @@ import Cores.Laver
 import Cores.ReducedPower
 import Cores.FiniteLift
 import Cores.Crisis
+import Cores.SuperHuge

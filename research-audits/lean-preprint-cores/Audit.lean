@@ -153,3 +153,11 @@ import Cores
 #print axioms RandomPart.Coin.reaping
 #print axioms RandomPart.Coin.splitting
 #print axioms RandomPart.Coin.reduced_power
+
+#print axioms SuperHuge.count_names
+#print axioms SuperHuge.count_after_collapse
+#print axioms SuperHuge.final_interval
+#print axioms SuperHuge.compare
+#print axioms SuperHuge.recover_image
+#print axioms SuperHuge.recover_orbit
+#print axioms SuperHuge.preserve
