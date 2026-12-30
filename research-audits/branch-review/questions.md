@@ -4,7 +4,7 @@
 
 同一题的分问、不同工程、文献先例和保留假设分别列出。此表也包含便于比对的纸稿和其他工程。本批 18 组的准确范围见[核验记录](README.md)。
 
-[Abelian Nielsen–Schreier 与选择公理](#an) · [Bahrke–Trang Q1](#bt1) · [Bahrke–Trang Q3](#bt3) · [Ben-Neria–Hayut Q4.12](#bh) · [Ben-Neria–Müller Q5.1、Q5.2](#m) · [Boney–Osinski Q4.7](#bo) · [Brendle–Hrušák–Parente Q3.16](#10a) · [Cai–Tsaprounis Q3.17 · globally superstrong](#11a) · [Cai–Tsaprounis Q3.17 · ultrastrong](#11b) · [Carmody Q26](#carmody26) · [Lücke–Poveda Q9](#lpq9) · [Poveda–Thei Q5](#ptq5) · [Kaplan Q5.3](#kaplan53) · [Lücke–Poveda cover Q2](#lpcoverq2) · [Schlutzenberg Q3](#schlutzq3) · [Cano–Di Prisco–Hrušák · 半选择余理想](#07) · [Chan–Jackson–Trang Q8.1(ii)](#cjt) · [C⁽ᵐ⁾-ultrahuge](#06c) · [Dimopoulos Q5.4](#12) · [Dimopoulos Q5.5](#dimopoulos55) · [DKO Q3.3 第二问](#d3) · [Duncan–Karagila–Osinski Q4.4](#04) · [Enayat–Hamkins Remark 3.8](#eh) · [Feller–Holy Q29(1)](#fh1) · [Feller–Holy Q29(4)](#fh4) · [Friedman–Gitman–Müller Q2](#sc) · [Friedman–Gitman–Müller Q3](#sc3) · [García 正则图伪有限性](#rg) · [Garti Q3.3 · 后继基数立方](#g) · [Garti–Hayut Q3.4](#05) · [GL 一致插值](#08a) · [Grz 一致插值](#08b) · [Guzmán–Todorčević P86](#h) · [Hamkins Q10 · 可测情形](#09) · [Hamkins Q10 · 弱紧致情形](#hamkinswc) · [Hamkins Q57](#hamkins57) · [Hamkins Q28](#hamkins28) · [CGH Q4.8](#cgh48) · [Hamkins–Stonestrom Q9、Q13](#hs) · [Hamkins–Yao Q18、Q19](#hy) · [Karagila–Yuan Q4.2](#ky) · [Karagila–Yuan Q4.2 · YesMetaZFC](#ky-y) · [Osinski Q7.3](#o3) · [Osinski Q7.4](#o4) · [Tsaprounis Q6.6 · super n-huge](#06b) · [Tsaprounis Q6.6 · ultrahuge](#06a) · [Usuba Q3.12](#ud) · [Usuba Q2.8](#usuba28) · [Väänänen–Welch · PS1C 与超紧基数](#ps) · [新导出模型的 Θ 上界](#pfa) · [约化随机代数的分裂数、收割数](#10b)
+[Abelian Nielsen–Schreier 与选择公理](#an) · [Bahrke–Trang Q1](#bt1) · [Bahrke–Trang Q3](#bt3) · [Ben-Neria–Hayut Q4.12](#bh) · [Ben-Neria–Müller Q5.1、Q5.2](#m) · [Boney–Osinski Q4.7](#bo) · [Brendle–Hrušák–Parente Q3.16](#10a) · [Cai–Tsaprounis Q3.17 · globally superstrong](#11a) · [Cai–Tsaprounis Q3.17 · ultrastrong](#11b) · [Carmody Q26](#carmody26) · [CHEESE Q22](#cheese22) · [Lücke–Poveda Q9](#lpq9) · [Poveda–Thei Q5](#ptq5) · [Kaplan Q5.3](#kaplan53) · [Lücke–Poveda cover Q2](#lpcoverq2) · [Schlutzenberg Q3](#schlutzq3) · [Cano–Di Prisco–Hrušák · 半选择余理想](#07) · [Chan–Jackson–Trang Q8.1(ii)](#cjt) · [C⁽ᵐ⁾-ultrahuge](#06c) · [Dimopoulos Q5.4](#12) · [Dimopoulos Q5.5](#dimopoulos55) · [DKO Q3.3 第二问](#d3) · [Duncan–Karagila–Osinski Q4.4](#04) · [Enayat–Hamkins Remark 3.8](#eh) · [Feller–Holy Q29(1)](#fh1) · [Feller–Holy Q29(4)](#fh4) · [Friedman–Gitman–Müller Q2](#sc) · [Friedman–Gitman–Müller Q3](#sc3) · [García 正则图伪有限性](#rg) · [Garti Q3.3 · 后继基数立方](#g) · [Garti–Hayut Q3.4](#05) · [GL 一致插值](#08a) · [Grz 一致插值](#08b) · [Guzmán–Todorčević P86](#h) · [Hamkins Q10 · 可测情形](#09) · [Hamkins Q10 · 弱紧致情形](#hamkinswc) · [Hamkins Q57](#hamkins57) · [Hamkins Q28](#hamkins28) · [CGH Q4.8](#cgh48) · [Hamkins–Stonestrom Q9、Q13](#hs) · [Hamkins–Yao Q18、Q19](#hy) · [Karagila–Yuan Q4.2](#ky) · [Karagila–Yuan Q4.2 · YesMetaZFC](#ky-y) · [Osinski Q7.3](#o3) · [Osinski Q7.4](#o4) · [Tsaprounis Q6.6 · super n-huge](#06b) · [Tsaprounis Q6.6 · ultrahuge](#06a) · [Usuba Q3.12](#ud) · [Usuba Q2.8](#usuba28) · [Väänänen–Welch · PS1C 与超紧基数](#ps) · [新导出模型的 Θ 上界](#pfa) · [约化随机代数的分裂数、收割数](#10b)
 
 <a id="an"></a>
 
@@ -421,3 +421,11 @@ ZFC鼠型模型中的不可数共尾度奇异基数，另含特定非 Hκ-strong
 [候选纸证](../../problems/weak-ua-nongch-separated-core/PaperProof.md) · [原文第 25 页](https://arxiv.org/pdf/2507.20466v2#page=25) · [领域索引](subjects/inner-models.md)
 
 由明确的分离两层可迭代核心模型假设推出 Weak UA + ¬UA + 在可测 λ 处 GCH 失败，分裂的是另一个较高可测 κ。该假设尚未从独立标准大基数公理导出，因而不计完整解决；同时不解决同一可测的分裂。双核复核所述条件定理。
+
+<a id="cheese22"></a>
+
+## CHEESE Q22 · 任意高强迫提升 Reinhardt 嵌入
+
+[候选纸证](../../problems/reinhardt-arbitrarily-large-tree-prikry-lift/PaperProof.md) · [原题第 2 页](https://karagila.org/cheese/problems.pdf#page=2) · [领域索引](subjects/inner-models.md)
+
+给定 ZF(j) 中 Reinhardt j，存在任意高的地面正则基数 δ，固定高完备均匀超滤子与树 Prikry 强迫，保留任意指定初始秩并将 cfδ 改为 ω，提升原 j 且保持扩展语言 Replacement。Asperó–Nichols 曾公布相关提升方法但具体定理未见；本稿仅为明确的独立构造，优先权有限核查。
