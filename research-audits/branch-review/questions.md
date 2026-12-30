@@ -576,3 +576,9 @@ ZF 内分离蕴涵更大的秩伯克利基数；反向从 RB+DC_λ 以自足 Ula
 ### Boney–Unger Remark (1) · 驯顺性与大基数的无算术刻画
 
 [原题](https://arxiv.org/pdf/1509.01191v3#page=13) · [纸面证明（含 AP 加强）](../../problems/boney-unger-tameness-no-arithmetic/PaperProof.md)。去掉可数幂算术假设；固定 LS 阈值精确等价 σ⁺-强紧致，κ-locality 精确对应 cfκ 的 uniform 超滤子，改正奇异κ的原文表述。quasiessential set-tameness 对应强紧致；模型版本不冒称反向。弱紧致 base-size 及一般类别 size gap 未解。独立内部审计，v1.3 独评 4.42/5。
+
+
+<a id="goldberg34range"></a>
+### Goldberg §3.4 · 秩导出超积的内部捕获逆命题
+
+[原题](https://math.berkeley.edu/~goldberg/Papers/EvenOrdinalsAndTheKunenInconsistency.pdf#page=16) · [纸面证明](../../problems/goldberg-rank-derived-ultrapower-range/PaperProof.md)。相对 ZFC+I0，实际秩导出 U 的全超积保持良基与 Łoś，i[A]=i(A)，但 A 不是 V_(λ+1) 的部分满射像。Lem6.5/6.6 两个额外充分条件非必要；特殊 P(ε⁺) 及传递 S 未解。双内部纸审，4.14/5（区间3.92–4.34，优先线待定）。
