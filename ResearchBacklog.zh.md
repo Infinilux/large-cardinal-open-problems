@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|极端大基数／HOD|Lücke–Poveda [arXiv:2609.32338v1 Q9](https://arxiv.org/pdf/2609.32338v1#page=46)|4.8|3.0|[完整相对一致性候选](problems/exacting-successor-extendible-zfc/PaperProof.md)：I2 即有 ZFC 传递模型，λ exacting 且每个 x⊂λ 的 HOD_x 中 λ⁺ 可延拓；OD 齐次 <μ 闭枚举强迫恢复 AC 且不增 Vλ+1，CCA 与有界投影保 HOD。双核核验。|
 |大基数|Carmody [MLQ 2026 Q26](https://doi.org/10.60866/CAM.334)（arXiv v2 Open Q1）|4.2|3.5|[完整定义与软杀候选](problems/carmody-hereditary-epsilon-inaccessible/PaperProof.md)：遗传 Ω-CNF 精确扩张原不可达度层级，Mahlo ⇒ E₀+1，不反推 Mahlo；GCH below κ 时完整 E₀ 度保留且消除全部更低 E₀。自然定义非唯一，双核审查。|
 |大基数|Dimopoulos [JSL 2019 Q5.5](https://arxiv.org/pdf/1710.05743#page=19)（5.1 分支）|4.4|3.0|[完整相对一致性候选](problems/woodin-strong-compactness-inaccessible-limits/PaperProof.md)：真类 Woodin=WSC，同时保留全部原不可达 Vopěnka 极限为此类的不可达极限；不声明任意预设结构或5.2分支。双核审计，未形式化。|
 |集合论／模型论|Goto [Q6.1(1)](https://arxiv.org/pdf/2109.04438v3#page=10)、[2025 slide 19](https://www.dmg.tuwien.ac.at/fb8/2025_slides/Goto.pdf#page=19)|4.3|4.5|[完整 ZFC 肯定候选](problems/keisler-omega1-uniform-slalom/PaperProof.md)：固定非标准有限大小界的 ω₁ 初等链；运输一族统一宽度正超滤命中的 slalom，得 non(M)=cov(N)=c^exists=ℵ₁。另 KT(ℵ₀)⇒non(M)≤d；FGKS 2017 creature 模型的固定 rapid-reading blocks 给 c^exists=d=ℵ₁<non(M)，故 Q6.1(2) 的一般严格加强也肯定，cov(M) 特问与 Sacks 模型仍未解。§7 推广至任意正则 κ 的有限宽 slalom，SAT(κ;ℵ₀,κ)⇒d_κ(≠*)=2^κ 无额外算术。|
