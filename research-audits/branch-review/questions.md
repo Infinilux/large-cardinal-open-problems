@@ -596,3 +596,14 @@ ZF 内分离蕴涵更大的秩伯克利基数；反向从 RB+DC_λ 以自足 Ula
 ### Boney Q5.5 · λ-strong 的秩替换类型省略刻画
 
 [原题](https://arxiv.org/pdf/1708.07561v3#page=30) · [纸面证明](../../problems/boney-q55-rank-substitution-strength/PaperProof.md)。有限 Q^WF 逻辑中 rank-labelled substitution transfer 精确对应普通 λ-strong；谓词颜色版本对应 relative strength，继而 Woodin。字面语法特征回答，不是普通 κ-compactness，也不是首次 Woodin 逻辑刻画。独立审计3.42/5。
+
+
+<a id="aptercummings212"></a>
+### Apter–Cummings Q2.12 · 正规测度序数序列闭包的上界
+
+[原题](https://par.nsf.gov/servlets/purl/10431202#page=25) · [纸稿与大余共尾靶加强](../../problems/apter-cummings-q212-superstrong-upper/PaperProof.md)。超强基数有 cf λ>κ⁺ 的靶即足以无 GCH 强迫得所需序数闭包及高连续统，非精确一致性强度。独审3.80/5。
+
+<a id="erdos598-upper"></a>
+### Erdős #598 · 次紧致上界及闭合 Chang 型
+
+[原题](https://erdosproblems.ai/wiki/problems/set_theory/E0598) · [纸稿与 ZFC 等价补充](../../problems/erdos598-subcompact-upper/PaperProof.md)。(+2)-subcompact+GCH 给相对否定的更低上界，包含任意正则 μ 推广与外部 <μ-closed models；ZFC 弱省色强省色等价。不是原始相对独立的新证明，精确强度与 ℵ3 未解，独评 4.04（待定）。

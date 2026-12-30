@@ -2,12 +2,13 @@
 
 [小题狂做](../../../README.md) · [核验范围](../README.md) · [按题号找定理](../questions.md) · [领域分支](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/set-theory)
 
-收录 **136** 个主题条目，另有 14 个跨领域入口。一行代表一个目录或一份独立稿件。标题取自其中一份材料，源码数量只用于定位。
+收录 **137** 个主题条目，另有 14 个跨领域入口。一行代表一个目录或一份独立稿件。标题取自其中一份材料，源码数量只用于定位。
 
 ## 按问题查找
 
 | 问题 | 范围 | 入口 |
 |---|---|---|
+| [Erdős #598 · 次紧致省色上界](../../../problems/erdos598-subcompact-upper) | 纸稿 · 次紧致上界与闭合 Chang 型，非精确强度；4.04/5（待定） | [PaperProof.md](../../../problems/erdos598-subcompact-upper/PaperProof.md) |
 | [Uribe-Zapata Q3.25 · 分裂数余共尾归约失败的精确强度](../../../problems/uribe-zapata-q325-splitting-exact-consistency) | 纸稿 · 与 ¬SCH 等相容 | [PaperProof.md](../../../problems/uribe-zapata-q325-splitting-exact-consistency/PaperProof.md) |
 | [BNU Q1.5 · SCH 失败与驻集反射的有界次紧致上界](../../../problems/bnu-sch-reflection-subcompact-gaps) | 纸稿 · 范围内强度改善 | [PaperProof.md](../../../problems/bnu-sch-reflection-subcompact-gaps/PaperProof.md) |
 | [Benhamou Q3.16 · 奇异点谱与 SCH 精确等价](../../../problems/benhamou-point-spectrum-sch-equivalence) | 纸稿 · 完整相对否定 | [PaperProof.md](../../../problems/benhamou-point-spectrum-sch-equivalence/PaperProof.md) · [SSH 等价](../../../problems/benhamou-point-spectrum-sch-equivalence/PseudopowerEquivalence.md) |

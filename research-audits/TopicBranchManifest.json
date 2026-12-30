@@ -9,6 +9,7 @@
       "entries": [
         "problems/adkisson-ben-neria-q69-tree-prikry-continuum",
         "problems/aleph-omega-sigma1-undefinability",
+        "problems/apter-cummings-q212-superstrong-upper",
         "problems/apter-dimopoulos-usuba-global-supercompact-continuum",
         "problems/baby-measurability-rank-range",
         "problems/bdm-generalized-psp-mitchell-order",
@@ -172,6 +173,7 @@
         "problems/doubly-ordered-dedekind-finite-cardinals",
         "problems/e-luzin-dominating-image",
         "problems/eisworth-pseudopower-finite-successor-blocks",
+        "problems/erdos598-subcompact-upper",
         "problems/feferman-levy-poset-dichotomies",
         "problems/finitary-partition-no-finite-to-one",
         "problems/finite-chromatic-ideal",
