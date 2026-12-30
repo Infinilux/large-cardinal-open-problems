@@ -5,10 +5,10 @@ Paper candidate: [MinimumBurningNumber.md at main 9941617](https://github.com/In
 Lean 4.36.0, Std only (no external dependencies). Compile in this directory:
 ```bash
 export LEAN_PATH=.
-for m in PrefixTree TreeCounting UpperBound BurningCore FullGraph SharpBall Glue Assembly SharpWitness Pruning; do
+for m in PrefixTree TreeCounting UpperBound BurningCore FullGraph SharpBall Glue Assembly SharpWitness Pruning BurningProcess GraphRepresentation GeneralBranching RankedTree LabelledGraph ExactGraphBurning ExtremalMinimum; do
   lean --trust=0 -DwarningAsError=true -DautoImplicit=false -o "$m.olean" "$m.lean"
 done
-leanchecker --fresh Pruning
+leanchecker --fresh ExtremalMinimum
 ```
 
 - `PrefixTree`: actual finite prefix-closed rooted tree, graph paths and exact distance.
@@ -32,4 +32,13 @@ Main exact endpoints:
 - `burning_size_iff`: for k≥3, t≥2 and m≥1, a core of size m admits such a cover if and only if m≤M_k(t).
 - `burning_vertex_order_iff`: the same exact criterion for expanded graphs of order (k−1)m+2.
 
-**Scope:** Sections 1–3 (upper bound, sharp construction, every intermediate size) are internalized in the explicit finite rooted-core graph and ball-cover formulation. The separate general graph-to-rooted-core representation and chronological burning-process/ball-cover equivalence are not yet internalized; neither is the paper's separate maximum-burning-number question.
+## General finite graph and chronological ignition
+
+- `BurningProcess`: chronological legal ignition, early termination, proof that an arbitrary ball cover can be legally repaired, and reverse reduction.
+- `GraphRepresentation`: for any finite undirected simple graph with unique simple paths between vertices (the standard tree characterization), choose the root-to-vertex paths, prove their prefix representation preserves adjacency and degree. For a k-branching tree, extract the induced tree on degree-k vertices, prove every leaf has a unique internal neighbor (except the order-two component), and count the attached leaves.
+- `GeneralBranching`: explicit bijection between arbitrary graph vertices and the augmented prefix-core representation; adjacency and order preservation.
+- `RankedTree`, `LabelledGraph`: encode the constructed finite augmented graph with natural-number labels, prove unique simple paths using height and uniqueness of a lower neighbor, preserve degree and order.
+- `ExactGraphBurning`: graph-walk-based chronological burning; transfer legal runs across the explicit graph isomorphisms in both directions. `general_burning_order_iff` states the formula using arbitrary finite k-branching trees and legal at-most-t burning.
+- `ExtremalMinimum`: strict monotonicity of M, the least integer threshold, exact burning number at the extremal order, and the order-two exception. Main endpoints `general_minimum_formula`, `general_exact_maximum`, `two_vertex_exact`.
+
+**Scope:** the paper candidate's minimum/inverse-order subquestions for k≥3 are fully proved with standard finite-tree characterization and chronological propagation, including every admissible order m≥1 and the exceptional order two. No custom axioms or sorry. The known k=2 path formula and separate maximum-burning-number conjecture are not claimed as new or included in this development.
