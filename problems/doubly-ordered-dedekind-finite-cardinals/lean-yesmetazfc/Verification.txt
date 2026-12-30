@@ -1,0 +1,4 @@
+Independent fresh strict replay three modules, Lean 4.36.0 / YesMetaZFC fdf328e5e071457225cbe981b98f7091b7e341b5, --trust=0 -DwarningAsError=true -t 0, exit 0.
+'ShenZhou.q16fixedpdfnegative_derives_ZF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShenZhou.q16pdfnegative_derives_ZF' depends on axioms: [propext, Classical.choice, Quot.sound]
+The stronger PDFCard clause only; no claim on the ordinary DFCard embedding clause.

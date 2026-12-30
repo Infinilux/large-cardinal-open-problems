@@ -1,0 +1,3 @@
+Independent fresh strict four-module replay with Lean 4.36.0 / Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842, --trust=0 -DwarningAsError=true -t 0, exit 0.
+'SelectiveRank.question3_21_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+Separate Nanoda kernel: 8328 declarations, zero errors with only standard permitted axioms.

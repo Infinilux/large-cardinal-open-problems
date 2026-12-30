@@ -1,0 +1,10 @@
+name = "ordinal-colouring"
+version = "0.1.0"
+defaultTargets = ["OrdinalColouring"]
+
+[leanOptions]
+warningAsError = true
+autoImplicit = false
+
+[[lean_lib]]
+name = "OrdinalColouring"
