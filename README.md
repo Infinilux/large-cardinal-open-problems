@@ -11,7 +11,7 @@
 | 问题 | 范围 | 入口 |
 |---|---|---|
 | [Gitik Q4 · 精确与模小集合超滤子特征数相等](problems/gitik-exact-modulo-small-ultrafilter-character) | 纸稿 · 完整 ZFC 肯定 | [PaperProof.md](problems/gitik-exact-modulo-small-ultrafilter-character/PaperProof.md) |
-| [Gilton Q6.1、Q6.3 · Mahlo 下 PCF 与强 Tukey 谱分离](problems/gilton-mahlo-pcf-tukey-separation) | 纸稿 · 完整相对否定 | [PaperProof.md](problems/gilton-mahlo-pcf-tukey-separation/PaperProof.md) · [Q6.4](problems/gilton-mahlo-pcf-tukey-separation/StrongSpectrumAboveSupremum.md) |
+| [Gilton Q6.1、Q6.3 · Mahlo 下 PCF 与强 Tukey 谱分离](problems/gilton-mahlo-pcf-tukey-separation) | 纸稿 · 完整相对否定 | [PaperProof.md](problems/gilton-mahlo-pcf-tukey-separation/PaperProof.md) · [Q6.4](problems/gilton-mahlo-pcf-tukey-separation/StrongSpectrumAboveSupremum.md) · [渐进集强化](problems/gilton-mahlo-pcf-tukey-separation/ProgressiveStrongSpectrum.md) |
 | [Eisworth Q2 · 双参数伪幂谱有限性（有限后继块）](problems/eisworth-pseudopower-finite-successor-blocks) | 纸稿 · ZFC 特定范围 | [PaperProof.md](problems/eisworth-pseudopower-finite-successor-blocks/PaperProof.md) · [覆盖数补充](problems/eisworth-pseudopower-finite-successor-blocks/CoveringGapSupplement.md) |
 | [Abelian Nielsen–Schreier 与选择公理](problems/abelian-nielsen-schreier-choice) | 已有分段检查 | [AbelianTorsionBasisCheck.lean](https://github.com/Infinilux/xiaoti-kuangzuo/blob/main/research-audits/AbelianTorsionBasisCheck.lean) |
 | [Brendle–Hrušák–Parente Q3.16](problems/random-algebra-almost-refinement) | 条件推理 | [RandomPart.equivalence](https://github.com/Infinilux/xiaoti-kuangzuo/blob/main/research-audits/lean-preprint-cores/Cores/Tukey.lean#L139) |
