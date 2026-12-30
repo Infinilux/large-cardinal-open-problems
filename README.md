@@ -4,12 +4,13 @@
 
 此分支供按领域浏览。研究文件与来源提交逐字一致。请在主库修改原件，保留本分支的独立历史。跨领域条目和公共工程链接到主库。
 
-收录 **109** 个主题条目，另有 4 个跨领域入口。一行代表一个目录或一份独立稿件。标题取自其中一份材料，源码数量只用于定位。
+收录 **110** 个主题条目，另有 4 个跨领域入口。一行代表一个目录或一份独立稿件。标题取自其中一份材料，源码数量只用于定位。
 
 ## 按问题查找
 
 | 问题 | 范围 | 入口 |
 |---|---|---|
+| [DKO §2 注2 · 临界与全临界](problems/dko-critical-not-fully-critical) | 纸稿 · 完整否定，精确一个可测基数等相容 | [PaperProof.md](problems/dko-critical-not-fully-critical/PaperProof.md) |
 | [DKO Q5.5 · 准强临界与强临界的秩伯克利阈值](problems/dko-q55-quasi-strong-rank-berkeley) | 纸稿 · 完整精确等相容（ZF，无 DC 归约） | [PaperProof.md](problems/dko-q55-quasi-strong-rank-berkeley/PaperProof.md) · [纯 ZF 等相容](problems/dko-q55-quasi-strong-rank-berkeley/PureZFEquiconsistency.md) |
 | [ADU Q5.5（预印本 Q5.4）· 同时违反 GCH 并保留全部超紧致](problems/apter-dimopoulos-usuba-global-supercompact-continuum) | 纸稿 · 完整 Th4.3 分支，非任意 Easton 函数 | [PaperProof.md](problems/apter-dimopoulos-usuba-global-supercompact-continuum/PaperProof.md) |
 | [Adkisson–Ben Neria Q69 · 秩伯克利与 Prikry 连续统](problems/adkisson-ben-neria-q69-tree-prikry-continuum) | 纸稿 · 部分解：强极限两种基数指标精确；一般统一上界 | [PaperProof.md](problems/adkisson-ben-neria-q69-tree-prikry-continuum/PaperProof.md) · [Q66 连续统上下界](problems/adkisson-ben-neria-q69-tree-prikry-continuum/SymmetricContinuumQ66.md) |
@@ -58,6 +59,7 @@
 
 | 研究材料 | 目录与源码 |
 |---|---|
+| DKO §2 注2 · 临界与全临界 | [PaperProof.md](problems/dko-critical-not-fully-critical/PaperProof.md) |
 | [Separating quasi strong criticality from strong criticality at rank-Berkeley strength](problems/dko-q55-quasi-strong-rank-berkeley/PaperProof.md) | [目录](problems/dko-q55-quasi-strong-rank-berkeley) · 纸稿 |
 | [A simultaneous continuum violation preserving all supercompacts and their measurable limit points](problems/apter-dimopoulos-usuba-global-supercompact-continuum/PaperProof.md) | [目录](problems/apter-dimopoulos-usuba-global-supercompact-continuum) · 纸稿 |
 | [Uniform Hartogs and Lindenbaum bounds for bounded subsets in choiceless tree-Prikry extensions](problems/adkisson-ben-neria-q69-tree-prikry-continuum/PaperProof.md) | [目录](problems/adkisson-ben-neria-q69-tree-prikry-continuum) · 部分研究稿 |
