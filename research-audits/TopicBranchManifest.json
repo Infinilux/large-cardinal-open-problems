@@ -100,6 +100,7 @@
         "problems/usuba-finite-quantifier-block-los",
         "problems/virtual-lst-almost-remarkable",
         "problems/weak-remarkability-hod-erdos",
+        "problems/weak-ua-nongch-separated-core",
         "problems/weakly-critical-rank-local-compactness",
         "problems/weakly-normal-tukey-top-from-huge",
         "problems/woodin-limit-strong-compactness-identity-crisis",
@@ -109,7 +110,7 @@
         "research-audits/FiniteAccessibleCopoweredCalibration.md",
         "research-audits/LuckeSchindlerSchlichtQ77Nonabsoluteness.md"
       ],
-      "last_synced_main_commit": "8865d07e5fe21daabf3960a897e5b654859873ba"
+      "last_synced_main_commit": "2c9706072665981249881ac00f01a4e8df83e828"
     },
     {
       "branch": "topics/set-theory",
