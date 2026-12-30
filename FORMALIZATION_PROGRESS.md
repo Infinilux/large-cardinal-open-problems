@@ -16,4 +16,6 @@ Updated 2026-12-30. Work branches only; this is not an inventory of all mathemat
 
 | Otto Research Problem 3.1(b) | `adjacent-math/translucent-word-automata/lean/Translucent.lean`, full independent deterministic prefix-code global-mode nonsemilinear counterexample; actual scanner, acceptance and Parikh proofs. | Complete original semilinearity subquestion. Other parts of 3.1 not claimed. |
 
+| Pelayo Gómez Problem 9.3 (chromatic splitting-level ideals) | `problems/chromatic-tree-ideal-katetov-classification/lean/Chromatic.lean` and `CanonizationBridge.lean`; complete inclusion classification, genuine injective sufficient run-word criterion (finite and infinite runs), periodic positive comparison, finite-prefix compactness, full finite-height grid and lattice obstruction | Arbitrary-map compactification/localization canonization §3.1–3.3 remains; conditional necessity fully reduced to this input. Central P9.1 and full Katětov P9.3 not claimed, P9.4 not yet formalized. |
+
 Next pass: prioritize additional important original questions with complete, self-contained Lean endpoints; check latest main before beginning. E₄(7) finite certificate remains deferred due to pure-kernel memory bottleneck. Mathlib cache was blocked by network policy; do not bypass. Other completed conditional proofs retain documented source-model hypotheses.
