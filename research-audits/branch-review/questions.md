@@ -590,3 +590,9 @@ ZF 内分离蕴涵更大的秩伯克利基数；反向从 RB+DC_λ 以自足 Ula
 ### Boney–Souldatos Q1.4(i)(ii) · JEP/AP 与可测及部分强紧致阈值
 
 [原题](https://arxiv.org/pdf/1808.03017v2#page=3) · [纸面证明](../../problems/boney-souldatos-jep-measurable-reflection/PaperProof.md)。在原研究 LS<κ 范围内否定两问；给出固定LS 的 χ⁺-强紧致阈值与首个极限失败的余共尾限制。不限 LS 的原字面存在简单肯定例，不宣称全局 Hanf number 最佳值。独审3.68/5。
+
+
+<a id="boney55-ranks"></a>
+### Boney Q5.5 · λ-strong 的秩替换类型省略刻画
+
+[原题](https://arxiv.org/pdf/1708.07561v3#page=30) · [纸面证明](../../problems/boney-q55-rank-substitution-strength/PaperProof.md)。有限 Q^WF 逻辑中 rank-labelled substitution transfer 精确对应普通 λ-strong；谓词颜色版本对应 relative strength，继而 Woodin。字面语法特征回答，不是普通 κ-compactness，也不是首次 Woodin 逻辑刻画。独立审计3.42/5。

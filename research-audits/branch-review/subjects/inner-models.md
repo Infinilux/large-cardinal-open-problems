@@ -2,12 +2,13 @@
 
 [小题狂做](../../../README.md) · [核验范围](../README.md) · [按题号找定理](../questions.md) · [领域分支](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/inner-models)
 
-收录 **118** 个主题条目，另有 4 个跨领域入口。一行代表一个目录或一份独立稿件。标题取自其中一份材料，源码数量只用于定位。
+收录 **119** 个主题条目，另有 4 个跨领域入口。一行代表一个目录或一份独立稿件。标题取自其中一份材料，源码数量只用于定位。
 
 ## 按问题查找
 
 | 问题 | 范围 | 入口 |
 |---|---|---|
+| [Boney Q5.5 · λ-strong 语法刻画](../../../problems/boney-q55-rank-substitution-strength) | 纸稿 · 秩替换类型省略，谓词与 Woodin 迁移；非普通紧致性，3.42/5 | [PaperProof.md](../../../problems/boney-q55-rank-substitution-strength/PaperProof.md) |
 | [Goldberg §3.4 · 秩导出超积内部捕获逆命题](../../../problems/goldberg-rank-derived-ultrapower-range) | 纸稿 · 一般集合相对否定，预定 ν-DC 与强 Collection 加强；特殊分支未解；4.32（待定） | [PaperProof.md](../../../problems/goldberg-rank-derived-ultrapower-range/PaperProof.md) |
 | [Boney–Souldatos Q1.4(i)(ii) · JEP/AP 与部分强紧致阈值](../../../problems/boney-souldatos-jep-measurable-reflection) | 纸稿 · 原 LS 范围内两问否定；固定 LS 阈值及余共尾限制；3.68/5 | [PaperProof.md](../../../problems/boney-souldatos-jep-measurable-reflection/PaperProof.md) |
 | [Boney–Unger Remark (1) · 无算术大基数刻画](../../../problems/boney-unger-tameness-no-arithmetic) | 纸稿 · 固定 LS/AP 刻画及奇异局部性修正；宽泛原问的独立分问，独评 4.42/5 | [PaperProof.md](../../../problems/boney-unger-tameness-no-arithmetic/PaperProof.md) |
