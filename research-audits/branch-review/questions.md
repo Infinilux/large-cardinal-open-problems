@@ -471,4 +471,4 @@ ZFC鼠型模型中的不可数共尾度奇异基数，另含特定非 Hκ-strong
 <a id="benhamou316"></a>
 ## Benhamou Q3.16 · 奇异点谱与 SCH 精确等价
 
-[完整候选纸证](../../problems/benhamou-point-spectrum-sch-equivalence/PaperProof.md) · [原问题](https://arxiv.org/pdf/2603.00305v1#page=12) · [领域索引](subjects/set-theory.md)。强极限奇异情形精确等价 SCH，一般原题相对否定。
+[完整候选纸证](../../problems/benhamou-point-spectrum-sch-equivalence/PaperProof.md) · [局部 pp、全局 SSH 精确等价](../../problems/benhamou-point-spectrum-sch-equivalence/PseudopowerEquivalence.md) · [原问题](https://arxiv.org/pdf/2603.00305v1#page=12) · [领域索引](subjects/set-theory.md)。原题全局等价 SSH。
