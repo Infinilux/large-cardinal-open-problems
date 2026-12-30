@@ -4,12 +4,13 @@
 
 此分支供按领域浏览。研究文件与来源提交逐字一致。请在主库修改原件，保留本分支的独立历史。跨领域条目和公共工程链接到主库。
 
-收录 **104** 个主题条目，另有 4 个跨领域入口。一行代表一个目录或一份独立稿件。标题取自其中一份材料，源码数量只用于定位。
+收录 **105** 个主题条目，另有 4 个跨领域入口。一行代表一个目录或一份独立稿件。标题取自其中一份材料，源码数量只用于定位。
 
 ## 按问题查找
 
 | 问题 | 范围 | 入口 |
 |---|---|---|
+| [Qi LTY Q3 · 无限临界切口比较序非良基](problems/qi-lty-critical-cut-height) | 纸稿 · 完整否定 | [PaperProof.md](problems/qi-lty-critical-cut-height/PaperProof.md) |
 | [Bahrke–Trang Q1](problems/determinacy-reaping) | 另有定理入口 | [README.md](problems/determinacy-reaping/lean-yesmetazfc/README.md) |
 | [Bahrke–Trang Q3](problems/determinacy-reaping) | 条件推理 | [BT.q3](problems/determinacy-reaping/lean-q3/Independence.lean#L434) |
 | [Ben-Neria–Hayut Q4.12](research-audits/BenNeriaHayutOmegaTwo.md) | 已有分段检查 | [BenNeriaHayutOmegaTwoClub.lean](https://github.com/Infinilux/xiaoti-kuangzuo/blob/main/research-audits/BenNeriaHayutOmegaTwoClub.lean) |
@@ -50,10 +51,11 @@
 | [Väänänen–Welch · PS1C 与超紧基数](problems/ps1c-supercompact-powerset-definability) | 已有分段检查 | [PS1CPreservation.lean](https://github.com/Infinilux/xiaoti-kuangzuo/blob/main/research-audits/PS1CPreservation.lean) |
 | [新导出模型的 Θ 上界](problems/pfa-derived-model) | 已有分段检查 | [README.md](https://github.com/Infinilux/xiaoti-kuangzuo/blob/main/research-audits/pfa-derived-model-lean/README.md) |
 
-## 原论文问题 · 100
+## 原论文问题 · 101
 
 | 研究材料 | 目录与源码 |
 |---|---|
+| [The comparison orders of Laver Table Yarns have greatest elements](problems/qi-lty-critical-cut-height/PaperProof.md) | [目录](problems/qi-lty-critical-cut-height) · 纸稿 |
 | [A cardinal-arithmetic sufficient condition for Question 4.18 of Benhamou–Thei–Weltsch](problems/prikry-predistributivity-cardinal-arithmetic/PaperProof.md) | [目录](problems/prikry-predistributivity-cardinal-arithmetic) |
 | [A cardinal-preserving counterexample to Aguilera–Switzer Question 7.2](problems/reflecting-ordinals-ccc-increase/PaperProof.md) | [目录](problems/reflecting-ordinals-ccc-increase) |
 | [A complete convergent chain need not be one class-collapse extension](problems/set-theoretic-inevitability/paper/UncountableConvergentUnion.md) | [目录](problems/set-theoretic-inevitability) |
