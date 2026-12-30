@@ -8,6 +8,7 @@
 
 | 问题 | 范围 | 入口 |
 |---|---|---|
+| [Karagila–Yuan Q4.3 · 分裂对称积闭包](../../../problems/karagila-yuan-critical-embeddings) | 纸稿 · 精确分裂积覆盖判据，非任意提升；独评 3.64/5 | [RelativeTailClosureCriterion.md](../../../problems/karagila-yuan-critical-embeddings/paper/RelativeTailClosureCriterion.md) |
 | [Kaplan Q5.5/Q5.6 · 高连续统下有界测度分裂](../../../problems/kaplan-bounded-easton-measure-splitting) | 纸稿 · 高强度范围限定；非原题全解，独评 3.36/5 | [PaperProof.md](../../../problems/kaplan-bounded-easton-measure-splitting/PaperProof.md) |
 | [Goldberg Q4.5 第一独立问 · Mantle 无参定义复杂度](../../../problems/goldberg-mantle-definability-sigma3) | 纸稿 · 相对 ZFC，任意预定秩界内 Σ₂ 参数均排除；第二问未解；独评 3.6856/5 | [PaperProof.md](../../../problems/goldberg-mantle-definability-sigma3/PaperProof.md) · [BoundedParameters.md](../../../problems/goldberg-mantle-definability-sigma3/BoundedParameters.md) |
 | [Goldberg Q4.2 第二独立问 · Mantle 保留强紧致性](../../../problems/goldberg-mantle-strong-compactness) | 纸稿 · 第二问肯定；第一问未解；独评 3.40/5 | [PaperProof.md](../../../problems/goldberg-mantle-strong-compactness/PaperProof.md) |

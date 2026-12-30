@@ -554,3 +554,9 @@ ZF 内分离蕴涵更大的秩伯克利基数；反向从 RB+DC_λ 以自足 Ula
 ### Kaplan Q5.5/Q5.6 · 高连续统下有界测度分裂
 
 [原问题](https://arxiv.org/pdf/2507.20466v2#page=25) · [纸面证明](../../problems/kaplan-bounded-easton-measure-splitting/PaperProof.md)。κ⁺-超紧及给定基数算术下，大小 κ 的有界乘积保持 κ++ 与原高连续统，超紧致 fine 测度和其正规投影都有至少 κ⁺ 个扩张且各自超积模型相同。本定理不覆盖任意可测地面、精确全部分类或 Weak UA；不是两道全解。独立内部审计，3.36/5。
+
+
+<a id="ky43relativeclosure"></a>
+### Karagila–Yuan Q4.3 · 分裂积相对闭包加强
+
+[原题](https://pmc.ncbi.nlm.nih.gov/articles/PMC13736446/pdf/#page=8) · [精确闭包判据](../../problems/karagila-yuan-critical-embeddings/paper/RelativeTailClosureCriterion.md)。在分裂对称积、源覆盖性质下，尾模型的 λ 序列闭包与提升目标在源对称模型中的 λ 序列闭包及环境小集合捕获精确等价。非任意对称提升全解，独评3.64/5。
