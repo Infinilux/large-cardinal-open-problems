@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+| 大基数 / 内模型 | [EFHS Q3](https://arxiv.org/pdf/2108.12355v1#page=15) | 4.4 | 2.0 | **完整相对一致性肯定候选**：GCH+一个 +2-strong 足以构造两个不同 κ-闭相互初等嵌入内模型，映射在所有序数上相同。单有限种子、交换 Cohen 列、共同迭代与 tree-Prikry 恢复闭包；[纸稿](problems/efhs-q3-closed-mutual-embeddability/PaperProof.md)。双内部审计，未求精确强度；Gitik Q2 非重复。 |
 | 极端大基数 / 类强迫 | [Tsaprounis Q7.1](https://myria.math.aegean.gr/~ktsap/ultrahuge_cardinals.pdf#page=12) | 4.6 | 2.0 | **完整具体构造候选（开放式原问）**：非齐性类编码得 V=HOD+GA、无界 ¬GCH，同时保所有有限阶 C^(n)-ultrahuge，不降一级；[纸稿](problems/tsaprounis-q71-ultrahuge-continuum-coding/PaperProof.md)。内部双审。非穷尽所有强迫；Q7.2 仍开。 |
 | 大基数 / 无选择 | [DKO §2 注2](https://arxiv.org/pdf/2612.26418v1#page=3) | 4.4 | 3.0 | **完整相对一致性否定候选**：临界不必全临界，即使 DC_{<κ}；任意预设秩段可保留，精确等相容一个可测基数，DC_κ 恢复蕴涵。高秩成对选择障碍排除所有传递目标，而非仅排除超积或闭目标。[纸稿](problems/dko-critical-not-fully-critical/PaperProof.md)，内部双审。 |
 | 极端大基数 / 无选择 | [Duncan–Karagila–Osinski Q5.5](https://arxiv.org/pdf/2612.26418v1#page=10) | 4.7 | 2.0 | **完整相对一致性肯定候选**：分离⇒秩伯克利；RB+DC_λ 经保留 RB 的 tree-Prikry 分离；**纯 ZF 等相容加强已证**，用已发表 Goldberg 3.13/2.18 等，不再需要讲义归约或额外 DC。[加强证明](problems/dko-q55-quasi-strong-rank-berkeley/PureZFEquiconsistency.md)。[纸稿](problems/dko-q55-quasi-strong-rank-berkeley/PaperProof.md)，双独审，非证明 RB 相容。 |
