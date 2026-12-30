@@ -582,3 +582,11 @@ ZF 内分离蕴涵更大的秩伯克利基数；反向从 RB+DC_λ 以自足 Ula
 ### Goldberg §3.4 · 秩导出超积的内部捕获逆命题
 
 [原题](https://math.berkeley.edu/~goldberg/Papers/EvenOrdinalsAndTheKunenInconsistency.pdf#page=16) · [纸面证明](../../problems/goldberg-rank-derived-ultrapower-range/PaperProof.md)。相对 ZFC+I0，实际秩导出 U 的全超积保持良基与 Łoś，i[A]=i(A)，但 A 不是 V_(λ+1) 的部分满射像。Lem6.5/6.6 两个额外充分条件非必要；特殊 P(ε⁺) 及传递 S 未解。双内部纸审，4.14/5（区间3.92–4.34，优先线待定）。
+
+
+**Goldberg §3.4 加强：** [同一证明的 DC/Collection 版](../../problems/goldberg-rank-derived-ultrapower-range/PaperProof.md)。任意预定无限极限 ν<crit(k) 可另造 ν-DC 模型，并满足 Lem6.5/6.6 的充分条件与 X-sequence closure，仍否定一般集合逆命题；DC_crit 阻碍更强等式 i[A]=i(A) 的反例。非解决原特殊 P(ε⁺) 或传递集合。原有限模型的必要性反例保留，合并独评4.32（区间4.10–4.46，待定），不重复计数。
+
+<a id="boney-souldatos-jep"></a>
+### Boney–Souldatos Q1.4(i)(ii) · JEP/AP 与可测及部分强紧致阈值
+
+[原题](https://arxiv.org/pdf/1808.03017v2#page=3) · [纸面证明](../../problems/boney-souldatos-jep-measurable-reflection/PaperProof.md)。在原研究 LS<κ 范围内否定两问；给出固定LS 的 χ⁺-强紧致阈值与首个极限失败的余共尾限制。不限 LS 的原字面存在简单肯定例，不宣称全局 Hanf number 最佳值。独审3.68/5。
