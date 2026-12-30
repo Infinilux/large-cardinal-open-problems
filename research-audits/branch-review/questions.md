@@ -515,4 +515,4 @@ ZFC+GCH 上的全局延迟 lottery 迭代保留全部超紧致和可测超紧致
 
 [完整相对一致性候选纸稿](../../problems/dko-q55-quasi-strong-rank-berkeley/PaperProof.md) · [原题](https://arxiv.org/pdf/2612.26418v1#page=10) · [领域索引](subjects/inner-models.md)
 
-ZF 内分离蕴涵更大的秩伯克利基数；反向从 RB+DC_λ 以自足 Ulam/Woodin 可测后继证明、tree-Prikry 保留 RB 并奇异化 λ⁺，从而得到非秩反射及准强但非强临界。若接受 Goldberg 2025 讲义已陈述但未在本稿重新证明的 Woodin collapse 归约，即与 RB 等相容。非证明 ZF+RB 本身相容。多轮独立审计，无 Lean/外部同行审查。
+ZF 内分离蕴涵更大的秩伯克利基数；反向从 RB+DC_λ 以自足 Ulam/Woodin 可测后继证明、tree-Prikry 保留 RB 并奇异化 λ⁺，从而得到非秩反射及准强但非强临界。**更新：** [纯 ZF 精确等相容证明](../../problems/dko-q55-quasi-strong-rank-berkeley/PureZFEquiconsistency.md) 改用 Goldberg 已发表 Th6.3/3.13/7.5 和 Cor2.18，去掉额外 DC 和讲义归约输入。非证明 ZF+RB 本身相容。多轮独立审计，无 Lean/外部同行审查。
