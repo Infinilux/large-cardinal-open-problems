@@ -29,6 +29,7 @@
 | [Friedman–Gitman–Müller Q3](../../../problems/stable-core-non-idempotence) | 纸稿 · 部分 | [StableCoreNonIdempotence.md](../../../problems/stable-core-non-idempotence/paper/StableCoreNonIdempotence.md) |
 | [Garti–Hayut Q3.4](../../../problems/magidor-i0-nonlimit) | 条件推理 | [Magidor.common_condition](../../lean-preprint-cores/Cores/Magidor.lean#L365) |
 | [Hamkins Q10 · 可测情形](../../../problems/hamkins-laver-nonmeasurable-domain) | 条件推理 | [Laver.canonical](../../lean-preprint-cores/Cores/Laver.lean#L121) |
+| [Hamkins Q10 · 弱紧致情形](../../../problems/hamkins-laver-nonmeasurable-domain) | 纸稿 · 相对反例 | [WeakCompactDomain.md](../../../problems/hamkins-laver-nonmeasurable-domain/WeakCompactDomain.md) |
 | [Hamkins–Yao Q18、Q19](../../../problems/iterated-hod-grounds) | 条件推理 | [HODGrounds.q18 / HODGrounds.q19](../../../problems/iterated-hod-grounds/lean/HODGrounds.lean#L124) |
 | [Karagila–Yuan Q4.2](../../../problems/karagila-yuan-critical-embeddings) | 另有定理入口 | [KYGroundModel.Q42Composition.karagila_yuan_Q42_relative_consistency](../../../problems/karagila-yuan-critical-embeddings/lean/KYPortableQ42Complete.lean#L87) |
 | [Karagila–Yuan Q4.2 · YesMetaZFC](../../../problems/karagila-yuan-critical-embeddings) | 已有分段检查 | [README.md](../../../problems/karagila-yuan-critical-embeddings/lean-yesmetazfc/README.md) |
