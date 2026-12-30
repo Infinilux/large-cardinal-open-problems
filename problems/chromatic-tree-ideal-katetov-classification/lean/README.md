@@ -1,4 +1,4 @@
-# Chromatic ideals: Lean formalization of the inclusion classification and positive Katětov criterion
+# Chromatic ideals: exact inclusion and arbitrary Katětov classification
 
 Source: J. de J. Pelayo Gómez, [*Tree-derived ideals: Fubini iterations, limit amalgamations, and Katetov obstructions*, arXiv:2607.16572v1](https://arxiv.org/pdf/2607.16572v1#page=26), Definition 5.1, §6, Problems 9.1 and 9.3; the repository's [candidate paper proof](https://github.com/Infinilux/xiaoti-kuangzuo/blob/2497e14ad8bf844e79f3f71795d2e874d7bb291c/problems/chromatic-tree-ideal-katetov-classification/PaperProof.md), §§2–5.
 
@@ -9,17 +9,21 @@ Source: J. de J. Pelayo Gómez, [*Tree-derived ideals: Fubini iterations, limit 
 * `periodic_positive`: explicit periodic comparison $G_k\le_{KB}G_l$ for $0<l\le k$.
 * `finite_to_global_run_word`: transforms finite-prefix level witnesses with possibly varying recolorings into a single recoloring and increasing sequence (finite enumeration of functions between finite color sets, then greedy least-coordinate selection).
 * `finGrid_exists`, `grid_lattice`, `canonical_color_consistency`, `canonical_grid_recoloring`: actual finite-height grids on any prescribed increasing sequence of levels, extraction of two-level lattices, and the color-fiber constraint for any canonized grid of an arbitrary reduction. No radial or injectivity restriction is placed on this reduction.
-* `necessary_from_canonization` and `arbitrary_classification_from_canonization`: exact remaining input `RunCanonization` and the proof that it would imply the full arbitrary-map finite-word Katětov criterion. This input is a **hypothesis**, not an established Lean theorem. It requires canonized grids with increasing actual target levels from every arbitrary reduction. The compactification, localization and full-subgrid thinning in the paper-proof candidate §3.1–3.3 are not yet formalized. Consequently **neither the negative direction of central Problem 9.1 nor the full Katětov classification in Problem 9.3 is claimed complete**. No claim for Problem 9.4.
+* `MarkerCompactness.lean`: coordinate and countable-product sequential compactness of `(Option Nat)^Nat`, actual diagonal subsequence, infinite finite-color pigeonhole and countably many disjoint infinite refinements.
+* `MarkerTree.lean`: finite-height trees, full pruning preserving original splitting levels, marker assignment, finite-neighborhood localization with actual leaf images.
+* `CrossSeparation.lean`: two-level sample obstruction for arbitrary maps, both finite and infinite parent-marker cases; duplicate-marker lattices eliminated, all cross-child pairs of images separated at prescribed actual depths of common color.
+* `CanonicalInduction.lean`: remove constant-sample children after cross separation, height-one base, finite-height induction, realize strictly increasing actual depths, and prove `run_canonization` without a canonization hypothesis. The endpoint `arbitrary_classification` proves the full arbitrary finite-color word Katětov criterion of candidate §1, and `central_negative` proves the original central Problem 9.1 ($G_2\not\le_K G_3$). Together with `inclusion_iff`, this completes both inclusion and Katětov classifications of Problem 9.3. No claim for Problem 9.4. The strict periodic chain follows mathematically by the color-count comparison; the explicit all-periodic strict-chain endpoint remains to be added.
 
 ## Reproduce
 
 Lean 4.36.0, standard library only. In this directory:
 
 ```sh
-lean --trust=0 -DwarningAsError=true -DautoImplicit=false -o Chromatic.olean Chromatic.lean
-LEAN_PATH=. lean --trust=0 -DwarningAsError=true -DautoImplicit=false -o CanonizationBridge.olean CanonizationBridge.lean
-LEAN_PATH=. leanchecker --fresh Chromatic
-LEAN_PATH=. leanchecker --fresh CanonizationBridge
+export LEAN_PATH=.
+for module in Chromatic CanonizationBridge MarkerCompactness MarkerTree CrossSeparation CanonicalInduction; do
+    lean --trust=0 -DwarningAsError=true -DautoImplicit=false -o "$module.olean" "$module.lean"
+done
+leanchecker --fresh CanonicalInduction
 ```
 
-The endpoint axiom audits report only standard Lean foundations (`propext`, `Classical.choice`, `Quot.sound`), with some endpoints requiring fewer. No `sorry`, native-decide axioms, or new axioms.
+The endpoint axiom audits report only standard Lean foundations (`propext`, `Classical.choice`, `Quot.sound`). No `sorry`, native-decide axioms, or new axioms.
