@@ -1,0 +1,15 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+=== CharacterBlocks ===
+'CompactIdealCounterexample.covers_all_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactIdealCounterexample.character_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactIdealCounterexample.character_nontrivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactIdealCounterexample.bad_at_point_covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== BlockIdeal ===
+'CompactIdealCounterexample.small_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactIdealCounterexample.not_small_univ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactIdealCounterexample.small_p_ideal' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== BlockIdealQ43 ===
+'CompactIdealCounterexample.ideal_code_borel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactIdealCounterexample.ideal_code_analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactIdealCounterexample.actual_proper_analytic_p_ideal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactIdealCounterexample.question43_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]

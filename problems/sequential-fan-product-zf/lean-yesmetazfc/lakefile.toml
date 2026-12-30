@@ -1,0 +1,25 @@
+name = "SequentialFanProductZF"
+defaultTargets = ["FanSentence"]
+
+[[require]]
+name = "YesMetaZFC"
+git = "https://github.com/lanxinge/YesMetaZFC.git"
+rev = "fdf328e5e071457225cbe981b98f7091b7e341b5"
+
+[[lean_lib]]
+name = "FanBasics"
+
+[[lean_lib]]
+name = "RussellRanges"
+
+[[lean_lib]]
+name = "FanCompact"
+
+[[lean_lib]]
+name = "FanProduct"
+
+[[lean_lib]]
+name = "FanConclusion"
+
+[[lean_lib]]
+name = "FanSentence"
