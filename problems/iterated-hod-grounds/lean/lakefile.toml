@@ -1,0 +1,10 @@
+name = "iterated-hod-grounds"
+version = "0.1.0"
+defaultTargets = ["HODGrounds"]
+
+[leanOptions]
+warningAsError = true
+autoImplicit = false
+
+[[lean_lib]]
+name = "HODGrounds"
