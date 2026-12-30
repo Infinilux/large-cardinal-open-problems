@@ -72,3 +72,6 @@ The example has \(|A|=\kappa\), so is not progressive. It gives no decision of Q
 
 
 **Audit and bounded literature check (2026-12-30).** Independent reader verified the exact definitions, both numbered questions, unrestricted domain, and the use of Donder's internal core-model regularity theorem. Searches for the title, question numbers, Mahlo/Donder combination and related papers, including Benhamou arXiv:2603.00305 and four Hexagon queries, found no explicit prior answer to this separation. This is a limited search, not a global priority assertion. No Lean or human peer review.
+
+
+**Separate question.** [Q6.4](StrongSpectrumAboveSupremum.md) is answered by a different construction from one supercompact, in which a possible cofinality above the supremum does not belong to the strong spectrum.
