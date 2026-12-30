@@ -1,6 +1,0 @@
-Fresh strict replay all five modules, Lean 4.36.0 Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842, --trust=0 -DwarningAsError=true, exit 0.
-'PsiStar.problem425' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PsiStar.generalized_luzin_family' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PsiStar.oneStar' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PsiStar.inequality_eq_succ_of_gch' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PsiStar.uniformCofinality_eq' depends on axioms: [propext, Classical.choice, Quot.sound]

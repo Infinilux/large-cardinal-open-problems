@@ -1,5 +1,0 @@
-Independent fresh strict replay of all three modules, Lean 4.36.0 / YesMetaZFC fdf328e5e071457225cbe981b98f7091b7e341b5, --trust=0 -DwarningAsError=true -t 0, exit0.
-'BanerjeeQ62.question6_2_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
-'BanerjeeQ62.no_AC2_countermodel_Q3' depends on axioms: [propext, Classical.choice, Quot.sound]
-'BanerjeeQ62.q62direction_derives_ZF' depends on axioms: [propext, Classical.choice, Quot.sound]
-Scope: explicit ZF reverse-separation branch only, not ZFA or full equivalence.
