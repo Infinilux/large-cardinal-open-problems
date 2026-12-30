@@ -1,53 +1,51 @@
-# 小题狂做｜算法、计算复杂性与自动机
+# 算法、计算复杂性与自动机
 
-本分支是 `main` 的按领域筛选副本，保留完整的原始题目目录、证明、脚本和 Lean 代码（如有）。仅用于分类阅读，**不要将过滤后的分类分支反向合并到 main**；main 是全量研究记录和统一发布入口。
+[小题狂做](https://github.com/Infinilux/xiaoti-kuangzuo/blob/main/README.md) · [核验范围](https://github.com/Infinilux/xiaoti-kuangzuo/blob/main/research-audits/branch-review/README.md) · [按题号找定理](https://github.com/Infinilux/xiaoti-kuangzuo/blob/main/research-audits/branch-review/questions.md) · [来源 c16d987d03](https://github.com/Infinilux/xiaoti-kuangzuo/commit/c16d987d036a9379445fc74acd3263606625de05)
 
-来源快照：[`c48b90077ce9`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/c48b90077ce95f50d03f8f0af924f956a2353744)。此分支当前收录 26 个主题条目；类别不等于研究完成状态。请以每个证明的精确范围和核验状态为准。完全候选解、部分结果和已有结果的独立复证均明确区分，未同行评审的候选证明不声称已获学界确认。
+此分支供按领域浏览。研究文件与来源提交逐字一致。请在主库修改原件，保留本分支的独立历史。跨领域条目和公共工程链接到主库。
 
-## 本领域目录
+收录 **29** 个主题条目，另有 0 个跨领域入口。一行代表一个目录或一份独立稿件。标题取自其中一份材料，源码数量只用于定位。
 
-### adjacent-math
+## 原论文问题 · 1
 
-- [cfon-planar](adjacent-math/cfon-planar)
-- [constrained-crossover](adjacent-math/constrained-crossover)
-- [degree-set-mst](adjacent-math/degree-set-mst)
-- [deterministic-bandwidth](adjacent-math/deterministic-bandwidth)
-- [distributed-tree-automata](adjacent-math/distributed-tree-automata)
-- [dsl-synthesis](adjacent-math/dsl-synthesis)
-- [finite-language-decomposition](adjacent-math/finite-language-decomposition)
-- [finite-pinwheel-covering](adjacent-math/finite-pinwheel-covering)
-- [image-bounded-automata](adjacent-math/image-bounded-automata)
-- [isometric-universal-graphs](adjacent-math/isometric-universal-graphs)
-- [maxcut-maxst](adjacent-math/maxcut-maxst)
-- [mim-width](adjacent-math/mim-width)
-- [multipacking](adjacent-math/multipacking)
-- [out-of-order-membership](adjacent-math/out-of-order-membership)
-- [p-free-misere](adjacent-math/p-free-misere)
-- [probabilistic-word-membership](adjacent-math/probabilistic-word-membership)
-- [regular-property-testing](adjacent-math/regular-property-testing)
-- [reversible-critical-set](adjacent-math/reversible-critical-set)
-- [sidestep-complexity](adjacent-math/sidestep-complexity)
-- [sigma-chain-pastification](adjacent-math/sigma-chain-pastification)
-- [subregular-membership](adjacent-math/subregular-membership)
-- [translucent-automata](adjacent-math/translucent-automata)
-- [translucent-word-automata](adjacent-math/translucent-word-automata)
-- [ufa-disambiguation](adjacent-math/ufa-disambiguation)
-- [upper-clique-transversal](adjacent-math/upper-clique-transversal)
+| 研究材料 | 目录与源码 |
+|---|---|
+| [A linear-in-budget dynamic program for k-admissible matchings of trees](problems/tree-admissible-matchings/paper/TreeAdmissibleDP.md) | [目录](problems/tree-admissible-matchings) |
 
-最近同步自 main：[`e102bd5581d4`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/e102bd5581d4f3fb223a7084ae9b2d63d7e12930)
+## 相关研究 · 26
 
-## 全仓库及其他分类
+| 研究材料 | 目录与源码 |
+|---|---|
+| [A finite-horizon covering variant that recovers the infinite density threshold](adjacent-math/finite-pinwheel-covering/paper/HorizonThreshold.md) | [目录](adjacent-math/finite-pinwheel-covering) · [Lean × 1](adjacent-math/finite-pinwheel-covering/lean/HorizonThreshold.lean) |
+| [An independent deterministic translucent-word automaton with a nonsemilinear language](adjacent-math/translucent-word-automata/paper/IndependentNonSemilinearity.md) | [目录](adjacent-math/translucent-word-automata) |
+| [An XP algorithm for Upper Clique Transversal with a simultaneous interval representation](adjacent-math/upper-clique-transversal/paper/SimultaneousIntervalXP.md) | [目录](adjacent-math/upper-clique-transversal) |
+| [Complexity and structure of constrained self-crossover](adjacent-math/constrained-crossover/paper/OneStepComplexity.md) | [目录](adjacent-math/constrained-crossover) · [Lean × 1](adjacent-math/constrained-crossover/lean/StructuralCriterion.lean) |
+| [Exact affine graph operations for mim-width and its variants](adjacent-math/mim-width/paper/AffineWidthOperation.md) | [目录](adjacent-math/mim-width) |
+| [Exact collision probability is #P-complete, even with two columns](adjacent-math/commutative-circuit-expressiveness/paper/CollisionCountingComplexity.md) | [目录](adjacent-math/commutative-circuit-expressiveness) |
+| [Exact constant-memory classification for out-of-order regular-language membership](adjacent-math/out-of-order-membership/paper/ConstantSpaceLanguages.md) | [目录](adjacent-math/out-of-order-membership) |
+| [Exact membership complexity for symmetric definite and power-separating languages](adjacent-math/subregular-membership/paper/SymmetricDefiniteAndPowerSeparating.md) | [目录](adjacent-math/subregular-membership) |
+| [Exact probabilistic membership: one counter net versus two](adjacent-math/probabilistic-word-membership/paper/CounterNetThreshold.md) | [目录](adjacent-math/probabilistic-word-membership) |
+| [Exact-size optimization for partition-oracle disambiguation](adjacent-math/ufa-disambiguation/paper/OptimalPartitionOracleComplexity.md) | [目录](adjacent-math/ufa-disambiguation) |
+| [Finite languages whose smaller intersection factors must all be infinite](adjacent-math/finite-language-decomposition/paper/InfiniteFactors.md) | [目录](adjacent-math/finite-language-decomposition) · [Lean × 1](adjacent-math/finite-language-decomposition/lean/InfiniteFactors.lean) |
+| [Fixed-parameter-width decision for deterministic finite-language bandwidth](adjacent-math/deterministic-bandwidth/paper/FixedBandwidthDecision.md) | [目录](adjacent-math/deterministic-bandwidth) · [Lean × 5](adjacent-math/deterministic-bandwidth/lean) |
+| [Full two-color conflict-free open-neighborhood coloring of planar graphs](adjacent-math/cfon-planar/paper/TwoColorComplexity.md) | [目录](adjacent-math/cfon-planar) |
+| [Hamming and edit-distance classifications are not identical](adjacent-math/regular-property-testing/paper/EditDistanceCounterexample.md) | [目录](adjacent-math/regular-property-testing) · [Lean × 1](adjacent-math/regular-property-testing/lean/EditDistanceCounterexample.lean) |
+| [Linear, not quadratic, DAG complexity of Σ-chain reset-automata pastification](adjacent-math/sigma-chain-pastification/paper/LinearDAG.md) | [目录](adjacent-math/sigma-chain-pastification) |
+| [Literature audit: P-free comparison in integer-free universes (Open Problem 4.1)](adjacent-math/p-free-misere/paper/IntegerFreeComparison.md) | [目录](adjacent-math/p-free-misere) · [Lean × 1](adjacent-math/p-free-misere/lean/MinimalSubposition.lean) |
+| [Minimum isometric-universal graph for two outerplanar graphs is NP-complete](adjacent-math/isometric-universal-graphs/paper/TwoOuterplanarComplexity.md) | [目录](adjacent-math/isometric-universal-graphs) |
+| [Multipacking on planar graphs is fixed-parameter tractable in solution size](adjacent-math/multipacking/paper/PlanarFPT.md) | [目录](adjacent-math/multipacking) |
+| [O(n log n) log-cost RAM membership for non-returning deterministic automata with translucent letters](adjacent-math/translucent-automata/paper/LinearWordRAMMembership.md) | [目录](adjacent-math/translucent-automata) |
+| [Parse-tree-size DSL synthesis is undecidable](adjacent-math/dsl-synthesis/paper/ParseTreeSizeUndecidability.md) | [目录](adjacent-math/dsl-synthesis) |
+| [Sharp mortality lengths for k-image-bounded automata](adjacent-math/image-bounded-automata/paper/SharpMortalityLength.md) | [目录](adjacent-math/image-bounded-automata) · [Lean × 5](adjacent-math/image-bounded-automata/lean) |
+| [Sidestepping domination and exact graph optimization](adjacent-math/sidestep-complexity/paper/DominationAndExactOptimization.md) | [目录](adjacent-math/sidestep-complexity) |
+| [Strict switching does not change the unbounded-component language classes](adjacent-math/distributed-tree-automata/paper/StrictSwitch.md) | [目录](adjacent-math/distributed-tree-automata) · [Lean × 1](adjacent-math/distributed-tree-automata/lean/TwoComponentTMode.lean) |
+| [Tight parameter dependence and a kernel lower bound for reversible f-Critical Set](adjacent-math/reversible-critical-set/paper/QuadraticExponentAndKernelLowerBound.md) | [目录](adjacent-math/reversible-critical-set) |
+| [Weighted MaxCut above the maximum spanning tree is W&#91;1&#93;-hard](adjacent-math/maxcut-maxst/paper/WeightedHardness.md) | [目录](adjacent-math/maxcut-maxst) |
+| [Weighted Set of Degrees MST is W&#91;1&#93;-hard for vertex cover number](adjacent-math/degree-set-mst/paper/WeightedVertexCoverHardness.md) | [目录](adjacent-math/degree-set-mst) |
 
-- [main 全量仓库](https://github.com/Infinilux/xiaoti-kuangzuo/tree/main)
-- [完整研究榜单](https://github.com/Infinilux/xiaoti-kuangzuo/blob/main/ResearchBacklog.zh.md)
-- [逐题计数台账](https://github.com/Infinilux/xiaoti-kuangzuo/blob/main/research-audits/2026-12-27-count-ledger.md)
-- [Dot 新成果台账](https://github.com/Infinilux/xiaoti-kuangzuo/blob/main/research-audits/Dot-2026-12-27.md)
-- [内模型、大基数与集合论地质学](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/inner-models)
-- [集合论、选择公理、强迫与基数不变量](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/set-theory)
-- [数理逻辑、模型论及可计算结构](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/logic-model-theory)
-- [描述集合论、Borel 与无穷组合](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/infinite-combinatorics)
-- [图论、有限组合与极值问题](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/graph-combinatorics)
-- [代数、群论、交换代数与数论](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/algebra-number-theory)
-- [几何、拓扑与分形](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/geometry-topology)
-- [分析、概率、动力系统与优化](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/analysis-probability)
-- [算法、计算复杂性与自动机](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/algorithms-complexity)
+## 独立研究稿 · 2
+
+| 研究材料 | 目录与源码 |
+|---|---|
+| [Constant-time CMSO testing on bounded-degree, bounded-treewidth structures](research-audits/AdlerHarwathConstantTimeCMSOTesting.md) | 独立稿件 |
+| [Guarantee and obligation languages on words-on-trees](research-audits/BenerecettiEtAlGuaranteeObligationWoT.md) | 独立稿件 |
