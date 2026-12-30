@@ -145,3 +145,6 @@ This is precisely Claim 4.2 and the bound used in their subsequent Claim 4.3. Th
 
 
 **Independent audits.** Two independent readers checked the high-floor preparation, small-embedding reflection argument, lifted coherence and closure, and the stated use of Gitik's one-level forcing. The tightened hereditary-size bound was independently checked. The source-current single partially supercompact question and preservation of all original gap cardinals are not claimed. This is a candidate paper proof, with no human peer review or Lean verification.
+
+
+**Further prior-art note.** Inbar Oren, [*Stationary reflection using ancestrally forced conditions*, arXiv:2607.28350v1](https://arxiv.org/abs/2607.28350), obtains stationary reflection at successors of singular cardinals of uncountable cofinality from weaker hypotheses, including a single partially supercompact cardinal, without coupling this with failure of SCH. His concluding discussion identifies the SCH-failure extension as further work. Our bounded subcompact-gap replacement addresses the simultaneous reflection plus failure-of-SCH configuration, not the reflection-only result.
