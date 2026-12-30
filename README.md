@@ -4,12 +4,13 @@
 
 此分支供按领域浏览。研究文件与来源提交逐字一致。请在主库修改原件，保留本分支的独立历史。跨领域条目和公共工程链接到主库。
 
-收录 **134** 个主题条目，另有 14 个跨领域入口。一行代表一个目录或一份独立稿件。标题取自其中一份材料，源码数量只用于定位。
+收录 **135** 个主题条目，另有 14 个跨领域入口。一行代表一个目录或一份独立稿件。标题取自其中一份材料，源码数量只用于定位。
 
 ## 按问题查找
 
 | 问题 | 范围 | 入口 |
 |---|---|---|
+| [BNU Q1.5 · SCH 失败与驻集反射的有界次紧致上界](problems/bnu-sch-reflection-subcompact-gaps) | 纸稿 · 范围内强度改善 | [PaperProof.md](problems/bnu-sch-reflection-subcompact-gaps/PaperProof.md) |
 | [Benhamou Q3.16 · 奇异点谱与 SCH 精确等价](problems/benhamou-point-spectrum-sch-equivalence) | 纸稿 · 完整相对否定 | [PaperProof.md](problems/benhamou-point-spectrum-sch-equivalence/PaperProof.md) · [SSH 等价](problems/benhamou-point-spectrum-sch-equivalence/PseudopowerEquivalence.md) |
 | [Gitik Q4 · 精确与模小集合超滤子特征数相等](problems/gitik-exact-modulo-small-ultrafilter-character) | 纸稿 · 完整 ZFC 肯定 | [PaperProof.md](problems/gitik-exact-modulo-small-ultrafilter-character/PaperProof.md) |
 | [Gilton Q6.1、Q6.3 · Mahlo 下 PCF 与强 Tukey 谱分离](problems/gilton-mahlo-pcf-tukey-separation) | 纸稿 · 完整相对否定 | [PaperProof.md](problems/gilton-mahlo-pcf-tukey-separation/PaperProof.md) · [Q6.4](problems/gilton-mahlo-pcf-tukey-separation/StrongSpectrumAboveSupremum.md) · [渐进集强化](problems/gilton-mahlo-pcf-tukey-separation/ProgressiveStrongSpectrum.md) |
@@ -19,10 +20,11 @@
 | [Enayat–Hamkins Remark 3.8](problems/definable-ordinal-pair-partition-failure) | 条件推理 | [OrdinalColouring.remark38 / OrdinalColouring.both_colours](problems/definable-ordinal-pair-partition-failure/lean/OrdinalColouring.lean#L389) |
 | [约化随机代数的分裂数、收割数](problems/random-algebra-almost-refinement) | 条件推理 | [RandomPart.Coin.reduced_power](https://github.com/Infinilux/xiaoti-kuangzuo/blob/main/research-audits/lean-preprint-cores/Cores/ReducedPower.lean#L80) |
 
-## 原论文问题 · 109
+## 原论文问题 · 110
 
 | 研究材料 | 目录与源码 |
 |---|---|
+| [Simultaneous stationary reflection and failure of SCH from bounded subcompactness](problems/bnu-sch-reflection-subcompact-gaps/PaperProof.md) | [目录](problems/bnu-sch-reflection-subcompact-gaps) · 纸稿（部分解） |
 | [Singular-cardinal arithmetic exactly controls a point-spectrum question](problems/benhamou-point-spectrum-sch-equivalence/PaperProof.md) | [目录](problems/benhamou-point-spectrum-sch-equivalence) · 纸稿 |
 | [Exact and modulo-small character of every uniform ultrafilter coincide](problems/gitik-exact-modulo-small-ultrafilter-character/PaperProof.md) | [目录](problems/gitik-exact-modulo-small-ultrafilter-character) · 纸稿 |
 | [Separating the strong Tukey spectrum from possible cofinalities in a constructible Mahlo model](problems/gilton-mahlo-pcf-tukey-separation/PaperProof.md) | [目录](problems/gilton-mahlo-pcf-tukey-separation) · 纸稿 |
