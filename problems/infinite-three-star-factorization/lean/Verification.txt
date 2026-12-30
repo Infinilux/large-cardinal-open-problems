@@ -1,0 +1,23 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+=== StarTree ===
+'ThreeStarFactorization.incidence_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== StarRoutes ===
+'ThreeStarFactorization.step_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeStarFactorization.two_away_route' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== StarLong ===
+'ThreeStarFactorization.A0_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeStarFactorization.A0_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== StarMultiplicity ===
+'ThreeStarFactorization.infinitely_many_old_leaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeStarFactorization.centre_moves_away' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== StarShift ===
+'ThreeStarFactorization.A1_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeStarFactorization.A1_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeStarFactorization.infinite_new_leaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== StarFinal ===
+'ThreeStarFactorization.every_pair_one_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeStarFactorization.nat_factors_stars' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeStarFactorization.three_star_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== StarIso ===
+'ThreeStarFactorization.iso_three_stars' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeStarFactorization.original_S3_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]

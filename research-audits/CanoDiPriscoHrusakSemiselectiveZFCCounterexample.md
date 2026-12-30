@@ -1,0 +1,70 @@
+# A semiselective coideal without a P-point in ZFC
+
+**Status:** complete candidate paper proof, pending independent review. The claimed correction concerns the linked version of record.
+
+## Source and claims
+
+Julián C. Cano, Carlos A. Di Prisco, and Michael Hrušák, [*Some combinatorial properties of semiselective ideals*](https://doi.org/10.1017/jsl.2026.10185), *Journal of Symbolic Logic*, First View, pp. 1–23, prove under CH and the failure of the Suslin hypothesis that some semiselective coideal contains no P-point (Theorem 5.2). Their Question 6.7 asks whether the failure of the Suslin hypothesis is needed to get a semiselective coideal with no selective ultrafilter from CH; Question 6.8 asks whether CH is consistent with every semiselective coideal containing a selective ultrafilter. Their Theorem 6.1 also asserts the consistency with ZFC, without CH, of the latter universal statement. These are the numbers in the [version of record, §§5–6](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/51E2E956FBF2635C98276F4B08A8B87E/S0022481226101856a.pdf/some-combinatorial-properties-of-semiselective-ideals.pdf).
+
+**Theorem (ZFC).** There is an ideal \(\mathcal I\) on \(\omega\) whose positive coideal \(\mathcal H\) is semiselective and contains no nonprincipal P-point. Moreover, its forcing \((\mathcal H,\subseteq^*)\) is countably distributive but not proper.
+
+Since selective ultrafilters are P-points, the answers to Questions 6.7 and 6.8 are yes and no, respectively, and the universal statement in Theorem 6.1 has a ZFC negation. The proof uses the tree-embedding approach of the source's Theorem 5.2, replacing the Suslin tree by a labelled club-shooting tree, and uses the geometry of its almost-disjoint successor sets in place of countable levels.
+
+## 1. The labelled tree
+
+Fix a stationary co-stationary set \(S\subseteq\omega_1\). Such a set exists in ZFC: for each infinite countable \(\beta\) fix an enumeration of \(\beta\) by \(\omega\). For each \(\alpha<\omega_1\), by countable completeness of the nonstationary ideal, \(\alpha\) appears at some fixed enumeration position on a stationary set of \(\beta>\alpha\). Some two distinct \(\alpha\)'s have the same such position, and the corresponding two stationary sets are disjoint.
+
+Let \(P\) be the tree of nonempty sequences
+\[
+t=\langle(\alpha_\xi,z_\xi):\xi\le\gamma\rangle
+\qquad(\gamma<\omega_1),
+\]
+together with the empty sequence. Require that \(\langle\alpha_\xi:\xi\le\gamma\rangle\) be strictly increasing and continuous with values in \(S\), and that \(z_\xi\in2^\omega\), with \(z_\xi=0^\omega\) at every nonzero limit index \(\xi\). Conditions strengthen by end extension, denoted \(t\succeq s\). Every node has exactly \(\mathfrak c\) immediate successors: append an element of \(S\) above its last ordinal and any real label, or start with any ordinal in \(S\) and any label at the empty node. At a nonzero limit index, the values of the whole earlier prefix determine **at most one** next pair, namely the supremum of the earlier ordinals with label \(0^\omega\). If the supremum is not in \(S\), there is no such node. In particular, any two incomparable nodes first differ at an index that is either zero or a successor.
+
+**Countable distributivity.** Let \(s\in P\) and let \((D_n)\) be a sequence of dense open sets in this forcing order. Choose a sufficiently large regular \(\theta\) and a countable \(M\prec H_\theta\) containing the parameters, with \(\delta=M\cap\omega_1\in S\), possible since the set of such heights (before restriction to \(S\)) contains a club. Fix an external sequence cofinal in \(\delta\). Inside \(P\cap M\), build a sequence \(s=s_0\preceq s_1\preceq\cdots\) meeting \(D_n\) at stage \(n+1\), with strictly increasing domains and last ordinals eventually above each member of the cofinal sequence. For each step use elementarity, since each member of the cofinal sequence lies in \(M\), last ordinals can be increased arbitrarily, and \(D_n\in M\) is dense open. Every countable ordinal in a condition in \(M\) is in \(M\), since the condition and its entries form a countable set in \(M\), so the supremum of the ordinal entries of the union is exactly \(\delta\). The union has a countable nonzero limit length. Append \((\delta,0^\omega)\) there. The resulting member of \(P\) extends all \(s_n\), satisfies continuity and the tag rule, and belongs to all \(D_n\).
+
+The forcing therefore preserves \(\omega_1\), since countably many dense open sets deciding the coordinates of a countable ordinal sequence can be met by one condition. On the other hand, the union of a generic filter's conditions projects to a closed unbounded subset of \(\omega_1\) contained in \(S\). Last ordinals exceeding any fixed \(\beta<\omega_1\) form dense requirements. Closedness follows because a condition with larger last ordinal gives the entire earlier segment, including each of its limit points. Thus this forcing destroys stationarity of \(\omega_1\setminus S\), and is not proper. In the ground model there is no branch having a node through every index below \(\omega_1\), since its ordinal entries would already form a club contained in \(S\).
+
+## 2. The coideal
+
+Recursively assign \(F_s\in[\omega]^\omega\) to every node \(s\), starting with \(F_\varnothing=\omega\). Once \(F_s\) is defined, fix a bijection \(e_s:2^{<\omega}\to F_s\), and assign the immediate successors of \(s\) bijectively to the full branches
+\[
+B_{s,z}=\{e_s(z\upharpoonright k):k<\omega\}\quad (z\in2^\omega).
+\]
+We require the set of a child to be an infinite subset of its own full branch.
+
+At the same node \(s\), consider all two-piece partitions of \(F_s\) and all partitions of \(F_s\) into countably many finite pieces. There are at most \(\mathfrak c\) requirements, so assign them injectively to distinct immediate successors, each already designated its full branch. For a two-piece partition, take an infinite subset of the designated branch in one piece. For a finite-piece partition, take an infinite subset of the designated branch meeting each piece in at most one point; an infinite branch meets infinitely many of the finite pieces. For any unassigned child use its full branch. A node whose last index is a nonzero limit is assigned an infinite pseudointersection of the sets at all its strict predecessors. This is possible by the ordinary countable diagonal construction on the decreasing-mod-finite chain of infinite sets. This recursion can be done by increasing last index for all nodes, choosing the sibling assignments together at every step.
+
+Thus \(s\preceq t\) gives \(F_t\subseteq^*F_s\). For incomparable nodes, their common prefix before the first disagreement is an actual node (possibly empty), and two different immediate successors there have almost-disjoint full branches. It follows that incomparable nodes have almost-disjoint sets. A strict ancestor \(s\prec t\) satisfies \(F_s\not\subseteq^*F_t\): choose a sibling of the immediate successor of \(s\) along \(t\). The sibling contributes an infinite subset of \(F_s\) almost disjoint from \(F_t\). In particular, \(F_t\subseteq^*F_s\) exactly when \(s\preceq t\).
+
+Define
+\[
+\mathcal H=\{A\subseteq\omega:\exists s\in P\ (F_s\subseteq^*A)\}.
+\]
+This family is upward closed, is invariant under finite changes, includes \(\omega\), and excludes finite sets. It is partition regular: if \(F_s\subseteq^*A\cup A'\), partition \(F_s\) by membership in \(A\), and use the child assigned to that partition. Its set is almost contained in \(A\) or \(A'\). Thus the complement of \(\mathcal H\) is a proper ideal \(\mathcal I\).
+
+For a finite-piece partition of \(A\in\mathcal H\), choose \(s\) with \(F_s\subseteq^*A\). Intersect those pieces with \(F_s\), and also allow \(F_s\setminus A\) as one finite piece if nonempty. The appropriate child gives an \(\mathcal H\)-positive infinite set of which the intersection with \(A\) still belongs to \(\mathcal H\) and meets each original piece in at most one point. This is the source's property (q). Also \(s\mapsto F_s\) is a dense embedding of \(P\) into \((\mathcal H,\subseteq^*)\), respecting the respective orders and incompatibility. Indeed, order reflection was proved above and two almost-disjoint images cannot have a common positive lower bound. Thus the forcing equivalence gives the claimed countable distributivity and nonproperness of \((\mathcal H,\subseteq^*)\).
+
+We verify semiselectivity in the version-of-record Definition 2.4, with actual inclusion in its dense sets. Let \(A\in\mathcal H\) and let \(\mathcal D_n\) be dense open subsets of \((\mathcal H,\subseteq)\). The sets of nodes \(t\) for which \(F_t\subseteq^* A_n\) for some \(A_n\in\mathcal D_n\) are open dense in \(P\): below a given \(s\), first choose \(A_n\subseteq F_s\) in \(\mathcal D_n\), then find \(F_t\subseteq^*A_n\), which forces \(t\succeq s\). Starting below a witness for \(A\), countable distributivity supplies a common node. Intersect its \(F_t\) with \(A\) to obtain \(B\in\mathcal H\) with \(B\subseteq A\) and, for each \(n\), \(B\subseteq^*A_n\) for a selected \(A_n\in\mathcal D_n\). This is the source's property (p\({}^w\)).
+
+For the final diagonal, choose strictly increasing integers \(k_i\) starting at \(0\) so that
+\[
+B\cap[k_{i+2},\infty)\subseteq A_m \quad\text{for every }m<k_{i+1}.
+\]
+At each step only finitely many \(m\)'s are involved. By property (q) thin \(B\) to a positive set meeting each block \([k_i,k_{i+1})\) in at most one point. Keep the part on even or on odd blocks that is positive, by partition regularity, and call it \(C\). If \(m\in C\cap[k_i,k_{i+1})\), its later points in \(C\) all lie at or above \(k_{i+2}\), so \(C/m\subseteq A_m\). Since \(C/m\in\mathcal H\) and \(\mathcal D_m\) is downward closed within \(\mathcal H\), \(C/m\in\mathcal D_m\). This is precisely the required diagonalization. Equivalently, the source's Proposition 2.5 combines (q) and (p\({}^w\)) to get the same result.
+
+## 3. A compatible P-point would produce a ground-model club
+
+Assume that a nonprincipal P-point \(U\) is contained in \(\mathcal H\). This means \(U\) is an ultrafilter on \(\omega\) and every countable family in \(U\) has a pseudointersection belonging to \(U\). We show that \(U\) canonically picks a cofinal branch of \(P\).
+
+First suppose \(F_s\in U\). The prefix cones \(e_s[\{u\in2^{<\omega}:v\subseteq u\}]\) for \(v\in2^k\) partition \(F_s\) up to finitely many points, so \(U\) contains exactly one of them for each \(k\). The chosen prefixes are coherent and define \(z\in2^\omega\). Using the P-point property, take \(A\in U\) with \(A\subseteq F_s\) and almost contained in every chosen cone. If \(z'\ne z\), some chosen cone intersects \(B_{s,z'}\) only finitely, whence \(A\cap B_{s,z'}\) is finite. Let \(t_z\) be the child assigned \(B_{s,z}\). If \(F_{t_z}\notin U\), then \(A\setminus F_{t_z}\in U\subseteq\mathcal H\). This set meets the set of every immediate successor of \(s\) only finitely, an impossibility: any positive subset of \(F_s\) has a witness \(F_t\) with \(t\succeq s\) by order reflection, and can strengthen that witness to a node extending an immediate successor of \(s\). Thus \(F_{t_z}\in U\). It is the unique child's set in \(U\), because sibling sets have finite intersection.
+
+At a nonzero countable limit \(\gamma\), suppose a coherent prefix with nodes \(s_\xi\) through their respective last indices \(\xi<\gamma\) has been selected, with all \(F_{s_\xi}\in U\). Take \(A\in U\) almost contained in all of them. Any witness \(F_t\subseteq^*A\) for its positivity must extend every \(s_\xi\), by order reflection. Thus it has an initial segment \(s_\gamma\) through index \(\gamma\), which is the unique possible such node by continuity and the fixed real tag. In particular, if the supremum of the ordinals of the prefix were not in \(S\), the positive witness would already be impossible. If \(F_{s_\gamma}\notin U\), take a positive witness \(F_{t'}\) for \(A\setminus F_{s_\gamma}\in U\). Again \(t'\) extends the same preceding nodes and hence extends \(s_\gamma\), which is impossible for an infinite \(F_{t'}\) almost contained in the complement of \(F_{s_\gamma}\). Therefore \(F_{s_\gamma}\in U\).
+
+Starting at \(F_\varnothing\in U\), these two rules define in the ground model a coherent branch through every countable index. The ordinal entries form a strictly increasing continuous sequence in \(S\) of length \(\omega_1\); in particular its range is a club contained in \(S\). This contradicts co-stationarity and completes the proof.
+
+## 4. Scope of the correction
+
+In §6.1 just before §6.2, the published argument attempts to deduce properness of \((\mathcal I^+,\subseteq^*)\) for **every** semiselective \(\mathcal I\) from a diagonalization through dense sets in a countable elementary submodel. Such a diagonalization supplies witnesses in the full dense sets, not predensity of their intersections with the submodel, which properness requires. The club-shooting example gives a counterexample to that implication, independently of the failure of the theorem it is used to prove. None of this disputes countable distributivity or the existence of a generic selective ultrafilter in an appropriate extension; the obstruction is to an ultrafilter already in the given universe.
+
+The classical semiselectivity background is I. Farah, [*Semiselective coideals*](https://doi.org/10.1112/S0025579300014054), *Mathematika* 45 (1998), 79–103. For the distinctions involving ordinary happy families, their Mathias forcing and semiselectivity, see I. Neeman and Z. Norwood, [*Happy and mad families in \(L(\mathbb R)\)*](https://math.ucla.edu/~ineeman/hmlr.pdf), in particular Lemma 26 on happy families and the remarks following Theorem 28. Those results do not assert properness of the quotient forcing of arbitrary semiselective coideals. The labelled construction here uses only ZFC and the displayed diagonal criterion, not a preservation theorem about those forcings.

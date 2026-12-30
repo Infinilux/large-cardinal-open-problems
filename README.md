@@ -1,102 +1,106 @@
-# 小题狂做｜描述集合论、Borel 与无穷组合
+# 描述集合论、Borel 与无穷组合
 
-本分支是 `main` 的按领域筛选副本，保留完整的原始题目目录、证明、脚本和 Lean 代码（如有）。仅用于分类阅读，**不要将过滤后的分类分支反向合并到 main**；main 是全量研究记录和统一发布入口。
+[小题狂做](https://github.com/Infinilux/xiaoti-kuangzuo/blob/main/README.md) · [核验范围](https://github.com/Infinilux/xiaoti-kuangzuo/blob/main/research-audits/branch-review/README.md) · [按题号找定理](https://github.com/Infinilux/xiaoti-kuangzuo/blob/main/research-audits/branch-review/questions.md) · [来源 c16d987d03](https://github.com/Infinilux/xiaoti-kuangzuo/commit/c16d987d036a9379445fc74acd3263606625de05)
 
-来源快照：[`c48b90077ce9`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/c48b90077ce95f50d03f8f0af924f956a2353744)。此分支当前收录 50 个主题条目；类别不等于研究完成状态。请以每个证明的精确范围和核验状态为准。完全候选解、部分结果和已有结果的独立复证均明确区分，未同行评审的候选证明不声称已获学界确认。
+此分支供按领域浏览。研究文件与来源提交逐字一致。请在主库修改原件，保留本分支的独立历史。跨领域条目和公共工程链接到主库。
 
-## 本领域目录
+收录 **71** 个主题条目，另有 5 个跨领域入口。一行代表一个目录或一份独立稿件。标题取自其中一份材料，源码数量只用于定位。
 
-### problems
+## 按问题查找
 
-- [Berlow–Hou Q5.2 部分：一维形状 Borel 多色的固定作用精确分类](problems/rank-one-borel-polychromatic-shapes/PaperProof.md) ([main 29111c6](https://github.com/Infinilux/xiaoti-kuangzuo/commit/29111c6df3321f51cd67b5931408f494b922d6ee))
+| 问题 | 范围 | 入口 |
+|---|---|---|
+| [Cano–Di Prisco–Hrušák · 半选择余理想](research-audits/CanoDiPriscoHrusakSemiselectiveZFCCounterexample.md) | 条件推理 | [Cano.Stationary.coideal](https://github.com/Infinilux/xiaoti-kuangzuo/blob/main/research-audits/lean-preprint-cores/Cores/Decoration.lean#L238) |
+| [Garti Q3.3 · 后继基数立方](problems/all-successors-cube-in-cube-negative) | 原题形式 | [Cube.not_cic_succ / Cube.successor_cubes](problems/all-successors-cube-in-cube-negative/lean/Cube.lean#L51) |
+| [Guzmán–Todorčević P86](research-audits/GuzmanTodorcevicHigherHensonClosure.md) | 已有分段检查 | [GuzmanTodorcevicHigherHensonLean.zip](https://github.com/Infinilux/xiaoti-kuangzuo/blob/main/research-audits/GuzmanTodorcevicHigherHensonLean.zip) |
 
-- [Goh 2025 Problem 5：纯描述集合论的 coanalytic separator 完备性证明（方法题）](problems/goh-coanalytic-separator-uniform-diagonal/PaperProof.md) ([main a4396db](https://github.com/Infinilux/xiaoti-kuangzuo/commit/a4396dbef7afb8855d55eab87bac48aed5fa5741))
+## 原论文问题 · 51
 
-- [Lambie-Hanson–Marun Q5.1 and Q5.2: upward absolute games](problems/single-selection-upward-absoluteness/PaperProof.md) ([main a386406](https://github.com/Infinilux/xiaoti-kuangzuo/commit/a386406f252864d55374ba79a04907cc0ee5b195))
+| 研究材料 | 目录与源码 |
+|---|---|
+| [A classification of invariant determinacy with unrestricted continuous onto coding](problems/continuous-onto-invariant-determinacy-classification/PaperProof.md) | [目录](problems/continuous-onto-invariant-determinacy-classification) |
+| [A complete family of block-complement models separating adjacent rainbow arities](problems/rainbow-block-arity-thresholds/paper/RainbowBlockArityThresholds.md) | [目录](problems/rainbow-block-arity-thresholds) · [Lean × 6](problems/rainbow-block-arity-thresholds/lean) |
+| [A continuously hyperfinite full shift of an infinite group](problems/continuous-hyperfiniteness/paper/PruferShift.md) | [目录](problems/continuous-hyperfiniteness) · [Lean × 1](problems/continuous-hyperfiniteness/lean/ContinuousHyperfinite.lean) |
+| [A descriptive-set-theoretic proof of completeness of separators](problems/goh-coanalytic-separator-uniform-diagonal/PaperProof.md) | [目录](problems/goh-coanalytic-separator-uniform-diagonal) |
+| [A factorization of the countable complete graph into 3-stars](problems/infinite-three-star-factorization/paper/ThreeStarFactorization.md) | [目录](problems/infinite-three-star-factorization) · [Lean × 7](problems/infinite-three-star-factorization/lean) |
+| [A non-Ramsey groupoid with Ramsey proper subalgebras](problems/ramsey-algebra-proper-subalgebras/PaperProof.md) | [目录](problems/ramsey-algebra-proper-subalgebras) · [Lean × 1](problems/ramsey-algebra-proper-subalgebras/lean/ProperSubalgebras.lean) |
+| [A nonergodic probability ideal has a definable selector but no shift-density property](problems/nonergodic-shift-density/PaperProof.md) | [目录](problems/nonergodic-shift-density) · [Lean × 1](problems/nonergodic-shift-density/lean/NonergodicDensity.lean) |
+| [A thick recurrence obstruction inside every Banach-null set](problems/bienvenu-sparse-intersectivity/PaperProof.md) | [目录](problems/bienvenu-sparse-intersectivity) |
+| [A topologically homogeneous entangled set under CH](problems/homogeneous-entangled-orders/paper/TopologicallyHomogeneousEntangled.md) | [目录](problems/homogeneous-entangled-orders) · [Lean × 9](problems/homogeneous-entangled-orders/lean) |
+| [Addition of one compact set can raise projective complexity](problems/minkowski-sigma-projective/paper/MinkowskiProjectiveComplexity.md) | [目录](problems/minkowski-sigma-projective) |
+| [Adjacent projective regularity for Mathias, Silver and Laver forcing over the canonical finite-Woodin mice](problems/hoffelner-mueller-q8-projective-tree-regularity/PaperProof.md) | [目录](problems/hoffelner-mueller-q8-projective-tree-regularity) |
+| [All infinite discrete groups fail separately finite definable Ramsey degree on their Stone–Čech ambits](problems/infinite-group-definable-ramsey-degree/paper/InfiniteGroupDefinableRamseyDegree.md) | [目录](problems/infinite-group-definable-ramsey-degree) · [Lean × 6](problems/infinite-group-definable-ramsey-degree/lean) |
+| [Borel vertex-coloring two-edge weightings are Σ¹₂-complete](problems/borel-two-edge-weighting-complexity/paper/BorelTwoEdgeWeightingComplexity.md) | [目录](problems/borel-two-edge-weighting-complexity) |
+| [Classification of the compatible bases of a bilinear algebra of the Rado graph](problems/rado-bilinear-bases/paper/RadoBilinearBases.md) | [目录](problems/rado-bilinear-bases) |
+| [Coanalytic bases containing perfect sets and bases of positive finite Hausdorff measure](problems/coanalytic-bases-perfect-seeds/paper/PerfectSeedsAndPositiveFiniteMeasure.md) | [目录](problems/coanalytic-bases-perfect-seeds) |
+| [Coanalytic-on-analytic does not pass to the dual ideal](problems/dual-ideal-descriptive-complexity/paper/DualIdealComplexityCounterexample.md) | [目录](problems/dual-ideal-descriptive-complexity) |
+| [Countable Borel coloring with two forbidden induced structures](problems/borel-line-graphs/PaperProof.md) | [目录](problems/borel-line-graphs) |
+| [Countable Ramsey algebras yield Ramsey spaces, even with infinitely many operations](problems/countable-ramsey-algebra-spaces/PaperProof.md) | [目录](problems/countable-ramsey-algebra-spaces) |
+| [Destruction of higher coherent families by forcing with distributive powers](problems/higher-coherence-square-preserving-destruction/PaperProof.md) | [目录](problems/higher-coherence-square-preserving-destruction) |
+| [Even-regular counterexamples to the measurable list-edge-coloring conjecture](problems/measurable-list-edge-coloring/paper/MeasurableListEdgeCounterexample.md) | [目录](problems/measurable-list-edge-coloring) · [Lean × 1](problems/measurable-list-edge-coloring/lean/MeasurableListEdge.lean) |
+| [Every splitting tree has a subtree preserving all finite meager sums](problems/splitting-tree-null-sums/paper/MeagerSumsPreserved.md) | [目录](problems/splitting-tree-null-sums) · [Lean × 3](problems/splitting-tree-null-sums/lean) |
+| [Exactly which filters preserve Ramsey algebras under reduced products?](problems/ramsey-algebra-reduced-products/PaperProof.md) | [目录](problems/ramsey-algebra-reduced-products) · [Lean × 1](problems/ramsey-algebra-reduced-products/lean/UniversalFilter.lean) |
+| [Extreme cycle-matroid measures of treeings and finite-block graphings are integral](problems/graphing-cycle-matroid-extreme-points/paper/TreeingExtremePoints.md) | [目录](problems/graphing-cycle-matroid-extreme-points) |
+| [Finite-index Borel extensions of hypersmooth equivalence relations](problems/hypersmooth-finite-index/paper/FiniteIndexHypersmoothness.md) | [目录](problems/hypersmooth-finite-index) |
+| [Free extensions of bounded finitely periodic permutation groups](problems/bounded-finitely-periodic-free-extension/PaperProof.md) | [目录](problems/bounded-finitely-periodic-free-extension) |
+| [Hyperfinite equivalence of generics does not give a Borel invariant generic uniformization](problems/generic-equivalence-uniformization/paper/MathiasCounterexample.md) | [目录](problems/generic-equivalence-uniformization) |
+| [Ideals of unbounded Borel-base complexity without projective universal sets](problems/universal-sets-unbounded-ideal-bases/paper/NoProjectiveUniversalSet.md) | [目录](problems/universal-sets-unbounded-ideal-bases) |
+| [Large homogeneous sets for translation-invariant colorings of the integers](problems/z-ramsey-thin-ideal-positive/PaperProof.md) | [目录](problems/z-ramsey-thin-ideal-positive) · [Lean × 1](problems/z-ramsey-thin-ideal-positive/lean/ThinIdealPositive.lean) |
+| [Narrow subsystems of infinite fans and walk trees](problems/narrow-subsystems-walk-trees/PaperProof.md) | [目录](problems/narrow-subsystems-walk-trees) |
+| [No monochromatic large cube at any successor cardinal](problems/all-successors-cube-in-cube-negative/PaperProof.md) | [目录](problems/all-successors-cube-in-cube-negative) · [Lean × 4](problems/all-successors-cube-in-cube-negative/lean) |
+| [Ordered Borel fields have Borel algebraic closures](problems/tianyuan-borel-fields/paper/OrderedBorelFields.md) | [目录](problems/tianyuan-borel-fields) |
+| [Partitioning thin subsets of groups of cardinality ℵ₁: a ZFC upper bound and sharpness under CH](problems/thin-group-partitions/paper/ThinGroupSharpCH.md) | [目录](problems/thin-group-partitions) |
+| [Perfect subsets in coanalytic Hamel and transcendence bases of prescribed dimension](problems/coanalytic-hamel-measure/paper/PerfectSubsetsInBases.md) | [目录](problems/coanalytic-hamel-measure) |
+| [Perfectly regular markers are impossible in Bernoulli measure](problems/horizontal-shift-continuous-coloring/paper/PerfectMarkerObstruction.md) | [目录](problems/horizontal-shift-continuous-coloring) · [Lean × 1](problems/horizontal-shift-continuous-coloring/lean/ContinuousHorizontalShiftColoring.lean) |
+| [Ramsey theorems for subspaces projecting onto a fixed space and for tuples of parallel affine spaces](problems/classical-form-ramsey-degrees/paper/ProjectionRamseyTheorem.md) | [目录](problems/classical-form-ramsey-degrees) |
+| [Random forcing and the two oscillating-density cardinal characteristics](problems/random-forcing-oscillating-density/PaperProof.md) | [目录](problems/random-forcing-oscillating-density) |
+| [Rank-one shapes: exact Borel polychromatic criterion and a non-tile example](problems/rank-one-borel-polychromatic-shapes/PaperProof.md) | [目录](problems/rank-one-borel-polychromatic-shapes) |
+| [Reasonable set mappings without even a free pair in a Cohen model](problems/cohen-reasonable-set-mappings/PaperProof.md) | [目录](problems/cohen-reasonable-set-mappings) |
+| [Regularity of invariant sets: exact perfect-set and hereditary-property criteria](problems/invariant-regularity-classification/PaperProof.md) | [目录](problems/invariant-regularity-classification) |
+| [Sequential limits suffice globally for generalized Borel functions](problems/sequential-generalized-borel-functions/PaperProof.md) | [目录](problems/sequential-generalized-borel-functions) |
+| [Syndetic sets with a logarithmic upper bound on the growth of sumsets](problems/syndetic-logarithmic-sumsets/paper/SyndeticLogarithmicSumsets.md) | [目录](problems/syndetic-logarithmic-sumsets) |
+| [The large-edge Hausdorff hypergraph exists on every infinite cardinal, with optimal degree two](problems/hausdorff-large-edge-hypergraph/paper/HausdorffHypergraphDegreeTwo.md) | [目录](problems/hausdorff-large-edge-hypergraph) |
+| [The list reaping number equals the reaping number](problems/list-reaping-number/paper/ListReapingNumber.md) | [目录](problems/list-reaping-number) · [Lean × 1](problems/list-reaping-number/lean/ListReapingNumber.lean) |
+| [The universal Aronszajn line is an open strongly surjective order](problems/universal-aronszajn-strong-surjection/PaperProof.md) | [目录](problems/universal-aronszajn-strong-surjection) |
+| [The van der Waerden ideal is not Katětov below the Ramsey ideal](problems/van-der-waerden-ramsey-nonreduction/PaperProof.md) | [目录](problems/van-der-waerden-ramsey-nonreduction) · [Lean × 1](problems/van-der-waerden-ramsey-nonreduction/lean/VanDerWaerdenRamsey.lean) |
+| [Two questions on admissible fields and compatible ultrafilters](problems/ramsey-algebra-compatible-ultrafilters/paper/AdmissibleFieldsUltrafilters.md) | [目录](problems/ramsey-algebra-compatible-ultrafilters) · [Lean × 1](problems/ramsey-algebra-compatible-ultrafilters/lean/AdmissibleFieldsUltrafilters.lean) |
+| [Unions of equal coarse Wadge rank: the proposed additive bound fails](problems/wadge-union-rank/paper/WadgeUnionRank.md) | [目录](problems/wadge-union-rank) |
+| [Upward absoluteness of two single-selection winning strategies](problems/single-selection-upward-absoluteness/PaperProof.md) | [目录](problems/single-selection-upward-absoluteness) |
+| [Weak projections need not be strong](problems/ramsey-projections/paper/WeakNotStrong.md) | [目录](problems/ramsey-projections) · [Lean × 1](problems/ramsey-projections/lean/WeakNotStrong.lean) |
+| [不可数 Cantor 立方体上普遍 Baire 集的 Wadge 半线性失败](problems/uncountable-wadge-semilinearity/paper/UniversalBaireWadgeSemilinearity.md) | [目录](problems/uncountable-wadge-semilinearity) · [Lean × 1](problems/uncountable-wadge-semilinearity/lean/UniversalBaireWadgeSemilinearity.lean) |
+| [任意基数 Cantor 立方体的普遍 Baire 测试恰好坍缩到可数立方体](problems/cantor-cube-universal-baire/paper/CantorCubeUniversalBaireness.md) | [目录](problems/cantor-cube-universal-baire) · [Lean × 4](problems/cantor-cube-universal-baire/lean) |
 
-- [Motto Ros–Pitton Q8.1: global sequential generation](problems/sequential-generalized-borel-functions/PaperProof.md) ([main b7259c5](https://github.com/Infinilux/xiaoti-kuangzuo/commit/b7259c51585f043ac0e819dbe005449365230297))
+## 独立研究稿 · 20
 
-- [Garti Q3.3: cube-in-cube fails at every successor cardinal](problems/all-successors-cube-in-cube-negative/PaperProof.md) ([main 8765a44](https://github.com/Infinilux/xiaoti-kuangzuo/commit/8765a447bfd94fec83f4687087f714fc7b01dccd))
+| 研究材料 | 目录与源码 |
+|---|---|
+| [A non-Haar-null cofinitary subgroup of the infinite symmetric group](research-audits/PoorQ17CofinitaryAddendum.md) | 独立稿件 |
+| [A semiselective coideal without a P-point in ZFC](research-audits/CanoDiPriscoHrusakSemiselectiveZFCCounterexample.md) | [Decoration.lean](https://github.com/Infinilux/xiaoti-kuangzuo/blob/main/research-audits/lean-preprint-cores/Cores/Decoration.lean) |
+| [A subgroup form of Haar-null/meager decomposition](research-audits/PoorQ17HaarNullSubgroups.md) | 独立稿件 |
+| [Adjacent levels of the Borel Hedetniemi spectrum](research-audits/HeBorelHedetniemiAdjacentSpectrum.md) | 独立稿件 |
+| [Analytic separation at an arbitrary regular uncountable cardinal of L](research-audits/HoffelnerInaccessibleAnalyticSeparation.md) | 独立稿件 |
+| [Analytic separation at successors of regular cardinals](research-audits/HoffelnerSuccessorAnalyticSeparation.md) | 独立稿件 |
+| [Analytic separation at successors of singular cardinals](research-audits/HoffelnerSuccessorSingularAddendum.md) | 独立稿件 |
+| [Borel asymptotic dimension need not survive induction](research-audits/KarpinskiMiraftabInducedBorelAsdim.md) | 独立稿件 |
+| [Finite average degree is necessary for the invariant unfriendly-colouring theorem](research-audits/PelayoGomezInvariantUnfriendlyInfiniteMean.md) | 独立稿件 |
+| [Forcing with copies of every finite Henson graph is equivalent to σ-closed forcing](research-audits/GuzmanTodorcevicHigherHensonClosure.md) | [GuzmanTodorcevicHigherHensonLean.zip](https://github.com/Infinilux/xiaoti-kuangzuo/blob/main/research-audits/GuzmanTodorcevicHigherHensonLean.zip) |
+| [Locating rapid word sequences: Unger–Yung Question 7.2](research-audits/UngerYungLocatingVariableWordsQ72.md) | 独立稿件 |
+| [Measure and category countable invariant uniformization fail for E₀^ω](research-audits/KechrisWolmanE0OmegaCountableUniformization.md) | 独立稿件 |
+| [Odd translates and the exact strength of Straus's coloring theorem](research-audits/LaboskaStrausOddTranslates.md) | 独立稿件 |
+| [Separating consecutive degrees of entanglement in the random model](research-audits/CarroyLevineNotaroQ34RandomEntanglement.md) | 独立稿件 |
+| [Sharp Borel bounds for ideal convergence and ideal-characterized subgroups](research-audits/KwelaIdealConvergenceExactBorelBounds.md) | 独立稿件 |
+| [The Arant–Kechris–Lutz example has minimum Borel graphing diameter three](research-audits/LutzGraphingExactDiameterThree.md) | 独立稿件 |
+| [The boundary dimension comparison fails on the three-regular tree](research-audits/KarpinskiMiraftabBoundaryBorelAsdim.md) | 独立稿件 |
+| [The Ditor nonexistence theorem at every finite breadth](research-audits/DitorFiniteBreadthPID.md) | 独立稿件 |
+| [The P-ideal dichotomy rules out the semilattice in Ditor's Problem 2](research-audits/DitorProblem2PID.md) | 独立稿件 |
+| [The two E₁ counterexamples in Kechris–Wolman Problem 5.3](research-audits/KechrisWolmanE1CountableUniformization.md) | 独立稿件 |
 
-- [Crone–Fishman–Jackson Q21/Q23: continuous onto invariant determinacy classification](problems/continuous-onto-invariant-determinacy-classification/PaperProof.md) ([main 727f64c](https://github.com/Infinilux/xiaoti-kuangzuo/commit/727f64ca82735030dd03da5c8c2a84833119c435))
+## 交叉阅读
 
-- [Hamel–Horowitz–Shelah Q4.4: exact invariant PSP and hereditary regularity criteria](problems/invariant-regularity-classification/PaperProof.md) ([main c53b34e](https://github.com/Infinilux/xiaoti-kuangzuo/commit/c53b34edbc555bd23f79abaa354ad5ca6481d498))
-
-- [Adkisson §4：无限扇与 Specker walk tree 均不容纳窄子系统](problems/narrow-subsystems-walk-trees/PaperProof.md) ([main 证明](https://github.com/Infinilux/xiaoti-kuangzuo/blob/826ca2b76fb72f19cf2a6e2cd916999368d79e3e/problems/narrow-subsystems-walk-trees/PaperProof.md))
-
-- [Mejak–Schrittesser Q4.7: free extensions of bounded finitely periodic groups](problems/bounded-finitely-periodic-free-extension/PaperProof.md) ([main 240be88](https://github.com/Infinilux/xiaoti-kuangzuo/commit/240be888587e885f3ce8a0c7dcc37d2f39d94da2))
-
-- [ramsey-algebra-compatible-ultrafilters](problems/ramsey-algebra-compatible-ultrafilters)
-- [nonergodic-shift-density](problems/nonergodic-shift-density) — [Q8.3：树强迫的 Borel 不可测反例与最早 Σ⁰₄ 复杂度](problems/nonergodic-shift-density/paper/BorelNonmeasurableTreeForcing.md) ([main 9874e63](https://github.com/Infinilux/xiaoti-kuangzuo/commit/9874e63e1c1537f92c673fe2705eec945c28d330))；[Borel 条件族加强](https://github.com/Infinilux/xiaoti-kuangzuo/commit/a893da6e6218544a8e37c7b9c9a023511ba2e03b)
-- [van-der-waerden-ramsey-nonreduction](problems/van-der-waerden-ramsey-nonreduction)
-- [syndetic-logarithmic-sumsets](problems/syndetic-logarithmic-sumsets)
-- [cohen-reasonable-set-mappings](problems/cohen-reasonable-set-mappings)
-- [random-forcing-oscillating-density](problems/random-forcing-oscillating-density)
-- [z-ramsey-thin-ideal-positive](problems/z-ramsey-thin-ideal-positive)
-- [countable-ramsey-algebra-spaces](problems/countable-ramsey-algebra-spaces)
-- [ramsey-algebra-reduced-products](problems/ramsey-algebra-reduced-products)
-- [ramsey-algebra-proper-subalgebras](problems/ramsey-algebra-proper-subalgebras)
-- [dual-ideal-descriptive-complexity](problems/dual-ideal-descriptive-complexity)
-- [minkowski-sigma-projective](problems/minkowski-sigma-projective)
-- [thin-group-partitions](problems/thin-group-partitions)
-- [universal-sets-unbounded-ideal-bases](problems/universal-sets-unbounded-ideal-bases)
-- [splitting-tree-null-sums](problems/splitting-tree-null-sums)
-- [coanalytic-bases-perfect-seeds](problems/coanalytic-bases-perfect-seeds)
-- [homogeneous-entangled-orders](problems/homogeneous-entangled-orders)
-- [rado-bilinear-bases](problems/rado-bilinear-bases)
-- [wadge-union-rank](problems/wadge-union-rank)
-- [list-reaping-number](problems/list-reaping-number)
-- [uncountable-wadge-semilinearity](problems/uncountable-wadge-semilinearity)
-- [borel-two-edge-weighting-complexity](problems/borel-two-edge-weighting-complexity)
-- [cantor-cube-universal-baire](problems/cantor-cube-universal-baire)
-- [classical-form-ramsey-degrees](problems/classical-form-ramsey-degrees)
-- [coanalytic-hamel-measure](problems/coanalytic-hamel-measure)
-- [continuous-hyperfiniteness](problems/continuous-hyperfiniteness)
-- [generic-equivalence-uniformization](problems/generic-equivalence-uniformization)
-- [hausdorff-large-edge-hypergraph](problems/hausdorff-large-edge-hypergraph)
-- [horizontal-shift-continuous-coloring](problems/horizontal-shift-continuous-coloring)
-- [hypersmooth-finite-index](problems/hypersmooth-finite-index)
-- [infinite-group-definable-ramsey-degree](problems/infinite-group-definable-ramsey-degree)
-- [infinite-three-star-factorization](problems/infinite-three-star-factorization)
-- [measurable-list-edge-coloring](problems/measurable-list-edge-coloring)
-- [rainbow-block-arity-thresholds](problems/rainbow-block-arity-thresholds)
-- [ramsey-projections](problems/ramsey-projections)
-- [tianyuan-borel-fields](problems/tianyuan-borel-fields)
-- [bienvenu-sparse-intersectivity](problems/bienvenu-sparse-intersectivity)
-
-最近同步自 main：[`5f8c24793564`](https://github.com/Infinilux/xiaoti-kuangzuo/commit/5f8c24793564bd18e4174cb1a6d1fe3aa83b146a)
-
-## 全仓库及其他分类
-
-- [main 全量仓库](https://github.com/Infinilux/xiaoti-kuangzuo/tree/main)
-- [完整研究榜单](https://github.com/Infinilux/xiaoti-kuangzuo/blob/main/ResearchBacklog.zh.md)
-- [逐题计数台账](https://github.com/Infinilux/xiaoti-kuangzuo/blob/main/research-audits/2026-12-27-count-ledger.md)
-- [Dot 新成果台账](https://github.com/Infinilux/xiaoti-kuangzuo/blob/main/research-audits/Dot-2026-12-27.md)
-- [12月29日 Dot 新成果台账](https://github.com/Infinilux/xiaoti-kuangzuo/blob/main/research-audits/Dot-2026-12-29.md)
-- [内模型、大基数与集合论地质学](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/inner-models)
-- [集合论、选择公理、强迫与基数不变量](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/set-theory)
-- [数理逻辑、模型论及可计算结构](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/logic-model-theory)
-- [描述集合论、Borel 与无穷组合](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/infinite-combinatorics)
-- [图论、有限组合与极值问题](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/graph-combinatorics)
-- [代数、群论、交换代数与数论](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/algebra-number-theory)
-- [几何、拓扑与分形](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/geometry-topology)
-- [分析、概率、动力系统与优化](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/analysis-probability)
-- [算法、计算复杂性与自动机](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/algorithms-complexity)
-
-- [Hoffelner–Müller Q8：Mathias、Silver、Laver 射影正则性](problems/hoffelner-mueller-q8-projective-tree-regularity)
-
-最新同步：[ab65995](https://github.com/Infinilux/xiaoti-kuangzuo/commit/ab659956ef7d693e902563c9ff690b9ed8caf34b)。
-
-- [Bergfalk–Lambie-Hanson Q4.2：高阶一致族破坏与乘积保持](problems/higher-coherence-square-preserving-destruction)
-
-最新同步：[1e83880](https://github.com/Infinilux/xiaoti-kuangzuo/commit/1e83880bee0a8a88ac2428438cfca772a9ebf996)。
-
-- [Anderson–Bernshteyn：Borel 染色的两障碍判准](problems/borel-line-graphs)
-
-最新同步：[24d6c98](https://github.com/Infinilux/xiaoti-kuangzuo/commit/24d6c9815147fdf17d00e640ad8a8f755335909a)。
-
-- [Kang–Jackson：所有可数群连续超有限性精确分类](problems/continuous-hyperfiniteness/paper/Classification.md)
-
-最新同步：[0a9f1e7](https://github.com/Infinilux/xiaoti-kuangzuo/commit/0a9f1e76ed9f5b9ec77f1b190d54edcc82f02638)。
-
-- [Soukup P6 / Polymeris–Martínez-Ranero Q6：通用 Aronszajn 线序的 open strong surjectivity](problems/universal-aronszajn-strong-surjection/PaperProof.md) · [main](https://github.com/Infinilux/xiaoti-kuangzuo/commit/fc8467dd9328259aab47464869c5a67ad7ddf87a)，PFA 肯定（normal C），未 Lean。
+| 主领域 | 相关条目 | 关联 |
+|---|---|---|
+| [内模型、大基数与集合论地质学](https://github.com/Infinilux/xiaoti-kuangzuo/blob/main/research-audits/branch-review/subjects/inner-models.md) | [Combinatorial families at the tail of set-generated Chang models](https://github.com/Infinilux/xiaoti-kuangzuo/tree/main/problems/determinacy-reaping) | 决定性公理下的分裂数、收割数与独立族。 |
+| [内模型、大基数与集合论地质学](https://github.com/Infinilux/xiaoti-kuangzuo/blob/main/research-audits/branch-review/subjects/inner-models.md) | [A non-Magidor limit of I0 cardinals](https://github.com/Infinilux/xiaoti-kuangzuo/tree/main/problems/magidor-i0-nonlimit) | 秩入秩嵌入保持、部分平方强迫与 Magidor 着色。 |
+| [集合论、选择公理、强迫与基数不变量](https://github.com/Infinilux/xiaoti-kuangzuo/blob/main/research-audits/branch-review/subjects/set-theory.md) | [The almost-refinement order of the random algebra is Tukey equivalent to the null ideal](https://github.com/Infinilux/xiaoti-kuangzuo/tree/main/problems/random-algebra-almost-refinement) | 用测度论构造研究随机代数关系系统，主目标为基数特征。 |
+| [集合论、选择公理、强迫与基数不变量](https://github.com/Infinilux/xiaoti-kuangzuo/blob/main/research-audits/branch-review/subjects/set-theory.md) | [A non-Tukey-maximal ultrafilter on the random algebra from CH](https://github.com/Infinilux/xiaoti-kuangzuo/tree/main/problems/random-algebra-tukey) | CH 下的超滤子问题，和同名随机代数上的分割序区分。 |
+| [数理逻辑、模型论及可计算结构](https://github.com/Infinilux/xiaoti-kuangzuo/blob/main/research-audits/branch-review/subjects/logic-model-theory.md) | [The recursive members of an effectively closed class can be MAD](https://github.com/Infinilux/xiaoti-kuangzuo/tree/main/problems/tianyuan-recursive-mad) | 可计算性条件是结论的关键，组合对象为极大近不交族。 |
