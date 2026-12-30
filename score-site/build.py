@@ -43,6 +43,10 @@ for f in sorted(ratings.glob('*.jsonl')):
    if total>=Decimal('4.50') and r['score_status']!='dual_review':r['score_status']='provisional';r['requires_second_review']=True
   else:
    r['score_status']=r.get('score_status') or 'pending'
+   interval=r.get('score_range')
+   if r['status'] in scored and isinstance(interval,list) and len(interval)==2 and all(isinstance(x,(int,float)) for x in interval) and 0<=interval[0]<=interval[1]<=5:
+    lo,hi=interval;r['over_threshold']='pending' if lo<4.2<=hi else 'yes' if lo>=4.2 else 'no'
+    if r['score_status'] not in {'provisional','disputed','pending','suspended'}:r['score_status']='provisional'
   # Read only repository-tracked proof files. Directory links remain links.
   proof=r.get('proof_path');r['proof_local']=None
   if isinstance(proof,str) and proof:
@@ -53,9 +57,9 @@ for f in sorted(ratings.glob('*.jsonl')):
     base=hashlib.sha256(proof.encode()).hexdigest()[:14]+'-'+re.sub(r'[^A-Za-z0-9._-]','_',src.name)
     dpth=out/'proofs'/base;dpth.parent.mkdir(exist_ok=True);shutil.copyfile(src,dpth);r['proof_local']='proofs/'+base
   records.append(r)
-reviewed={r['entry'] for r in records if r['entry'] in entries};complete=[r for r in records if r['status'] in {'complete','subquestion'}]; other=[r for r in records if r['status'] in {'scoped','conditional'}];ranked=[r for r in records if r['total'] is not None];
+reviewed={r['entry'] for r in records if r['entry'] in entries};complete=[r for r in records if r['status'] in {'complete','subquestion'}]; other=[r for r in records if r['status'] in {'scoped','conditional'}];ranked=[r for r in records if r['total'] is not None]; interval_only=[r for r in records if r['total'] is None and r.get('over_threshold') is not None]; evaluated=ranked+interval_only;
 records.sort(key=lambda r:(r['total'] is None,-(r['total'] or 0),r['id']))
-coverage={'entries_total':len(entries),'entries_reviewed':len(reviewed),'contributions_scored':len(ranked),'complete_candidates':len(complete),'scope_or_conditional':len(other),'above_priority':sum(r['over_threshold']=='yes' for r in ranked),'independent_scores':sum(r['score_status'] in ('independent','dual_review') for r in ranked),'pending_review_entries':len(entries)-len(reviewed),'statuses':dict(summary_status),'is_complete':len(reviewed)==len(entries) and not errors and not duplicate_ids}
+coverage={'entries_total':len(entries),'entries_reviewed':len(reviewed),'contributions_scored':len(evaluated),'exact_score_count':len(ranked),'interval_only_count':len(interval_only),'complete_candidates':len(complete),'scope_or_conditional':len(other),'above_priority':sum(r['over_threshold']=='yes' for r in evaluated),'independent_scores':sum(r['score_status'] in ('independent','dual_review') for r in ranked),'pending_review_entries':len(entries)-len(reviewed),'statuses':dict(summary_status),'is_complete':len(reviewed)==len(entries) and not errors and not duplicate_ids}
 result={'generated_at':datetime.now(timezone.utc).isoformat(timespec='seconds'),'snapshot_commit':a.snapshot,'coverage':coverage,'records':records,'validation':{'invalid_records':errors,'duplicate_ids':duplicate_ids}}
 (out/'score-data.json').write_text(json.dumps(result,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
 (out/'.nojekyll').touch(); print(json.dumps(coverage,ensure_ascii=False)); print('Errors:',errors[:10], 'Duplicate IDs:',duplicate_ids[:10])
