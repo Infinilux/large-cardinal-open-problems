@@ -30,14 +30,14 @@ theorem size_mono {n : Nat} {p q : Fin n → Bool}
     (h : ∀ a, p a = true → q a = true) : size p ≤ size q :=
   count_mono _ _ _ h
 
-private theorem size_contains_le {n : Nat} (l : List (Fin n)) :
+theorem size_contains_le {n : Nat} (l : List (Fin n)) :
     size (fun a => l.contains a) ≤ l.length := by
   rw [size, List.countP_eq_length_filter]
   apply List.Nodup.length_le_of_subset ((List.filter_sublist).nodup (List.nodup_finRange n))
   intro a ha
   simpa using (List.mem_filter.mp ha).2
 
-private theorem size_contains {n : Nat} (l : List (Fin n)) (hd : l.Nodup) :
+theorem size_contains {n : Nat} (l : List (Fin n)) (hd : l.Nodup) :
     size (fun a => l.contains a) = l.length := by
   apply Nat.le_antisymm (size_contains_le l)
   rw [size, List.countP_eq_length_filter]
@@ -85,7 +85,7 @@ def liftSet {n : Nat} (S : Fin n → Bool) : Fin (n+1) → Bool := Fin.lastCases
 @[simp] theorem lift_last {n : Nat} (S : Fin n → Bool) :
     liftSet S (Fin.last n) = true := by simp [liftSet]
 
-private theorem size_lift {n : Nat} (S : Fin n → Bool) :
+theorem size_lift {n : Nat} (S : Fin n → Bool) :
     size (liftSet S) = size S + 1 := by
   rw [size, List.finRange_succ_last, List.countP_append, List.countP_map]
   simp [size, Function.comp_def]
@@ -96,7 +96,7 @@ private theorem hits_join_old {n : Nat} (G : Graph n) (S : Fin n → Bool) (x y 
   rw [List.finRange_succ_last, List.countP_append, List.countP_map]
   simp [Function.comp_def, sep, dist_join_old, dist_join_old_last]
 
-private theorem sep_join_last {n : Nat} (G : Graph n) (x z : Fin n) :
+theorem sep_join_last {n : Nat} (G : Graph n) (x z : Fin n) :
     sep G.joinVertex (Fin.last n) x.castSucc z.castSucc = B G x z := by
   rw [sep, dist_join_last_old, dist_join_old]
   by_cases he : x = z
@@ -104,7 +104,7 @@ private theorem sep_join_last {n : Nat} (G : Graph n) (x z : Fin n) :
     simp [dist, B, G.loopless]
   · cases ha : G.adj x z <;> simp [dist, B, he, ha]
 
-private theorem hits_join_last {n : Nat} (G : Graph n) (S : Fin n → Bool) (x : Fin n) :
+theorem hits_join_last {n : Nat} (G : Graph n) (S : Fin n → Bool) (x : Fin n) :
     hits G.joinVertex (liftSet S) (Fin.last n) x.castSucc = size (A G S x) + 1 := by
   unfold hits size
   rw [List.finRange_succ_last, List.countP_append, List.countP_map]
@@ -127,7 +127,7 @@ private theorem hits_join_last_rev {n : Nat} (G : Graph n) (S : Fin n → Bool) 
   rw [he]
   exact hits_join_last G S x
 
-private theorem generator_mono {n k : Nat} {G : Graph n} {S R : Fin n → Bool}
+theorem generator_mono {n k : Nat} {G : Graph n} {S R : Fin n → Bool}
     (hg : Generator G k S) (h : ∀ a, S a = true → R a = true) :
     Generator G k R := by
   intro x y he
@@ -137,7 +137,7 @@ private theorem generator_mono {n k : Nat} {G : Graph n} {S R : Fin n → Bool}
   simp only [Bool.and_eq_true] at hz ⊢
   exact ⟨h z hz.1, hz.2⟩
 
-private theorem join_of_repair {n k : Nat} {G : Graph n} {S : Fin n → Bool}
+theorem join_of_repair {n k : Nat} {G : Graph n} {S : Fin n → Bool}
     (hg : Generator G k S) (h : ∀ x, k ≤ size (A G S x) + 1) :
     Generator G.joinVertex k (liftSet S) := by
   intro x y he
@@ -156,7 +156,7 @@ private theorem join_of_repair {n k : Nat} {G : Graph n} {S : Fin n → Bool}
       rw [hits_join_old]
       exact hg a b (fun hab => e (congrArg Fin.castSucc hab))
 
-private theorem B_large {n k : Nat} {G : Graph n}
+theorem B_large {n k : Nat} {G : Graph n}
     (h : ∃ S, Generator G.joinVertex k S) (x : Fin n) : k ≤ size (B G x) + 1 := by
   obtain ⟨S, hg⟩ := h
   have hg' := generator_mono hg (R := liftSet (fun _ => true)) (by
@@ -693,10 +693,10 @@ theorem repair_five {n : Nat} {G : Graph n} {S : Fin n → Bool}
       have h := aug_size S L
       omega
 
-private theorem size_le_order {n : Nat} (S : Fin n → Bool) : size S ≤ n := by
+theorem size_le_order {n : Nat} (S : Fin n → Bool) : size S ≤ n := by
   simpa [size] using (List.countP_le_length (l := List.finRange n) (p := S))
 
-private theorem generator_size_ge {n k : Nat} {G : Graph n} {S : Fin n → Bool}
+theorem generator_size_ge {n k : Nat} {G : Graph n} {S : Fin n → Bool}
     (hn : 2 ≤ n) (hg : Generator G k S) : k ≤ size S := by
   let x : Fin n := ⟨0, by omega⟩
   let y : Fin n := ⟨1, by omega⟩
@@ -707,12 +707,12 @@ private theorem generator_size_ge {n k : Nat} {G : Graph n} {S : Fin n → Bool}
   simp [Bool.and_eq_true] at hz
   exact hz.1
 
-private theorem dist_le_two {n : Nat} (G : Graph n) (x z : Fin n) : dist G x z ≤ 2 := by
+theorem dist_le_two {n : Nat} (G : Graph n) (x z : Fin n) : dist G x z ≤ 2 := by
   by_cases he : x = z
   · simp [dist, he]
   · cases h : G.adj x z <;> simp [dist, he, h]
 
-private theorem generator_size_strict {n k : Nat} {G : Graph n} {S : Fin n → Bool}
+theorem generator_size_strict {n k : Nat} {G : Graph n} {S : Fin n → Bool}
     (hn : 4 ≤ n) (hk : 0 < k) (hg : Generator G k S) : k < size S := by
   have hs := generator_size_ge (by omega) hg
   by_cases he : k = size S

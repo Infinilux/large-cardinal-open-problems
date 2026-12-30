@@ -104,7 +104,7 @@ theorem H_dimension : IsDimension H 4 8 := by
   omega
 
 -- A separating set of size exactly k is contained in every k-generator.
-private theorem mandatory {n k : Nat} {G : Graph n} {S : Fin n → Bool}
+theorem mandatory {n k : Nat} {G : Graph n} {S : Fin n → Bool}
     (hg : Generator G k S) {x y z : Fin n} (hxy : x ≠ y)
     (hk : size (sep G x y) = k) (hz : sep G x y z = true) : S z = true := by
   let L := (List.finRange n).filter (sep G x y)

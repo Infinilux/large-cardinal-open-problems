@@ -34,3 +34,23 @@ LEAN_PATH=. leanchecker --fresh LinearBounds
 ```
 
 The separate exact-value question for E₄(s) still requires the lower construction of source Theorem 7.2 and the small-size classification to be verified. The upper bound above covers its universal-inequality side. The four endpoints of LinearBounds use only propext, Classical.choice and Quot.sound.
+
+## Exact excess for all s ≥ 8, and s = 5
+
+`ExactLarge.lean` verifies the original paper's H₄,r construction at every r ≥ 4. An explicit row/column encoding into Fin(3r) and four distinguishing landmarks for every pair establish the generator of size 2r. Each row of the joined graph is mandatory using a distinguishing set of size four. In conjunction with the upper bound, this proves the exact dimensions 2r and 3r+1, not merely a lower-bound estimate. `exact_excess_large` states the exact value 1+floor(s/2) for every s ≥ 8 as a universal upper bound and an attained maximum. `no_small_basis` proves the nonempty family is infeasible for s < 5.
+
+`SmallExcess.lean` verifies all three explicit lower witnesses from the companion small-excess paper, including their exact dimensions 5/6, 6/8, and 7/10. It also proves `Small.exact_excess_five` by a new short double-counting argument: six vertices have fifteen pairs requiring four witnesses each; a single landmark has at most one zero among the six distances, and distinguishes at most eleven pairs (the 3^6 ternary profiles are checked with kernel `decide`). Thus five landmarks cannot generate a graph of order six or larger.
+
+The **only remaining portions** of the E₄(s) exact-value question are the universal upper bounds at s=6 and 7. The finite certificates in the companion C++ proof for these two sizes have not yet been formalized. No claim of their Lean verification is made.
+
+Reproduce all files in dependency order (Lean 4.36.0):
+
+```sh
+lean --trust=0 -DwarningAsError=true -DautoImplicit=false -o ElevenVertex.olean ElevenVertex.lean
+for f in LinearBounds ExactLarge SmallExcess; do
+  LEAN_PATH=. lean --trust=0 -DwarningAsError=true -DautoImplicit=false -o "$f.olean" "$f.lean" || exit 1
+done
+LEAN_PATH=. leanchecker --fresh SmallExcess
+```
+
+The new endpoints have only standard Lean axioms. No custom axioms, native evaluation, or sorry.
