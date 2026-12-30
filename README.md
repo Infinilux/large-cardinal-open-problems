@@ -4,7 +4,7 @@
 
 此分支供按领域浏览。研究文件与来源提交逐字一致。请在主库修改原件，保留本分支的独立历史。跨领域条目和公共工程链接到主库。
 
-收录 **119** 个主题条目，另有 4 个跨领域入口。一行代表一个目录或一份独立稿件。标题取自其中一份材料，源码数量只用于定位。
+收录 **120** 个主题条目，另有 4 个跨领域入口。一行代表一个目录或一份独立稿件。标题取自其中一份材料，源码数量只用于定位。
 
 最近增补来源：[5384278](https://github.com/Infinilux/xiaoti-kuangzuo/commit/538427843edb3db0892f7540790e645cb421ed39)（以下增补稿与 main 逐字一致）。
 
@@ -26,10 +26,13 @@ Carmody Q28 加强稿来源：[9c5b14a](https://github.com/Infinilux/xiaoti-kuan
 
 最新增补来源：[63cd32b](https://github.com/Infinilux/xiaoti-kuangzuo/commit/63cd32b97730f906893332e202994499dd9a9c3f)。
 
+最新增补来源：[525a0b8](https://github.com/Infinilux/xiaoti-kuangzuo/commit/525a0b86792bb0f56638ca73bbc87616281e42c5)。
+
 ## 按问题查找
 
 | 问题 | 范围 | 入口 |
 |---|---|---|
+| [Apter–Cummings Q2.12 · 正规测度闭包上界](problems/apter-cummings-q212-superstrong-upper) | 纸稿 · 超强高余共尾靶，非精确强度；3.80/5 | [PaperProof.md](problems/apter-cummings-q212-superstrong-upper/PaperProof.md) |
 | [Boney Q5.5 · λ-strong 语法刻画](problems/boney-q55-rank-substitution-strength) | 纸稿 · 秩替换类型省略，谓词与 Woodin 迁移；非普通紧致性，3.42/5 | [PaperProof.md](problems/boney-q55-rank-substitution-strength/PaperProof.md) |
 | [Goldberg §3.4 · 秩导出超积内部捕获逆命题](problems/goldberg-rank-derived-ultrapower-range) | 纸稿 · 一般集合反例，预定 ν-DC 与强 Collection 加强；独评4.32（待定） | [PaperProof.md](problems/goldberg-rank-derived-ultrapower-range/PaperProof.md) |
 | [Boney–Souldatos Q1.4(i)(ii) · JEP/AP 与部分强紧致阈值](problems/boney-souldatos-jep-measurable-reflection) | 纸稿 · 原 LS 范围内两问否定；固定 LS 阈值及余共尾限制；独评3.68 | [PaperProof.md](problems/boney-souldatos-jep-measurable-reflection/PaperProof.md) |
