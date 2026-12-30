@@ -81,6 +81,7 @@
         "problems/set-theoretic-inevitability",
         "problems/side-by-side-sacks-mansfield-solovay",
         "problems/simultaneous-generic-extendibility",
+        "problems/singular-definable-mad-mif-mice",
         "problems/slim-kurepa-consistency-strength",
         "problems/stable-core-non-idempotence",
         "problems/strong-cardinal-small-embedding",
@@ -103,7 +104,7 @@
         "research-audits/FiniteAccessibleCopoweredCalibration.md",
         "research-audits/LuckeSchindlerSchlichtQ77Nonabsoluteness.md"
       ],
-      "last_synced_main_commit": "032bb58f234db0143c85dd3a3b8dc2f6ededb526"
+      "last_synced_main_commit": "803bcffec0945b000860b0352d73c8755b1b28e5"
     },
     {
       "branch": "topics/set-theory",
