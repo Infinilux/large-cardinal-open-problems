@@ -9,6 +9,7 @@
       "entries": [
         "problems/adkisson-ben-neria-q69-tree-prikry-continuum",
         "problems/aleph-omega-sigma1-undefinability",
+        "problems/apter-dimopoulos-usuba-global-supercompact-continuum",
         "problems/baby-measurability-rank-range",
         "problems/bdm-generalized-psp-mitchell-order",
         "problems/benhamou-goldberg-magidor-maximal-lifts",
@@ -115,7 +116,7 @@
         "research-audits/GOP-Theorem-4.6-Radin-Projection.md",
         "research-audits/LuckeSchindlerSchlichtQ77Nonabsoluteness.md"
       ],
-      "last_synced_main_commit": "fa3581240161fb2a87cc3d39ac3cfa947290b494"
+      "last_synced_main_commit": "b0e674198c754ccba3b5ea766e1374c46ec81d05"
     },
     {
       "branch": "topics/set-theory",
