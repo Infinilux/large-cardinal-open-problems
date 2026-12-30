@@ -2,7 +2,7 @@
 
 [小题狂做](../../../README.md) · [核验范围](../README.md) · [按题号找定理](../questions.md) · [领域分支](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/inner-models)
 
-收录 **98** 个主题条目，另有 4 个跨领域入口。一行代表一个目录或一份独立稿件。标题取自其中一份材料，源码数量只用于定位。
+收录 **99** 个主题条目，另有 4 个跨领域入口。一行代表一个目录或一份独立稿件。标题取自其中一份材料，源码数量只用于定位。
 
 ## 按问题查找
 
@@ -31,7 +31,8 @@
 | [Garti–Hayut Q3.4](../../../problems/magidor-i0-nonlimit) | 条件推理 | [Magidor.common_condition](../../lean-preprint-cores/Cores/Magidor.lean#L365) |
 | [Hamkins Q10 · 可测情形](../../../problems/hamkins-laver-nonmeasurable-domain) | 条件推理 | [Laver.canonical](../../lean-preprint-cores/Cores/Laver.lean#L121) |
 | [Hamkins Q10 · 弱紧致情形](../../../problems/hamkins-laver-nonmeasurable-domain) | 纸稿 · 相对反例 | [WeakCompactDomain.md](../../../problems/hamkins-laver-nonmeasurable-domain/WeakCompactDomain.md) |
-| [Hamkins Q57 · 普通钻石与弱紧致 Laver 钻石](../../../problems/hamkins-regular-diamond-laver-separation) | 纸稿 · 完整相对反例 | [PaperProof.md](../../../problems/hamkins-regular-diamond-laver-separation/PaperProof.md) |
+| [Hamkins Q57 · 普通钻石与弱紧致 Laver 钻石](../../../problems/hamkins-regular-diamond-laver-separation) | 纸稿 · 完整相对反例 | [PaperProof.md](../../../problems/hamkins-regular-diamond-laver-separation/PaperProof.md) · [最优强度](../../../problems/hamkins-regular-diamond-laver-separation/WeakCompactStrength.md) |
+| [Hamkins Q28 · 可测 Laver 钻石的序数预测上界](../../../problems/hamkins-measurable-laver-ordinal-bound) | 纸稿 · 完整相对反例 | [PaperProof.md](../../../problems/hamkins-measurable-laver-ordinal-bound/PaperProof.md) |
 | [CGH Q4.8 · Ramsey M-rank 的覆盖逼近保持](../../../problems/ramsey-rank-approximation-truncated) | 纸稿 · 原题否定及最优修正 | [PaperProof.md](../../../problems/ramsey-rank-approximation-truncated/PaperProof.md) |
 | [Hamkins–Yao Q18、Q19](../../../problems/iterated-hod-grounds) | 条件推理 | [HODGrounds.q18 / HODGrounds.q19](../../../problems/iterated-hod-grounds/lean/HODGrounds.lean#L124) |
 | [Karagila–Yuan Q4.2](../../../problems/karagila-yuan-critical-embeddings) | 另有定理入口 | [KYGroundModel.Q42Composition.karagila_yuan_Q42_relative_consistency](../../../problems/karagila-yuan-critical-embeddings/lean/KYPortableQ42Complete.lean#L87) |
@@ -42,7 +43,7 @@
 | [Väänänen–Welch · PS1C 与超紧基数](../../../problems/ps1c-supercompact-powerset-definability) | 已有分段检查 | [PS1CPreservation.lean](../../PS1CPreservation.lean) |
 | [新导出模型的 Θ 上界](../../../problems/pfa-derived-model) | 已有分段检查 | [README.md](../../pfa-derived-model-lean/README.md) |
 
-## 原论文问题 · 94
+## 原论文问题 · 95
 
 | 研究材料 | 目录与源码 |
 |---|---|
@@ -134,6 +135,7 @@
 | [Definable maximal almost-disjoint and independent families at singular cardinals with a Sigma1-authenticated mouse stack](../../../problems/singular-definable-mad-mif-mice/PaperProof.md) | [目录](../../../problems/singular-definable-mad-mif-mice) · 纸稿 |
 | [Regular-set diamond does not imply the weakly compact Laver diamond](../../../problems/hamkins-regular-diamond-laver-separation/PaperProof.md) | [目录](../../../problems/hamkins-regular-diamond-laver-separation) · 纸稿 |
 | [Ramsey M-rank under approximation and cover](../../../problems/ramsey-rank-approximation-truncated/PaperProof.md) | [目录](../../../problems/ramsey-rank-approximation-truncated) · 纸稿 |
+| [Measurable Laver diamonds and bounded ordinal anticipation](../../../problems/hamkins-measurable-laver-ordinal-bound/PaperProof.md) | [目录](../../../problems/hamkins-measurable-laver-ordinal-bound) · 纸稿 |
 | [Two consecutive blurry-HOD leaps at the first failure of GCH](../../../problems/blurry-hod-leaps-gch/paper/BlurryHODLeapsWithoutGCH.md) | [目录](../../../problems/blurry-hod-leaps-gch) |
 | [Two nontrivial Delta-logic inner models which omit reals](../../../problems/delta-logic-missing-reals/paper/DeltaLogicMissingReals.md) | [目录](../../../problems/delta-logic-missing-reals) |
 | [Two restrictions on possible Icarus and I0 counterexamples](../../../problems/dimonte-icarus/paper/ThetaAndMeasureModelBounds.md) | [目录](../../../problems/dimonte-icarus) |
