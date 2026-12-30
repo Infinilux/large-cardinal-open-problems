@@ -8,6 +8,7 @@
 
 | 问题 | 范围 | 入口 |
 |---|---|---|
+| [Carmody Q28 · 全部后继度数精确相邻软杀](../../../problems/extendibility-target-soft-killing) | 纸稿 · 0 与非零后继 η<κ；正极限及 η≥κ未解，独评3.66 | [0/1](../../../problems/extendibility-target-soft-killing/ZeroVersusOne.md) · [后继度数](../../../problems/extendibility-target-soft-killing/SuccessorDegreeSoftKilling.md) |
 | [Karagila–Yuan Q4.3 · 分裂对称积闭包](../../../problems/karagila-yuan-critical-embeddings) | 纸稿 · 精确分裂积覆盖判据，非任意提升；独评 3.64/5 | [RelativeTailClosureCriterion.md](../../../problems/karagila-yuan-critical-embeddings/paper/RelativeTailClosureCriterion.md) |
 | [Kaplan Q5.5/Q5.6 · 高连续统下有界测度分裂](../../../problems/kaplan-bounded-easton-measure-splitting) | 纸稿 · 高强度范围限定；非原题全解，独评 3.36/5 | [PaperProof.md](../../../problems/kaplan-bounded-easton-measure-splitting/PaperProof.md) |
 | [Goldberg Q4.5 第一独立问 · Mantle 无参定义复杂度](../../../problems/goldberg-mantle-definability-sigma3) | 纸稿 · 相对 ZFC，任意预定秩界内 Σ₂ 参数均排除；第二问未解；独评 3.6856/5 | [PaperProof.md](../../../problems/goldberg-mantle-definability-sigma3/PaperProof.md) · [BoundedParameters.md](../../../problems/goldberg-mantle-definability-sigma3/BoundedParameters.md) |

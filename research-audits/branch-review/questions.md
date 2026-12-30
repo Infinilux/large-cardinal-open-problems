@@ -565,3 +565,8 @@ ZF 内分离蕴涵更大的秩伯克利基数；反向从 RB+DC_λ 以自足 Ula
 ### Gilton Q6.1/Q6.3 的不可达上界及 Q6.6 的部分加强
 
 [原问题](https://arxiv.org/pdf/2211.13361v1#page=17) · [新纸稿](../../problems/gilton-mahlo-pcf-tukey-separation/SuslinStrongSpectrum.md)：κ-Souslin 树使每个无界 A 都有 κ∈spec*(A) 的逐尾满射；将非驻 regular-limit 分离上界降至一不可达，并得到该配置等相容。Q6.6 在 L 及 κ-Knaster 扩展有局部刻画，任意模型的相容性下界仍未解。独评 3.44/5（原贡献加强，不重复计）。
+
+
+### Carmody Q28 · 全部后继度数的相邻软杀加强
+
+[原问题](https://api-diamond-oa.lib.cam.ac.uk/server/api/core/bitstreams/b5226c7b-1d94-4e15-a3c9-e80b36123fec/content#page=15) · [0/1](../../problems/extendibility-target-soft-killing/ZeroVersusOne.md) · [非零后继 η](../../problems/extendibility-target-soft-killing/SuccessorDegreeSoftKilling.md)。对指定 ground (η+1)-target λ 保留 η-targets ≤λ 与 (η+1)-targets <λ；无更高目标。选择最小 λ 给严格相邻分离。正极限 η 和 η≥κ 不宣称解决；独立纸面审计通过，合并同一贡献3.66/5。

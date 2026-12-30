@@ -82,7 +82,7 @@
 |大基数|Benhamou–Thei–Weltsch arXiv:2605.09161v2 Q4.21：紧致 Prikry 弱投影刻画|4.5|3.5|[两支完整相对一致性反例](problems/magidor-tail-prikry-projection-obstruction/PaperProof.md)：两个超紧致基数充分，较高 Magidor 尾部不增加 κ 子集但改变共尾性；独审通过，未 Lean 验证。|
 |大基数|HLN 2017 预印本 Q11.2：κ-superineffability 向 L 下绝对|4.3|3.4|[历史来源补充定理](problems/superineffability-downward-constructible/PaperProof.md)：独审通过；期刊版本删去该问题，当前开放状态不明，不计解决数量。|
 |大基数|Holy–Lücke–Njegomir (APAL 2019) Q8.2：强基数的小嵌入刻画|4.6|3.2|[完整候选纸面解](problems/strong-cardinal-small-embedding/PaperProof.md)：捕获有限种子迹族与前驱，构造良基超积；独立数学审计通过，未同行评议或 Lean 验证。|
-|大基数／强迫|Carmody 2026 Q28（arXiv v2 Open Q3）|4.4|3.6|[具体肯定构造](problems/extendibility-target-soft-killing/PaperProof.md)：0<η<κ 的目标谱精确截断，最小目标给 η 到 η+29 的区间；任意 η 与精确邻级未解，不计全解|
+|大基数／强迫|Carmody 2026 Q28（arXiv v2 Open Q3）|成果 3.66（v1.3）|3.6|[具体肯定构造](problems/extendibility-target-soft-killing/PaperProof.md)：0<η<κ 的目标谱精确截断，最小目标给 η 到 η+29 的区间；新增首个 0/1 边界以及所有非零后继 η<κ 精确邻级和 target 截断；正极限 η 与 η≥κ 仍未解，不计全解 [0/1](problems/extendibility-target-soft-killing/ZeroVersusOne.md) · [后继度数加强](problems/extendibility-target-soft-killing/SuccessorDegreeSoftKilling.md)。独立纸面审计通过。|
 |大基数|Holy–Lücke–Njegomir APAL 2019 Q8.1 / Cody 2021 §8|4.3|3.4|[完整候选小嵌入刻画](problems/ramsey-small-embedding-seed-traces/PaperProof.md)：移动种子、嵌套迹捕获、最小种子自动正规化；推广至普通 Ramsey 理想，同一题计一次|
 |大基数／PCF|Lücke JLMS 2025 Q7.1|4.3|3.1|[部分进展：高阶 weakly shrewd 的首个幂次跳跃只能落在 cofinality ω 的 aleph-fixed point cov/pp 间隙](problems/lucke-weakly-shrewd-pcf-obstruction/PaperProof.md)；一般题未解、不计完整|
 |大基数／强迫|Usuba 2209.12144v5 Q3.12（NDJFL 2025）|4.7|3.4|[完整候选肯定解](problems/simultaneous-generic-extendibility/PaperProof.md)：两个 virtually extendible 足以强迫 ω₁ 和 ω₂ 同时 generically extendible；subcomplete lifting 保持 ω₁；补稿无需不可达假设并推广至全部 subproper 强迫|
