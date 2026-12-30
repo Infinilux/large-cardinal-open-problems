@@ -57,3 +57,14 @@ import Mitchell.OrdinalSeeds
 #print axioms Mitchell.TwoLevel.realize
 #print axioms Mitchell.continuum_two_layer
 #print axioms Mitchell.closed_incidence
+#print axioms Mitchell.grouped_closed_order
+#print axioms Mitchell.one_universal_ranked_family
+#print axioms Mitchell.one_universal_colored_family
+#print axioms Mitchell.one_universal_closed_family
+#print axioms Mitchell.ColoredHost.bits_injective
+#print axioms Mitchell.ColoredHost.branchEmbed_injective
+#print axioms Mitchell.ColoredHost.colors_surjective
+#print axioms Mitchell.standard_example_requires_countable
+#print axioms Mitchell.application_cancel
+#print axioms Mitchell.joint_relation_realization
+#print axioms Mitchell.countable_of_dense_wellfounded_slices

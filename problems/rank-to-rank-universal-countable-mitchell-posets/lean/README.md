@@ -61,3 +61,17 @@ nonedges. In particular every finite-cylinder-closed relation between
 two binary sequence spaces is realized with precisely two critical
 points, one per layer; the subset-incidence example has two
 continuum-sized antichains and no extra comparisons.
+
+## One universal host and links to application theory
+
+[UniversalMitchellTheory.md](../UniversalMitchellTheory.md) records
+a single continuum-sized Mitchell host for every order with a countable
+separating-downset family and countable antichain colouring, including
+closed orders with such a colouring. [UniversalColored](Mitchell/UniversalColored.lean)
+uses iterated masks; it preserves critical-point classes and requires
+no well-foundedness or grading. The [application theory](Mitchell/ApplicationTheory.lean)
+shows that grouped Mitchell membership, a unique good application
+factor, graph membership and bounded readability agree on this
+construction. The [dense obstruction](Mitchell/DenseObstruction.lean)
+checks a combinatorial consequence of the published bounded-critical
+well-foundedness theorem; that external theorem is explicitly an input.
