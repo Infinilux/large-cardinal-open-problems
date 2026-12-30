@@ -24,7 +24,18 @@ lake env leanchecker --fresh Mitchell
 
 The proof uses the quadratic slots of the manuscript. [Extraction](Mitchell/Extraction.lean) and [Boundaries](Mitchell/Boundaries.lean) isolate individual factors. [Separation](Mitchell/Separation.lean) uses extraction directly to rule out a forbidden membership. This avoids requiring a global transitivity law for the Mitchell relation.
 
-The formal code for a derived extender is the set of bounded tests (a,B) with a ∈ j(B), for a and B in V indexed below λ. [Membership](Mitchell/Membership.lean) and [OrdinalSeeds](Mitchell/OrdinalSeeds.lean) address the collapse and ordinal generators. The representation change to the exact finite-support domains of Appendix A is a separate set-theoretic identification. The companion does not assert that the appendix has been verified in that presentation. The other [finite-support recovery check](../../../research-audits/MitchellExtenderRecoveryLeanCheck.zip) has its own hypotheses and is independent of this build.
+The formal code for a derived extender is the set of bounded tests (a,B) with a ∈ j(B), for a and B in V indexed below λ. [Membership](Mitchell/Membership.lean) and [OrdinalSeeds](Mitchell/OrdinalSeeds.lean) address the collapse and ordinal generators. The representation change to the finite-support domains of Appendix A is being checked in the same project:
+
+* [FiniteDomain](Mitchell/FiniteDomain.lean), [FiniteEvaluation](Mitchell/FiniteEvaluation.lean), and [FiniteComparison](Mitchell/FiniteComparison.lean) establish least support, actual finite domains, generation by genuine singleton evaluations, and membership/equality tests on common supports.
+* [FiniteRecovery](Mitchell/FiniteRecovery.lean) proves that identical finite-support codes have identical variable domains and singleton bounds, determine the same comparisons, give the same transitive collapse, and recover the entire ultrapower embedding and target. Under the same starting ladder, the literal finite codes are injectively indexed by the distinct constructed rank maps.
+* [TargetClosure](Mitchell/TargetClosure.lean) proves that the transitive target can perform bounded definable constructions with arbitrary parameters from that target (not merely parameters in the range of the embedding).
+
+* [FiniteInternal](Mitchell/FiniteInternal.lean) internally defines the finite-support measure-test code by bounded separation from the rank-test code. [FiniteRead](Mitchell/FiniteRead.lean) reads ordinal images and membership of actual singleton evaluations using only the ordinary measures.
+* [FiniteGraph](Mitchell/FiniteGraph.lean) proves a bounded formula recovers every rank-map value by a ground ordinal enumeration of a transitive set, finite-measure comparisons and uniqueness of transitive evaluation.
+* [FiniteOrder](Mitchell/FiniteOrder.lean) proves the **internal** membership equivalence in every other constructed target and states both original questions in the flat finite-support representation.
+* [GroupedOrder](Mitchell/GroupedOrder.lean) treats the actual indexed family of measure-one subsets, grouping the pairs by seed and proving that grouping and flattening preserve target membership. Its `groupedCode_read` is the literal test on `[ν_a]^|a|`. The final `grouped_question_5_1` and `grouped_question_5_2` give both original comparisons (and their duals) for the grouped finite-support codes; no extra structural or closure assumptions were added.
+
+This identifies the actual variable-domain representation and its target membership within the project's well-founded set universe and stated I2 hypothesis. The ultrapower is computed by the bounded-test construction already in the project; its full class embedding and target are recovered from finite-support tests, and singleton evaluations generate its target. It is not a separate formalization of all of classical extender theory. The other [finite-support recovery check](../../../research-audits/MitchellExtenderRecoveryLeanCheck.zip) has its own hypotheses and is independent of this build.
 
 The construction is conditional on the displayed rank-to-rank hypothesis. It makes no consistency, priority or refereeing claim.
 
@@ -37,3 +48,16 @@ The following deductions use the same single input extender and preserve its hei
 * [simultaneous and all_orders_at_once](Mitchell/Fibres.lean) realize the disjoint union of any family of strict partial orders on ℕ indexed by distinct binary sequences. In particular the family of **all** such relations occurs in one construction. The critical point depends exactly on the natural-number coordinate. Different components have disjoint codes and no cross-component comparisons.
 
 The topological term “perfect” uses the ordinary fact that Cantor space is compact and has no isolated points, and that the bounded-rank topology is Hausdorff. The Lean statement gives the embedding via moduli and bit tests, without importing a topology library.
+
+## Two-level realization theory
+
+[LayeredMitchellTheory.md](../LayeredMitchellTheory.md) gives a further
+consequence in the actual grouped support representation.
+[LayeredTheory](Mitchell/LayeredTheory.lean) upgrades the countable
+separating-downsets theorem and the simultaneous countable-order family
+to the literal grouped measures. It also characterizes the countable
+downset method for two levels by a countable rectangle cover of the
+nonedges. In particular every finite-cylinder-closed relation between
+two binary sequence spaces is realized with precisely two critical
+points, one per layer; the subset-incidence example has two
+continuum-sized antichains and no extra comparisons.

@@ -5,3 +5,4 @@ import Mitchell.OrdinalSeeds
 import Mitchell.Cuts
 import Mitchell.Cantor
 import Mitchell.Fibres
+import Mitchell.LayeredTheory
