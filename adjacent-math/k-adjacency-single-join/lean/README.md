@@ -13,3 +13,24 @@ LEAN_PATH=. leanchecker --fresh ElevenVertex
 ```
 
 The endpoint's axiom audit lists only `propext` and `Quot.sound`.
+
+## Uniform linear bounds (both values of k)
+
+`LinearBounds.lean` proves the other linear-constant question of Remark 7.4 for arbitrary finite simple graphs, including disconnected graphs. It reuses the generator and exact-dimension definitions in `ElevenVertex.lean`.
+
+* `repair_four`, `dimension_four`: upper bound d + max(4, 1 + floor(d/2)).
+* `repair_five`, `dimension_five`: upper bound d + max(5, 3 + floor((d−2)/3)).
+* `remark_7_4_linear_four`: 2e ≤ 3d + 4 (constant d₄ = 2).
+* `remark_7_4_linear_five`: 3e ≤ 4d + 9 (constant d₅ = 3).
+
+Here d and e are the actual minimum k-adjacency generator cardinalities of the original graph and of the one-vertex join. The repair theorems work with every generator, not just minimum ones. Proof ingredients include disjoint packing of deficient two-sets for k=4, classification of intersecting deficient triples for k=5, outside-vertex repairs shared by several inside vertices, and a bounded choice-free finite-list repair operation. The linear-bound endpoints assume a nonempty original graph as in the question. No finite graph enumeration or hypothesized bound is used for these universal results.
+
+With Lean 4.36.0:
+
+```sh
+lean --trust=0 -DwarningAsError=true -DautoImplicit=false -o ElevenVertex.olean ElevenVertex.lean
+LEAN_PATH=. lean --trust=0 -DwarningAsError=true -DautoImplicit=false -o LinearBounds.olean LinearBounds.lean
+LEAN_PATH=. leanchecker --fresh LinearBounds
+```
+
+The separate exact-value question for E₄(s) still requires the lower construction of source Theorem 7.2 and the small-size classification to be verified. The upper bound above covers its universal-inequality side. The four endpoints of LinearBounds use only propext, Classical.choice and Quot.sound.
