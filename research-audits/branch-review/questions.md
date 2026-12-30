@@ -4,7 +4,7 @@
 
 同一题的分问、不同工程、文献先例和保留假设分别列出。此表也包含便于比对的纸稿和其他工程。本批 18 组的准确范围见[核验记录](README.md)。
 
-[Abelian Nielsen–Schreier 与选择公理](#an) · [Bahrke–Trang Q1](#bt1) · [Bahrke–Trang Q3](#bt3) · [Ben-Neria–Hayut Q4.12](#bh) · [Ben-Neria–Müller Q5.1、Q5.2](#m) · [Boney–Osinski Q4.7](#bo) · [Brendle–Hrušák–Parente Q3.16](#10a) · [Cai–Tsaprounis Q3.17 · globally superstrong](#11a) · [Cai–Tsaprounis Q3.17 · ultrastrong](#11b) · [Carmody Q26](#carmody26) · [Lücke–Poveda Q9](#lpq9) · [Lücke–Poveda cover Q2](#lpcoverq2) · [Schlutzenberg Q3](#schlutzq3) · [Cano–Di Prisco–Hrušák · 半选择余理想](#07) · [Chan–Jackson–Trang Q8.1(ii)](#cjt) · [C⁽ᵐ⁾-ultrahuge](#06c) · [Dimopoulos Q5.4](#12) · [Dimopoulos Q5.5](#dimopoulos55) · [DKO Q3.3 第二问](#d3) · [Duncan–Karagila–Osinski Q4.4](#04) · [Enayat–Hamkins Remark 3.8](#eh) · [Feller–Holy Q29(1)](#fh1) · [Feller–Holy Q29(4)](#fh4) · [Friedman–Gitman–Müller Q2](#sc) · [Friedman–Gitman–Müller Q3](#sc3) · [García 正则图伪有限性](#rg) · [Garti Q3.3 · 后继基数立方](#g) · [Garti–Hayut Q3.4](#05) · [GL 一致插值](#08a) · [Grz 一致插值](#08b) · [Guzmán–Todorčević P86](#h) · [Hamkins Q10 · 可测情形](#09) · [Hamkins Q10 · 弱紧致情形](#hamkinswc) · [Hamkins Q57](#hamkins57) · [CGH Q4.8](#cgh48) · [Hamkins–Stonestrom Q9、Q13](#hs) · [Hamkins–Yao Q18、Q19](#hy) · [Karagila–Yuan Q4.2](#ky) · [Karagila–Yuan Q4.2 · YesMetaZFC](#ky-y) · [Osinski Q7.3](#o3) · [Osinski Q7.4](#o4) · [Tsaprounis Q6.6 · super n-huge](#06b) · [Tsaprounis Q6.6 · ultrahuge](#06a) · [Usuba Q3.12](#ud) · [Väänänen–Welch · PS1C 与超紧基数](#ps) · [新导出模型的 Θ 上界](#pfa) · [约化随机代数的分裂数、收割数](#10b)
+[Abelian Nielsen–Schreier 与选择公理](#an) · [Bahrke–Trang Q1](#bt1) · [Bahrke–Trang Q3](#bt3) · [Ben-Neria–Hayut Q4.12](#bh) · [Ben-Neria–Müller Q5.1、Q5.2](#m) · [Boney–Osinski Q4.7](#bo) · [Brendle–Hrušák–Parente Q3.16](#10a) · [Cai–Tsaprounis Q3.17 · globally superstrong](#11a) · [Cai–Tsaprounis Q3.17 · ultrastrong](#11b) · [Carmody Q26](#carmody26) · [Lücke–Poveda Q9](#lpq9) · [Lücke–Poveda cover Q2](#lpcoverq2) · [Schlutzenberg Q3](#schlutzq3) · [Cano–Di Prisco–Hrušák · 半选择余理想](#07) · [Chan–Jackson–Trang Q8.1(ii)](#cjt) · [C⁽ᵐ⁾-ultrahuge](#06c) · [Dimopoulos Q5.4](#12) · [Dimopoulos Q5.5](#dimopoulos55) · [DKO Q3.3 第二问](#d3) · [Duncan–Karagila–Osinski Q4.4](#04) · [Enayat–Hamkins Remark 3.8](#eh) · [Feller–Holy Q29(1)](#fh1) · [Feller–Holy Q29(4)](#fh4) · [Friedman–Gitman–Müller Q2](#sc) · [Friedman–Gitman–Müller Q3](#sc3) · [García 正则图伪有限性](#rg) · [Garti Q3.3 · 后继基数立方](#g) · [Garti–Hayut Q3.4](#05) · [GL 一致插值](#08a) · [Grz 一致插值](#08b) · [Guzmán–Todorčević P86](#h) · [Hamkins Q10 · 可测情形](#09) · [Hamkins Q10 · 弱紧致情形](#hamkinswc) · [Hamkins Q57](#hamkins57) · [Hamkins Q28](#hamkins28) · [CGH Q4.8](#cgh48) · [Hamkins–Stonestrom Q9、Q13](#hs) · [Hamkins–Yao Q18、Q19](#hy) · [Karagila–Yuan Q4.2](#ky) · [Karagila–Yuan Q4.2 · YesMetaZFC](#ky-y) · [Osinski Q7.3](#o3) · [Osinski Q7.4](#o4) · [Tsaprounis Q6.6 · super n-huge](#06b) · [Tsaprounis Q6.6 · ultrahuge](#06a) · [Usuba Q3.12](#ud) · [Väänänen–Welch · PS1C 与超紧基数](#ps) · [新导出模型的 Θ 上界](#pfa) · [约化随机代数的分裂数、收割数](#10b)
 
 <a id="an"></a>
 
@@ -378,7 +378,7 @@ ZFC鼠型模型中的不可数共尾度奇异基数，另含特定非 Hκ-strong
 
 ### Hamkins Q57
 
-[完整相对反例候选纸稿](../../problems/hamkins-regular-diamond-laver-separation/PaperProof.md) · [领域索引](subjects/inner-models.md)
+[完整相对反例候选纸稿](../../problems/hamkins-regular-diamond-laver-separation/PaperProof.md) · [精确一致性强度](../../problems/hamkins-regular-diamond-laver-separation/WeakCompactStrength.md) · [领域索引](subjects/inner-models.md)
 
 从超紧与 GCH 构造弱紧致 κ，非 Mahlo 不可达基数集上普通钻石成立、Mahlo 集上失败，故普通钻石和 Reg 钻石均不推出弱紧致 Laver 钻石。借鉴 Hellsten 与 DH，新的普通钻石融合；不声称最优强度，未经 Lean 或同行审阅。
 
@@ -389,3 +389,11 @@ ZFC鼠型模型中的不可数共尾度奇异基数，另含特定非 Hκ-strong
 [纸面候选证明](../../problems/ramsey-rank-approximation-truncated/PaperProof.md) · [来源第 28 页](https://victoriagitman.github.io/files/MitchellOrderRamseyCards.pdf#page=28) · [领域索引](subjects/inner-models.md)
 
 原绝对序数比较可因后继基数塌缩失败（从一个超紧致基数出发）。修正后定理：旧秩 ≥ min(新秩, 旧 κ⁺)，不需要无新可数序列；κ⁺ 一致时原预期不等式成立。独立审计通过，Q4.10 不包含在内。
+
+<a id="hamkins28"></a>
+
+## Hamkins Q28 · 可测 Laver 钻石的预测序数上界
+
+[候选纸面证明](../../problems/hamkins-measurable-laver-ordinal-bound/PaperProof.md) · [原文第 30 页](https://arxiv.org/pdf/math/0211419v1#page=30) · [领域索引](subjects/inner-models.md)
+
+一个可测基数即足以构造可测 κ，完整可测 Laver 钻石成立，仍有统一序数上界 b，使得所有 f:κ→κ 和所有通常类框架中的临界点 κ 嵌入满足 j(f)(κ)<b。2^κ=κ⁺，故也是否定自然界限分问。双核审计，未同行评审。
