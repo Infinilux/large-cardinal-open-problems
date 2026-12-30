@@ -12,7 +12,16 @@ Source: J. de J. Pelayo Gómez, [*Tree-derived ideals: Fubini iterations, limit 
 * `MarkerCompactness.lean`: coordinate and countable-product sequential compactness of `(Option Nat)^Nat`, actual diagonal subsequence, infinite finite-color pigeonhole and countably many disjoint infinite refinements.
 * `MarkerTree.lean`: finite-height trees, full pruning preserving original splitting levels, marker assignment, finite-neighborhood localization with actual leaf images.
 * `CrossSeparation.lean`: two-level sample obstruction for arbitrary maps, both finite and infinite parent-marker cases; duplicate-marker lattices eliminated, all cross-child pairs of images separated at prescribed actual depths of common color.
-* `CanonicalInduction.lean`: remove constant-sample children after cross separation, height-one base, finite-height induction, realize strictly increasing actual depths, and prove `run_canonization` without a canonization hypothesis. The endpoint `arbitrary_classification` proves the full arbitrary finite-color word Katětov criterion of candidate §1, and `central_negative` proves the original central Problem 9.1 ($G_2\not\le_K G_3$). Together with `inclusion_iff`, this completes both inclusion and Katětov classifications of Problem 9.3. No claim for Problem 9.4. The strict periodic chain follows mathematically by the color-count comparison; the explicit all-periodic strict-chain endpoint remains to be added.
+* `CanonicalInduction.lean`: remove constant-sample children after cross separation, height-one base, finite-height induction, realize strictly increasing actual depths, and prove `run_canonization` without a canonization hypothesis. The endpoint `arbitrary_classification` proves the full arbitrary finite-color word Katětov criterion of candidate §1, and `central_negative` proves the original central Problem 9.1 ($G_2\not\le_K G_3$). Together with `inclusion_iff`, this completes both inclusion and Katětov classifications of Problem 9.3. 
+
+* `PeriodicChain.lean`: exact periodic comparison for every $k,l\ge 2$, $G_k\le_K G_l$ iff $l\le k$; complete Conjecture 6.8. The finite cardinality argument is verified by injection of finite types, not a computed search.
+* `AllSplitCanonization.lean`: canonization when every two-level lattice is an obstruction, including the induced lexicographic-code graph; its output colors are pairwise distinct.
+* `RandomIdeal.lean`: graph extension property implies countable induced universality. The lexicographic-code graph makes every two-level lattice positive for the graph ideal, yielding `chromatic_not_to_random` for all finite-color words. The induced graph embedding also proves `random_to_two`.
+* `FiniteRamsey.lean`: infinite Ramsey theorem for every finite arity with finite colors, by a recursively thinned sequence and diagonal selection.
+* `PatternObstruction.lean`: simultaneous block-pattern Ramsey homogeneity, finite rows of arbitrarily large sizes, positivity of the resultant two-level lattice, and obstruction to any binary graph ideal reducing to a chromatic ideal with three distinct splitting colors.
+* `RadoConcrete.lean`: explicit binary-digit random graph on natural numbers; prove its extension property. `concrete_random_comparison` completes original **Problem 9.4**: $\mathcal R <_K G_2$ and $\mathcal R\parallel_K G_k$ for every $k\ge 3$. `arbitrary_word_random_comparison` proves the stronger arbitrary nonconstant finite-word comparison: the random ideal is strictly below exactly the two-valued words, incomparable with all words using at least three colors.
+
+No claim for the other problems in §9 (9.2, 9.5–9.8).
 
 ## Reproduce
 
@@ -20,10 +29,11 @@ Lean 4.36.0, standard library only. In this directory:
 
 ```sh
 export LEAN_PATH=.
-for module in Chromatic CanonizationBridge MarkerCompactness MarkerTree CrossSeparation CanonicalInduction; do
+for module in Chromatic CanonizationBridge MarkerCompactness MarkerTree CrossSeparation CanonicalInduction PeriodicChain AllSplitCanonization RandomIdeal FiniteRamsey PatternObstruction RadoConcrete; do
     lean --trust=0 -DwarningAsError=true -DautoImplicit=false -o "$module.olean" "$module.lean"
 done
 leanchecker --fresh CanonicalInduction
+leanchecker --fresh RadoConcrete
 ```
 
 The endpoint axiom audits report only standard Lean foundations (`propext`, `Classical.choice`, `Quot.sound`). No `sorry`, native-decide axioms, or new axioms.
