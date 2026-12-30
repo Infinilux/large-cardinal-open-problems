@@ -5,10 +5,10 @@ Source: Hanlon–Moon–Park Conjecture 6.3; [candidate paper proof](https://git
 Lean 4.36.0 with Std only:
 ```bash
 export LEAN_PATH=.
-for m in AdditiveCancellation SignedCube WeightCube MixedElimination Grading ReducedCoordinates Collapse CollapseDegree CollapseDifferential; do
+for m in AdditiveCancellation SignedCube WeightCube MixedElimination Grading ReducedCoordinates Collapse CollapseDegree CollapseDifferential LocalTransition TwistEquivalence ShortenedComplex FirstPair IndependentPath PathConcentration CubeSlices UniformCycle; do
   lean --trust=0 -DwarningAsError=true -DautoImplicit=false -o "$m.olean" "$m.lean"
 done
-leanchecker --fresh CollapseDifferential
+leanchecker --fresh UniformCycle
 ```
 
 - `AdditiveCancellation`: abstract abelian coefficient group, additive coordinate maps, square-zero differential and contracting pair. Projection and exact correspondence of cycle representatives and boundary primitives.
@@ -20,4 +20,8 @@ leanchecker --fresh CollapseDifferential
 - `Collapse`, `CollapseDegree`: explicit shortening/expansion maps for B and A, validity iff shortened constraints, local admissibility of intermediate U if both B/A allowed, fixed degree shift and exterior parity.
 - `CollapseDifferential`: exact exterior term sign and compressed differential with remaining local first-bit term.
 
-No sorry or custom axioms; the abstract coefficient group is explicitly parameterized by standard additive identities. **Not yet the original Conjecture 6.3:** complete local first-bit differential identification, exterior parity conjugation/onto reconstruction and full shortened-complex equivalence remain, as do mixed-cycle induction, uniform path/cycle independence-complex homology and bridge to the source Lie algebra exterior differential. Forced-weight reduction will also require path granularity (a cited source result or a separate internal proof). These limitations are not counted as a completed theorem.
+- `LocalTransition`, `TwistEquivalence`, `ShortenedComplex`: identify the remaining local first-bit differential, implement exterior parity conjugation and surjective reconstruction, prove the reduced complex's signed coordinate maps commute with the actual differentials. Main endpoint `shortened_vanishing_iff`: exact vanishing equivalence for one mixed-neighbor cancellation and one-degree shift.
+- `FirstPair`, `IndependentPath`, `PathConcentration`: actual first-vertex contraction of the path independence cube; exact three-position recurrence and base cases, homogeneous vanishing concentration for every path length.
+- `CubeSlices`, `UniformCycle`: actual two-coordinate-slice argument on the differential, zero-endpoint link identification and full homogeneous concentration for every uniform type-1 cycle of length at least three.
+
+No sorry or custom axioms; coefficient group parameterized by standard additive identities. **Not yet the original Conjecture 6.3:** uniform type-2 complement duality, rotation/reordering and arbitrary mixed cyclic induction, forced-weight path reduction and the source Lie exterior bridge remain. The local mixed reduction and uniform type-1 concentration are complete.
