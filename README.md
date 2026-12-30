@@ -22,7 +22,7 @@
 
 | 主库目录 / Index | 条目 | 领域分支 / Branch |
 |---|---:|---|
-| [内模型、大基数与集合论地质学](research-audits/branch-review/subjects/inner-models.md) | 106 | [inner-models](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/inner-models) |
+| [内模型、大基数与集合论地质学](research-audits/branch-review/subjects/inner-models.md) | 107 | [inner-models](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/inner-models) |
 | [集合论、选择公理、强迫与基数不变量](research-audits/branch-review/subjects/set-theory.md) | 135 | [set-theory](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/set-theory) |
 | [数理逻辑、模型论与可计算结构](research-audits/branch-review/subjects/logic-model-theory.md) | 123 | [logic-model-theory](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/logic-model-theory) |
 | [描述集合论、Borel 与无穷组合](research-audits/branch-review/subjects/infinite-combinatorics.md) | 71 | [infinite-combinatorics](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/infinite-combinatorics) |
@@ -32,7 +32,7 @@
 | [分析、概率、动力系统与优化](research-audits/branch-review/subjects/analysis-probability.md) | 44 | [analysis-probability](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/analysis-probability) |
 | [算法、计算复杂性与自动机](research-audits/branch-review/subjects/algorithms-complexity.md) | 29 | [algorithms-complexity](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/algorithms-complexity) |
 
-本次索引的 **632 个条目**包括 [350 个原题目录](problems/)、[148 个相关研究条目](adjacent-math/) 和 [134 份独立研究稿](research-audits/)。同一问题可能涉及多份材料，一个目录也可能有多个分问。已解题数须逐题核对。
+本次索引的 **633 个条目**包括 [351 个原题目录](problems/)、[148 个相关研究条目](adjacent-math/) 和 [134 份独立研究稿](research-audits/)。同一问题可能涉及多份材料，一个目录也可能有多个分问。已解题数须逐题核对。
 
 ## 证明核验 / Verification
 
