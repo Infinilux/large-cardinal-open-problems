@@ -426,6 +426,6 @@ ZFC鼠型模型中的不可数共尾度奇异基数，另含特定非 Hκ-strong
 
 ## CHEESE Q22 · 任意高强迫提升 Reinhardt 嵌入
 
-[候选纸证](../../problems/reinhardt-arbitrarily-large-tree-prikry-lift/PaperProof.md) · [原题第 2 页](https://karagila.org/cheese/problems.pdf#page=2) · [领域索引](subjects/inner-models.md)
+[候选纸证](../../problems/reinhardt-arbitrarily-large-tree-prikry-lift/PaperProof.md) · [秩伯克利保持](../../problems/reinhardt-arbitrarily-large-tree-prikry-lift/RankBerkeleyPreservation.md) · [原题第 2 页](https://karagila.org/cheese/problems.pdf#page=2) · [领域索引](subjects/inner-models.md)
 
 给定 ZF(j) 中 Reinhardt j，存在任意高的地面正则基数 δ，固定高完备均匀超滤子与树 Prikry 强迫，保留任意指定初始秩并将 cfδ 改为 ω，提升原 j 且保持扩展语言 Replacement。Asperó–Nichols 曾公布相关提升方法但具体定理未见；本稿仅为明确的独立构造，优先权有限核查。
