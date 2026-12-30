@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|PCF／伪幂|Eisworth [JSL 2023 §7.4 Q2](https://arxiv.org/pdf/2101.12687v2#page=25)|4.2|3.0|[范围内肯定](problems/eisworth-pseudopower-finite-successor-blocks/PaperProof.md)：ZFC 下 cf μ < ℵ_(ω²) 时双参数伪幂谱有限，涵盖原文明确的首个非平凡情形 ℵ_(ω+1)。一般 Q2、后续代表性问题及 Q3 未解，不计完整。|
 |大基数／Laver diamond|Habič [arXiv:1708.02145v2 Q55](https://arxiv.org/pdf/1708.02145v2#page=26)|4.6|3.0|[完整相对否定](problems/habic-singular-strongness-laver-nonjoint/PaperProof.md)：仅 κ+ω-strong 即可强迫单 Laver；目标内规范递归重建短序列，不需全 κ 序列闭合。任意长度 ω 联合序列由源 Th57 推出 Con(T)，用 Gödel II+强迫得到等一致反例。独立复核；2017 论文初版技巧及 2019 缺口已注明。[补充](problems/habic-singular-strongness-laver-nonjoint/LowCofinalStrengthSupplement.md)：任意极限强度均可从该强度本身强迫单 Laver，不限制共尾数，不另计。|
 |极端大基数／无选择强迫|Schlutzenberg [CHEESE 2022 Q22](https://karagila.org/cheese/problems.pdf#page=2)|4.8|3.2|[完整候选肯定方法](problems/reinhardt-arbitrarily-large-tree-prikry-lift/PaperProof.md)：给定 Reinhardt j，任意高正则 δ 上选择固定最小 Ketonen 秩高完备测度，树 Prikry 强迫将 cfδ 变为 ω 且保任意预定初始秩，提升原 j 及扩展语言 Replacement。Asperó–Nichols 2025/26 有相关预告，明确仅断言此具体独立方法。 [秩伯克利保持补充](problems/reinhardt-arbitrarily-large-tree-prikry-lift/RankBerkeleyPreservation.md)：任何良基序数超滤子的树 Prikry 强迫均保持所有原秩伯克利基数。|
 |大基数／超积公理|Kaplan [arXiv:2507.20466v2 Q5.3](https://arxiv.org/pdf/2507.20466v2#page=25)|4.7|2.3|[显式两层可迭代核心条件归约](problems/weak-ua-nongch-separated-core/PaperProof.md)：双核验证从该核心推出 WUA+¬UA+可测处 ¬GCH，分别由高低两可测实现。核心存在性尚未从标准大基数假设确认，不计完整答案；同一点分裂也仍开。|
