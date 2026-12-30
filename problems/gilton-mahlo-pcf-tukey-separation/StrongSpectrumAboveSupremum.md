@@ -72,3 +72,6 @@ Therefore \(\lambda\notin\operatorname{spec}^*(A)\), completing the negative ans
 
 
 **Independent audit and bounded search.** The exact source theorem and its normal ultrafilter proof, the chain condition, and the pointwise ground-tail bound were independently checked. Targeted searches for Gilton Question 6.4, Tsukuura, and the Cohen construction found no explicit prior answer of this form. No claim of exhaustive priority, Lean validation, or human peer review.
+
+
+**Strengthening.** [A countable progressive counterexample](ProgressiveStrongSpectrum.md) follows at the same supercompact consistency bound by adding ordinary Prikry forcing and using Tsukuura Theorem 1.3(2). This still does not address Q6.2.
