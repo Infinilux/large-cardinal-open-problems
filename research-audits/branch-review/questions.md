@@ -442,4 +442,4 @@ ZFC鼠型模型中的不可数共尾度奇异基数，另含特定非 Hκ-strong
 <a id="eisworthq2"></a>
 ## Eisworth Q2 · 双参数伪幂谱有限性（有限后继块）
 
-[范围内纸证](../../problems/eisworth-pseudopower-finite-successor-blocks/PaperProof.md) · [原问题](https://arxiv.org/pdf/2101.12687v2#page=25) · [领域索引](subjects/set-theory.md)。覆盖原文首个非平凡共尾数及更广有限后继块；一般问题尚未解答。
+[范围内纸证](../../problems/eisworth-pseudopower-finite-successor-blocks/PaperProof.md) · [覆盖数间隙补充](../../problems/eisworth-pseudopower-finite-successor-blocks/CoveringGapSupplement.md) · [原问题](https://arxiv.org/pdf/2101.12687v2#page=25) · [领域索引](subjects/set-theory.md)。覆盖原文首个非平凡共尾数及更广有限后继块；一般问题尚未解答。
