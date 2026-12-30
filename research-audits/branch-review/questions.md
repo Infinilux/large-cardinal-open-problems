@@ -1,0 +1,327 @@
+# 按题号和定理查找
+
+[首页](../../README.md) · [本批核验与复现](README.md) · [逐题数据](focus.tsv)
+
+同一题的分问、不同工程、文献先例和保留假设分别列出。此表也包含便于比对的纸稿和其他工程。本批 18 组的准确范围见[核验记录](README.md)。
+
+[Abelian Nielsen–Schreier 与选择公理](#an) · [Bahrke–Trang Q1](#bt1) · [Bahrke–Trang Q3](#bt3) · [Ben-Neria–Hayut Q4.12](#bh) · [Ben-Neria–Müller Q5.1、Q5.2](#m) · [Boney–Osinski Q4.7](#bo) · [Brendle–Hrušák–Parente Q3.16](#10a) · [Cai–Tsaprounis Q3.17 · globally superstrong](#11a) · [Cai–Tsaprounis Q3.17 · ultrastrong](#11b) · [Cano–Di Prisco–Hrušák · 半选择余理想](#07) · [Chan–Jackson–Trang Q8.1(ii)](#cjt) · [C⁽ᵐ⁾-ultrahuge](#06c) · [Dimopoulos Q5.4](#12) · [DKO Q3.3 第二问](#d3) · [Duncan–Karagila–Osinski Q4.4](#04) · [Enayat–Hamkins Remark 3.8](#eh) · [Feller–Holy Q29(1)](#fh1) · [Feller–Holy Q29(4)](#fh4) · [Friedman–Gitman–Müller Q2](#sc) · [Friedman–Gitman–Müller Q3](#sc3) · [García 正则图伪有限性](#rg) · [Garti Q3.3 · 后继基数立方](#g) · [Garti–Hayut Q3.4](#05) · [GL 一致插值](#08a) · [Grz 一致插值](#08b) · [Guzmán–Todorčević P86](#h) · [Hamkins Q10 · 可测情形](#09) · [Hamkins–Stonestrom Q9、Q13](#hs) · [Hamkins–Yao Q18、Q19](#hy) · [Karagila–Yuan Q4.2](#ky) · [Karagila–Yuan Q4.2 · YesMetaZFC](#ky-y) · [Osinski Q7.3](#o3) · [Osinski Q7.4](#o4) · [Tsaprounis Q6.6 · super n-huge](#06b) · [Tsaprounis Q6.6 · ultrahuge](#06a) · [Usuba Q3.12](#ud) · [Väänänen–Welch · PS1C 与超紧基数](#ps) · [新导出模型的 Θ 上界](#pfa) · [约化随机代数的分裂数、收割数](#10b)
+
+<a id="an"></a>
+
+### Abelian Nielsen–Schreier 与选择公理
+
+[已有分段检查 · `AbelianTorsionBasisCheck.lean`](../../research-audits/AbelianTorsionBasisCheck.lean) · [原目录或稿件](../../problems/abelian-nielsen-schreier-choice) · [领域索引](subjects/set-theory.md)
+
+共用 ThreeSetTheoryLeanChecks.zip，另有核、基、截面、收缩等独立文件。
+
+另见 [AbelianPureKernelCheck.lean](../../research-audits/AbelianPureKernelCheck.lean) · [AbelianRetractCorollariesCheck.lean](../../research-audits/AbelianRetractCorollariesCheck.lean) · [AbelianRingRetractCheck.lean](../../research-audits/AbelianRingRetractCheck.lean) · [AbelianTaggedEpimorphismCheck.lean](../../research-audits/AbelianTaggedEpimorphismCheck.lean) · [AbelianTorsionSectionCheck.lean](../../research-audits/AbelianTorsionSectionCheck.lean) · [AbelianVariableRetractCheck.lean](../../research-audits/AbelianVariableRetractCheck.lean) · [ThreeSetTheoryLeanChecks.zip](../../research-audits/ThreeSetTheoryLeanChecks.zip)
+
+<a id="bt1"></a>
+
+### Bahrke–Trang Q1
+
+[另有定理入口 · `README.md`](../../problems/determinacy-reaping/lean-yesmetazfc/README.md) · [原目录或稿件](../../problems/determinacy-reaping) · [领域索引](subjects/inner-models.md)
+
+可数共尾的 reaping 问题已有代码。
+
+<a id="bt3"></a>
+
+### Bahrke–Trang Q3
+
+[条件推理 · `BT.q3`](../../problems/determinacy-reaping/lean-q3/Independence.lean#L434) · [原目录或稿件](../../problems/determinacy-reaping) · [领域索引](subjects/inner-models.md)
+
+给定可数签名与局部 Baire 类别事实，证明 2ⁿ 上界、对角论证和严格独立扩张。含无限族的基底假设，未使用 DC。与 Q1 分开。
+
+<a id="bh"></a>
+
+### Ben-Neria–Hayut Q4.12
+
+[已有分段检查 · `BenNeriaHayutOmegaTwoClub.lean`](../../research-audits/BenNeriaHayutOmegaTwoClub.lean) · [原目录或稿件](../../research-audits/BenNeriaHayutOmegaTwo.md) · [领域索引](subjects/inner-models.md)
+
+只查 §§4–5 中的极限融合和 club 迹二分，没有验证相对一致性全链。
+
+<a id="m"></a>
+
+### Ben-Neria–Müller Q5.1、Q5.2
+
+[有界编码 · `Answer.lean`](../../problems/rank-to-rank-universal-countable-mitchell-posets/lean/Mitchell/Answer.lean) · [原目录或稿件](../../problems/rank-to-rank-universal-countable-mitchell-posets) · [领域索引](subjects/inner-models.md)
+
+单个 I2 或秩到秩输入。有界编码实现任意可数偏序，同一证明覆盖两问。有限支撑另有分段计算，需区分两套表示。
+
+另见 [MitchellExtenderRecoveryLeanCheck.zip](../../research-audits/MitchellExtenderRecoveryLeanCheck.zip) · [MitchellPermanentGap.lean](../../research-audits/MitchellPermanentGap.lean) · [ThreeSetTheoryLeanChecks.zip](../../research-audits/ThreeSetTheoryLeanChecks.zip)
+
+<a id="bo"></a>
+
+### Boney–Osinski Q4.7
+
+[另有定理入口 · `FirstOrderHugeCompactness.lean`](../../problems/huge-type-omission/lean/FirstOrderHugeCompactness.lean) · [原目录或稿件](../../problems/huge-type-omission) · [领域索引](subjects/inner-models.md)
+
+HugeOmission.question4_7 给出原题的 huge 测度表述。
+
+<a id="10a"></a>
+
+### Brendle–Hrušák–Parente Q3.16
+
+[条件推理 · `RandomPart.equivalence`](../../research-audits/lean-preprint-cores/Cores/Tukey.lean#L139) · [原目录或稿件](../../problems/random-algebra-almost-refinement) · [领域索引](subjects/set-theory.md)
+
+Part* 的反向映射与等价。输入含概率估计、Borel–Cantelli、定位定理与文献下界。random-algebra-tukey 是另一问。
+
+<a id="11a"></a>
+
+### Cai–Tsaprounis Q3.17 · globally superstrong
+
+[条件推理 · `Correct.global`](../../research-audits/lean-preprint-cores/Cores/Correct.lean#L184) · [原目录或稿件](../../problems/cn-global-superstrong-gch-preservation) · [领域索引](subjects/inner-models.md)
+
+反射到固定集合强迫与正确性保持。地面复杂度、真值与提升为输入。
+
+<a id="11b"></a>
+
+### Cai–Tsaprounis Q3.17 · ultrastrong
+
+[条件推理 · `FiniteLift.ultrastrong`](../../research-audits/lean-preprint-cores/Cores/FiniteLift.lean#L201) · [原目录或稿件](../../problems/cn-global-superstrong-gch-preservation) · [领域索引](subjects/inner-models.md)
+
+有限临界轨道和外延子恢复。与上一分支共用正确性引理。
+
+<a id="07"></a>
+
+### Cano–Di Prisco–Hrušák · 半选择余理想
+
+[条件推理 · `Cano.Stationary.coideal`](../../research-audits/lean-preprint-cores/Cores/Decoration.lean#L238) · [原目录或稿件](../../research-audits/CanoDiPriscoHrusakSemiselectiveZFCCounterexample.md) · [领域索引](subjects/infinite-combinatorics.md)
+
+从 ω₁ 及平稳余平稳集的基本性质导出树、稀疏化、融合与 P-point 障碍。主归属建议为无穷组合，交叉集合论。
+
+<a id="cjt"></a>
+
+### Chan–Jackson–Trang Q8.1(ii)
+
+[条件推理 · `CJT.q81ii`](../../problems/determinacy-supercompact-measure-los-failure/lean/LosFailure.lean#L119) · [原目录或稿件](../../problems/determinacy-supercompact-measure-los-failure) · [领域索引](subjects/inner-models.md)
+
+由单个代表元取得一致化，再用序数可定义性反证 Łoś 的两个实例。导出模型和传递因子是输入。只针对 (ii)。
+
+<a id="06c"></a>
+
+### C⁽ᵐ⁾-ultrahuge
+
+[纸稿 · `CnUltrahugePreservation.md`](../../problems/super-n-huge-global-gch-preservation/CnUltrahugePreservation.md) · [原目录或稿件](../../problems/super-n-huge-global-gch-preservation) · [领域索引](subjects/inner-models.md)
+
+补强稿。需要核对正确性反射与基数阶段迭代的结合。
+
+<a id="12"></a>
+
+### Dimopoulos Q5.4
+
+[条件推理 · `WSC.reduction`](../../research-audits/lean-preprint-cores/Cores/Crisis.lean#L167) · [原目录或稿件](../../problems/woodin-limit-strong-compactness-identity-crisis) · [领域索引](subjects/inner-models.md)
+
+按正文意图降低定理 4.2 的假设，保留 GCH。原问字面指 4.1。强迫和下降背景见接口。
+
+<a id="d3"></a>
+
+### DKO Q3.3 第二问
+
+[另有定理入口 · `README.md`](../../problems/choiceless-sort-logic/lean-yesmetazfc/README.md) · [原目录或稿件](../../problems/choiceless-sort-logic) · [领域索引](subjects/logic-model-theory.md)
+
+良基性表达与 DC，区别于 Q4.4 和 Q3.3 另外两问。
+
+<a id="04"></a>
+
+### Duncan–Karagila–Osinski Q4.4
+
+[条件推理 · `DKO.corrected`](../../research-audits/lean-preprint-cores/Cores/DKO.lean#L410) · [原目录或稿件](../../problems/dko-q44-rank-berkeley-strength) · [领域索引](subjects/inner-models.md)
+
+修订稿 §§1–3。存在指标下的链紧致、紧致与弱可延拓等价，指标可不同。图式与语义转移为输入。旧秩伯克利等一致性论证已撤回。
+
+<a id="eh"></a>
+
+### Enayat–Hamkins Remark 3.8
+
+[条件推理 · `OrdinalColouring.remark38 / OrdinalColouring.both_colours`](../../problems/definable-ordinal-pair-partition-failure/lean/OrdinalColouring.lean#L389) · [原目录或稿件](../../problems/definable-ordinal-pair-partition-failure) · [领域索引](subjects/set-theory.md)
+
+同时验证两色、层稳定、最小新项、旧见证及真谓词矛盾。使用模型内部的反射、集合满足与可定义性，未假设外部良序。不含 §4。
+
+<a id="fh1"></a>
+
+### Feller–Holy Q29(1)
+
+[条件推理 · `LocalCompactness.q29_first`](../../problems/compact-cardinal-consistency-strength/lean/Selector.lean#L143) · [原目录或稿件](../../problems/compact-cardinal-consistency-strength) · [领域索引](subjects/inner-models.md)
+
+用可数位模式合并共尾多个反例，排除 ℵ_{ω₁}。使用原文定理 2 及词汇扩张、语义背景。
+
+<a id="fh4"></a>
+
+### Feller–Holy Q29(4)
+
+[条件推理 · `LocalCompactness.q29_fourth`](../../problems/compact-cardinal-consistency-strength/lean/FellerHoly.lean#L164) · [原目录或稿件](../../problems/compact-cardinal-consistency-strength) · [领域索引](subjects/inner-models.md)
+
+外部可数交推出超幂良基，临界点在 L 中不可达。滤子扩张、小模型与初等性为输入。未计弱紧等一致加强。
+
+<a id="sc"></a>
+
+### Friedman–Gitman–Müller Q2
+
+[条件推理 · `StableCore.question2`](../../problems/stable-core-non-idempotence/lean/StableCore.lean#L329) · [原目录或稿件](../../problems/stable-core-non-idempotence) · [领域索引](subjects/inner-models.md)
+
+显式构造齐次自同构并证明 HOD 上界和两次核心等式。使用文献定理 3.1 的编码乘积及恢复结论。严格包含由 Cohen 实数见证。
+
+<a id="sc3"></a>
+
+### Friedman–Gitman–Müller Q3
+
+[纸稿 · 部分 · `StableCoreNonIdempotence.md`](../../problems/stable-core-non-idempotence/paper/StableCoreNonIdempotence.md) · [原目录或稿件](../../problems/stable-core-non-idempotence) · [领域索引](subjects/inner-models.md)
+
+给出构造宇宙集合强迫扩张等正例。尚无任意宇宙的完整刻画，Q2 的 Lean 终点不覆盖 Q3。
+
+<a id="rg"></a>
+
+### García 正则图伪有限性
+
+[另有定理入口 · `README.md`](../../problems/regular-graph-pseudofiniteness/lean/README.md) · [原目录或稿件](../../problems/regular-graph-pseudofiniteness) · [领域索引](subjects/logic-model-theory.md)
+
+同一无限五正则图处理两种充分性问法。另稿加强版本须单独判断。
+
+<a id="g"></a>
+
+### Garti Q3.3 · 后继基数立方
+
+[原题形式 · `Cube.not_cic_succ / Cube.successor_cubes`](../../problems/all-successors-cube-in-cube-negative/lean/Cube.lean#L51) · [原目录或稿件](../../problems/all-successors-cube-in-cube-negative) · [领域索引](subjects/infinite-combinatorics.md)
+
+Cube.not_cic_succ 和 Cube.successor_cubes 只假设 κ 无限。与 Q3.4 的 I0 结果区分，含奇异情形。
+
+<a id="05"></a>
+
+### Garti–Hayut Q3.4
+
+[条件推理 · `Magidor.common_condition`](../../research-audits/lean-preprint-cores/Cores/Magidor.lean#L365) · [原目录或稿件](../../problems/magidor-i0-nonlimit) · [领域索引](subjects/inner-models.md)
+
+同时主条件、提升和反 Magidor 着色，迭代与扩张数据为输入。结论是相对一致性。
+
+<a id="08a"></a>
+
+### GL 一致插值
+
+[有限框架全界 · `Modal.gl_grz`](../../research-audits/lean-preprint-cores/Cores/ModalBounds.lean#L28) · [原目录或稿件](../../research-audits/TenCateKuijerWolterGLUniformSize.md) · [领域索引](subjects/logic-model-theory.md)
+
+GL 有限严格传递偏序语义下，上下界均已证明。复杂度计不同子公式数。语法证明系统另用完备性。
+
+<a id="08b"></a>
+
+### Grz 一致插值
+
+[有限框架全界 · `Modal.gl_grz`](../../research-audits/lean-preprint-cores/Cores/ModalBounds.lean#L28) · [原目录或稿件](../../research-audits/TenCateKuijerWolterGrzUniformSize.md) · [领域索引](subjects/logic-model-theory.md)
+
+Grz 有限自反偏序语义。与 GL 合用一个最坏情形定理和一份合刊。与 Craig 插值树大小区分。
+
+<a id="h"></a>
+
+### Guzmán–Todorčević P86
+
+[已有分段检查 · `GuzmanTodorcevicHigherHensonLean.zip`](../../research-audits/GuzmanTodorcevicHigherHensonLean.zip) · [原目录或稿件](../../research-audits/GuzmanTodorcevicHigherHensonClosure.md) · [领域索引](subjects/infinite-combinatorics.md)
+
+Henson 图锚点、博弈、商序与闭包等。外部文献定理未重做。
+
+<a id="09"></a>
+
+### Hamkins Q10 · 可测情形
+
+[条件推理 · `Laver.canonical`](../../research-audits/lean-preprint-cores/Cores/Laver.lean#L121) · [原目录或稿件](../../problems/hamkins-laver-nonmeasurable-domain) · [领域索引](subjects/inner-models.md)
+
+在给定正规测度、因子、相干列与无限制定理下推出指定定义域反例。仅首个独立问。
+
+<a id="hs"></a>
+
+### Hamkins–Stonestrom Q9、Q13
+
+[另有定理入口 · `README.md`](../../problems/ce-consistency-preorder-universality/lean-ffl/README.md) · [原目录或稿件](../../problems/ce-consistency-preorder-universality) · [领域索引](subjects/logic-model-theory.md)
+
+两个方向引用同一核心定理。镜像清单漏收。
+
+<a id="hy"></a>
+
+### Hamkins–Yao Q18、Q19
+
+[条件推理 · `HODGrounds.q18 / HODGrounds.q19`](../../problems/iterated-hod-grounds/lean/HODGrounds.lean#L124) · [原目录或稿件](../../problems/iterated-hod-grounds) · [领域索引](subjects/inner-models.md)
+
+HODGrounds.q18 处理后继与极限的地基问题，HODGrounds.q19 从基岩推出各世界的稳定化。相对迭代等文献结果为输入。未处理 Q20。
+
+<a id="ky"></a>
+
+### Karagila–Yuan Q4.2
+
+[另有定理入口 · `KYGroundModel.Q42Composition.karagila_yuan_Q42_relative_consistency`](../../problems/karagila-yuan-critical-embeddings/lean/KYPortableQ42Complete.lean#L87) · [原目录或稿件](../../problems/karagila-yuan-critical-embeddings) · [领域索引](subjects/inner-models.md)
+
+Mathlib 路线已列出从可测基数假设到原句的语法相对一致性定理。本轮只核对定理入口。独立的 YesMetaZFC 工程另列。
+
+<a id="ky-y"></a>
+
+### Karagila–Yuan Q4.2 · YesMetaZFC
+
+[已有分段检查 · `README.md`](../../problems/karagila-yuan-critical-embeddings/lean-yesmetazfc/README.md) · [原目录或稿件](../../problems/karagila-yuan-critical-embeddings) · [领域索引](subjects/inner-models.md)
+
+单独的预备模型及对称强迫工程。核验范围按本目录的说明和定理类型判断。
+
+<a id="o3"></a>
+
+### Osinski Q7.3
+
+[另有定理入口 · `README.md`](../../problems/choiceless-sort-logic/lean-club-berkeley-native/README.md) · [原目录或稿件](../../problems/choiceless-sort-logic) · [领域索引](subjects/logic-model-theory.md)
+
+固定外部有限层的 club Berkeley 刻画。见 question7_3_full_carrier。
+
+<a id="o4"></a>
+
+### Osinski Q7.4
+
+[另有定理入口 · `README.md`](../../problems/choiceless-sort-logic/lean-ultraexacting-native/README.md) · [原目录或稿件](../../problems/choiceless-sort-logic) · [领域索引](subjects/logic-model-theory.md)
+
+question7_4_infinite_cardinal 使用统一常量扩张，不自动覆盖任意词汇版。
+
+<a id="06b"></a>
+
+### Tsaprounis Q6.6 · super n-huge
+
+[条件推理 · `SuperHuge.preserve`](../../research-audits/lean-preprint-cores/Cores/SuperHuge.lean#L207) · [原目录或稿件](../../problems/super-n-huge-global-gch-preservation) · [领域索引](subjects/inner-models.md)
+
+同题第二问。对所有正整数 n，验证最后区间的对角化及原始临界序列恢复。预设早期提升和超幂等背景。
+
+<a id="06a"></a>
+
+### Tsaprounis Q6.6 · ultrahuge
+
+[条件推理 · `Ultrahuge.preserve`](../../research-audits/lean-preprint-cores/Cores/Grouping.lean#L153) · [原目录或稿件](../../problems/super-n-huge-global-gch-preservation) · [领域索引](subjects/inner-models.md)
+
+分组对角化及混合种子恢复。固定度数，保留前缀、闭包、提升与塌缩等输入。
+
+<a id="ud"></a>
+
+### Usuba Q3.12
+
+[条件推理 · `TwoCardinals.q312`](../../problems/simultaneous-generic-extendibility/lean/TwoCardinals.lean#L332) · [原目录或稿件](../../problems/simultaneous-generic-extendibility) · [领域索引](subjects/inner-models.md)
+
+给定两个虚可延拓基数，检查次完全强迫中的提升、秩段相等及同一扩张中 ω₁、ω₂ 的结论。采用有界编码、Jensen 子模型条件和 Usuba 的迭代定理。
+
+<a id="ps"></a>
+
+### Väänänen–Welch · PS1C 与超紧基数
+
+[已有分段检查 · `PS1CPreservation.lean`](../../research-audits/PS1CPreservation.lean) · [原目录或稿件](../../problems/ps1c-supercompact-powerset-definability) · [领域索引](subjects/inner-models.md)
+
+独立检查覆盖编码与保持论证等部分，另有两份压缩包。需核实接口能否实例化及衔接。
+
+另见 [PS1CCodingIteration.lean](../../research-audits/PS1CCodingIteration.lean) · [PS1CEastonRecursion.lean](../../research-audits/PS1CEastonRecursion.lean) · [PS1CNameCounts.lean](../../research-audits/PS1CNameCounts.lean) · [PS1CSingularLimitCheck.lean](../../research-audits/PS1CSingularLimitCheck.lean) · [PS1CSupercompactLiftLeanChecks.zip](../../research-audits/PS1CSupercompactLiftLeanChecks.zip) · [ThreeSetTheoryLeanChecks.zip](../../research-audits/ThreeSetTheoryLeanChecks.zip)
+
+<a id="pfa"></a>
+
+### 新导出模型的 Θ 上界
+
+[已有分段检查 · `README.md`](../../research-audits/pfa-derived-model-lean/README.md) · [原目录或稿件](../../problems/pfa-derived-model) · [领域索引](subjects/inner-models.md)
+
+覆盖假设下的推论。PFA 应用限可数共尾情形，正文与 Lean 分置两处。
+
+另见 [PFADerivedModelCore.lean](../../research-audits/pfa-derived-model-lean/PFADerivedModelCore.lean) · [PFAThetaBound.lean](../../research-audits/pfa-derived-model-lean/PFAThetaBound.lean) · [PFAWadgeGame.lean](../../research-audits/pfa-derived-model-lean/PFAWadgeGame.lean)
+
+<a id="10b"></a>
+
+### 约化随机代数的分裂数、收割数
+
+[条件推理 · `RandomPart.Coin.reduced_power`](../../research-audits/lean-preprint-cores/Cores/ReducedPower.lean#L80) · [原目录或稿件](../../problems/random-algebra-almost-refinement) · [领域索引](subjects/set-theory.md)
+
+§§5–6 同题推论。验证振荡集合、商上的分裂和收割、序列复合，结论按指标族表述。密度定理等为输入。

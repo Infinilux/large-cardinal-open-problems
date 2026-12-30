@@ -104,7 +104,7 @@ def title(markdown):
     return re.sub(r"\[([^]]+)\]\([^)]+\)", r"\1", match[1]).strip() if match else ""
 
 
-def scan(refs):
+def scan(refs, manifest=None):
     assert "main" in refs and DEV in refs
     assert all(re.fullmatch(r"[a-f0-9]{40}", h) for h in refs.values())
     trees = {n: tree(h) for n, h in refs.items()}
@@ -114,7 +114,8 @@ def scan(refs):
     subjects = {r["path"]: r["subject"] for r in rows("subjects.tsv")}
     main_groups = grouped(main)
     dev_groups = grouped(dev)
-    manifest = json.loads(text("show", refs["main"] + ":" + MANIFEST))
+    if manifest is None:
+        manifest = json.loads(text("show", refs["main"] + ":" + MANIFEST))
     topic = {b["branch"]: b for b in manifest["branches"]}
     assert set(topic) <= set(trees)
     registry = defaultdict(list)
@@ -123,6 +124,7 @@ def scan(refs):
             registry[entry].append(name)
     labels = {n.removeprefix("topics/"): b["title"] for n, b in topic.items()}
     assert set(subjects.values()) <= set(labels) | {"ledger"}
+    assert len(subjects) == len(rows("subjects.tsv")), "duplicate subject path"
     # The two inventories are distinguished even when the topic is empty.
     lists = {}
     delta = []
@@ -143,7 +145,7 @@ def scan(refs):
             readme = text("show", refs[name] + ":README.md")
             units = set(topic[name]["entries"])
             actual_units = {unit(p) for p in actual}
-            m = re.search(r"收录\s*(\d+)\s*个主题", readme)
+            m = re.search(r"收录\s*\*{0,2}(\d+)\*{0,2}\s*个主题", readme)
             t.update(entries=len(units), recorded=int(m[1]) if m else None,
                      absent=sorted(units - actual_units), surplus=sorted(actual_units - units),
                      unlisted=sorted(p for p in units if p not in readme),
@@ -197,6 +199,10 @@ def scan(refs):
     focus = rows("focus.tsv")
     assert len(set(r["key"] for r in focus)) == len(focus)
     local_declarations = {
+        "UD": ("TwoCardinals", ("q312",)),
+        "EH": ("OrdinalColouring", ("remark38", "both_colours")),
+        "SC": ("StableCore", ("question2",)),
+        "KY": ("KYGroundModel.Q42Composition", ("karagila_yuan_Q42_relative_consistency",)),
         "HY": ("HODGrounds", ("q18", "q19")),
         "BT3": ("BT", ("q3",)),
         "CJT": ("CJT", ("q81ii",)),
@@ -228,6 +234,14 @@ def scan(refs):
             assert all(re.search(r"\btheorem\s+" + re.escape(decl) + r"\b", src)
                        for decl in declarations), r
             r["theorem"] = " / ".join(ns + "." + decl for decl in declarations)
+        if "theorem" in r:
+            first = r["theorem"].split(" / ")[0].rsplit(".", 1)[-1]
+            body = source(r["target"])
+            mark = re.search(r"(?m)^\s*(?:@[^{\n]+?\s+)?theorem\s+" + re.escape(first) + r"\b", body)
+            if not mark:
+                mark = re.search(r"\btheorem\s+" + re.escape(first) + r"\b", body)
+            assert mark, (r["key"], first)
+            r["line"] = body.count("\n", 0, mark.start()+mark[0].index("theorem")) + 1
         if unit(r["target"]) != p and r["target"].endswith(".lean"):
             art[p].add(r["target"])
         detail[p].append(r)
@@ -242,6 +256,7 @@ def scan(refs):
                 scores[p].append([i, parts[3].strip()])
     cross = {r["path"]:r for r in rows("crosswalk.tsv")}
     assert set(cross) <= allunits
+    assert len(cross) == len(rows("crosswalk.tsv")), "duplicate cross-listing"
     inventory = []
     for p in sorted(allunits):
         if subjects.get(p) == "ledger":
@@ -279,7 +294,7 @@ def scan(refs):
                          focus=detail[p], ranks=scores[p]))
     return dict(branches=lists, labels=labels, units=inventory, archives=archives,
                 differences=delta, duplicateEntries={u: v for u, v in registry.items() if len(v)>1},
-                unassigned=sorted(allunits - registry.keys() - subjects.keys()),
+                unassigned=sorted(p for p in allunits - registry.keys() if subjects.get(p) != "ledger"),
                 ledger=sorted(u for u, g in subjects.items() if g=="ledger"),
                 unlistedLean=sorted(p for p in lean(main) if unit(p) not in registry))
 
@@ -290,7 +305,7 @@ def emit(d, out):
               d["differences"])
     write_tsv(out, "archives", ["file", "member", "sha256", "associated_entry"], d["archives"])
     write_tsv(out, "entries",
-              ["path", "sample_title", "sample_document", "proposed_subject", "other_subjects", "rationale",
+              ["path", "sample_title", "sample_document", "primary_subject", "other_subjects", "rationale",
                "mirror", "main_files", "main_lean", "lean_missing_from_mirror",
                "additional_lean_on_development_branch", "separate_material", "backlog_rows"],
               ([u["path"], u["title"], u["sample"], u["subject"], ", ".join(u["also"]), u["reason"], ", ".join(u["topics"]),

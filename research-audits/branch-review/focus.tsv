@@ -20,7 +20,8 @@ AN	problems/abelian-nielsen-schreier-choice	Abelian Nielsen–Schreier 与选择
 PFA	problems/pfa-derived-model	新导出模型的 Θ 上界	已有分段检查	R:pfa-derived-model-lean/README.md	覆盖假设下的推论。PFA 应用限可数共尾情形，正文与 Lean 分置两处。
 H	research-audits/GuzmanTodorcevicHigherHensonClosure.md	Guzmán–Todorčević P86	已有分段检查	R:GuzmanTodorcevicHigherHensonLean.zip	Henson 图锚点、博弈、商序与闭包等。外部文献定理未重做。
 BH	research-audits/BenNeriaHayutOmegaTwo.md	Ben-Neria–Hayut Q4.12	已有分段检查	R:BenNeriaHayutOmegaTwoClub.lean	只查 §§4–5 中的极限融合和 club 迹二分，没有验证相对一致性全链。
-KY	problems/karagila-yuan-critical-embeddings	Karagila–Yuan Q4.2	已有分段检查	lean-yesmetazfc/README.md	Mathlib 与 YesMetaZFC 两条独立路线。预备模型和对称系统有证明。完整上界仍须补足。
+KY	problems/karagila-yuan-critical-embeddings	Karagila–Yuan Q4.2	另有定理入口	lean/KYPortableQ42Complete.lean	Mathlib 路线已列出从可测基数假设到原句的语法相对一致性定理。本轮只核对定理入口。独立的 YesMetaZFC 工程另列。
+KY-Y	problems/karagila-yuan-critical-embeddings	Karagila–Yuan Q4.2 · YesMetaZFC	已有分段检查	lean-yesmetazfc/README.md	单独的预备模型及对称强迫工程。核验范围按本目录的说明和定理类型判断。
 BT1	problems/determinacy-reaping	Bahrke–Trang Q1	另有定理入口	lean-yesmetazfc/README.md	可数共尾的 reaping 问题已有代码。
 BT3	problems/determinacy-reaping	Bahrke–Trang Q3	条件推理	lean-q3/Independence.lean	给定可数签名与局部 Baire 类别事实，证明 2ⁿ 上界、对角论证和严格独立扩张。含无限族的基底假设，未使用 DC。与 Q1 分开。
 O3	problems/choiceless-sort-logic	Osinski Q7.3	另有定理入口	lean-club-berkeley-native/README.md	固定外部有限层的 club Berkeley 刻画。见 question7_3_full_carrier。
@@ -29,10 +30,11 @@ D3	problems/choiceless-sort-logic	DKO Q3.3 第二问	另有定理入口	lean-yes
 BO	problems/huge-type-omission	Boney–Osinski Q4.7	另有定理入口	lean/FirstOrderHugeCompactness.lean	HugeOmission.question4_7 给出原题的 huge 测度表述。
 HS	problems/ce-consistency-preorder-universality	Hamkins–Stonestrom Q9、Q13	另有定理入口	lean-ffl/README.md	两个方向引用同一核心定理。镜像清单漏收。
 RG	problems/regular-graph-pseudofiniteness	García 正则图伪有限性	另有定理入口	lean/README.md	同一无限五正则图处理两种充分性问法。另稿加强版本须单独判断。
-UD	problems/simultaneous-generic-extendibility	Usuba Q3.12	纸稿	PaperProof.md	大基数与强迫，题目目录未见对应 Lean。
+UD	problems/simultaneous-generic-extendibility	Usuba Q3.12	条件推理	lean/TwoCardinals.lean	给定两个虚可延拓基数，检查次完全强迫中的提升、秩段相等及同一扩张中 ω₁、ω₂ 的结论。采用有界编码、Jensen 子模型条件和 Usuba 的迭代定理。
 CJT	problems/determinacy-supercompact-measure-los-failure	Chan–Jackson–Trang Q8.1(ii)	条件推理	lean/LosFailure.lean	由单个代表元取得一致化，再用序数可定义性反证 Łoś 的两个实例。导出模型和传递因子是输入。只针对 (ii)。
-EH	problems/definable-ordinal-pair-partition-failure	Enayat–Hamkins Remark 3.8	纸稿	PaperProof.md	所有 ZF 模型中的无参数着色。主论证与后加 §4 分开。
+EH	problems/definable-ordinal-pair-partition-failure	Enayat–Hamkins Remark 3.8	条件推理	lean/OrdinalColouring.lean	同时验证两色、层稳定、最小新项、旧见证及真谓词矛盾。使用模型内部的反射、集合满足与可定义性，未假设外部良序。不含 §4。
 HY	problems/iterated-hod-grounds	Hamkins–Yao Q18、Q19	条件推理	lean/HODGrounds.lean	HODGrounds.q18 处理后继与极限的地基问题，HODGrounds.q19 从基岩推出各世界的稳定化。相对迭代等文献结果为输入。未处理 Q20。
-SC	problems/stable-core-non-idempotence	Friedman–Gitman–Müller Q2、Q3	纸稿	paper/StableCoreNonIdempotence.md	稳定核心的非幂等性。另有单测度补充。
+SC	problems/stable-core-non-idempotence	Friedman–Gitman–Müller Q2	条件推理	lean/StableCore.lean	显式构造齐次自同构并证明 HOD 上界和两次核心等式。使用文献定理 3.1 的编码乘积及恢复结论。严格包含由 Cohen 实数见证。
+SC3	problems/stable-core-non-idempotence	Friedman–Gitman–Müller Q3	纸稿 · 部分	paper/StableCoreNonIdempotence.md	给出构造宇宙集合强迫扩张等正例。尚无任意宇宙的完整刻画，Q2 的 Lean 终点不覆盖 Q3。
 FH1	problems/compact-cardinal-consistency-strength	Feller–Holy Q29(1)	条件推理	lean/Selector.lean	用可数位模式合并共尾多个反例，排除 ℵ_{ω₁}。使用原文定理 2 及词汇扩张、语义背景。
 FH4	problems/compact-cardinal-consistency-strength	Feller–Holy Q29(4)	条件推理	lean/FellerHoly.lean	外部可数交推出超幂良基，临界点在 L 中不可达。滤子扩张、小模型与初等性为输入。未计弱紧等一致加强。

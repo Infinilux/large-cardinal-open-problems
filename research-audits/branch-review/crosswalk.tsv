@@ -26,3 +26,5 @@ problems/random-algebra-tukey	set-theory	infinite-combinatorics	CH 下的超滤�
 adjacent-math/graph-eppa	logic-model-theory	graph-combinatorics	图上部分自同构延拓，亦有有限组合的定量问题。
 problems/choice-compatible-modal-switches	set-theory	logic-model-theory	强迫模态逻辑与无选择。
 adjacent-math/random-graph-property-xx	algebra-number-theory	logic-model-theory	随机图自同态半群的 Green 关系。
+problems/simultaneous-generic-extendibility	inner-models	set-theory,logic-model-theory	问题关于两个泛型可延拓基数，证明使用次完全强迫与模型中提升。
+problems/stable-core-non-idempotence	inner-models	set-theory	稳定核心的非幂等性，用齐次强迫控制 HOD。
