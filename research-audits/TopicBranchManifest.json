@@ -67,6 +67,7 @@
         "problems/outward-compactness",
         "problems/outward-global-superstrong-nonmonotone",
         "problems/pfa-derived-model",
+        "problems/poveda-thei-aleph-omega-measurable-relative-hod",
         "problems/prikry-predistributivity-cardinal-arithmetic",
         "problems/prikry-projection-large-density",
         "problems/ps1c-supercompact-powerset-definability",
@@ -107,7 +108,7 @@
         "research-audits/FiniteAccessibleCopoweredCalibration.md",
         "research-audits/LuckeSchindlerSchlichtQ77Nonabsoluteness.md"
       ],
-      "last_synced_main_commit": "8340fe6324c4c52b489447e02162f0ef16581372"
+      "last_synced_main_commit": "e1c061215f16ffa08839eb0454fff0b22205d398"
     },
     {
       "branch": "topics/set-theory",
