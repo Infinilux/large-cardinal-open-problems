@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+|大基数|Carmody [MLQ 2026 Q26](https://doi.org/10.60866/CAM.334)（arXiv v2 Open Q1）|4.2|3.5|[完整定义与软杀候选](problems/carmody-hereditary-epsilon-inaccessible/PaperProof.md)：遗传 Ω-CNF 精确扩张原不可达度层级，Mahlo ⇒ E₀+1，不反推 Mahlo；GCH below κ 时完整 E₀ 度保留且消除全部更低 E₀。自然定义非唯一，双核审查。|
 |大基数|Dimopoulos [JSL 2019 Q5.5](https://arxiv.org/pdf/1710.05743#page=19)（5.1 分支）|4.4|3.0|[完整相对一致性候选](problems/woodin-strong-compactness-inaccessible-limits/PaperProof.md)：真类 Woodin=WSC，同时保留全部原不可达 Vopěnka 极限为此类的不可达极限；不声明任意预设结构或5.2分支。双核审计，未形式化。|
 |集合论／模型论|Goto [Q6.1(1)](https://arxiv.org/pdf/2109.04438v3#page=10)、[2025 slide 19](https://www.dmg.tuwien.ac.at/fb8/2025_slides/Goto.pdf#page=19)|4.3|4.5|[完整 ZFC 肯定候选](problems/keisler-omega1-uniform-slalom/PaperProof.md)：固定非标准有限大小界的 ω₁ 初等链；运输一族统一宽度正超滤命中的 slalom，得 non(M)=cov(N)=c^exists=ℵ₁。另 KT(ℵ₀)⇒non(M)≤d；FGKS 2017 creature 模型的固定 rapid-reading blocks 给 c^exists=d=ℵ₁<non(M)，故 Q6.1(2) 的一般严格加强也肯定，cov(M) 特问与 Sacks 模型仍未解。§7 推广至任意正则 κ 的有限宽 slalom，SAT(κ;ℵ₀,κ)⇒d_κ(≠*)=2^κ 无额外算术。|
 |描述集合论／强迫|Müller–Schlicht–Schrittesser–Weinert [Q8.3](https://arxiv.org/pdf/1811.06489v5#page=27)|4.2|4.1|[完整 ZFC 否定候选](problems/nonergodic-shift-density/paper/BorelNonmeasurableTreeForcing.md)：有限层图选择保留所有旧私有迹的细拓扑稠密性，并固定下一列为可数迹；固定 Σ⁰₄ 集合在每个条件中正反均非 I-small。原 §4.3 proper Miller 反例是先前独立问题，本次确答 8.3。另第5节证明任意树强迫所有 Δ⁰₄ 集可测，Σ⁰₄ 为最早反例；可测族为 σ-代数 iff I* 为 σ-理想；第6节进一步给解析树条件族（未证不相容关系解析）；§7–8 确定强迫为 Coll(ω,c^V) 的一种树表示，任意 c 下坍缩旧实数全体；§9 将条件族加强到 Borel（每个已用块有单行注入，唯一纤维 Borel 枚举全部旧迹），不相容关系仍未证解析。|
