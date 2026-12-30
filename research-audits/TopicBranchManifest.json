@@ -94,12 +94,13 @@
         "problems/weakly-critical-rank-local-compactness",
         "problems/weakly-normal-tukey-top-from-huge",
         "problems/woodin-limit-strong-compactness-identity-crisis",
+        "problems/woodin-strong-compactness-inaccessible-limits",
         "research-audits/BenNeriaHayutOmegaTwo.md",
         "research-audits/BenhamouWeltschQ319Negative.md",
         "research-audits/FiniteAccessibleCopoweredCalibration.md",
         "research-audits/LuckeSchindlerSchlichtQ77Nonabsoluteness.md"
       ],
-      "last_synced_main_commit": "762924dd72bbc3dfc9d6cf7e0a01540decf6ce57"
+      "last_synced_main_commit": "f1aed8337051d29c7b5889a547736a054113c0d2"
     },
     {
       "branch": "topics/set-theory",
