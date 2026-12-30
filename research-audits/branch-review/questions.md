@@ -548,3 +548,9 @@ ZF 内分离蕴涵更大的秩伯克利基数；反向从 RB+DC_λ 以自足 Ula
 [原问题](https://math.berkeley.edu/~goldberg/Papers/UsubasTheoremIsOptimal.pdf#page=16) · [纸面证明](../../problems/goldberg-mantle-definability-sigma3/PaperProof.md)。相对 ZFC，第一独立问无参数版本有肯定候选：mantle 为 Σ₃ 可定义却非 Σ₂ 可定义。允许序数/集合参数的版本和第二问不主张解决。独立内部审计通过；v1.3 独评 3.548/5，未 Lean 核验。
 
 **加强：** [有界参数](../../problems/goldberg-mantle-definability-sigma3/BoundedParameters.md)。任意预定秩界 β，模型保护 Vβ，并排除来自 Vβ 的所有 Σ₂ 参数；不主张一个模型排除无界参数，也不解第二问。同一贡献合并独评 3.6856/5，非额外题数。
+
+
+<a id="kaplan55splitting"></a>
+### Kaplan Q5.5/Q5.6 · 高连续统下有界测度分裂
+
+[原问题](https://arxiv.org/pdf/2507.20466v2#page=25) · [纸面证明](../../problems/kaplan-bounded-easton-measure-splitting/PaperProof.md)。κ⁺-超紧及给定基数算术下，大小 κ 的有界乘积保持 κ++ 与原高连续统，超紧致 fine 测度和其正规投影都有至少 κ⁺ 个扩张且各自超积模型相同。本定理不覆盖任意可测地面、精确全部分类或 Weak UA；不是两道全解。独立内部审计，3.36/5。

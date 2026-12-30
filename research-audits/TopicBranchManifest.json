@@ -60,6 +60,7 @@
         "problems/implicit-definability-zero-sharp",
         "problems/iterated-hod-grounds",
         "problems/jech-ineffability-pi12-indescribability",
+        "problems/kaplan-bounded-easton-measure-splitting",
         "problems/kaplan-ordinary-ketonen-filter-obstruction",
         "problems/karagila-yuan-critical-embeddings",
         "problems/least-measurable-closed-target-spectrum",

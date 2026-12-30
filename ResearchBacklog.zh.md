@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+| 集合论／大基数超滤子 | [Kaplan Q5.5、Q5.6](https://arxiv.org/pdf/2507.20466v2#page=25) | 成果 3.36（v1.3） | — | **范围限定候选（非全解）**：κ 为 κ⁺-超紧且 2^κ=2^{κ⁺}=κ++时，以大小κ的有界 Easton 乘积保持 κ++、原高连续统及 κ⁺-超紧，所有 ground κ⁺-supercompact measures 与其正规投影均有至少κ⁺个不同扩张、同一超积；不声称精确分类或 Weak UA。独立审计通过。[纸稿](problems/kaplan-bounded-easton-measure-splitting/PaperProof.md) |
 | 集合论／地质学 | [Goldberg Q4.5 第一独立问](https://math.berkeley.edu/~goldberg/Papers/UsubasTheoremIsOptimal.pdf#page=16) | 成果 3.6856（v1.3，加强前 3.548） | — | **无参版本完整肯定候选**：相对 ZFC 构造 Σ₃ 可定义但非 Σ₂ 可定义的 mantle；预泛型对角化、term forcing 投影及类 Easton 编码。仅无参版本，进一步任意预定秩 β，排除全部 rank<β 参数；非同一模型排除无界参数，第二问未解。独立纸面审计通过，非优先线成果。[纸稿](problems/goldberg-mantle-definability-sigma3/PaperProof.md) · [有界参数加强](problems/goldberg-mantle-definability-sigma3/BoundedParameters.md) |
 | 集合论／大基数地质学 | [Goldberg Q4.2 第二独立问](https://math.berkeley.edu/~goldberg/Papers/UsubasTheoremIsOptimal.pdf#page=15) | 成果 3.40（v1.3） | — | **完整肯定候选（仅第二问）**：可延拓 κ 在 mantle 中强紧致；且 mantle 有 κ-cover 与 κ-approximation。来源原文 κ⁺-cc，利用 κ 正则性改善 cover，结合既有传递定理。第一问仍开；独立纸面审计通过，非优先线成果。[纸稿](problems/goldberg-mantle-strong-compactness/PaperProof.md) |
 | 大基数 / 内模型 | [EFHS Q3](https://arxiv.org/pdf/2108.12355v1#page=15) | 4.4 | 2.0 | **完整相对一致性肯定候选**：GCH+一个 +2-strong 足以构造两个不同 κ-闭相互初等嵌入内模型，映射在所有序数上相同。单有限种子、交换 Cohen 列、共同迭代与 tree-Prikry 恢复闭包；[纸稿](problems/efhs-q3-closed-mutual-embeddability/PaperProof.md)。双内部审计，未求精确强度；Gitik Q2 非重复。 |

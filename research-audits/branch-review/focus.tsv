@@ -40,3 +40,4 @@ FH1	problems/compact-cardinal-consistency-strength	Feller–Holy Q29(1)	条件�
 FH4	problems/compact-cardinal-consistency-strength	Feller–Holy Q29(4)	条件推理	lean/FellerHoly.lean	外部可数交推出超幂良基，临界点在 L 中不可达。滤子扩张、小模型与初等性为输入。未计弱紧等一致加强。
 goldberg42mantle	problems/goldberg-mantle-strong-compactness	Goldberg Q4.2 第二独立问	纸稿	PaperProof.md	ZFC 完整肯定第二问；第一问未解，独评 3.40/5。
 goldberg45mantle	problems/goldberg-mantle-definability-sigma3	Goldberg Q4.5 第一独立问（无参版本）	纸稿	PaperProof.md	相对 ZFC，任意预定秩界内参数排除；无界参数与第二问未解，独评 3.6856/5（同一贡献加强）。
+kaplan55splitting	problems/kaplan-bounded-easton-measure-splitting	Kaplan Q5.5/Q5.6（限定范围）	纸稿	PaperProof.md	κ⁺-SC 高连续统模型的分裂；非全分类，非全解；独评 3.36/5。
