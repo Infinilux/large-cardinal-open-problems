@@ -1,0 +1,104 @@
+# Positive bounded fixed points and maximal tree bisimulations over a weak set theory
+
+**Status:** Complete paper proof for the positive bounded-operator version of Question 9.10, pending independent external review.
+
+Emanuele Frittaion and Giorgio G. Genovesi, [*Axiom Beta Implies Elementary Transfinite Recursion*, arXiv:2603.13913v3](https://arxiv.org/html/2603.13913v3#S9), Question 9.10 (Question 9.12 in v1), ask for an equivalence between maximal bisimulations on arbitrary trees and maximal fixed points for bounded set operators. The question does not specify a syntactic monotonicity convention. We prove the equivalence for **all positive \(\Delta_0\) operators on subsets of any set**, over their exact base \(\mathbf B\), without Countability, Choice, Collection, Power Set, Axiom Beta, or transfinite recursion. The proof works both for immediate-successor tree bisimulation and for bisimulation on the strict descendant relation written in their Definition 2.4. We do not assert the same result for a syntactically nonpositive formula which happens to define a monotone operator for a particular parameter instance.
+
+## 1. Statements and conventions
+
+Use \(\mathbf B\) from the paper's Definition 2.2: Extensionality, Pair, Union, Infinity, \(\Delta_0\) Separation, Regularity, Transitive Closure, and Finite Powerset. We use its noted consequences \(X\times Y\) and \(X^{<\omega}\) exist and the usual coding of finite tuples and their bounded operations. A positive \(\Delta_0\) operator on \(A\) is
+\[
+ \Phi(S)=\{a\in A:\phi(a,S,\bar p)\},\qquad S\subseteq A,
+\]
+with bounded formula \(\phi\), where \(S\) is regarded as a unary predicate and occurs only positively in negation normal form. Equivalently, in the bounded formulas we first write bounds on this predicate as bounds on \(A\) with the corresponding membership guard, and require the resulting predicate presentation to be positive. Other set parameters and all bounded quantifiers are allowed. A postfixed set means \(S\subseteq\Phi(S)\).
+
+For a relation \(\to\) on a set \(V\), a bisimulation is any \(B\subseteq V^2\) such that if \(xBy\), then each successor on either side has a successor on the other side with \(B\)-related endpoints. A color-preserving bisimulation also requires \(c(x)=c(y)\). These are the usual postfixed-point definitions. An inclusion-maximal such bisimulation is automatically greatest: the union of any two bisimulations is a bisimulation. The greatest bisimulation is a fixed point of the back-and-forth operator, since that operator is monotone and sends any postfixed \(S\) to another postfixed set. This states explicitly the implication convention indicated by the footnote following the paper's Definition 2.4 (despite an \(\leftrightarrow\) in its displayed formula).
+
+**Theorem.** Over \(\mathbf B\), the following are equivalent:
+
+1. Every positive \(\Delta_0\) operator on a set has a greatest postfixed set (which is its greatest fixed point).
+2. Every rooted tree of finite sequences has a greatest bisimulation for its immediate successor relation.
+3. Every rooted tree of finite sequences has a greatest bisimulation for its strict descendant relation.
+
+The first item can equivalently demand just an inclusion-maximal fixed point **for each instance of the scheme**. Indeed, let \(P\) be a maximal fixed point of \(\Phi\) and \(S\) any postfixed set. The union \(E=P\cup S\) is postfixed. Apply the fixed-point existence scheme to \(Y\mapsto \Phi(Y)\cup E\). Its fixed point \(Q\) includes \(E\) and satisfies \(E\subseteq\Phi(E)\subseteq\Phi(Q)\), so \(Q=\Phi(Q)\). Maximality implies \(Q=P\), and thus \(S\subseteq P\). The existence of a greatest postfixed point implies it is fixed by the preceding monotonicity argument. The same theorem gives least fixed points by complementing inputs and outputs, taking the positive De Morgan dual.
+
+Both 2 and 3 follow from 1 by writing the relevant back-and-forth operator on \(T^2\), with all quantifiers over \(T\) and positive uses of the input relation. Strict descendant and immediate successor have bounded definitions in the sequence coding.
+
+## 2. Bounded positive formulas as AND/OR systems
+
+A set-sized AND/OR system is a set \(P\) of positions partitioned into true terminals, false terminals, AND, and OR, with a set relation \(p\leadsto q\) of permitted moves at nonterminals. Its local operator \(F\) declares a position true relative to \(Z\subseteq P\) as follows: true terminals are true, false terminals false, an AND position is true if every move leads into \(Z\), and an OR position if some move does. An empty conjunction is true and an empty disjunction false.
+
+For a given \(\Phi\), choose a transitive set \(D\) containing \(A\), the parameters, and their elements by Transitive Closure applied to the appropriate finite set. Convert the fixed formula to negation normal form. For each of its finitely many subformula occurrences and each tuple of values of its variables in \(D\), create a position (using the occurrence index and the tuple). Also create a root position \(r_a\) for each \(a\in A\). The root is an OR of one successor, the formula position with \(a\) and the given parameters installed. Each positive input atom \(S(x)\) at assignment \(x=b\) is an OR of one successor \(r_b\) if \(b\in A\), and is a false terminal otherwise. Ordinary atomic or negated atomic formulas are true or false terminals according to their evaluation in the ambient model. Conjunction and disjunction give AND and OR respectively, one child for each immediate subformula. Bounded universals and existentials give AND and OR over the respective updated assignments \(x\mapsto b\) for each \(b\) in the bound. Transitivity of \(D\) preserves all updated assignments. This is a finite metatheoretic compilation for each formula, not a truth predicate for all formulas.
+
+If \(W\subseteq P\) is a fixed point of this system, set \(S_W=\{a:r_a\in W\}\). Induction on the fixed formula shows that formula positions in \(W\) have exactly their truth values for \(S_W\), because fixedness is the local clause, and, at input atoms, the root indicators give the interpretation. Hence \(S_W=\Phi(S_W)\). Conversely, if \(S\subseteq\Phi(S)\), let \(Z_S\) contain the roots for \(S\) and exactly those formula positions whose subformula is true for \(S\). This set exists by bounded separation, one for each of finitely many subformulas (or one finite disjunction of formulas). It is postfixed: all subformula tests satisfy the clauses, and each root included in \(Z_S\) has its successor included by postfixedness. Thus a greatest postfixed \(W\) of the AND/OR system is fixed, and \(S_W\) contains every postfixed set of \(\Phi\).
+
+For bookkeeping, a single ambient \(\text{finite ordinal}\times D^N\) can be used for formula positions after padding all assignments to one fixed finite \(N\). Roots and the finite sort tags are disjoint tuples. Positions, update relations, and edges are obtained by bounded separation from finite products. No sequence of sets indexed by positions is needed.
+
+## 3. An arbitrary AND/OR system as a colored graph
+
+Suppose greatest color-preserving bisimulation is available for all set-sized directed graphs. For each position \(p\), make two nodes \(L_p,R_p\) of the same common primary color. At a true terminal both have no successors. At a false terminal \(R_p\) has none and \(L_p\) has an edge to a distinguished dead node.
+
+For every allowed move \(p\leadsto q\), make \(a_{pq},b_{pq}\), each with color \((2,q)\) (the tag 2 is disjoint from all other color sorts), and edges
+\[
+ a_{pq}\to L_q,\qquad b_{pq}\to R_q.
+\]
+For an AND position use
+\[
+ L_p\to a_{pq},\qquad R_p\to b_{pq}\qquad(p\leadsto q).
+\]
+For each OR position add \(M_p\) and nodes \(N_{pq}\) for \(p\leadsto q\), all of a common secondary color. Put
+\[
+ \begin{array}{ll}
+ L_p\to M_p &\text{and }L_p\to N_{pq}\quad(p\leadsto q),\\
+ &R_p\to N_{pq}\quad(p\leadsto q).
+ \end{array}
+\]
+The successors of \(M_p\) are the \(a_{pu}\) for \(p\leadsto u\). The successors of \(N_{pq}\) are those same \(a_{pu}\) with \(u\neq q\), together with \(b_{pq}\). These are the only edges.
+
+Let \(\sim\) be greatest color-preserving bisimulation. For two same-color nodes, the back-and-forth test in \(\sim\) is equivalent to actually being \(\sim\)-related, by monotonicity as above. In particular \(a_{pq}\sim b_{pq}\) iff \(L_q\sim R_q\). The distinct colors of different move targets make \(M_p\sim N_{pq}\) equivalent to this same test at \(q\): all unchanged children match themselves in both directions, while the child of color \((2,q)\) must match its unique counterpart. At an OR position all \(N_{pq}\) on the two sides can match themselves; the extra \(M_p\) needs a match on the right. Thus \(L_p\sim R_p\) is precisely the OR of the corresponding child indicators. At an AND position each edge must match the unique same-colored edge, giving the AND. Both terminal clauses likewise hold. Hence \(W=\{p:L_p\sim R_p\}\) is a fixed point of \(F\).
+
+It is the greatest postfixed set, not just a fixed point. For any postfixed \(Z\), take the diagonal on all graph vertices and adjoin, in both orientations:
+* \((L_p,R_p)\) for \(p\in Z\);
+* \((a_{pq},b_{pq})\) for each move with \(q\in Z\);
+* \((M_p,N_{pq})\) for each OR move with \(q\in Z\).
+
+This is a color-preserving bisimulation. The wrapper pairs follow their one edge to an included primary pair. The secondary pairs match all shared children identically and the one changed child by the included wrapper pair. For an included AND primary pair postfixedness ensures that every requisite wrapper pair is present; for an included OR primary pair it ensures at least one matching secondary pair for \(M_p\), with every other child matched identically. True terminal pairs have no obligations and false terminals were not included. Thus \(Z\subseteq W\).
+
+All vertices and edges are bounded predicates on sets of finite tuples from \(P\) and fixed finite tags. The recipe uses the standard Defender's-forcing principle for the disjunction gadget; see [Benedikt, Göller, Kiefer and Murawski, *Bisimilarity of Pushdown Systems is Nonelementary*, arXiv:1210.7686, §3.3, Lemma 2](https://arxiv.org/pdf/1210.7686#page=3) for finite transition-system gadgets. The argument here checks the arbitrary branching and the greatest-postfixed-point property needed in the weak set theory.
+
+## 4. Remove the colors and unravel
+
+**Removing colors.** For a colored graph \(V\) and a set \(C\) containing its colors, put \(t_c=\langle\omega,c\rangle\). The set of these tags exists as a bounded subset of two iterations of finite powerset on \(C\cup\{\omega\}\), using Kuratowski pairs. Fix a transitive set \(U\) containing all \(t_c\). Form an ordinary graph \(G\) with disjoint sorts consisting of the original control nodes, tag nodes \(u^*\) for \(u\in U\), and one node \(d\) with only \(d\to d\). Tag edges are \(u^*\to v^*\) for \(v\in u\). Each control node \(x\) retains its control successors and gains edges to \(d\) and to \(t_{c(x)}^*\) only.
+
+In any bisimulation \(B\) on \(G\), \(d\) cannot be related to any tag node, in either orientation. Otherwise form the nonempty subset of \(U\) whose tag nodes are related to \(d\) (in that orientation); the loop at \(d\) and back-and-forth make every member have a member in the subset, contrary to Regularity. Control nodes cannot be related to tag nodes: their edge to \(d\) would force such a forbidden pair. Nor can a control node be related to \(d\), since it has a tag child. Finally \(u^*Bv^*\) implies \(u=v\). For this, induct on \(u\) with \(v\) bounded by \(U\): every member of \(u\) matches a member of \(v\), and every member of \(v\) matches a member of \(u\), so by induction the sets of members coincide. Formally the set of counterexamples in \(U\) exists by \(\Delta_0\) Separation and a membership-minimal counterexample is impossible. Thus a \(B\)-pair of control nodes has equal colors, and all real control edges must match control edges. Conversely any color-preserving bisimulation lifts to \(G\) by adjoining the diagonal, including the tag and \(d\) identities. Restricting the greatest bisimulation on \(G\) gives exactly the greatest color-preserving relation on \(V\).
+
+**Unravelling.** For an ordinary graph \(G\) on \(V'\) let \(T_G\) be the tree of all finite directed paths, including the empty sequence and a length-one path at each vertex. It is defined by bounded separation in \((V')^{<\omega}\). Give it the immediate successor relation. Any graph bisimulation lifts to a tree bisimulation by relating nonempty paths whose endpoints are related, and adjoining the root pair. Conversely any tree bisimulation pushes to the graph by existentially projecting pairs of nonempty paths to their endpoints. Every graph edge out of an endpoint can be appended to its path, and the matched child on the other side likewise projects to a graph edge. Thus the pushforward of the largest tree bisimulation is the largest bisimulation on \(G\). These pushforwards and lifts use only bounded quantification over the given \(T_G\) and relations, so 2 implies 1.
+
+## 5. Transfer from strict descendants to immediate edges
+
+We verify 3 implies 2 without treating these two readings of “successor” as interchangeable. For each \(m\in\omega\) let \(I_m\) be the rooted binary tree with spine \(0^k\), \(k\in\omega\), and a tooth of \(m+1\) successive nodes at each spine node:
+\[
+ I_m=\{0^k:k\in\omega\}\ \cup\
+       \{0^k1^j:k\in\omega,\ 1\le j\le m+1\}.
+\]
+Give these trees their strict descendant relation. Each tooth node has a finite height from \(0\) to \(m\); from every spine node there are descendants of every finite tooth height from \(0\) to \(m\) and also later spine nodes. These descriptions give the following three facts, internally in \(\mathbf B\):
+
+* Two tooth nodes can be bisimulation-related only if they have the same finite height. A tooth node cannot be related to a spine node: it has no path of length one more than its finite height while a spine node does. Back-and-forth preserves existence of every finite path length by bounded finite induction: a putative matching path can be recorded in the existing finite-sequence set, so the induction is bounded.
+* No spine node of \(I_m\) can be related to a spine node of \(I_n\) for \(m\ne n\). Use a reachable tooth of height \(\max(m,n)\) in the larger one, unmatched on the smaller side by the preceding fact.
+* Within two copies of the same \(I_m\), pairing spine nodes with spine nodes and tooth nodes with tooth nodes of the same remaining height is a bisimulation. Match on the spine to any later spine node for a spine move, or to the tooth of the correct height for a tooth move. Match the lower remaining height inside a tooth in the unique way.
+
+Given a tree \(T\) with immediate edges, make the decorated tree \(\widehat T\) by taking \(T\) as its core and attaching, at each core node \(s\) of depth \(n=|s|\), three fresh disjoint copies of \(I_0,I_1,I_{n+2}\), each joined by one immediate edge from \(s\) to its root. All formulas below use the strict descendant relation on this decorated tree. This is one tree of finite sequences in \(\mathbf B\): use letters in disjoint sorts for the original alphabet, numerical attachment labels, and the two marker letters. At a core word \(s\), the words for a copy are \(s^\frown(m)^\frown u\) for \(u\in I_m\) with \(m\in\{0,1,|s|+2\}\), using separate sorts. This is a bounded definition in the finite-sequence set of the combined alphabet and shows closure under prefixes. Here the word \(u=\varnothing\) is the root of the copy. There is no simultaneous selection of copies or graphs.
+
+A core node cannot be bisimulation-related to a tooth: it has paths of arbitrary finite length via a marker spine. It cannot be related to a marker spine of any \(I_m\): its two spine descendants of types \(I_0,I_1\) would both have to match descendants of that marker spine. Neither matches a tooth, and their two different types cannot both match an \(I_m\) spine. It follows also that bisimulation-related core nodes have equal depths. In fact, if \(s\) has depth \(n<|t|\), its marker spine \(I_{n+2}\) must be matched by a strict descendant of \(t\). A core and a tooth are impossible matches, and all spine descendants of \(t\) are either permanent types \(0,1\) or types at least \(|t|+2\). None can match \(I_{n+2}\).
+
+Consequently any strict-descendant bisimulation on \(\widehat T\) restricts on core nodes to an immediate-edge bisimulation on \(T\). Indeed an immediate core child \(s'\) of \(s\) must be matched to a strict descendant \(t'\) of \(t\), and the core and depth tests force \(t'\) to be a core child at depth \(|s|+1=|t|+1\).
+
+We also need maximality; it is not enough just to restrict some relation. Let \(B\) be any immediate-edge bisimulation on \(T\), and let \(B_=\) be its restriction to equal-depth pairs. This is still an immediate-edge bisimulation: matched children remain at equal depth. Extend \(B_=\) to a relation on \(\widehat T\) by pairing the matching spine and tooth nodes of the copies of the **same type** attached at each \(B_=\)-pair of cores, using the third marker fact. This is a strict-descendant bisimulation. To match a core-to-core descendant, follow the finite list of core edges and repeatedly apply \(B_=\). To match a core-to-marker descendant, first match the attachment core by the same finite argument (or use the paired attachment core itself if it is the given pair), and then match inside the marker of the same type; equal depth ensures it exists on both sides. Pairs wholly inside markers are covered by the marker fact. The finite path-matching induction is \(\Delta_0\) with a candidate finite matching path bounded by the existing set of sequences; it invokes no choice principle. The extension relation is a bounded subset of \(\widehat T^2\).
+
+For general pairs at unequal core depths one may not directly extend \(B\) this way, so to deduce 1 from 3, apply the decorated construction to \(T_G\) from §4 and use length-one paths. The following gives the full graph conclusion cleanly. The pullback of **any graph** bisimulation to \(T_G\), restricted to equal lengths and with the empty root pair, is a bisimulation with the identical equal-depth restriction and therefore extends to \(\widehat T_G\). Take the greatest strict-descendant bisimulation on \(\widehat T_G\), restrict to the core, and project nonempty paths to endpoints as in §4. The result is a graph bisimulation and includes every graph bisimulation, because each of its vertex pairs was already seen at length one. This proves 3 implies 1; it also proves 3 implies 2 by taking the graph to be the immediate-edge graph of any given tree. In particular the proof is valid under the displayed strict-descendant reading, not just under one definition convention.
+
+## 6. Scope and prior work
+
+The \(\Delta_0\) operators used in the forward implications are positive in the relation argument, and the reconstruction applies to every positive bounded formula with arbitrary set parameters, on any set \(A\). No coding of \(A\) by natural numbers is used. All auxiliary sets are obtained from given sets by fixed finite products, finite sequences, Transitive Closure, and bounded separation; in particular the proof does not form the set of all candidate solutions, nor does it invoke determinacy, dependent choice, or a transfinite elimination procedure. The earlier finite Defender-forcing gadget is credited in §3; the equivalence at arbitrary set size over \(\mathbf B\), including the literal strict-descendant version, is the assertion proved here.
+
+A uniform first-order formula monotone in the predicate in **all relational structures** also has a positive first-order presentation by the classical Lyndon positivity theorem. More precisely, choose one transitive set containing the carrier and the other parameters, regard bounded formulas as first-order formulas on that set-sized membership structure, and evaluate membership in the input by a fresh predicate. If the resulting first-order formula is monotone in that predicate in all relational structures, apply Lyndon there; then relativize every quantifier of the positive formula back to the chosen set. The latter relativization is essential to obtain a bounded formula. This does not turn a formula just assumed monotone at a particular parameter instance into an equivalent positive bounded formula. We do not claim that extension or answer the separate Mostowski-collapse Question 9.9. At the time of this check, the author's listed version was arXiv v3 and no journal edition or later direct solution was found in targeted searches; direct refreshed Git grep of public main 23172a80 found no existing copy of this question or result.

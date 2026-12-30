@@ -1,0 +1,11 @@
+name = "KimStableLeastElement"
+defaultTargets = ["KimQ812"]
+
+[[lean_lib]]
+name = "KimQ812"
+roots = ["KimTreeRank","KimRankFormula","KimRank","KimRealization","KimTreeInstability","KimQ812"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"

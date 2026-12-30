@@ -1,0 +1,236 @@
+name = "ClubBerkeleyNative"
+defaultTargets = ["SortLogicClubBerkeleyQuestion7_3"]
+
+[[require]]
+name = "YesMetaZFC"
+git = "https://github.com/lanxinge/YesMetaZFC.git"
+rev = "fdf328e5e071457225cbe981b98f7091b7e341b5"
+
+[[lean_lib]]
+name = "SortLogicAssignments"
+
+[[lean_lib]]
+name = "RankedTruth"
+
+[[lean_lib]]
+name = "RankedRelationalTruth"
+
+[[lean_lib]]
+name = "SortLogicTypedModels"
+
+[[lean_lib]]
+name = "RankedWFTruth"
+
+[[lean_lib]]
+name = "RankedTruthRenaming"
+
+[[lean_lib]]
+name = "SortLogicWFVariants"
+
+[[lean_lib]]
+name = "SortLogicAssignmentRenaming"
+
+[[lean_lib]]
+name = "SortLogicExpansions"
+
+[[lean_lib]]
+name = "SortLogicAtomSemantics"
+
+[[lean_lib]]
+name = "SortLogicPermissionRenaming"
+
+[[lean_lib]]
+name = "RankedTruthBisimulation"
+
+[[lean_lib]]
+name = "SortLogicRestrictedAssignments"
+
+[[lean_lib]]
+name = "ClubBerkeleyParameters"
+
+[[lean_lib]]
+name = "ClubBerkeleyFrozenRecords"
+
+[[lean_lib]]
+name = "ClubBerkeleyTableConstruction"
+
+[[lean_lib]]
+name = "ClubBerkeleySmallSyntax"
+
+[[lean_lib]]
+name = "SortLogicRankedSemantics"
+
+[[lean_lib]]
+name = "SortLogicSyntaxGraphs"
+
+[[lean_lib]]
+name = "SortLogicSyntaxClosure"
+
+[[lean_lib]]
+name = "SortLogicQueryTables"
+
+[[lean_lib]]
+name = "SortLogicLocalBisim"
+
+[[lean_lib]]
+name = "ClubBerkeleySourceSyntax"
+
+[[lean_lib]]
+name = "SortLogicSmallSyntax"
+
+[[lean_lib]]
+name = "SortLogicStateCompiler"
+
+[[lean_lib]]
+name = "SortLogicSyntaxImage"
+
+[[lean_lib]]
+name = "SortLogicAtomicImage"
+
+[[lean_lib]]
+name = "SortLogicActiveRegistry"
+
+[[lean_lib]]
+name = "ClubBerkeleyWitnessCollection"
+
+[[lean_lib]]
+name = "ClubBerkeleyBadFamilies"
+
+[[lean_lib]]
+name = "SortLogicActualExpansion"
+
+[[lean_lib]]
+name = "SortLogicActualSatisfaction"
+
+[[lean_lib]]
+name = "SortLogicContextSatisfaction"
+
+[[lean_lib]]
+name = "SortLogicLegalNames"
+
+[[lean_lib]]
+name = "SortLogicModelPullback"
+
+[[lean_lib]]
+name = "SortLogicParsedImage"
+
+[[lean_lib]]
+name = "SortLogicBisimulation"
+
+[[lean_lib]]
+name = "SortLogicCompiledBisim"
+
+[[lean_lib]]
+name = "SortLogicExpansionBridges"
+
+[[lean_lib]]
+name = "SortLogicWorlds"
+
+[[lean_lib]]
+name = "SortLogicWorldTransition"
+
+[[lean_lib]]
+name = "SortLogicWorldLift"
+
+[[lean_lib]]
+name = "SortLogicWorldBisim"
+
+[[lean_lib]]
+name = "UltraexactingRankCodes"
+
+[[lean_lib]]
+name = "UltraexactingNativeConstraints"
+
+[[lean_lib]]
+name = "ClubBerkeleyCompactnessScheme"
+
+[[lean_lib]]
+name = "ClubBerkeleyOrdinalDiagram"
+
+[[lean_lib]]
+name = "ClubBerkeleyOrdinalSyntax"
+
+[[lean_lib]]
+name = "SortLogicRelationType"
+
+[[lean_lib]]
+name = "SortLogicVocabulary"
+
+[[lean_lib]]
+name = "SortLogicVocabularyImage"
+
+[[lean_lib]]
+name = "SortLogicSentencePullback"
+
+[[lean_lib]]
+name = "SortLogicFullPullback"
+
+[[lean_lib]]
+name = "SortLogicClubBerkeleyForward"
+
+[[lean_lib]]
+name = "ClubBerkeleyFixedParameterCompactness"
+
+[[lean_lib]]
+name = "SortLogicFullPullbackFixed"
+
+[[lean_lib]]
+name = "SortLogicUnionType"
+
+[[lean_lib]]
+name = "SortLogicUnionPullback"
+
+[[lean_lib]]
+name = "SortLogicUnionForward"
+
+[[lean_lib]]
+name = "SortLogicClubBerkeleyForwardFixed"
+
+[[lean_lib]]
+name = "SortLogicSourceCoding"
+
+[[lean_lib]]
+name = "SortLogicNativeFOLTranslation"
+
+[[lean_lib]]
+name = "SortLogicNativeFOLClosure"
+
+[[lean_lib]]
+name = "SortLogicNativeFOLSentence"
+
+[[lean_lib]]
+name = "SortLogicOrdinaryLegal"
+
+[[lean_lib]]
+name = "SortLogicDiagramDirect"
+
+[[lean_lib]]
+name = "SortLogicDiagramTranslation"
+
+[[lean_lib]]
+name = "SortLogicReverseVocabulary"
+
+[[lean_lib]]
+name = "SortLogicReverseModels"
+
+[[lean_lib]]
+name = "SortLogicClubBerkeleyReverse"
+
+[[lean_lib]]
+name = "SortLogicClubBerkeleyEquivalence"
+
+[[lean_lib]]
+name = "SortLogicExactChainCompactness"
+
+[[lean_lib]]
+name = "SortLogicUnionSourceCoding"
+
+[[lean_lib]]
+name = "SortLogicUnionReverseModels"
+
+[[lean_lib]]
+name = "SortLogicClubBerkeleyUnionReverse"
+
+[[lean_lib]]
+name = "SortLogicClubBerkeleyQuestion7_3"
+
