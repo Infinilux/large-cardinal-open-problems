@@ -166,6 +166,7 @@
         "problems/gamified-katotov-random-solecki",
         "problems/gamified-katotov-tukey-zf",
         "problems/garti-shelah-ground-relative-diamond",
+        "problems/gilton-mahlo-pcf-tukey-separation",
         "problems/gitik-set-extension-absoluteness-obstruction",
         "problems/goldstern-c-sets",
         "problems/goldstern-hausdorff-laver-consistency",
@@ -251,7 +252,7 @@
         "research-audits/UniformCCC3IterationStrength.md",
         "research-audits/WeakGenericCompleteBoolean.md"
       ],
-      "last_synced_main_commit": "9804d18ed575146bb5a504bc9f87ea0901aebb72"
+      "last_synced_main_commit": "b4827f7f78e53cc06501cfab1f9caeabb420521c"
     },
     {
       "branch": "topics/logic-model-theory",
