@@ -1,5 +1,7 @@
 # Separating quasi strong criticality from strong criticality at rank-Berkeley strength
 
+> **Strengthened conclusion (31 December 2026).** [PureZFEquiconsistency.md](PureZFEquiconsistency.md) proves the exact equiconsistency in ZF without the local DC hypothesis or the additional asserted Woodin collapse reduction from the 2025 notes. The arguments below are retained, including their original scope; the companion gives the stronger upper bound using published Goldberg Theorems 6.3, 3.13, 7.5 and Corollary 2.18 plus the independently checked rank-Berkeley tree-Prikry preservation theorem. No claim of consistency of rank-Berkeley cardinals themselves is made.
+
 **Positive relative-consistency answer to Duncan–Karagila–Osinski, Question 5.5, with a rank-Berkeley lower bound.** Source: *Characterising large cardinals via compactness in ZF*, [arXiv:2612.26418v1, §5](https://arxiv.org/html/2612.26418v1#S5), 16 December 2026, PDF Question 5.5 on p.10 (see also the definitions on p.9). They ask for the relative consistency of a quasi strongly critical but not strongly critical cardinal. We prove an affirmative relative-consistency result from a rank-Berkeley cardinal with its local dependent-choice scheme, a matching rank-Berkeley lower bound in ZF, and an equiconsistency conclusion using a previously stated forcing result of Goldberg. All embeddings in our arguments are sets, not class predicates.
 
 Use their exact definitions: a cardinal κ is quasi strongly critical if for every ordinal α>κ there is an elementary embedding
