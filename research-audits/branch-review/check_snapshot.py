@@ -16,8 +16,8 @@ def check():
         assert sum(t[k] for t in mirrors) == count, k
     assert len(d["unlistedLean"]) == 78
     assert branches["main"]["lean"] == sum(u["lean"] for u in entries) + 52 == 1962
-    assert branches[DEV]["lean"] == 1957
-    assert (branches[DEV]["missingLean"], branches[DEV]["extraLean"], branches[DEV]["changedLean"]) == (16, 11, 2)
+    assert branches[DEV]["lean"] == 1962
+    assert (branches[DEV]["missingLean"], branches[DEV]["extraLean"], branches[DEV]["changedLean"]) == (16, 16, 2)
     assert all(len(u["localFiles"]) == u["lean"] and len(u["devFiles"]) == u["extraLean"] for u in entries)
     assert len(d["archives"]) == 98 and len({e[2] for e in d["archives"]}) == 96
     assert not any(not e[3] for e in d["archives"])
@@ -33,10 +33,14 @@ def check():
     assert focus["06a"]["target"] != focus["06b"]["target"]
     assert focus["BT1"]["entry"] == focus["BT3"]["entry"]
     assert focus["BT1"]["form"] != focus["BT3"]["form"]
-    assert {k for k,v in focus.items() if v["dev"]} == {"G", "HY", "10b", "06b"}
+    assert {k for k,v in focus.items() if v["dev"]} == {"G", "HY", "10b", "06b", "BT3", "FH1", "FH4", "CJT"}
     assert focus["06b"]["theorem"] == "SuperHuge.preserve"
     assert focus["10b"]["theorem"] == "RandomPart.Coin.reduced_power"
-    assert focus["HY"]["theorem"] == "HODGrounds.q18 / q19"
+    assert focus["HY"]["theorem"] == "HODGrounds.q18 / HODGrounds.q19"
+    assert focus["FH1"]["entry"] == focus["FH4"]["entry"]
+    assert focus["FH1"]["target"] != focus["FH4"]["target"]
+    assert focus["CJT"]["theorem"] == "CJT.q81ii"
+    assert focus["BT3"]["theorem"] == "BT.q3"
     print("Frozen branch inventory and scope links passed.")
 
 

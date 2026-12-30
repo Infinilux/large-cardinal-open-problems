@@ -196,6 +196,14 @@ def scan(refs):
     detail = defaultdict(list)
     focus = rows("focus.tsv")
     assert len(set(r["key"] for r in focus)) == len(focus)
+    local_declarations = {
+        "HY": ("HODGrounds", ("q18", "q19")),
+        "BT3": ("BT", ("q3",)),
+        "CJT": ("CJT", ("q81ii",)),
+        "FH1": ("LocalCompactness", ("q29_first",)),
+        "FH4": ("LocalCompactness", ("q29_fourth",)),
+        "G": ("Cube", ("not_cic_succ", "successor_cubes")),
+    }
     for r in focus:
         p, a = r["entry"], r["anchor"]
         assert p in allunits, p
@@ -213,9 +221,13 @@ def scan(refs):
             r["target"] = p + "/" + a
         assert r["target"] in snap, r
         r["dev"] = main.get(r["target"]) != dev.get(r["target"]) and r["target"] in dev
-        if r["key"] == "HY":
-            assert all("theorem " + decl + " " in source(r["target"]) for decl in ("q18", "q19"))
-            r["theorem"] = "HODGrounds.q18 / q19"
+        if r["key"] in local_declarations:
+            ns, declarations = local_declarations[r["key"]]
+            src = source(r["target"])
+            assert "namespace " + ns in src
+            assert all(re.search(r"\btheorem\s+" + re.escape(decl) + r"\b", src)
+                       for decl in declarations), r
+            r["theorem"] = " / ".join(ns + "." + decl for decl in declarations)
         if unit(r["target"]) != p and r["target"].endswith(".lean"):
             art[p].add(r["target"])
         detail[p].append(r)
