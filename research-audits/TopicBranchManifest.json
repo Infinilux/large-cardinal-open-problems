@@ -80,6 +80,7 @@
         "problems/recognizable-closure-below-hod",
         "problems/recognizable-hull-collection",
         "problems/reflecting-ordinals-ccc-increase",
+        "problems/reinhardt-arbitrarily-large-tree-prikry-lift",
         "problems/sacks-iteration-reflecting-ordinals",
         "problems/schlutzenberg-definable-maximal-independent-family",
         "problems/set-theoretic-inevitability",
@@ -110,7 +111,7 @@
         "research-audits/FiniteAccessibleCopoweredCalibration.md",
         "research-audits/LuckeSchindlerSchlichtQ77Nonabsoluteness.md"
       ],
-      "last_synced_main_commit": "2c9706072665981249881ac00f01a4e8df83e828"
+      "last_synced_main_commit": "0269e0c85bebd6ce1b3adc86b3a62e73a2b49d67"
     },
     {
       "branch": "topics/set-theory",
