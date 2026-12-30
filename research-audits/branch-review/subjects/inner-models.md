@@ -2,7 +2,7 @@
 
 [小题狂做](../../../README.md) · [核验范围](../README.md) · [按题号找定理](../questions.md) · [领域分支](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/inner-models)
 
-收录 **94** 个主题条目，另有 4 个跨领域入口。一行代表一个目录或一份独立稿件。标题取自其中一份材料，源码数量只用于定位。
+收录 **95** 个主题条目，另有 4 个跨领域入口。一行代表一个目录或一份独立稿件。标题取自其中一份材料，源码数量只用于定位。
 
 ## 按问题查找
 
@@ -17,6 +17,7 @@
 | [Cai–Tsaprounis Q3.17 · ultrastrong](../../../problems/cn-global-superstrong-gch-preservation) | 条件推理 | [FiniteLift.ultrastrong](../../lean-preprint-cores/Cores/FiniteLift.lean#L201) |
 | [Carmody Q26 · ε₀-inaccessibility](../../../problems/carmody-hereditary-epsilon-inaccessible) | 纸稿 · 自然定义与一致性构造 | [PaperProof.md](../../../problems/carmody-hereditary-epsilon-inaccessible/PaperProof.md) |
 | [Lücke–Poveda Q9 · ZFC version](../../../problems/exacting-successor-extendible-zfc) | 纸稿 · 相对一致性 | [PaperProof.md](../../../problems/exacting-successor-extendible-zfc/PaperProof.md) |
+| [Lücke–Poveda Q2 · cover-exacting 强度上界](../../../problems/cover-exacting-from-partial-wellfounded-i3) | 纸稿 · 完整加强定理，非全解 | [PaperProof.md](../../../problems/cover-exacting-from-partial-wellfounded-i3/PaperProof.md) |
 | [Chan–Jackson–Trang Q8.1(ii)](../../../problems/determinacy-supercompact-measure-los-failure) | 条件推理 | [CJT.q81ii](../../../problems/determinacy-supercompact-measure-los-failure/lean/LosFailure.lean#L119) |
 | [C⁽ᵐ⁾-ultrahuge](../../../problems/super-n-huge-global-gch-preservation) | 纸稿 | [CnUltrahugePreservation.md](../../../problems/super-n-huge-global-gch-preservation/CnUltrahugePreservation.md) |
 | [Dimopoulos Q5.4](../../../problems/woodin-limit-strong-compactness-identity-crisis) | 条件推理 | [WSC.reduction](../../lean-preprint-cores/Cores/Crisis.lean#L167) |
@@ -37,7 +38,7 @@
 | [Väänänen–Welch · PS1C 与超紧基数](../../../problems/ps1c-supercompact-powerset-definability) | 已有分段检查 | [PS1CPreservation.lean](../../PS1CPreservation.lean) |
 | [新导出模型的 Θ 上界](../../../problems/pfa-derived-model) | 已有分段检查 | [README.md](../../pfa-derived-model-lean/README.md) |
 
-## 原论文问题 · 90
+## 原论文问题 · 91
 
 | 研究材料 | 目录与源码 |
 |---|---|
@@ -125,6 +126,7 @@
 | [Woodinized strong compactness and Woodin cardinals can coincide at a proper class while having inaccessible limit points](../../../problems/woodin-strong-compactness-inaccessible-limits/PaperProof.md) | [目录](../../../problems/woodin-strong-compactness-inaccessible-limits) · 纸稿 |
 | [Hereditary meta-ordinal inaccessibility and the first epsilon degree](../../../problems/carmody-hereditary-epsilon-inaccessible/PaperProof.md) | [目录](../../../problems/carmody-hereditary-epsilon-inaccessible) · 纸稿 |
 | [A ZFC version of Lücke–Poveda's exacting-cardinal successor theorem](../../../problems/exacting-successor-extendible-zfc/PaperProof.md) | [目录](../../../problems/exacting-successor-extendible-zfc) · 纸稿 |
+| [Cover exactingness strictly below I2](../../../problems/cover-exacting-from-partial-wellfounded-i3/PaperProof.md) | [目录](../../../problems/cover-exacting-from-partial-wellfounded-i3) · 纸稿 |
 | [Two consecutive blurry-HOD leaps at the first failure of GCH](../../../problems/blurry-hod-leaps-gch/paper/BlurryHODLeapsWithoutGCH.md) | [目录](../../../problems/blurry-hod-leaps-gch) |
 | [Two nontrivial Delta-logic inner models which omit reals](../../../problems/delta-logic-missing-reals/paper/DeltaLogicMissingReals.md) | [目录](../../../problems/delta-logic-missing-reals) |
 | [Two restrictions on possible Icarus and I0 counterexamples](../../../problems/dimonte-icarus/paper/ThetaAndMeasureModelBounds.md) | [目录](../../../problems/dimonte-icarus) |
