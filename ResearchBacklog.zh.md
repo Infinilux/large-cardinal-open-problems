@@ -8,7 +8,7 @@
 动态扩充榜单，主动搜索跨领域近期论文及其开放问题。较易攻题排在长期难题之前；开工前再次核对近期研究；已知、纯条件性及暂缓结论不计为完整解答。
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
-|---|---|---:|---:|---|
+|大基数／高阶 Solovay 模型|Poveda–Thei [arXiv:2509.18991v4 Q5 第一分问](https://arxiv.org/pdf/2509.18991v4#page=22)|4.8|3.1|[完整候选相对一致性](problems/poveda-thei-aleph-omega-measurable-relative-hod/PaperProof.md)：2^λ 超紧致 κ + 最小上方可测 λ + GCH，ZFC ambient 下 ℵω+1 在包含全部 P(ℵω) 的相对 HOD 中可测。Apter–Magidor、SVC、齐性选择恢复、高位编码与测度迹；独审，纯 L(P(ℵω)) 分问仍开。|
 |大基数／Laver diamond|Hamkins [arXiv:math/0211419v1 Q28](https://arxiv.org/pdf/math/0211419v1#page=30)|4.5|2.9|[完整相对反例](problems/hamkins-measurable-laver-ordinal-bound/PaperProof.md)：一个可测基数给完整 Laver 钻石及所有临界点 κ 类嵌入的统一序数预测上界。自然界限 2^κ 分问亦否定；双核复核。|
 |大基数／Ramsey rank|Carmody–Gitman–Habič [FM 2020 Q4.8](https://victoriagitman.github.io/files/MitchellOrderRamseyCards.pdf#page=28)|4.7|2.9|[完整候选](problems/ramsey-rank-approximation-truncated/PaperProof.md)：字面反例及最优截断修正；κ⁺ 一致时去掉无新可数序列假设。双核审计，Q4.10 未解决。|
 |大基数／Laver diamond|Hamkins [arXiv:math/0211419v1 Q57](https://arxiv.org/pdf/math/0211419v1#page=52)|4.7|2.8|[完整相对反例](problems/hamkins-regular-diamond-laver-separation/PaperProof.md)：从超紧+GCH 得弱紧致 κ，普通钻石在非 Mahlo 不可达集上成立而 Mahlo 集上失败，故两种普通钻石皆不推出弱紧致 Laver 钻石。Hellsten 相关技术及 in preparation 项已注明，双核审计。 [最优强度加强](problems/hamkins-regular-diamond-laver-separation/WeakCompactStrength.md)：仅一个弱紧致基数即可，独立复核。|
