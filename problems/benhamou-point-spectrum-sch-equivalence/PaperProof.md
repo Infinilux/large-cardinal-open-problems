@@ -93,3 +93,6 @@ Prior literature checked: Benhamou, arXiv:2603.00305v1 (current arXiv version on
 
 
 **Independent audit.** The source question and Theorem 3.15, Shelah's high-scale theorem including the endpoint application in the proof of Theorem 2.1, and both order-theoretic arguments at every cofinality passed independent internal review. This is a candidate paper proof, not a human peer-review or Lean certification.
+
+
+**Final strengthening.** [The local pseudopower equivalence](PseudopowerEquivalence.md) now treats every singular cardinal: the universal point-spectrum assertion at λ is equivalent to pp(λ)=λ⁺, giving exact global equivalence with Shelah's Strong Hypothesis (SSH). The explicit strong-limit construction in this file remains valid.
