@@ -100,95 +100,97 @@ theorem linear_map_sub {A : Type v} {B : Type w} (t : LinearMap Int A B) (f g : 
 
 section Lift
 variable {m : I → Int}
-variable (q : Vec Int (Sigma X) → Vec Int I) (q_correct : ∀ f, TaggedGraph f (q f))
 variable (M : PullbackRetract (X := X) m J)
 
-def sVec (f : CongVec (X := X) m) : Vec Int J :=
-  M.s (int_pullback_lift m q q_correct f)
+-- 直接在论文的拉回核中写出两个见证，不另假定块和图已有函数实现。
+private def ns_scaled_pair (i : I) (x : X i) : PureVec (X := X) m :=
+  ⟨((unit i x).scale (m i), Vec.unit i), by
+    apply (pureKernel_iff_taggedGraph _ _ _).mpr
+    have h : diagonal m (Vec.unit i) = (Vec.unit i : Vec Int I).scale (m i) := by
+      ext j
+      change m j * (if j = i then 1 else 0) = m i * (if j = i then 1 else 0)
+      by_cases e : j = i <;> simp [e]
+    rw [h]
+    exact taggedGraph_scale (m i) (taggedGraph_unit i x)⟩
 
-theorem sVec_sub (hm : ∀ i : I, m i ≠ 0) (f g : CongVec (X := X) m) :
-    sVec q q_correct M ⟨f.val.sub g.val,var_sub f.property g.property⟩ =
-      (sVec q q_correct M f).sub (sVec q q_correct M g) := by
-  unfold sVec
-  rw [← M.s_sub]
-  apply congrArg M.s
-  apply lift_unique (fun i _ _ h => Int.eq_of_mul_eq_mul_left (hm i) h)
-  rfl
-
-theorem sVec_scale (hm : ∀ i : I, m i ≠ 0) (a : Int) (f : CongVec (X := X) m) :
-    sVec q q_correct M ⟨f.val.scale a,var_scale a f.property⟩ =
-      (sVec q q_correct M f).scale a := by
-  unfold sVec
-  rw [← M.s_scale]
-  apply congrArg M.s
-  apply lift_unique (fun i _ _ h => Int.eq_of_mul_eq_mul_left (hm i) h)
-  rfl
-
-theorem t_s (f : CongVec (X := X) m) :
-    M.t₁.map (sVec q q_correct M f) = f.val :=
-  congrArg Prod.fst (M.retract (int_pullback_lift m q q_correct f))
+private def ns_diff_pair (i : I) (x y : X i) : PureVec (X := X) m :=
+  ⟨((unit i x).sub (unit i y), Vec.zero), by
+    apply (pureKernel_iff_taggedGraph _ _ _).mpr
+    intro j
+    have h : (diagonal m Vec.zero : Vec Int I).coeff j =
+        (Vec.unit i : Vec Int I).coeff j - (Vec.unit i : Vec Int I).coeff j := by
+      simp [diagonal,Vec.zero]
+    rw [h]
+    exact block_sub (taggedGraph_unit i x j) (taggedGraph_unit i y j)⟩
 
 def residue_at (i : I) (x : X i) : Vec Int (Sigma X) :=
-  M.t₁.map (remVec (m i) (sVec q q_correct M (scaled_unit m i x)))
+  M.t₁.map (remVec (m i) (M.s (ns_scaled_pair (m := m) i x)))
 
-theorem residue_independent (hm : ∀ i : I, m i ≠ 0) (i : I) (x y : X i) :
-    residue_at q q_correct M i x = residue_at q q_correct M i y := by
-  let d : CongVec (X := X) m := ⟨(unit i x).sub (unit i y), unit_diff_mem m i x y⟩
-  have h : (sVec q q_correct M (scaled_unit m i x)).sub
-      (sVec q q_correct M (scaled_unit m i y)) = (sVec q q_correct M d).scale (m i) := by
-    rw [← sVec_sub q q_correct M hm, ← sVec_scale q q_correct M hm]
-    apply congrArg (sVec q q_correct M)
+theorem residue_independent (i : I) (x y : X i) :
+    residue_at M i x = residue_at M i y := by
+  have h : (M.s (ns_scaled_pair (m := m) i x)).sub
+      (M.s (ns_scaled_pair (m := m) i y)) =
+      (M.s (ns_diff_pair (m := m) i x y)).scale (m i) := by
+    rw [← M.s_sub, ← M.s_scale]
+    apply congrArg M.s
     apply Subtype.ext
-    exact (Vec.scale_sub (m i) (unit i x) (unit i y)).symm
+    apply Prod.ext
+    · exact (Vec.scale_sub (m i) (unit i x) (unit i y)).symm
+    · apply Vec.ext
+      intro j
+      change (Vec.unit i : Vec Int I).coeff j - (Vec.unit i : Vec Int I).coeff j = m i * 0
+      simp
   exact congrArg M.t₁.map (rem_eq_of_sub_multiple (m i) h)
 
 /-- Formula for z_i in the paper: r_i was computed using one auxiliary
 x in the block, but this relation has exactly one value and needs no
 function choosing all such x. -/
 def Lift (i : I) (z : Vec Int (Sigma X)) : Prop :=
-  ∃ x : X i, z.scale (m i) = residue_at q q_correct M i x
+  ∃ x : X i, z.scale (m i) = residue_at M i x
 
 private theorem scale_inj {A : Type w} {a : Int} (ha : a ≠ 0)
     {f g : Vec Int A} (h : f.scale a = g.scale a) : f = g :=
   Vec.ext (fun i => Int.eq_of_mul_eq_mul_left ha (congrArg (fun f : Vec Int A => f.coeff i) h))
 
-theorem lift_unique_value (hm : ∀ i : I, m i ≠ 0) {i : I} {z z' : Vec Int (Sigma X)}
-    (h : Lift q q_correct M i z) (h' : Lift q q_correct M i z') : z = z' := by
+theorem lift_unique_value {i : I} (hm : m i ≠ 0) {z z' : Vec Int (Sigma X)}
+    (h : Lift M i z) (h' : Lift M i z') : z = z' := by
   obtain ⟨x,hx⟩ := h
   obtain ⟨y,hy⟩ := h'
-  exact scale_inj (hm i) (hx.trans ((residue_independent q q_correct M hm i x y).trans hy.symm))
+  exact scale_inj hm (hx.trans ((residue_independent M i x y).trans hy.symm))
 
 private theorem constructed_lift (i : I) (x : X i) :
-    let c := sVec q q_correct M (scaled_unit m i x)
+    let c := M.s (ns_scaled_pair (m := m) i x)
     let v := M.t₁.map (divVec (m i) c)
-    ((unit i x).sub v).scale (m i) = residue_at q q_correct M i x := by
+    ((unit i x).sub v).scale (m i) = residue_at M i x := by
   dsimp only
-  let c := sVec q q_correct M (scaled_unit m i x)
+  let c := M.s (ns_scaled_pair (m := m) i x)
   let v := M.t₁.map (divVec (m i) c)
-  have hd : ((unit i x).scale (m i)).sub (residue_at q q_correct M i x) = v.scale (m i) := by
+  have hd : ((unit i x).scale (m i)).sub (residue_at M i x) = v.scale (m i) := by
     have hc := congrArg M.t₁.map (rem_sub (m i) c)
-    rw [linear_map_sub,M.t₁.scale,t_s] at hc
+    have hts : M.t₁.map c = (unit i x).scale (m i) :=
+      congrArg Prod.fst (M.retract (ns_scaled_pair i x))
+    rw [linear_map_sub,M.t₁.scale,hts] at hc
     exact hc
   have he := (Vec.sub_eq_iff.mp hd).trans (Vec.add_comm _ _)
   rw [Vec.scale_sub,he,Vec.add_sub_cancel]
 
 theorem lift_total (i : I) (H : Nonempty (X i)) :
-    ∃ z, Lift q q_correct M i z := by
+    ∃ z, Lift M i z := by
   obtain ⟨x⟩ := H
-  let c := sVec q q_correct M (scaled_unit m i x)
-  exact ⟨(unit i x).sub (M.t₁.map (divVec (m i) c)),x,constructed_lift q q_correct M i x⟩
+  let c := M.s (ns_scaled_pair (m := m) i x)
+  exact ⟨(unit i x).sub (M.t₁.map (divVec (m i) c)),x,constructed_lift M i x⟩
 
 /-- 提升向量在原自由模中，其对应块的系数和模该块的整数等于 1。 -/
 theorem lift_block_sum
-    (hmod : ∀ i : I, m i ≠ 0) (i : I) (z : Vec Int (Sigma X))
-    (hz : Lift q q_correct M i z) :
+    (i : I) (hmod : m i ≠ 0) (z : Vec Int (Sigma X))
+    (hz : Lift M i z) :
     ∃ b : Int, BlockSum i z b ∧ b % m i = 1 % m i := by
   obtain ⟨x,hx⟩ := hz
-  let c := sVec q q_correct M (scaled_unit m i x)
+  let c := M.s (ns_scaled_pair (m := m) i x)
   let u := divVec (m i) c
   let v := M.t₁.map u
   have hid : z = (unit i x).sub v :=
-    scale_inj (hmod i) (hx.trans (constructed_lift q q_correct M i x).symm)
+    scale_inj hmod (hx.trans (constructed_lift M i x).symm)
   obtain ⟨b,hb⟩ := block_exists i v
   have hv : VarKernel m v := (varKernel_iff_lift m v).mpr
     ⟨⟨(M.t₁.map u,M.t₂.map u),M.t_mem u⟩,rfl⟩
@@ -198,12 +200,58 @@ theorem lift_block_sum
     exact block_sub (by simpa using block_unit (R := Int) i (⟨i,x⟩ : Sigma X)) hb
   · rw [Int.sub_emod,hd,Int.sub_zero,Int.emod_emod]
 
+/-- 第 6 节的无限块步骤：回缩得到的唯一提升，其块内非零支撑
+给出非空有限子集；不必从所有块同时选取提升向量或枚举。 -/
+theorem ns_retract_support (i : I)
+    (hi : 1 < m i) (h : Nonempty (X i)) :
+    ∃ l : List (X i), l.Nodup ∧ l ≠ [] ∧
+      ∀ x, x ∈ l ↔ ∃ z, Lift M i z ∧ z.coeff ⟨i,x⟩ ≠ 0 := by
+  obtain ⟨z,hz⟩ := lift_total M i h
+  obtain ⟨b,hb,hb₁⟩ := lift_block_sum M i (by omega) z hz
+  obtain ⟨r,hr⟩ := z.finite
+  have hne : ∃ x : X i, z.coeff ⟨i,x⟩ ≠ 0 := by
+    let p := fun a : Sigma X => decide (blockRestrict i z a ≠ 0)
+    by_cases e : r.any p = true
+    · obtain ⟨⟨j,x⟩,_,hx⟩ := List.any_eq_true.mp e
+      have hx' : blockRestrict i z ⟨j,x⟩ ≠ 0 := of_decide_eq_true hx
+      by_cases e' : j = i
+      · subst j
+        exact ⟨x,by simpa [blockRestrict] using hx'⟩
+      · exact False.elim (hx' (by simp [blockRestrict,e']))
+    · have hsum : BlockSum i z 0 := by
+        refine ⟨[],List.nodup_nil,?_,rfl⟩
+        intro a ha
+        have hz₀ : z.coeff a ≠ 0 := fun h₀ => ha (by simp [blockRestrict,h₀])
+        exact False.elim (e (List.any_eq_true.mpr ⟨a,hr a hz₀,decide_eq_true ha⟩))
+      rw [sum_unique hb hsum,Int.zero_emod,Int.emod_eq_of_lt (by omega) hi] at hb₁
+      omega
+  let f (a : Sigma X) : Option (X i) :=
+    if e : a.1 = i then some (e ▸ a.2) else none
+  have hd : DecidableEq (X i) := fun x y =>
+    decidable_of_iff ((⟨i,x⟩ : Sigma X) = ⟨i,y⟩)
+      ⟨fun e => eq_of_heq (Sigma.mk.inj e).2, fun e => by cases e; rfl⟩
+  letI := hd
+  obtain ⟨s,hs,hc⟩ := AbelianRingRetract.nodup_cover (r.filterMap f)
+  let l := s.filter (fun x => decide (z.coeff ⟨i,x⟩ ≠ 0))
+  have he (x : X i) : x ∈ l ↔ z.coeff ⟨i,x⟩ ≠ 0 := by
+    rw [List.mem_filter]
+    simp only [decide_eq_true_eq]
+    exact ⟨And.right,fun hx =>
+      ⟨hc x (List.mem_filterMap.mpr ⟨⟨i,x⟩,hr _ hx,by simp [f]⟩),hx⟩⟩
+  refine ⟨l,hs.sublist List.filter_sublist,?_,?_⟩
+  · obtain ⟨x,hx⟩ := hne
+    intro e
+    exact List.not_mem_nil (e ▸ (he x).mpr hx)
+  · intro x
+    rw [he]
+    exact ⟨fun hn => ⟨z,hz,hn⟩,fun ⟨z',hz',hn⟩ =>
+      lift_unique_value M (by omega : m i ≠ 0) hz' hz ▸ hn⟩
+
 /-- 对有限块按其基数取模。最小余数的位置组成非空真子集；
     枚举仅见证基数，子集谓词本身不使用任何顺序。 -/
 theorem ns_min_residue_block (i : I) (l : List (X i)) (hl : l.Nodup)
-    (h_all : ∀ x : X i, x ∈ l) (h₂ : 2 ≤ l.length) (h_m : m i = (l.length : Int))
-    (hm : ∀ j : I, m j ≠ 0) :
-    ∃ z, Lift q q_correct M i z ∧
+    (h_all : ∀ x : X i, x ∈ l) (h₂ : 2 ≤ l.length) (h_m : m i = (l.length : Int)) :
+    ∃ z, Lift M i z ∧
       let P := fun x : X i => ∀ y : X i,
         z.coeff ⟨i,x⟩ % m i ≤ z.coeff ⟨i,y⟩ % m i
       ∃ s : List (X i), s.Nodup ∧ s ≠ [] ∧ s.length < l.length ∧
@@ -213,9 +261,9 @@ theorem ns_min_residue_block (i : I) (l : List (X i)) (hl : l.Nodup)
     cases l with
     | nil => exact False.elim (h_ne rfl)
     | cons x _ => exact ⟨x,List.mem_cons_self⟩
-  obtain ⟨z,hz⟩ := lift_total q q_correct M i ⟨a⟩
+  obtain ⟨z,hz⟩ := lift_total M i ⟨a⟩
   refine ⟨z,hz,?_⟩
-  obtain ⟨b,hb,hb₁⟩ := lift_block_sum q q_correct M hm i z hz
+  obtain ⟨b,hb,hb₁⟩ := lift_block_sum M i (by omega) z hz
   let c := fun x : X i => z.coeff ⟨i,x⟩
   let r := fun x : X i => c x % m i
   change ∃ s : List (X i), s.Nodup ∧ s ≠ [] ∧ s.length < l.length ∧
