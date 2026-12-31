@@ -201,7 +201,7 @@ html:lang(en) .topic {font-size:.87rem;hyphens:none}
 .report-copy {white-space:pre-line;overflow-wrap:anywhere;margin:12px 0;line-height:1.8}
 .reading-note {display:flex;gap:16px;align-items:center;color:#425774}
 
-.record-panel,.proof-display {display:flow-root}
+.record-panel,.proof-display,.disclosure-panel {display:flow-root}
 .record-details {background:var(--white);padding:24px 36px 32px 89px}
 .detail-top {display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding-block-end:8px;margin-block-end:16px}
 .link-pill {border:1px solid var(--control-line);border-radius:var(--radius);padding:8px 12px;min-height:40px;font-size:var(--text-small);font-weight:550;display:inline-flex;align-items:center;gap:8px;text-decoration:none;max-width:100%;overflow-wrap:anywhere;transition:background-color var(--motion-fast),color var(--motion-fast)}
