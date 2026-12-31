@@ -8,3 +8,10 @@ import Cores.ReducedPower
 import Cores.FiniteLift
 import Cores.Crisis
 import Cores.SuperHuge
+import Cores.DisjointUnion
+import Cores.PolarityFragment
+import Cores.AutomaticAlgebra
+import Cores.CommonBelief
+import Cores.EffectiveLob
+import Cores.PureTriangle
+import Cores.AnnouncementBound

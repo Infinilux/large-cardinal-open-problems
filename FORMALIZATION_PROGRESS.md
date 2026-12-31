@@ -40,4 +40,20 @@ Updated 2026-12-30. Work branches only; this is not an inventory of all mathemat
 
 | Dupré la Tour–Lafond–Ndiaye ICALP2026 §5 affine width operations | `adjacent-math/mim-width/lean/`: actual matching types and attained optima, packet/layer graph, exact cut equality for mim/omim/Omim/sim, representative-cut lower and full upper constructions, exact cloud counts, balanced edge heavy descent, actual marked representative attachments/pruned tree, valid leaves and all surviving cuts, complete lower construction and true optimum minimization, cut reversal, edgeless cases, executable graph operation, distinct polynomial vertex count and exact threshold equivalence. Main endpoints `affine_operation_exact`, `executable_affine_exact` and `threshold_equivalence`. | Complete ordinary affine operation in rooted binary branch-decomposition representation, no external mathematical hypotheses. Linear-width extensions and NP complexity-class machinery separate. |
 
+| Khan §8 的 C_* / C_# 有限模型性质 | `research-audits/minimal-descriptions-lean/MinimalDescriptions.lean`：实际覆盖、极小描述及上下近似语义；有限论域按块基数强归纳证明分离公式普遍成立，构造可数覆盖反模型且每点存在极小描述。最终端点 `CoverFMP.no_fmp`，lake build 通过。 | 两种系统的有限模型性质原问完整否定；另一个强完备公理系统问题不在范围。本批提交。 |
+
+| Van Benthem–ten Cate–Yang §3.4 注11 | `research-audits/lean-preprint-cores/Cores/DisjointUnion.lean`：实际无等号一阶语法、赋值语义及限制全称片段；按语法归纳证明双向封闭的诱导嵌入保持限制公式；对任意非空指标族证明不交并保持性，构造四点及七点反模型。最终端点 `DU.du_counterexample`；整个 preprint-cores 的 lake build 通过。 | 原问完整否定，单二元关系，有限框架已足够；本批提交。 |
+
+| Ding–Holliday–Zhang TARK 2019 §6 | `research-audits/lean-preprint-cores/Cores/PolarityFragment.lean`：实际 NNF 多主体模态语法，极性判据的可计算检查与精确等价；单极性等价闭包／恒等关系修改、混合主体历史等价块、语法归纳保真，五点等价关系模型证明严格表达力增加。端点 `PF.pf_equiv`、`PF.pf_strict`、`PF.check_iff`。 | 原问的极性敏感片段方案完整语义证明，未复建 T/S5 的 Hilbert 完备性，也未形式化纸稿另一布尔闭包方案；整个工程 lake build 通过，本批提交。 |
+
+| McNulty 四状态自动代数（§2） | `research-audits/lean-preprint-cores/Cores/AutomaticAlgebra.lean`：图示八元代数的实际乘法、有限支撑偏差和、无限幂子代数、同态的唯一重复值及最终恒值、三坐标连续幽灵映射、所有有限元关系和部分运算的保持性、幽灵不在求值像中。端点 `AA.not_dualizable`。 | 原文指定四状态图的不可自然对偶化完整证明，直接建立幽灵映射而不外调用准则；一般自动代数分类不在范围。整个工程 lake build 通过，本批提交。 |
+
+| Ding–Holliday–Zhang TARK 2019 §6 共同信念两个问题 | `research-audits/lean-preprint-cores/Cores/CommonBelief.lean`：复用实际模态语法，正长度可达闭包、小／大共同信念片段；普通交替片段 KD=KD4，三点串行反模型分离两种共同信念片段；备用主体构造证明无限主体小片段 CK=CK4，混合片段 CK≠CK4。端点 `CB.common_noncollapse`、`CB.infinite_K_collapse`、`CB.mixed_K_noncollapse`。 | 两个原问题完整语义否定（任意非空主体集），并给出 K 的正负边界；未形式化纸稿全部 15 逻辑的精确分类或欧几里得正边界。整个工程 lake build 通过，本批提交。 |
+
+| Onoprienko–Vereshchagin §8(2),(3) | `research-audits/lean-preprint-cores/Cores/EffectiveLob.lean`：实际两类型公式语法及演绎、Σ 语法、经典重言式及 IPC 自然演绎、A1–A7 与可证性版本、三指标四问题点反模型及全规则可靠性；指定固定点假设全局成立而有效 Löb 失败。端点 `EL.effective_separation`、`EL.a5_from_a6`、`EL.a6_from_a5_p6`。 | 两个原题的内部演绎否定及纸稿正向蕴涵完整证明；不是算术 Löb 定理反例。整个工程 lake build 通过，本批提交。 |
+
+| Onoprienko–Vereshchagin Remark18 / §8(10) 纯三角片段 | `research-audits/lean-preprint-cores/Cores/PureTriangle.lean`：复用 EL 的两类型推导和 IPC，实际单类型纯模态语法、两方向演绎翻译、iGL 的 4 由 K 与 Löb 推导、Σ 共反射、经典坍缩及稳定性 (S)。另五点直觉主义 Kripke 框架证明原猜想的严格不足。端点 `PT.pure_triangle`、`PT.conjecture_strict`。 | 原题精确演绎刻画完整，iGL + 盒装经典重言式 + 正模态稳定性 (S)，无额外假设；整个工程 lake build 通过，本批提交。 |
+
+| Yamada §5 初始欧几里得单主体模型 | `research-audits/lean-preprint-cores/Cores/AnnouncementBound.lean`：复用模态语法，正确定义目标限制迭代；任意初始欧氏类的自治及真值型有限计数，构造每次删除最小型的有限 S5 模型达精确上界 (2^n)，任意收缩的有限真值型映射都由深度一公告实现。端点 `AB.announcement_exact`、`AB.contracting_realized`。 | 单主体欧氏上界、尖锐性及类型动力学分问完整，非欧氏和两主体任意序数轨迹未形式化。整个工程 lake build 通过，本批提交。 |
+
 Next pass: ordinary mim-width now complete; continue independent original candidates or verified linear additive variants; finite-dimensional rank/homology duality and Tor interpretation are the remaining standard numerical semigroup links; if unavailable, record and prioritize another original candidate; Q23 and branch obstruction now complete; Fréchet mixed Whitney/smooth approximation remains blocked by unavailable compiled real analysis library. E₄(7) finite certificate deferred due to pure-kernel memory bottleneck. Mathlib cache blocked by network policy; do not bypass. Other conditional proofs retain documented hypotheses.
