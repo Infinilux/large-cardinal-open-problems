@@ -10,8 +10,8 @@ auxiliary point; division is in the target free module, not in the
 congruence subgroup. We recover exactly the total single-valued lifts
 with block sum 1 modulo the prescribed modulus required by §3.
 
-The minimum-residue recursion of §3 is the previously checked proof;
-this file verifies the new input to it, not the internal ZF language.
+下文也证明第 3 节有限递降的关键一步：最小余数确定的子集非空，
+且严格小于原块；这里不声称已给出 ZF 内部语言中的形式化。
 -/
 namespace AbelianVariableRetract
 open AbelianRingRetract AbelianTaggedEpimorphism
@@ -178,9 +178,7 @@ theorem lift_total (i : I) (H : Nonempty (X i)) :
   let c := sVec q q_correct M (scaled_unit m i x)
   exact ⟨(unit i x).sub (M.t₁.map (divVec (m i) c)),x,constructed_lift q q_correct M i x⟩
 
-/-- This is the exact modular block-sum premise for the already-verified
-finite-size recursion. In particular the output vector is in the
-ambient module; its block sum is not zero modulo m_i. -/
+/-- 提升向量在原自由模中，其对应块的系数和模该块的整数等于 1。 -/
 theorem lift_block_sum
     (hmod : ∀ i : I, m i ≠ 0) (i : I) (z : Vec Int (Sigma X))
     (hz : Lift q q_correct M i z) :
@@ -199,6 +197,114 @@ theorem lift_block_sum
   · rw [hid]
     exact block_sub (by simpa using block_unit (R := Int) i (⟨i,x⟩ : Sigma X)) hb
   · rw [Int.sub_emod,hd,Int.sub_zero,Int.emod_emod]
+
+/-- 对有限块按其基数取模。最小余数的位置组成非空真子集；
+    枚举仅见证基数，子集谓词本身不使用任何顺序。 -/
+theorem ns_min_residue_block (i : I) (l : List (X i)) (hl : l.Nodup)
+    (h_all : ∀ x : X i, x ∈ l) (h₂ : 2 ≤ l.length) (h_m : m i = (l.length : Int))
+    (hm : ∀ j : I, m j ≠ 0) :
+    ∃ z, Lift q q_correct M i z ∧
+      let P := fun x : X i => ∀ y : X i,
+        z.coeff ⟨i,x⟩ % m i ≤ z.coeff ⟨i,y⟩ % m i
+      ∃ s : List (X i), s.Nodup ∧ s ≠ [] ∧ s.length < l.length ∧
+        ∀ x, x ∈ s ↔ P x := by
+  have h_ne : l ≠ [] := by rintro rfl; simp at h₂
+  obtain ⟨a,ha⟩ : ∃ a, a ∈ l := by
+    cases l with
+    | nil => exact False.elim (h_ne rfl)
+    | cons x _ => exact ⟨x,List.mem_cons_self⟩
+  obtain ⟨z,hz⟩ := lift_total q q_correct M i ⟨a⟩
+  refine ⟨z,hz,?_⟩
+  obtain ⟨b,hb,hb₁⟩ := lift_block_sum q q_correct M hm i z hz
+  let c := fun x : X i => z.coeff ⟨i,x⟩
+  let r := fun x : X i => c x % m i
+  change ∃ s : List (X i), s.Nodup ∧ s ≠ [] ∧ s.length < l.length ∧
+    ∀ x, x ∈ s ↔ ∀ y, r x ≤ r y
+  have h_sum : BlockSum i z ((l.map c).sum) := by
+    let t := fun x : X i => (⟨i,x⟩ : Sigma X)
+    refine ⟨l.map t, List.Pairwise.map t (fun _ _ hn h => hn (eq_of_heq (Sigma.mk.inj h).2)) hl, ?_, ?_⟩
+    · rintro ⟨j,x⟩ hx
+      by_cases h : j = i
+      · subst j
+        exact List.mem_map.mpr ⟨x,h_all x,rfl⟩
+      · exact False.elim (hx (by simp [blockRestrict,h]))
+    · simp [val,List.map_map,Function.comp_def,t,blockRestrict,c]
+  have h_mod : (l.map c).sum % m i = 1 % m i := (sum_unique h_sum hb) ▸ hb₁
+  have h_min (s : List (X i)) (x : X i) :
+      ∃ y, y ∈ x :: s ∧ ∀ u ∈ x :: s, r y ≤ r u := by
+    induction s generalizing x with
+    | nil =>
+      refine ⟨x,List.mem_cons_self,?_⟩
+      intro u hu
+      have e : u = x := by simpa using hu
+      rw [e]
+      exact Int.le_refl _
+    | cons v s ih =>
+      obtain ⟨y,hy,hyl⟩ := ih v
+      by_cases h : r x ≤ r y
+      · refine ⟨x,List.mem_cons_self,fun u hu => ?_⟩
+        rcases List.mem_cons.mp hu with e | hu
+        · subst u; exact Int.le_refl _
+        · exact Int.le_trans h (hyl u hu)
+      · refine ⟨y,List.mem_cons_of_mem _ hy,fun u hu => ?_⟩
+        rcases List.mem_cons.mp hu with e | hu
+        · subst u; omega
+        · exact hyl u hu
+  obtain ⟨y,hy⟩ : ∃ y, ∀ u, r y ≤ r u := by
+    cases l with
+    | nil => exact False.elim (h_ne rfl)
+    | cons x s =>
+      obtain ⟨y,_,h⟩ := h_min s x
+      exact ⟨y,fun u => h u (h_all u)⟩
+  -- 若每个余数都相等，有限求和后必被块的基数整除。
+  have h_const (s : List (X i)) (hs : ∀ u ∈ s, r u = r y) :
+      (s.map c).sum % m i = ((s.length : Int) * r y) % m i := by
+    induction s with
+    | nil => simp
+    | cons x s ih =>
+      simp only [List.map_cons,List.sum_cons,List.length_cons,Int.natCast_succ]
+      rw [Int.add_mul,Int.one_mul]
+      calc
+        (c x + (s.map c).sum) % m i =
+            (r x + (s.map c).sum % m i) % m i := Int.add_emod _ _ _
+        _ = (r y + ((s.length : Int) * r y) % m i) % m i := by
+          rw [hs x List.mem_cons_self,ih (fun u hu => hs u (List.mem_cons_of_mem _ hu))]
+        _ = (((s.length : Int) * r y) % m i + r y % m i) % m i := by
+          rw [Int.add_comm (r y)]
+          simp only [r,Int.emod_emod]
+        _ = ((s.length : Int) * r y + r y) % m i := (Int.add_emod _ _ _).symm
+  have h_dich (s : List (X i)) :
+      (∀ u ∈ s, r u = r y) ∨ ∃ u ∈ s, r u ≠ r y := by
+    induction s with
+    | nil => exact Or.inl (by simp)
+    | cons x s ih =>
+      by_cases h : r x = r y
+      · rcases ih with hs | ⟨u,hu,hn⟩
+        · exact Or.inl (fun u hu => (List.mem_cons.mp hu).elim (fun e => e ▸ h) (hs u))
+        · exact Or.inr ⟨u,List.mem_cons_of_mem _ hu,hn⟩
+      · exact Or.inr ⟨x,List.mem_cons_self,h⟩
+  have h_var : ∃ x, r x ≠ r y := by
+    rcases h_dich l with he | ⟨x,_,hx⟩
+    · have h_bad := h_const l he
+      rw [← h_m,Int.mul_emod_right,h_mod] at h_bad
+      have h_pos : 1 < m i := by omega
+      rw [Int.emod_eq_of_lt (by omega) h_pos] at h_bad
+      contradiction
+    · exact ⟨x,hx⟩
+  -- 用一次枚举证明严格缩短；成员由所有点上的比较来刻画。
+  let p := fun x => decide (r x = r y)
+  have h_mem (x : X i) : x ∈ l.filter p ↔ r x = r y := by
+    simp [p,h_all x]
+  refine ⟨l.filter p,List.Pairwise.filter p hl,?_,?_,?_⟩
+  · intro h
+    have hy' := (h_mem y).mpr rfl
+    rw [h] at hy'
+    exact List.not_mem_nil hy'
+  · obtain ⟨x,hx⟩ := h_var
+    exact List.length_filter_lt_length_iff_exists.mpr ⟨x,h_all x,by simpa [p] using hx⟩
+  · intro x
+    exact (h_mem x).trans ⟨fun h u => h.symm ▸ hy u,
+      fun h => Int.le_antisymm (h y) (hy x)⟩
 
 end Lift
 end AbelianVariableRetract
