@@ -37,6 +37,55 @@ translations.zh.coverageBreakdown=(n,m,k)=>`点值 ${countFmt(n)} · 区间 ${co
 const t=k=>translations[language][k]??k;
 let data=null, records=[],page=1;const perPage=24,expanded=new Set(),proofOpen=new Set(),proofCache=new Map();
 const priority=4.2;
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+const motion={enter:210,open:310,close:220,ease:'cubic-bezier(.22,.72,.25,1)'};
+
+// 仅在切换结果时入场，连续输入搜索词时保持列表稳定。
+function reveal(node){
+  if(reducedMotion.matches||!node.animate)return;
+  node.animate([{opacity:.45,transform:'translateY(7px)'},{opacity:1,transform:'none'}],
+    {duration:motion.enter,easing:motion.ease});
+}
+function changeView(update){
+  if(reducedMotion.matches)return update();
+  // 翻页跨越整页长列表，用视口快照过渡，避免快速滚过几十条记录。
+  if(document.startViewTransition){
+    document.startViewTransition(update);
+  }else{
+    update();
+    reveal($('ranking-list'));
+    reveal(document.querySelector('.intro'));
+  }
+}
+
+// 取动画中这一帧的实际高度，支持连续反向点击及加载中途变为正文。
+const panelAnimations=new WeakMap();
+function resizePanel(panel,show,update,finish){
+  const previous=panelAnimations.get(panel);
+  const animate=panel.isConnected&&!reducedMotion.matches&&panel.animate;
+  const closed=panel.parentElement?.matches('details:not([open])');
+  const from=animate&&!closed?panel.getBoundingClientRect().height:0;
+  const opacity=animate&&from?getComputedStyle(panel).opacity:0;
+  if(previous){
+    previous.onfinish=null;
+    previous.cancel();
+    panelAnimations.delete(panel);
+  }
+  panel.inert=!show;
+  update?.();
+  const to=animate&&show?panel.getBoundingClientRect().height:0;
+  if(from===to){finish?.();return;}
+  const animation=panel.animate([
+    {height:from+'px',opacity,overflow:'hidden'},
+    {height:to+'px',opacity:show?1:0,overflow:'hidden'}
+  ],{duration:show?motion.open:motion.close,easing:motion.ease,fill:'both'});
+  panelAnimations.set(panel,animation);
+  animation.onfinish=()=>{
+    panelAnimations.delete(panel);
+    animation.cancel();
+    finish?.();
+  };
+}
 function exists(v){return v!==null&&v!==undefined&&v!=='';}
 function num(v){if(!exists(v)||typeof v==='boolean'||typeof v==='object')return null;const n=Number(v);return Number.isFinite(n)&&n>=0&&n<=5?n:null;}
 function scoreFmt(x,d=1){return x===null||x===undefined?'—':Number(x).toFixed(d)}
@@ -65,10 +114,67 @@ function priorityState(r){if(r._sel!==null)return r._sel>=priority?t('priority')
 function thresholdLabel(r){if(!r._rankable)return '';let outcome=r.over_threshold;if(!['yes','no','pending'].includes(outcome)){if(r._range.bounds){const [lo,hi]=r._range.bounds;outcome=lo>=priority?'yes':hi<priority?'no':'pending'}else if(r._total!==null)outcome=r._total>=priority?'yes':'no';}return outcome==='yes'?t('actualYes'):outcome==='no'?t('actualNo'):outcome==='pending'?t('actualPending'):'';}
 function scoreRow(r){const grid=el('div','detail-score-row');for(const [key,v] of [['selection',r._sel],['rawA',r._values.A],['effectiveA',r._eff]]){const node=el('div');node.append(el('span','',t(key)),el('strong','',key==='selection'&&v===null&&r._selRange.text?r._selRange.text:scoreFmt(v,2)));if(key==='selection')node.append(el('small','range-text',r._sel===null&&!r._selRange.text?t('selectionUnknown'):''));grid.append(node)}return grid;}
 function proofTextNode(url,body){const pre=el('pre',new URL(url).pathname.toLowerCase().endsWith('.lean')?'':'proof-document',body);pre.tabIndex=0;pre.setAttribute('role','region');pre.setAttribute('aria-label',t('manuscriptRegion'));return pre;}
-function renderProof(r,target,button){if(!proofOpen.has(r._key))return;const url=localProof(r.proof_local);if(!url)return;target.replaceChildren();const cached=proofCache.get(url);if(typeof cached==='string'){target.append(proofTextNode(url,cached));return;}const loading=el('p','',t('loadingProof'));loading.setAttribute('role','status');target.append(loading);let promise=cached;if(!promise||typeof promise.then!=='function'){promise=fetch(url,{credentials:'same-origin'}).then(res=>{if(!res.ok)throw new Error(res.status);return res.text()});proofCache.set(url,promise)}promise.then(body=>{proofCache.set(url,body);if(target.isConnected&&proofOpen.has(r._key))target.replaceChildren(proofTextNode(url,body));}).catch(()=>{proofCache.delete(url);if(target.isConnected&&proofOpen.has(r._key)){const error=el('p','',t('proofError'));error.setAttribute('role','alert');target.replaceChildren(error);const l=link(t('viewProof'),githubProof(r));if(l)target.append(l);}});}
-function renderDetails(r){const details=el('div','record-details');const top=el('div','detail-top');for(const item of [link(t('viewSource'),safeExternal(r.source_url)),link(t('viewProof'),githubProof(r))])if(item)top.append(item);const permalink=el('a','text-link',t('permalink')+' #');permalink.href='#'+r._key;top.append(permalink);if(exists(r.id))top.append(el('span','mono small',String(r.id)));details.append(top,scoreRow(r));const grid=el('div','detail-grid');for(const [key,wide] of [['originalQuestion',true],['assumptions',false],['result',false],['proofSummary',true],['prior',false],['verification',false]])addBlock(grid,r,key,wide);details.append(grid);const url=localProof(r.proof_local),github=githubProof(r);if(url||github){const sec=el('section','proof-section'),head=el('div','proof-head');head.append(el('h3','',t('proofText')));const target=el('div','proof-display');if(url&&new URL(url).pathname.toLowerCase().endsWith('.pdf')){head.append(link(t('openPdf'),url,'link-pill'));}else if(url){const button=el('button','solid-button',proofOpen.has(r._key)?t('hideProof'):t('loadProof'));button.type='button';button.setAttribute('aria-expanded',String(proofOpen.has(r._key)));button.addEventListener('click',()=>{if(proofOpen.has(r._key)){proofOpen.delete(r._key);target.replaceChildren();button.textContent=t('loadProof');button.setAttribute('aria-expanded','false')}else{proofOpen.add(r._key);button.textContent=t('hideProof');button.setAttribute('aria-expanded','true');renderProof(r,target,button)}});head.append(button);if(proofOpen.has(r._key))renderProof(r,target,button);}else{head.append(link(t('viewProof'),github));target.append(el('p','missing',t('missing')))}sec.append(head,target);details.append(sec);}const reasons=el('section','reasons');reasons.append(el('h3','',t('reasons')));const reasonArr=Array.isArray(r['reasons_'+language])?r['reasons_'+language]:Array.isArray(r['reasons_'+(language==='zh'?'en':'zh')])?r['reasons_'+(language==='zh'?'en':'zh')]:[];rubric.forEach((k,i)=>{const rr=el('div','reason-row');rr.append(el('strong','reason-key',k.key),el('span','reason-label',language==='zh'?k.zh:k.en),el('span','reason-num',scoreFmt(r._values[k.key])),el('p',exists(reasonArr[i])?'':'missing',exists(reasonArr[i])?String(reasonArr[i]):t('missing')));reasons.append(rr)});if(r._range.text)reasons.append(el('p','small',`${t('range')}: ${r._range.text}${r._range.bounds&&r._range.bounds[0]<priority&&r._range.bounds[1]>=priority?' · '+t('pendingPriority'):''}`));if(r._total===null)reasons.append(el('p','missing',r._rankable&&r._range.bounds?t('intervalExplanation'):t('incompleteScore')));if(r._conflict)reasons.append(el('p','missing',t('scoreConflict')));details.append(reasons);if(Array.isArray(r.related_ids)&&r.related_ids.length){const top=el('div','related');top.append(el('span','small',t('related')+':'));for(const id of r.related_ids){const other=records.find(x=>x._id===String(id));if(other){const b=el('button','',String(id));b.type='button';b.addEventListener('click',()=>navigateTo(other));top.append(b);}else top.append(el('span','mono small',String(id)))}details.append(top)}return details;}
+function renderProof(r,target){
+  const url=localProof(r.proof_local);
+  if(!url)return;
+  const cached=proofCache.get(url);
+  const display=(...nodes)=>resizePanel(target,true,()=>target.replaceChildren(...nodes));
+  if(typeof cached==='string'){display(proofTextNode(url,cached));return;}
+  const loading=el('p','',t('loadingProof'));
+  loading.setAttribute('role','status');
+  display(loading);
+  const promise=cached||fetch(url,{credentials:'same-origin'}).then(res=>{
+    if(!res.ok)throw new Error(res.status);
+    return res.text();
+  });
+  proofCache.set(url,promise);
+  // 快速收起、重开或切换语言后，旧请求不能覆盖新面板。
+  const current=()=>loading.isConnected&&proofOpen.has(r._key);
+  promise.then(body=>{
+    proofCache.set(url,body);
+    if(current())display(proofTextNode(url,body));
+  }).catch(()=>{
+    proofCache.delete(url);
+    if(!current())return;
+    const error=el('p','',t('proofError'));
+    error.setAttribute('role','alert');
+    display(...[error,link(t('viewProof'),githubProof(r))].filter(Boolean));
+  });
+}
+function renderDetails(r){const details=el('div','record-details');const top=el('div','detail-top');for(const item of [link(t('viewSource'),safeExternal(r.source_url)),link(t('viewProof'),githubProof(r))])if(item)top.append(item);const permalink=el('a','text-link',t('permalink')+' #');permalink.href='#'+r._key;top.append(permalink);if(exists(r.id))top.append(el('span','mono small',String(r.id)));details.append(top,scoreRow(r));const grid=el('div','detail-grid');for(const [key,wide] of [['originalQuestion',true],['assumptions',false],['result',false],['proofSummary',true],['prior',false],['verification',false]])addBlock(grid,r,key,wide);details.append(grid);const url=localProof(r.proof_local),github=githubProof(r);if(url||github){const sec=el('section','proof-section'),head=el('div','proof-head');head.append(el('h3','',t('proofText')));const target=el('div','proof-display');if(url&&new URL(url).pathname.toLowerCase().endsWith('.pdf')){head.append(link(t('openPdf'),url,'link-pill'));}else if(url){const button=el('button','solid-button',proofOpen.has(r._key)?t('hideProof'):t('loadProof'));button.type='button';button.setAttribute('aria-expanded',String(proofOpen.has(r._key)));button.addEventListener('click',()=>{if(proofOpen.has(r._key)){proofOpen.delete(r._key);resizePanel(target,false,null,()=>target.replaceChildren());button.textContent=t('loadProof');button.setAttribute('aria-expanded','false')}else{proofOpen.add(r._key);button.textContent=t('hideProof');button.setAttribute('aria-expanded','true');renderProof(r,target)}});head.append(button);if(proofOpen.has(r._key))renderProof(r,target);}else{head.append(link(t('viewProof'),github));target.append(el('p','missing',t('missing')))}sec.append(head,target);details.append(sec);}const reasons=el('section','reasons');reasons.append(el('h3','',t('reasons')));const reasonArr=Array.isArray(r['reasons_'+language])?r['reasons_'+language]:Array.isArray(r['reasons_'+(language==='zh'?'en':'zh')])?r['reasons_'+(language==='zh'?'en':'zh')]:[];rubric.forEach((k,i)=>{const rr=el('div','reason-row');rr.append(el('strong','reason-key',k.key),el('span','reason-label',language==='zh'?k.zh:k.en),el('span','reason-num',scoreFmt(r._values[k.key])),el('p',exists(reasonArr[i])?'':'missing',exists(reasonArr[i])?String(reasonArr[i]):t('missing')));reasons.append(rr)});if(r._range.text)reasons.append(el('p','small',`${t('range')}: ${r._range.text}${r._range.bounds&&r._range.bounds[0]<priority&&r._range.bounds[1]>=priority?' · '+t('pendingPriority'):''}`));if(r._total===null)reasons.append(el('p','missing',r._rankable&&r._range.bounds?t('intervalExplanation'):t('incompleteScore')));if(r._conflict)reasons.append(el('p','missing',t('scoreConflict')));details.append(reasons);if(Array.isArray(r.related_ids)&&r.related_ids.length){const top=el('div','related');top.append(el('span','small',t('related')+':'));for(const id of r.related_ids){const other=records.find(x=>x._id===String(id));if(other){const b=el('button','',String(id));b.type='button';b.addEventListener('click',()=>navigateTo(other));top.append(b);}else top.append(el('span','mono small',String(id)))}details.append(top)}return details;}
 function arrow(){const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 20 20');svg.setAttribute('aria-hidden','true');svg.classList.add('arrow');const path=document.createElementNS(svg.namespaceURI,'path');path.setAttribute('d','M10 3v14M3 10h14');path.setAttribute('fill','none');path.setAttribute('stroke','currentColor');path.setAttribute('stroke-width','1.2');svg.append(path);return svg;}
-function renderRecord(r){const item=el('details','record');item.id=r._key;item.open=expanded.has(r._key);const summary=el('summary');const rank=el('span','rank-num',r._rank?String(r._rank).padStart(2,'0'):'—');const main=el('div','record-main');const copy=el('div','record-copy');const title=el('h3','record-title',fieldName(r,'title'));title.lang=exists(r['title_'+language])?(language==='zh'?'zh-Hans':'en'):(language==='zh'?'en':'zh-Hans');copy.append(title);const meta=el('div','record-meta');const titleFallback=!exists(r['title_'+language]);if(titleFallback)meta.append(el('span','',language==='zh'?t('alsoOriginal'):t('onlyChinese')));meta.append(el('span','',fieldName(r,'field')));if(getField(r,'direction'))meta.append(el('span','',getField(r,'direction')));if(exists(r.status))meta.append(el('span','status-pill',enumLabel(r.status,resultStatuses)));if(r._sel!==null||r._selRange.text){meta.append(el('span','status-pill'+(r._sel>=priority||(r._selRange.bounds&&r._selRange.bounds[0]>=priority)?' priority-pill':''),`${t('historyShort')}: ${r._sel!==null?scoreFmt(r._sel,2):r._selRange.text}`));}copy.append(meta);main.append(copy,miniMetrics(r));const score=el('div','record-score');const intervalOnly=r._total===null&&r._rankable&&!!r._range.bounds;const total=el('div','total-number'+(intervalOnly?' range-number':''),intervalOnly?r._range.text:scoreFmt(r._total,2));if(r._total!==null)total.append(el('span','denom',' /5'));score.append(total);if(intervalOnly)score.append(el('span','range-text',t('intervalOnly')));else if(r._range.text)score.append(el('span','range-text',(t('range')+' '+r._range.text)));if(thresholdLabel(r))score.append(el('span','range-text',thresholdLabel(r)));score.append(el('span','score-state',enumLabel(r.score_status,scoreStatuses)));summary.append(rank,main,score,arrow());item.append(summary);let filled=false;function fill(){if(!filled){filled=true;item.append(renderDetails(r))}}if(item.open)fill();item.addEventListener('toggle',()=>{if(item.open){expanded.add(r._key);fill()}else expanded.delete(r._key)});return item;}
+function renderRecord(r){const item=el('details','record');item.id=r._key;item.open=expanded.has(r._key);const summary=el('summary');const rank=el('span','rank-num',r._rank?String(r._rank).padStart(2,'0'):'—');const main=el('div','record-main');const copy=el('div','record-copy');const title=el('h3','record-title',fieldName(r,'title'));title.lang=exists(r['title_'+language])?(language==='zh'?'zh-Hans':'en'):(language==='zh'?'en':'zh-Hans');copy.append(title);const meta=el('div','record-meta');const titleFallback=!exists(r['title_'+language]);if(titleFallback)meta.append(el('span','',language==='zh'?t('alsoOriginal'):t('onlyChinese')));meta.append(el('span','',fieldName(r,'field')));if(getField(r,'direction'))meta.append(el('span','',getField(r,'direction')));if(exists(r.status))meta.append(el('span','status-pill',enumLabel(r.status,resultStatuses)));if(r._sel!==null||r._selRange.text){meta.append(el('span','status-pill'+(r._sel>=priority||(r._selRange.bounds&&r._selRange.bounds[0]>=priority)?' priority-pill':''),`${t('historyShort')}: ${r._sel!==null?scoreFmt(r._sel,2):r._selRange.text}`));}copy.append(meta);main.append(copy,miniMetrics(r));const score=el('div','record-score');const intervalOnly=r._total===null&&r._rankable&&!!r._range.bounds;const total=el('div','total-number'+(intervalOnly?' range-number':''),intervalOnly?r._range.text:scoreFmt(r._total,2));if(r._total!==null)total.append(el('span','denom',' /5'));score.append(total);if(intervalOnly)score.append(el('span','range-text',t('intervalOnly')));else if(r._range.text)score.append(el('span','range-text',(t('range')+' '+r._range.text)));if(thresholdLabel(r))score.append(el('span','range-text',thresholdLabel(r)));score.append(el('span','score-state',enumLabel(r.score_status,scoreStatuses)));summary.append(rank,main,score,arrow());item.append(summary);
+  let panel;
+  function fill(){
+    if(panel)return;
+    panel=el('div','record-panel');
+    panel.append(renderDetails(r));
+    item.append(panel);
+  }
+  if(item.open)fill();
+  summary.addEventListener('click',event=>{
+    if(event.defaultPrevented||!item.animate)return;
+    if(reducedMotion.matches&&!item.classList.contains('closing'))return;
+    event.preventDefault();
+    const show=!item.open||item.classList.contains('closing');
+    item.classList.toggle('closing',!show);
+    if(show)expanded.add(r._key);else expanded.delete(r._key);
+    fill();
+    // 关闭时保留原生 open 到最后一帧，防止浏览器提前隐藏正文。
+    resizePanel(panel,show,()=>{item.open=true},()=>{
+      if(!show){
+        item.open=false;
+        item.classList.remove('closing');
+        panel.inert=false;
+      }
+    });
+  });
+  item.addEventListener('toggle',()=>{
+    if(!item.isConnected||item.classList.contains('closing'))return;
+    if(item.open){expanded.add(r._key);fill()}else expanded.delete(r._key);
+  });
+  return item;
+}
 function renderList(){if(!data)return;const arr=filtered(),total=arr.length,pages=Math.max(1,Math.ceil(total/perPage));page=Math.min(page,pages);const start=(page-1)*perPage,end=Math.min(start+perPage,total);const target=$('ranking-list');target.setAttribute('aria-busy','false');target.replaceChildren();$('count-label').textContent=total?t('showing')(start+1,end,total,records.length):t('showingZero')(records.length);if(!total){const msg=el('div','state-message');msg.append(el('strong','',records.length?t('noQuery')($('search').value.trim()):t('emptyData')),el('p','',records.length?t('emptyText'):t('loadErrorText')));const clear=el('button','solid-button',t('clearFilters'));clear.type='button';clear.addEventListener('click',()=>{resetFilters();$('search').focus()});if(records.length)msg.append(clear);else {const source=link(t('repository'),'https://github.com/Infinilux/xiaoti-kuangzuo');msg.append(source)}target.append(msg)}else{const head=el('div','column-header');const mid=el('div','column-header-main');mid.append(el('span','',t('questionColumn')),el('span','col-metrics',t('dimensionsColumn')));head.append(el('span','',t('rank')),mid,el('span','col-score',t('actualColumn')),el('span'));target.append(head);const frag=document.createDocumentFragment();for(const r of arr.slice(start,end))frag.append(renderRecord(r));target.append(frag)}$('pagination').hidden=pages<=1;$('prev').disabled=page===1;$('next').disabled=page===pages;$('page-label').textContent=t('page')(page,pages);}
 function resetFilters(){for(const id of ['search','field','status','scorestate'])$(id).value='';$('sort').value='actual';page=1;renderList()}
 function navigateTo(r){resetFilters();const arr=filtered(),index=arr.findIndex(x=>x._key===r._key);if(index<0)return;page=Math.floor(index/perPage)+1;expanded.add(r._key);renderList();const node=$(r._key);if(node){node.querySelector('summary')?.focus({preventScroll:true});node.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});history.replaceState(null,'','#'+r._key)}}
@@ -77,5 +183,35 @@ function renderError(error){const target=$('ranking-list');target.setAttribute('
 async function loadData(){loadFailed=null;$('ranking-list').setAttribute('aria-busy','true');$('ranking-list').replaceChildren(el('div','state-message',t('loading')));try{const response=await fetch('score-data.json',{credentials:'same-origin',cache:'no-cache'});if(!response.ok)throw new Error('HTTP '+response.status);const parsed=await response.json();if(!parsed||!Array.isArray(parsed.records))throw new Error(t('errorData'));data=parsed;records=parsed.records.filter(r=>r&&typeof r==='object').map(normalize);rankRecords();filtersOptions();renderOverview();renderList();const key=location.hash.slice(1);const match=records.find(r=>r._key===key);if(match)navigateTo(match);}catch(error){loadFailed=error;renderError(error);}}
 $('filters').addEventListener('submit',e=>e.preventDefault());
 function focusPage(){const first=document.querySelector('.record > summary');if(first)first.focus({preventScroll:true});$('ranking').scrollIntoView({behavior:'instant',block:'start'});}
-$('lang-zh').addEventListener('click',()=>{language='zh';applyLanguage()});$('lang-en').addEventListener('click',()=>{language='en';applyLanguage()});$('search').addEventListener('input',()=>{page=1;renderList()});for(const id of ['field','status','scorestate','sort'])$(id).addEventListener('change',()=>{page=1;renderList()});$('reset').addEventListener('click',resetFilters);$('prev').addEventListener('click',()=>{if(page>1){page--;renderList();focusPage()}});$('next').addEventListener('click',()=>{page++;renderList();focusPage()});window.addEventListener('hashchange',()=>{const m=records.find(x=>x._key===location.hash.slice(1));if(m)navigateTo(m)});applyLanguage();loadData();
+for(const lang of ['zh','en']){
+  $('lang-'+lang).addEventListener('click',()=>{
+    if(language===lang)return;
+    changeView(()=>{
+      // 中英文字数差异较大，保持当前阅读的条目在原来的视口位置。
+      const top=document.querySelector('.masthead').getBoundingClientRect().bottom;
+      const anchor=[...document.querySelectorAll('.record')].find(node=>{
+        const box=node.getBoundingClientRect();
+        return box.bottom>top&&box.top<=top;
+      });
+      const previousTop=anchor?.getBoundingClientRect().top;
+      language=lang;
+      applyLanguage();
+      const next=anchor&&$(anchor.id);
+      if(next)window.scrollBy({top:next.getBoundingClientRect().top-previousTop,behavior:'instant'});
+      updateNav();
+    });
+  });
+}
+$('search').addEventListener('input',()=>{page=1;renderList()});
+for(const id of ['field','status','scorestate','sort']){
+  $(id).addEventListener('change',()=>{page=1;renderList();reveal($('ranking-list'))});
+}
+$('reset').addEventListener('click',()=>{resetFilters();reveal($('ranking-list'))});
+for(const [id,delta] of [['prev',-1],['next',1]]){
+  $(id).addEventListener('click',()=>{
+    if($(id).disabled)return;
+    changeView(()=>{page=Math.max(1,page+delta);renderList();focusPage();updateNav()});
+  });
+}
+window.addEventListener('hashchange',()=>{const m=records.find(x=>x._key===location.hash.slice(1));if(m)navigateTo(m)});applyLanguage();loadData();
 const sectionLinks=[...document.querySelectorAll('.main-nav a[href^="#"]')];function updateNav(){const method=$('method'),ranking=$('ranking');const offset=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-offset'))||112;const active=method.getBoundingClientRect().top<=offset+24?'#method':ranking.getBoundingClientRect().top<=offset+24?'#ranking':null;for(const a of sectionLinks){if(a.getAttribute('href')===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');}}let navPending=false;window.addEventListener('scroll',()=>{if(!navPending){navPending=true;requestAnimationFrame(()=>{navPending=false;updateNav()})}},{passive:true});window.addEventListener('resize',updateNav);updateNav();
