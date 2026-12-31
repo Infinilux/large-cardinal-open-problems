@@ -1,8 +1,8 @@
 # Closure follow-up: reindexing below \(\theta^+\) (2026-12-31)
 
 This note revisits the closure objection raised against §3.1 of
-`PaperProof.md`. It does **not** certify the whole Q7.1 construction, and it
-does not replace the independent audit `Audit-2026-12-31.md`. It isolates one
+\`PaperProof.md\`. It does **not** certify the whole Q7.1 construction, and it
+does not replace the independent audit \`Audit-2026-12-31.md\`. It isolates one
 point that needs a more precise formulation.
 
 ## Claim
@@ -21,17 +21,17 @@ sequence \(x:\eta\to W\) belongs to \(W\).
 ## Proof
 
 Because \(\eta<\theta^+\) and \(\theta^+\) is preserved, \(W\) computes
-\(|\eta|\leq\theta\). Thus there is in (W) a surjection
+\(|\eta|\leq\theta\). Thus there is in \(W\) a surjection
 \(p:\theta\twoheadrightarrow\eta\). This is a cardinal-arithmetic fact
-inside (W); it is not obtained by applying the external closure assumption.
+inside \(W\); it is not obtained by applying the external closure assumption.
 
-In (V[G]), form \(y=x\circ p:\theta\to W\). The assumed external
-\(\theta\)-closure gives \(y\in W\). In (W\), define
+In \(V[G]\), form \(y=x\circ p:\theta\to W\). The assumed external
+\(\theta\)-closure gives \(y\in W\). In \(W\), define
 \[
 q(\alpha)=\min\{\beta<\theta:p(\beta)=\alpha\}
 \]
-for \(\alpha<\eta\). Replacement gives (q:\eta\to\theta) in (W), and
-then (x=y\circ q\in W). The case \(\eta\leq\theta\) is included by the
+for \(\alpha<\eta\). Replacement gives \(q:\eta\to\theta\) in \(W\), and
+then \(x=y\circ q\in W\). The case \(\eta\leq\theta\) is included by the
 same argument (or by the identity/inclusion maps).
 
 Consequently the sentence in §3.1 saying that sequences of every length
@@ -43,7 +43,7 @@ explicitly established preservation of \(\theta^+\), not merely that
 ## Consequence for the grouped diagonalization
 
 At a proper limit stage \(\lambda<\theta^+\), the preceding chain is a
-\(\lambda\)-sequence of members of (W), hence belongs to (W). The internal
+\(\lambda\)-sequence of members of \(W\), hence belongs to \(W\). The internal
 \(\leq\rho\)-directed closure can therefore bound it whenever the argument
 has shown \(\lambda\leq\rho\) (as intended by the choice of the target
 interval). Thus the earlier objection “there is no surjection
