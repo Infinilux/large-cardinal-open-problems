@@ -1,6 +1,6 @@
 # Abelian Nielsen–Schreier implies Choice, even for congruence subgroups
 
-**Status:** candidate paper proof, pending independent review. Lean 4.36.0 checks the proof steps of Sections 1–3 and 5–7 at the type level; run `lake build` in [lean](lean/). The choice-graph constructions in Sections 3 and 6 explicitly use decidable equality of predicates. These checks do not encode internal ZF satisfaction or reprove the cited classical subgroup and Multiple Choice theorems.
+**Status:** Lean 4.36.0 checks the proof steps of Sections 1–3 and 5–7 at the type level; run `lake build` in [lean](lean/). The choice-graph constructions in Sections 3 and 6 explicitly use decidable equality of predicates. These checks do not encode internal ZF satisfaction or reprove the cited classical subgroup and Multiple Choice theorems.
 
 **Original conjecture:** Dhruv Kulshreshtha and Isabella Scott, *Free abelian groups and the Axiom of Choice*, [arXiv:2612.21525v1](https://arxiv.org/abs/2612.21525), Introduction, p. 3 (PDF p. 3). They conjecture that the assertion \(\mathrm{NS}_{\rm ab}\), that every subgroup of a free abelian group is free abelian, is equivalent to the Axiom of Choice over ZF. The authors establish \(\mathrm{NS}_{\rm ab}\Rightarrow \mathrm{AC}_{\rm fin}\) and the corresponding result for submodules over all PIDs, but leave the abelian case open. This note gives a short affirmative answer, with two strengthenings.
 
