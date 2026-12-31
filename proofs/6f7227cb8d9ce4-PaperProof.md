@@ -1,5 +1,8 @@
 # Keisler's isomorphism principle at aleph-one forces small category uniformity
 
+**Update (2026-12-31):** [The category sandwich](CategorySandwich.md) now gives a candidate affirmative proof of the specific remaining clause of Goto Q6.1(2), KT(ℵ₀) ⇒ non(𝓜)≤cov(𝓜), from the directedness of the covers in §4. Statements below that this clause was still open describe the earlier version. The Sacks-model question remains separate.
+
+
 **Candidate complete affirmative ZFC answer to Goto, Question 6.1(1).** Tatsuya Goto, *Keisler's theorem and cardinal invariants*, [arXiv:2109.04438v3, p. 10](https://arxiv.org/pdf/2109.04438v3#page=10), asks whether KT(aleph_1) implies a stronger condition than mcf=aleph_1, specifically whether it implies non(M)=aleph_1. The question is repeated in the author's [doctoral thesis, Question 5.6.1(1), p. 65](https://t-goto.jp/phdthesis.pdf#page=67) and in his [Vienna lecture of 16 July 2025, slide 19](https://www.dmg.tuwien.ac.at/fb8/2025_slides/Goto.pdf#page=19).
 
 We prove more: KT(aleph_1) implies both non(M)=aleph_1 and c^exists=aleph_1, in particular cov(N)=aleph_1. The argument is ordinary compactness and an elementary chain with a single fixed nonstandard finite-size bound. It also yields a new necessary bound non(M)≤d for KT(aleph_0); and a direct reading of a published creature forcing separates it from the previous necessary condition c^exists≤d. This affirmatively answers the first formulation of Q6.1(2) as well; the particular cov(M) implication remains open here.
