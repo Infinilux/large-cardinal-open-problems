@@ -10,12 +10,20 @@ import Mathlib.Tactic
 表达式 `X W P₁ L P₂ V` 按原文由和与交递归定义，源函子 `F = X`，
 目标函子 `G = (V + W) / W` 编码为 `M ⧸ W` 中取值落在 `V` 的像内的线性映射。
 主定理 `pnt_main`：对角系数 `(2,0,1,0)` 的变换 `τ` 生成
-`Nat(F,G) ≅ R`（特别地 `R = ℚ`，见 `pnt_main_rat`），`τ ≠ 0`；
-当 `2 ≠ 0` 时每个投影型（系数在 `{0,1}` 内）变换为零，
-故投影型变换张成的子模为零，不生成 `τ`。
-证明完全按原文路线：泛型对象 `E = R³` 系数比较得 `W_E = 0`、`V_E = R(2a+c)`，
-自然性沿泛型映射迫使任意变换为 `λτ`，投影系数在泛型见证上无非零解。
-未做：原文引用的源问题（一切变换皆对角型）与自然等价、第二同构定理链问题。
+`Nat(F,G) ≅ R`（特别地 `R = ℚ`、`R = ℤ`，见 `pnt_main_rat`、`pnt_main_int`），
+`τ ≠ 0`；当 `2 ≠ 0` 时每个投影型（系数在 `{0,1}` 内）变换为零、
+且系数本身全为零，故投影型变换张成的子模为零，不生成 `τ`
+（不交投影生成元的更强要求亦不可能，`pnt_tau_not_mem_span_proj`）。
+整题覆盖：表达式函子性、见证空间 `U` 与 `σ` 满射、一般系数对角型判据
+（值在 `V+W` 内且 `ker σ` 映入 `W` ⟺ 诱导对角型变换，`pnt_diag_iff`）、
+泛型对象六个等式 `X_E=Rx`、`W_E=0`、`(P₁)_E=R(x-a-c)`、`L_E=R(a+c)`、
+`(P₂)_E=R(x-2a-c)`、`V_E=R(2a+c)` 及 `V_E` 自由秩一、泛型映射与
+`2a₀+c₀ ∈ V`、`τ` 对角型与公式、`Nat(F,G) ≅ R`、一切变换皆对角型
+（`pnt_every_diag`，对角型张成全模）、投影型全零。
+证明完全按原文路线：泛型对象 `E = R³` 系数比较，自然性沿泛型映射
+迫使任意变换为 `λτ`，投影系数在泛型见证上无非零解。
+原文明确不主张的部分（源问题的一般对角型定理、自然等价、
+第二同构定理链）不在本文件范围，原文亦未证明。
 -/
 
 /-- 对象：模 `M` 连同四个指定子模。 -/
@@ -393,6 +401,58 @@ lemma pnt_gE_mem : (0, 2, 1) ∈ pnt_V (pnt_Eobj R) := by
         simp [Prod.ext_iff],
       (0, 0, 1), Submodule.subset_span rfl, by simp [Prod.ext_iff]⟩
 
+/-- 子模等于单生成元张成：坐标关系给出倍数表示，生成元在子模内。 -/
+lemma pnt_eq_span_singleton {S : Submodule R (R × R × R)} {g : R × R × R}
+    (hg : g ∈ S) (hspan : ∀ v ∈ S, ∃ l : R, v = l • g) :
+    S = Submodule.span R {g} :=
+  le_antisymm (fun v hv => by
+    obtain ⟨l, rfl⟩ := hspan v hv
+    exact Submodule.smul_mem _ l (Submodule.subset_span rfl))
+    (Submodule.span_le.mpr (Set.singleton_subset_iff.mpr hg))
+
+/-- 原文泛型等式 `X_E = Rx`。 -/
+lemma pnt_XE_eq : pnt_X (pnt_Eobj R) = Submodule.span R {(1, 0, 0)} :=
+  pnt_eq_span_singleton pnt_xE_mem fun v hv => by
+    have h := pnt_XE_rel hv
+    exact ⟨v.1, by simp [Prod.ext_iff, h.1, h.2]⟩
+
+/-- 原文泛型等式 `W_E = 0`。 -/
+lemma pnt_WE_eq : pnt_W (pnt_Eobj R) = ⊥ :=
+  le_antisymm (fun v hv => by rw [pnt_WE_zero hv]; exact Submodule.zero_mem _) bot_le
+
+/-- 原文泛型等式 `(P₁)_E = R(x-a-c)`。 -/
+lemma pnt_P1E_eq : pnt_P1 (pnt_Eobj R) = Submodule.span R {(1, -1, -1)} :=
+  pnt_eq_span_singleton pnt_q1_mem fun v hv => by
+    have h := pnt_P1E_rel hv
+    have e2 : v.2.1 = -v.1 := by linear_combination h.1
+    have e3 : v.2.2 = -v.1 := by linear_combination h.2
+    exact ⟨v.1, by simp [Prod.ext_iff, e2, e3]⟩
+
+/-- 原文泛型等式 `L_E = R(a+c)`。 -/
+lemma pnt_LE_eq : pnt_L (pnt_Eobj R) = Submodule.span R {(0, 1, 1)} :=
+  pnt_eq_span_singleton pnt_l_mem fun v hv => by
+    have h := pnt_LE_rel hv
+    exact ⟨v.2.1, by simp [Prod.ext_iff, h.1, h.2]⟩
+
+/-- 原文泛型等式 `(P₂)_E = R(x-2a-c)`。 -/
+lemma pnt_P2E_eq : pnt_P2 (pnt_Eobj R) = Submodule.span R {(1, -2, -1)} :=
+  pnt_eq_span_singleton pnt_q2_mem fun v hv => by
+    have h := pnt_P2E_rel hv
+    have e2 : v.2.1 = -2 * v.1 := by linear_combination h.1 + h.2
+    have e3 : v.2.2 = -v.1 := by linear_combination h.2
+    exact ⟨v.1, by ext <;> simp [e2, e3] <;> ring⟩
+
+/-- 原文泛型等式 `V_E = R(2a+c)`。 -/
+lemma pnt_VE_eq : pnt_V (pnt_Eobj R) = Submodule.span R {(0, 2, 1)} :=
+  pnt_eq_span_singleton pnt_gE_mem fun v hv => pnt_VE_span hv
+
+/-- `V_E` 自由秩一：生成元 `c` 坐标为 `1`，倍数表示唯一，
+即使 `R` 有零因子。 -/
+lemma pnt_VE_free : Function.Injective (fun l : R => l • ((0, 2, 1) : R × R × R)) := by
+  intro l μ h
+  have hcoord := congrArg (fun v : R × R × R => v.2.2) h
+  simpa using hcoord
+
 end Generic
 
 /-- 泛型映射 `h : E → M`，`x ↦ x₀`，`a ↦ a₀`，`c ↦ c₀`。 -/
@@ -602,6 +662,141 @@ lemma pnt_exists_tau : ∃ τ : Pnt_Nat R, Pnt_Diag 2 0 1 0 τ := by
     rw [hf M O x a0 b0 c0 d0 ha hb hc hd h1 h2]
     simp
 
+/-- 一般系数 `(a,b,c,d)` 的对角映射，定义在见证空间 `A×B×C×D` 上。 -/
+def pnt_delP_gen {M : Type} [AddCommGroup M] [Module R M] (O : Pnt_Obj R M)
+    (a b c d : R) : (↥O.A × ↥O.B × ↥O.C × ↥O.D) →ₗ[R] M :=
+  a • pnt_pA + b • pnt_pB + c • pnt_pC + d • pnt_pD
+
+@[simp] lemma pnt_delP_gen_apply {M : Type} [AddCommGroup M] [Module R M]
+    (O : Pnt_Obj R M) (a b c d : R) (u : ↥O.A × ↥O.B × ↥O.C × ↥O.D) :
+    pnt_delP_gen O a b c d u
+      = a • u.1.1 + b • u.2.1.1 + c • u.2.2.1.1 + d • u.2.2.2.1 := by
+  simp [pnt_delP_gen]
+
+/-- 原文对角型定义：系数 `(a,b,c,d)` 在每对象上，
+`U = ker φ` 上的值属于 `V+W`，且 `ker σ` 上的值属于 `W`。 -/
+def Pnt_DiagCoeffs (a b c d : R) : Prop :=
+  ∀ (M : Type) [AddCommGroup M] [Module R M] (O : Pnt_Obj R M),
+    (∀ u ∈ LinearMap.ker (pnt_phi (O := O)),
+      pnt_delP_gen O a b c d u ∈ pnt_V O ⊔ pnt_W O)
+    ∧ (∀ u ∈ LinearMap.ker (pnt_phi (O := O)), pnt_sigP u = 0 →
+      pnt_delP_gen O a b c d u ∈ pnt_W O)
+
+/-- 对角型判据：系数满足原文两条件 ⟺ 诱导一个对角型自然变换。
+正向即原文下降论证：`ker σ ⊆ ker δ` 使映射经 `U ⧸ ker σ ≅ X` 下降。 -/
+theorem pnt_diag_iff (a b c d : R) :
+    Pnt_DiagCoeffs a b c d ↔ ∃ η : Pnt_Nat R, Pnt_Diag a b c d η := by
+  constructor
+  · intro hcoeff
+    have key : ∀ (M : Type) [AddCommGroup M] [Module R M] (O : Pnt_Obj R M),
+        ∃ f : ↥(pnt_X O) →ₗ[R] M ⧸ pnt_W O,
+          ∀ (x : ↥(pnt_X O)) (a0 b0 c0 d0 : M),
+            a0 ∈ O.A → b0 ∈ O.B → c0 ∈ O.C → d0 ∈ O.D →
+            x.1 = a0 + b0 → x.1 = c0 + d0 →
+            f x = Submodule.mkQ (pnt_W O) (a • a0 + b • b0 + c • c0 + d • d0) := by
+      intro M _ _ O
+      obtain ⟨hVW, hker⟩ := hcoeff M O
+      set δ : ↥(LinearMap.ker (pnt_phi (O := O))) →ₗ[R] M ⧸ pnt_W O :=
+        (Submodule.mkQ (pnt_W O)).comp
+          ((pnt_delP_gen O a b c d).comp
+            (LinearMap.ker (pnt_phi (O := O))).subtype) with hδ
+      have hle : LinearMap.ker (pnt_sigU (O := O)) ≤ LinearMap.ker δ := by
+        intro u hu
+        have hσ : pnt_sigU u = 0 := hu
+        have hsig : pnt_sigP u.1 = 0 := by
+          have h := congrArg Subtype.val hσ
+          rw [pnt_sigU_coe] at h
+          simpa using h
+        show δ u = 0
+        simp only [hδ, LinearMap.comp_apply, Submodule.coe_subtype]
+        exact (Submodule.Quotient.mk_eq_zero _).mpr (hker u.1 u.2 hsig)
+      refine ⟨(Submodule.liftQ _ δ hle).comp
+        (LinearMap.quotKerEquivOfSurjective pnt_sigU
+          pnt_sigU_surj).symm.toLinearMap, ?_⟩
+      intro x a0 b0 c0 d0 ha hb hc hd h1 h2
+      set u : ↥(LinearMap.ker (pnt_phi (O := O))) :=
+        ⟨(⟨a0, ha⟩, ⟨b0, hb⟩, ⟨c0, hc⟩, ⟨d0, hd⟩), by
+          simp only [LinearMap.mem_ker, pnt_phi_apply]
+          rw [← h1, ← h2, sub_self]⟩ with hu
+      have hσ : pnt_sigU u = x := by
+        apply Subtype.ext
+        rw [pnt_sigU_coe]
+        exact h1.symm
+      have hsymm : (LinearMap.quotKerEquivOfSurjective pnt_sigU
+            pnt_sigU_surj).symm x = Submodule.mkQ _ u := by
+        rw [LinearEquiv.symm_apply_eq]
+        simp [hσ]
+      simp only [LinearMap.comp_apply, LinearEquiv.coe_coe]
+      rw [hsymm]
+      simp only [Submodule.mkQ_apply, Submodule.liftQ_apply, hδ,
+        LinearMap.comp_apply, Submodule.coe_subtype, pnt_delP_gen_apply]
+      rfl
+    choose f hf using key
+    refine ⟨⟨f, ?_, ?_⟩, ?_⟩
+    · intro M _ _ O x
+      obtain ⟨a0, ha, b0, hb, c0, hc, d0, hd, h1, h2⟩ := pnt_decomp x
+      obtain ⟨hVW, -⟩ := hcoeff M O
+      have hu : (⟨a0, ha⟩, ⟨b0, hb⟩, ⟨c0, hc⟩, ⟨d0, hd⟩)
+          ∈ LinearMap.ker (pnt_phi (O := O)) := by
+        simp only [LinearMap.mem_ker, pnt_phi_apply]
+        rw [← h1, ← h2, sub_self]
+      have hval := hVW _ hu
+      rw [pnt_delP_gen_apply] at hval
+      obtain ⟨v, hv, w, hw, hvw⟩ := Submodule.mem_sup.mp hval
+      refine ⟨v, hv, ?_⟩
+      rw [hf M O x a0 b0 c0 d0 ha hb hc hd h1 h2, ← hvw]
+      simp [map_add, (Submodule.Quotient.mk_eq_zero _).mpr hw]
+    · intro M M' _ _ _ _ O O' h hh x
+      obtain ⟨a0, ha, b0, hb, c0, hc, d0, hd, h1, h2⟩ := pnt_decomp x
+      rw [hf M O x a0 b0 c0 d0 ha hb hc hd h1 h2,
+        hf M' O' ⟨h x.1, pnt_map_X hh x.1 x.2⟩ (h a0) (h b0) (h c0) (h d0)
+          (hh.hA a0 ha) (hh.hB b0 hb) (hh.hC c0 hc) (hh.hD d0 hd)
+          (by show h x.1 = h a0 + h b0; rw [h1, map_add])
+          (by show h x.1 = h c0 + h d0; rw [h2, map_add])]
+      simp only [Submodule.mkQ_apply, Submodule.mapQ_apply, map_add, map_smul]
+    · intro M _ _ O x a0 b0 c0 d0 ha hb hc hd h1 h2
+      exact hf M O x a0 b0 c0 d0 ha hb hc hd h1 h2
+  · rintro ⟨η, hη⟩ M _ _ O
+    constructor
+    · intro u hu
+      have hφ : pnt_phi u = 0 := hu
+      simp only [pnt_phi_apply, sub_eq_zero] at hφ
+      have hval : η.app M O (pnt_sigU ⟨u, hu⟩)
+          = Submodule.mkQ (pnt_W O) (pnt_delP_gen O a b c d u) := by
+        rw [pnt_delP_gen_apply]
+        exact hη M O _ u.1.1 u.2.1.1 u.2.2.1.1 u.2.2.2.1
+          u.1.2 u.2.1.2 u.2.2.1.2 u.2.2.2.2 rfl hφ
+      obtain ⟨v, hv, hve⟩ := η.range_mem M O (pnt_sigU ⟨u, hu⟩)
+      rw [hval] at hve
+      have hdiff : pnt_delP_gen O a b c d u - v ∈ pnt_W O :=
+        (Submodule.Quotient.eq _).mp hve
+      exact Submodule.mem_sup.mpr ⟨v, hv, pnt_delP_gen O a b c d u - v,
+        hdiff, by abel⟩
+    · intro u hu hsig
+      have hφ : pnt_phi u = 0 := hu
+      simp only [pnt_phi_apply, sub_eq_zero] at hφ
+      have hx0 : pnt_sigU ⟨u, hu⟩ = 0 := by
+        apply Subtype.ext
+        rw [pnt_sigU_coe]
+        simpa using hsig
+      have hval : η.app M O (pnt_sigU ⟨u, hu⟩)
+          = Submodule.mkQ (pnt_W O) (pnt_delP_gen O a b c d u) := by
+        rw [pnt_delP_gen_apply]
+        exact hη M O _ u.1.1 u.2.1.1 u.2.2.1.1 u.2.2.2.1
+          u.1.2 u.2.1.2 u.2.2.1.2 u.2.2.2.2 rfl hφ
+      rw [hx0] at hval
+      simp only [map_zero] at hval
+      exact (Submodule.Quotient.mk_eq_zero _).mp hval.symm
+
+/-- `2a₀ + c₀ ∈ V`：泛型映射把 `2a+c ∈ V_E` 送到 `V`。 -/
+lemma pnt_two_mem_V {M : Type} [AddCommGroup M] [Module R M] {O : Pnt_Obj R M}
+    {x0 a0 b0 c0 d0 : M} (ha : a0 ∈ O.A) (hb : b0 ∈ O.B) (hc : c0 ∈ O.C)
+    (hd : d0 ∈ O.D) (h1 : x0 = a0 + b0) (h2 : x0 = c0 + d0) :
+    (2 : R) • a0 + c0 ∈ pnt_V O := by
+  have hh := pnt_gen_mor ha hb hc hd h1 h2
+  have hV := pnt_map_V hh (0, 2, 1) (pnt_gE_mem (R := R))
+  simpa [pnt_gen_h_apply] using hV
+
 /-- `τ` 在泛型对象上的值：`τ_E(x) = [2a+c] ≠ 0` 的来源。 -/
 lemma pnt_tau_E {τ : Pnt_Nat R} (hτ : Pnt_Diag 2 0 1 0 τ) :
     τ.app (R × R × R) (pnt_Eobj R) ⟨(1, 0, 0), pnt_xE_mem⟩
@@ -654,25 +849,53 @@ lemma pnt_eq_smul_tau {τ : Pnt_Nat R} (hτ : Pnt_Diag 2 0 1 0 τ) (η : Pnt_Nat
     simp at hcoord
     exact (eq_of_sub_eq_zero hcoord).symm
 
-/-- 投影型变换为零（`2 ≠ 0`）：泛型见证上系数比较迫使
-`b = d = 0`，再由 `a = 2λ`、`c = λ` 与 `a, c ∈ {0,1}` 得 `λ = 0`。 -/
-lemma pnt_proj_eq_zero [Nontrivial R] (h2 : (2 : R) ≠ 0)
-    {τ : Pnt_Nat R} (hτ : Pnt_Diag 2 0 1 0 τ)
-    {η : Pnt_Nat R} (hη : Pnt_Proj η) : η = 0 := by
-  obtain ⟨a, b, c, d, ha, hb, hc, hd, hdiag⟩ := hη
+/-- 对角型对标量乘封闭：系数同步缩放。 -/
+lemma pnt_diag_smul {a b c d : R} {η : Pnt_Nat R}
+    (hη : Pnt_Diag a b c d η) (l : R) :
+    Pnt_Diag (l * a) (l * b) (l * c) (l * d) (l • η) := by
+  intro M _ _ O x a0 b0 c0 d0 ha hb hc hd h1 h2
+  rw [pnt_smul_app, hη M O x a0 b0 c0 d0 ha hb hc hd h1 h2, ← map_smul]
+  congr 1
+  simp [smul_add, mul_smul]
+
+/-- 一切自然变换皆对角型：`η = λτ`，系数 `(2λ, 0, λ, 0)`。
+故对角型变换的模即 `Nat(F,G) ≅ R` 本身。 -/
+theorem pnt_every_diag (η : Pnt_Nat R) :
+    ∃ a b c d : R, Pnt_Diag a b c d η := by
+  obtain ⟨τ, hτ⟩ := pnt_exists_tau (R := R)
   obtain ⟨l, hl, -⟩ := pnt_eq_smul_tau hτ η
-  have hEval : Submodule.mkQ (pnt_W (pnt_Eobj R))
-        (a • (0, 1, 0) + b • (1, -1, 0) + c • (0, 0, 1) + d • (1, 0, -1))
-      = l • Submodule.mkQ (pnt_W (pnt_Eobj R)) (0, 2, 1) := by
-    rw [← hdiag _ _ ⟨(1, 0, 0), pnt_xE_mem⟩ (0, 1, 0) (1, -1, 0) (0, 0, 1) (1, 0, -1)
-      (Submodule.subset_span rfl) (Submodule.subset_span rfl)
-      (Submodule.subset_span rfl) (Submodule.subset_span rfl)
-      (by simp [Prod.ext_iff]) (by simp [Prod.ext_iff]), hl]
-    simp [pnt_tau_E hτ]
-  rw [← map_smul] at hEval
+  refine ⟨l * 2, 0, l, 0, ?_⟩
+  have h := pnt_diag_smul hτ l
+  rw [hl]
+  simpa using h
+
+/-- 对角型变换张成全模。 -/
+theorem pnt_span_diag :
+    Submodule.span R {η : Pnt_Nat R | ∃ a b c d : R, Pnt_Diag a b c d η} = ⊤ :=
+  Submodule.eq_top_iff'.mpr fun η =>
+    Submodule.subset_span (pnt_every_diag η)
+
+/-- 投影系数全零（`2 ≠ 0`）：原文泛型见证论证。投影型值须落在
+`V_E + W_E = R(2a+c)` 内，坐标比较迫使 `b = d = 0`，
+再由 `a = 2λ`、`c = λ` 与 `a, c ∈ {0,1}` 得 `λ = a = c = 0`。
+即只有零系数向量能诱导自然变换。 -/
+lemma pnt_proj_coeffs_zero [Nontrivial R] (h2 : (2 : R) ≠ 0)
+    {a b c d : R} (ha : a = 0 ∨ a = 1) (hb : b = 0 ∨ b = 1)
+    (hc : c = 0 ∨ c = 1) (hd : d = 0 ∨ d = 1)
+    {η : Pnt_Nat R} (hdiag : Pnt_Diag a b c d η) :
+    a = 0 ∧ b = 0 ∧ c = 0 ∧ d = 0 := by
+  obtain ⟨v, hv, hve⟩ := η.range_mem (R × R × R) (pnt_Eobj R)
+    ⟨(1, 0, 0), pnt_xE_mem⟩
+  obtain ⟨l, rfl⟩ := pnt_VE_span hv
+  rw [map_smul] at hve
+  rw [hdiag _ _ ⟨(1, 0, 0), pnt_xE_mem⟩ (0, 1, 0) (1, -1, 0) (0, 0, 1) (1, 0, -1)
+    (Submodule.subset_span rfl) (Submodule.subset_span rfl)
+    (Submodule.subset_span rfl) (Submodule.subset_span rfl)
+    (by simp [Prod.ext_iff]) (by simp [Prod.ext_iff])] at hve
+  rw [← map_smul] at hve
   have hmem : (a • (0, 1, 0) + b • (1, -1, 0) + c • (0, 0, 1) + d • (1, 0, -1))
       - l • (0, 2, 1) ∈ pnt_W (pnt_Eobj R) :=
-    (Submodule.Quotient.eq _).mp hEval
+    (Submodule.Quotient.eq _).mp hve
   have heq := sub_eq_zero.mp (pnt_WE_zero hmem)
   have h0 : b + d = 0 := by
     have h := congrArg Prod.fst heq
@@ -706,7 +929,18 @@ lemma pnt_proj_eq_zero [Nontrivial R] (h2 : (2 : R) ≠ 0)
       · exact absurd ha2.symm h2
       · have h10 : (1 : R) = 0 := by linear_combination -ha2
         exact absurd h10 one_ne_zero
-  rw [hl, hl0, zero_smul]
+  exact ⟨by rw [h1, hl0, mul_zero], hb0, by rw [h2c, hl0], hd0⟩
+
+/-- 投影型变换为零（`2 ≠ 0`）：系数全零，故公式恒为 `[0]`。 -/
+lemma pnt_proj_eq_zero [Nontrivial R] (h2 : (2 : R) ≠ 0)
+    {η : Pnt_Nat R} (hη : Pnt_Proj η) : η = 0 := by
+  obtain ⟨a, b, c, d, ha, hb, hc, hd, hdiag⟩ := hη
+  obtain ⟨rfl, rfl, rfl, rfl⟩ := pnt_proj_coeffs_zero h2 ha hb hc hd hdiag
+  apply pnt_nat_ext
+  intro M _ _ O x
+  obtain ⟨a0, ha0, b0, hb0, c0, hc0, d0, hd0, h1, h2'⟩ := pnt_decomp x
+  rw [hdiag M O x a0 b0 c0 d0 ha0 hb0 hc0 hd0 h1 h2']
+  simp
 
 /-- 主定理：`Nat(F,G) ≅ R` 由系数 `(2,0,1,0)` 的对角变换 `τ` 生成，
 `τ ≠ 0`，而投影型变换全为零、张成零子模，故不生成。 -/
@@ -718,7 +952,7 @@ theorem pnt_main [Nontrivial R] (h2 : (2 : R) ≠ 0) :
       ∧ Submodule.span R {η : Pnt_Nat R | Pnt_Proj η} = ⊥ := by
   obtain ⟨τ, hτ⟩ := pnt_exists_tau (R := R)
   have hproj : ∀ η : Pnt_Nat R, Pnt_Proj η → η = 0 :=
-    fun η hη => pnt_proj_eq_zero h2 hτ hη
+    fun η hη => pnt_proj_eq_zero h2 hη
   refine ⟨τ, hτ, ?_, ?_, hproj, ?_⟩
   · refine ⟨LinearEquiv.ofBijective (LinearMap.toSpanSingleton R (Pnt_Nat R) τ)
       ⟨?_, ?_⟩, fun l => ?_⟩
@@ -754,3 +988,34 @@ theorem pnt_main_rat :
       ∧ (∀ η : Pnt_Nat ℚ, Pnt_Proj η → η = 0)
       ∧ Submodule.span ℚ {η : Pnt_Nat ℚ | Pnt_Proj η} = ⊥ :=
   pnt_main (by norm_num)
+
+/-- `R = ℤ` 版主结果：`τ` 对角型、非零，投影型全零且张成零子模
+（`Nat(F,G) ≅ ℤ` 的同构即 `pnt_main` 在 `R = ℤ` 的实例；
+字面 `ℤ` 模实例与一般 `R` 实例不同，故此处只述与实例无关的结论）。 -/
+theorem pnt_main_int :
+    ∃ τ : Pnt_Nat ℤ, Pnt_Diag 2 0 1 0 τ ∧ τ ≠ 0
+      ∧ (∀ η : Pnt_Nat ℤ, Pnt_Proj η → η = 0)
+      ∧ Submodule.span ℤ {η : Pnt_Nat ℤ | Pnt_Proj η} = ⊥ := by
+  obtain ⟨τ, hτ, -, hτ0, hproj, -⟩ := pnt_main (R := ℤ) (by norm_num)
+  refine ⟨τ, hτ, hτ0, hproj, le_antisymm ?_ bot_le⟩
+  rw [Submodule.span_le]
+  intro η hη
+  rw [hproj η hη]
+  exact Submodule.zero_mem _
+
+/-- 不交投影生成元的更强要求亦不可能：`τ` 不在投影型张成的
+（零）子模内，任何投影型生成集都生成不了 `τ`。 -/
+theorem pnt_tau_not_mem_span_proj [Nontrivial R] (h2 : (2 : R) ≠ 0)
+    {τ : Pnt_Nat R} (hτ : Pnt_Diag 2 0 1 0 τ) :
+    τ ∉ Submodule.span R {η : Pnt_Nat R | Pnt_Proj η} := by
+  obtain ⟨-, -, -, -, -, hspan⟩ := pnt_main h2
+  rw [hspan]
+  intro hmem
+  have hzero : τ = 0 := by simpa using hmem
+  have hE := pnt_tau_E hτ
+  rw [hzero] at hE
+  simp only [pnt_zero_app] at hE
+  have hmemW : (0, 2, 1) ∈ pnt_W (pnt_Eobj R) :=
+    (Submodule.Quotient.mk_eq_zero _).mp hE.symm
+  have hcoord := congrArg (fun v : R × R × R => v.2.2) (pnt_WE_zero hmemW)
+  simp at hcoord

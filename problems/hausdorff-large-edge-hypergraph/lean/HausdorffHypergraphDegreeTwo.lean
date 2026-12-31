@@ -2,266 +2,290 @@ import Mathlib.Tactic
 import Mathlib.SetTheory.Cardinal.Arithmetic
 
 /-!
-# The large-edge Hausdorff hypergraph on every infinite cardinal
+# 大边 Hausdorff 超图：每个无限基数上存在且度数最优为二
 
-Formalization of the Theorem in
-`problems/hausdorff-large-edge-hypergraph/paper/HausdorffHypergraphDegreeTwo.md`
-in Infinilux/xiaoti-kuangzuo, answering MathOverflow 501845
-(van der Zypen) for arbitrary infinite cardinals.
+原文：`problems/hausdorff-large-edge-hypergraph/paper/HausdorffHypergraphDegreeTwo.md`
+（MathOverflow 501845，van der Zypen 提问）。
 
-**Theorem.** For every infinite cardinal `κ` there is a linear
-`T₂` hypergraph with `κ` edges, each of size `κ`, and every vertex
-in exactly two edges.  In any `T₂` hypergraph all of whose edges
-have size `κ > 1`, every vertex has degree at least two.
+整题覆盖范围（原文全部结论）：
+* 主定理：任意无限顶点集 `V`（`|V| = κ`）上有线性 `T₂` 超图，
+  共 `κ` 条边、每边大小 `κ`、每点恰在两条边中；
+  特别地入射纤维满足 `2 ^ |E_v| = 4 < κ`，无强极限假设。
+  构造按原文：`κ × κ` 上的行列网格，经双射转移到 `V`。
+* 最优性：边大小 `> 1` 的 `T₂` 超图中每点度数至少为二。
 
-Here `T₂` is the source's property: distinct vertices lie in a
-pair of disjoint hyperedges, one containing each vertex.  Linear
-means distinct edges meet in at most one point.  The degree of a
-vertex is the cardinality of its incidence fiber
-`E_v = {e ∈ E | v ∈ e}`.
-
-The construction is the paper's row-and-column grid on `κ × κ`
-(which has cardinality `κ`): rows `R_a = {a} × κ` and columns
-`C_b = κ × {b}`.  Transfer to a prescribed vertex set of
-cardinality `κ` along a bijection is not formalized; the
-hypergraph is built on `ι × ι` for an arbitrary infinite type `ι`,
-with `#(ι × ι) = #ι` recorded.
-
-No `sorry`, no custom axioms.
+`T₂` 指原文性质：相异两点各在一条边中且两边不交。
+线性指相异两边至多交于一点。度数即入射纤维
+`E_v = {e ∈ E | v ∈ e}` 的基数。
 -/
-
-namespace HausdorffHypergraph
 
 open Cardinal Set
 
-variable {V : Type*}
+variable {V : Type}
 
-/-- The source's `T₂` property: distinct vertices lie in a pair of
-disjoint hyperedges, one containing each vertex. -/
-def IsT2 (E : Set (Set V)) : Prop :=
+/-- 原文的 `T₂` 性质：相异两点分别落在两条不交的边中。 -/
+def hh_IsT2 (E : Set (Set V)) : Prop :=
   ∀ v w : V, v ≠ w →
     ∃ e ∈ E, ∃ f ∈ E, v ∈ e ∧ w ∈ f ∧ Disjoint e f
 
-/-- A hypergraph is linear if distinct edges meet in at most one
-point. -/
-def IsLinear (E : Set (Set V)) : Prop :=
+/-- 线性：相异两边至多交于一点。 -/
+def hh_IsLinear (E : Set (Set V)) : Prop :=
   ∀ e ∈ E, ∀ f ∈ E, e ≠ f → (e ∩ f).Subsingleton
 
-/-- The incidence fiber of a vertex: the edges containing it. -/
-def fiber (E : Set (Set V)) (v : V) : Set (Set V) :=
+/-- 入射纤维 `E_v`：包含 `v` 的边之集。 -/
+def hh_fiber (E : Set (Set V)) (v : V) : Set (Set V) :=
   {e ∈ E | v ∈ e}
 
-/-! ## Optimality: degree at least two -/
+/-! ## 最优性：度数至少为二 -/
 
-/-- In a `T₂` hypergraph all of whose edges have size `> 1`, every
-vertex lies in two distinct edges, i.e. has degree at least two.
-(As in the paper the vertex set has more than one point; here
-`Nontrivial V`.) -/
-theorem exists_two_edges_of_isT2 [Nontrivial V] {E : Set (Set V)}
-    (hT2 : IsT2 E) (hsize : ∀ e ∈ E, 1 < Cardinal.mk e) (v : V) :
-    ∃ e ∈ fiber E v, ∃ f ∈ fiber E v, e ≠ f := by
+/-- 边大小 `> 1` 的 `T₂` 超图中，每点落在两条不同的边中。
+原文论证：先由 `T₂` 得一条含 `v` 的边 `e₀`；`|e₀| > 1` 给出
+`w ∈ e₀`、`w ≠ v`；再对 `v, w` 用 `T₂`，含 `v` 的边不能是 `e₀`，
+否则与含 `w` 的边交于 `w`，与不交矛盾。 -/
+theorem hh_exists_two_edges [Nontrivial V] {E : Set (Set V)}
+    (hT : hh_IsT2 E) (hs : ∀ e ∈ E, 1 < #e) (v : V) :
+    ∃ e ∈ hh_fiber E v, ∃ f ∈ hh_fiber E v, e ≠ f := by
   obtain ⟨w, hw⟩ := exists_ne v
-  obtain ⟨e₀, he₀E, f₀, hf₀E, hve₀, hwf₀, hdisj₀⟩ := hT2 v w hw.symm
-  -- Some point of `e₀` differs from `v`, since `|e₀| > 1`.
-  obtain ⟨w, hwe₀, hwv⟩ : ∃ w ∈ e₀, w ≠ v := by
+  obtain ⟨e₀, he₀, -, -, hv₀, -, -⟩ := hT v w hw.symm
+  obtain ⟨w, hw₀, hwv⟩ : ∃ w ∈ e₀, w ≠ v := by
     by_contra h
     push Not at h
-    have hsub : e₀ ⊆ {v} := fun x hx => by
-      simp [h x hx]
-    have hle : Cardinal.mk e₀ ≤ 1 := by
-      have hinj : Function.Injective
-          (fun _ : e₀ => PUnit.unit) := by
+    have hle : #e₀ ≤ 1 := by
+      have hinj : Function.Injective (fun _ : e₀ => PUnit.unit) := by
         intro x y _
-        apply Subtype.ext
-        have hx := hsub x.2
-        have hy := hsub y.2
-        simp at hx hy
-        rw [hx, hy]
-      calc Cardinal.mk e₀ ≤ Cardinal.mk PUnit :=
-            Cardinal.mk_le_of_injective hinj
+        exact Subtype.ext ((h x x.2).trans (h y y.2).symm)
+      calc #e₀ ≤ #PUnit := Cardinal.mk_le_of_injective hinj
         _ = 1 := by simp
-    exact not_lt.mpr hle (hsize e₀ he₀E)
-  obtain ⟨e, heE, f, hfE, hve, hwf, hdisj⟩ := hT2 v w hwv.symm
-  refine ⟨e₀, ⟨he₀E, hve₀⟩, e, ⟨heE, hve⟩, ?_⟩
-  intro hef
-  subst hef
-  exact Set.disjoint_left.mp hdisj hwe₀ hwf
+    exact not_lt.mpr hle (hs e₀ he₀)
+  obtain ⟨e, he, f, hf, hve, hwf, hd⟩ := hT v w hwv.symm
+  exact ⟨e₀, ⟨he₀, hv₀⟩, e, ⟨he, hve⟩, fun h =>
+    Set.disjoint_left.mp hd (h ▸ hw₀) hwf⟩
 
-/-! ## The row-and-column construction -/
+/-- 最优性的基数形式：每点度数 `|E_v| ≥ 2`。 -/
+theorem hh_two_le_mk_fiber [Nontrivial V] {E : Set (Set V)}
+    (hT : hh_IsT2 E) (hs : ∀ e ∈ E, 1 < #e) (v : V) :
+    2 ≤ #(hh_fiber E v) := by
+  obtain ⟨e, he, f, hf, hne⟩ := hh_exists_two_edges hT hs v
+  have hinj : Function.Injective
+      (fun i : Fin 2 => if i = 0 then (⟨e, he⟩ : hh_fiber E v)
+        else ⟨f, hf⟩) := by
+    intro i j hij
+    fin_cases i <;> fin_cases j <;> simp_all [Subtype.ext_iff]
+  calc (2 : Cardinal) = #(Fin 2) := by simp
+    _ ≤ #(hh_fiber E v) := Cardinal.mk_le_of_injective hinj
 
-variable {ι : Type*}
+/-! ## 行列网格构造 -/
 
-/-- The row `R_a = {a} × ι`. -/
-def row (a : ι) : Set (ι × ι) := {a} ×ˢ Set.univ
+variable {ι : Type} [Infinite ι]
 
-/-- The column `C_b = ι × {b}`. -/
-def col (b : ι) : Set (ι × ι) := Set.univ ×ˢ {b}
+/-- 行 `R_a = {a} × ι`。 -/
+def hh_row (a : ι) : Set (ι × ι) := {a} ×ˢ Set.univ
 
-/-- The grid hypergraph: all rows and all columns. -/
-def gridEdges : Set (Set (ι × ι)) :=
-  Set.range row ∪ Set.range col
+/-- 列 `C_b = ι × {b}`。 -/
+def hh_col (b : ι) : Set (ι × ι) := Set.univ ×ˢ {b}
 
-theorem mem_row {a : ι} {x : ι × ι} : x ∈ row a ↔ x.1 = a := by
-  simp [row]
+/-- 网格超图：全部行与全部列。 -/
+def hh_grid : Set (Set (ι × ι)) :=
+  Set.range hh_row ∪ Set.range hh_col
 
-theorem mem_col {b : ι} {x : ι × ι} : x ∈ col b ↔ x.2 = b := by
-  simp [col]
+theorem hh_mem_row {a : ι} {x : ι × ι} : x ∈ hh_row a ↔ x.1 = a := by
+  simp [hh_row]
 
-variable [Infinite ι]
+theorem hh_mem_col {b : ι} {x : ι × ι} : x ∈ hh_col b ↔ x.2 = b := by
+  simp [hh_col]
 
-theorem row_injective : Function.Injective (row : ι → Set (ι × ι)) := by
+theorem hh_row_injective : Function.Injective (hh_row : ι → Set (ι × ι)) := by
   intro a c h
-  obtain ⟨x, hx⟩ : ∃ x : ι, True := ⟨Classical.arbitrary ι, trivial⟩
-  have : (a, x) ∈ row c := h ▸ by simp [row]
-  simpa [mem_row] using this
+  have hmem : (a, Classical.arbitrary ι) ∈ hh_row c := h ▸ by simp [hh_row]
+  simpa [hh_mem_row] using hmem
 
-theorem col_injective : Function.Injective (col : ι → Set (ι × ι)) := by
+theorem hh_col_injective : Function.Injective (hh_col : ι → Set (ι × ι)) := by
   intro b d h
-  obtain ⟨x, -⟩ : ∃ x : ι, True := ⟨Classical.arbitrary ι, trivial⟩
-  have : (x, b) ∈ col d := h ▸ by simp [col]
-  simpa [mem_col] using this
+  have hmem : (Classical.arbitrary ι, b) ∈ hh_col d := h ▸ by simp [hh_col]
+  simpa [hh_mem_col] using hmem
 
-/-- No row is a column: a column contains points with first
-coordinate different from `a`. -/
-theorem row_ne_col (a b : ι) : row a ≠ col b := by
+/-- 行不是列：列中含第一坐标异于 `a` 的点。 -/
+theorem hh_row_ne_col (a b : ι) : hh_row a ≠ hh_col b := by
   obtain ⟨a', ha'⟩ := exists_ne a
   intro h
-  have hmem : (a', b) ∈ row a := h.symm ▸ by simp [col]
-  rw [mem_row] at hmem
-  exact ha' hmem
+  have hmem : (a', b) ∈ hh_row a := h.symm ▸ by simp [hh_col]
+  exact ha' (hh_mem_row.mp hmem)
 
-theorem gridEdges_linear : IsLinear (gridEdges (ι := ι)) := by
+/-- 网格线性：异行不交、异列不交、行列恰交一点。 -/
+theorem hh_grid_linear : hh_IsLinear (hh_grid (ι := ι)) := by
   rintro e (⟨a, rfl⟩ | ⟨b, rfl⟩) f (⟨c, rfl⟩ | ⟨d, rfl⟩) hne
-  · -- Two distinct rows are disjoint.
-    have hac : a ≠ c := fun h => hne (by rw [h])
+  · have hac : a ≠ c := fun h => hne (by rw [h])
     intro x hx y hy
-    simp only [mem_inter_iff, mem_row] at hx hy
+    simp only [mem_inter_iff, hh_mem_row] at hx hy
     exact absurd (hx.1.symm.trans hx.2) hac
-  · -- A row and a column meet in the single point `(a, d)`.
-    intro x hx y hy
-    simp only [mem_inter_iff, mem_row, mem_col] at hx hy
+  · intro x hx y hy
+    simp only [mem_inter_iff, hh_mem_row, hh_mem_col] at hx hy
     exact Prod.ext (hx.1.trans hy.1.symm) (hx.2.trans hy.2.symm)
-  · -- A column and a row meet in the single point `(c, b)`.
-    intro x hx y hy
-    simp only [mem_inter_iff, mem_row, mem_col] at hx hy
+  · intro x hx y hy
+    simp only [mem_inter_iff, hh_mem_row, hh_mem_col] at hx hy
     exact Prod.ext (hx.2.trans hy.2.symm) (hx.1.trans hy.1.symm)
-  · -- Two distinct columns are disjoint.
-    have hbd : b ≠ d := fun h => hne (by rw [h])
+  · have hbd : b ≠ d := fun h => hne (by rw [h])
     intro x hx y hy
-    simp only [mem_inter_iff, mem_col] at hx hy
+    simp only [mem_inter_iff, hh_mem_col] at hx hy
     exact absurd (hx.1.symm.trans hx.2) hbd
 
-theorem gridEdges_isT2 : IsT2 (gridEdges (ι := ι)) := by
+/-- 网格是 `T₂` 的：第一坐标不同用两行，否则第二坐标不同用两列。 -/
+theorem hh_grid_isT2 : hh_IsT2 (hh_grid (ι := ι)) := by
   intro v w hvw
   by_cases h1 : v.1 = w.1
-  · -- Same row coordinate: use the disjoint columns.
-    have h2 : v.2 ≠ w.2 := fun h =>
-      hvw (Prod.ext h1 h)
-    refine ⟨col v.2, Or.inr ⟨v.2, rfl⟩, col w.2, Or.inr ⟨w.2, rfl⟩,
-      by simp [mem_col], by simp [mem_col], ?_⟩
+  · have h2 : v.2 ≠ w.2 := fun h => hvw (Prod.ext h1 h)
+    refine ⟨hh_col v.2, Or.inr ⟨v.2, rfl⟩, hh_col w.2, Or.inr ⟨w.2, rfl⟩,
+      by simp [hh_mem_col], by simp [hh_mem_col], ?_⟩
     rw [Set.disjoint_left]
     intro x hx hx'
-    rw [mem_col] at hx hx'
-    exact h2 (hx.symm.trans hx')
-  · -- Different row coordinates: use the disjoint rows.
-    refine ⟨row v.1, Or.inl ⟨v.1, rfl⟩, row w.1, Or.inl ⟨w.1, rfl⟩,
-      by simp [mem_row], by simp [mem_row], ?_⟩
+    exact h2 ((hh_mem_col.mp hx).symm.trans (hh_mem_col.mp hx'))
+  · refine ⟨hh_row v.1, Or.inl ⟨v.1, rfl⟩, hh_row w.1, Or.inl ⟨w.1, rfl⟩,
+      by simp [hh_mem_row], by simp [hh_mem_row], ?_⟩
     rw [Set.disjoint_left]
     intro x hx hx'
-    rw [mem_row] at hx hx'
-    exact h1 (hx.symm.trans hx')
+    exact h1 ((hh_mem_row.mp hx).symm.trans (hh_mem_row.mp hx'))
 
-/-- Every row and column has cardinality `#ι`. -/
-theorem mk_edge {e : Set (ι × ι)} (he : e ∈ gridEdges (ι := ι)) :
-    Cardinal.mk e = Cardinal.mk ι := by
+/-- 每行每列大小为 `#ι`。 -/
+theorem hh_mk_edge {e : Set (ι × ι)} (he : e ∈ hh_grid (ι := ι)) :
+    #e = #ι := by
   rcases he with ⟨a, rfl⟩ | ⟨b, rfl⟩
   · exact Cardinal.mk_congr
       { toFun := fun x => x.1.2
-        invFun := fun y => ⟨(a, y), by simp [row]⟩
-        left_inv := fun ⟨⟨x₁, x₂⟩, hx⟩ => by
-          apply Subtype.ext
-          simp only [mem_row] at hx
-          exact Prod.ext hx.symm rfl
+        invFun := fun y => ⟨(a, y), by simp [hh_row]⟩
+        left_inv := fun ⟨⟨x₁, x₂⟩, hx⟩ =>
+          Subtype.ext (Prod.ext (hh_mem_row.mp hx).symm rfl)
         right_inv := fun _ => rfl }
   · exact Cardinal.mk_congr
       { toFun := fun x => x.1.1
-        invFun := fun y => ⟨(y, b), by simp [col]⟩
-        left_inv := fun ⟨⟨x₁, x₂⟩, hx⟩ => by
-          apply Subtype.ext
-          simp only [mem_col] at hx
-          exact Prod.ext rfl hx.symm
+        invFun := fun y => ⟨(y, b), by simp [hh_col]⟩
+        left_inv := fun ⟨⟨x₁, x₂⟩, hx⟩ =>
+          Subtype.ext (Prod.ext rfl (hh_mem_col.mp hx).symm)
         right_inv := fun _ => rfl }
 
-/-- The grid has exactly `#ι` edges: rows and columns are each
-indexed injectively by `ι`, no row is a column, and
-`#ι + #ι = #ι` for infinite `ι`. -/
-theorem mk_gridEdges : Cardinal.mk (gridEdges (ι := ι)) =
-    Cardinal.mk ι := by
-  have hι : ℵ₀ ≤ Cardinal.mk ι :=
-    Cardinal.aleph0_le_mk_iff.mpr inferInstance
-  have hsum : Cardinal.mk (ι ⊕ ι) = Cardinal.mk ι := by
+/-- 网格恰有 `#ι` 条边：`ι ⊕ ι` 满射到边集给出 `≤`，
+行给出单射给出 `≥`，且 `#ι + #ι = #ι`。 -/
+theorem hh_mk_grid : #(hh_grid (ι := ι)) = #ι := by
+  have hι : ℵ₀ ≤ #ι := Cardinal.aleph0_le_mk_iff.mpr inferInstance
+  have hsum : #(ι ⊕ ι) = #ι := by
     rw [Cardinal.mk_sum]
     simp only [Cardinal.lift_id]
     exact Cardinal.add_eq_left hι le_rfl
   apply le_antisymm
-  · -- Surjection from `ι ⊕ ι` (rows and columns).
-    have hsurj : Function.Surjective
-        (Sum.elim (fun a => (⟨row a, Or.inl ⟨a, rfl⟩⟩ :
-            gridEdges (ι := ι)))
-          (fun b => ⟨col b, Or.inr ⟨b, rfl⟩⟩)) := by
+  · have hsurj : Function.Surjective
+        (Sum.elim (fun a => (⟨hh_row a, Or.inl ⟨a, rfl⟩⟩ : hh_grid (ι := ι)))
+          (fun b => ⟨hh_col b, Or.inr ⟨b, rfl⟩⟩)) := by
       rintro ⟨e, ⟨a, rfl⟩ | ⟨b, rfl⟩⟩
       · exact ⟨Sum.inl a, rfl⟩
       · exact ⟨Sum.inr b, rfl⟩
-    calc Cardinal.mk (gridEdges (ι := ι))
-        ≤ Cardinal.mk (ι ⊕ ι) := Cardinal.mk_le_of_surjective hsurj
-      _ = Cardinal.mk ι := hsum
-  · -- Injection from `ι` via rows.
-    have hinj : Function.Injective
-        (fun a => (⟨row a, Or.inl ⟨a, rfl⟩⟩ :
-          gridEdges (ι := ι))) := by
-      intro a c h
-      exact row_injective (Subtype.mk.injEq .. |>.mp h)
+    calc #(hh_grid (ι := ι)) ≤ #(ι ⊕ ι) :=
+          Cardinal.mk_le_of_surjective hsurj
+      _ = #ι := hsum
+  · have hinj : Function.Injective
+        (fun a => (⟨hh_row a, Or.inl ⟨a, rfl⟩⟩ : hh_grid (ι := ι))) :=
+      fun a c h => hh_row_injective (Subtype.mk.injEq .. |>.mp h)
     exact Cardinal.mk_le_of_injective hinj
 
-/-- Every vertex lies in exactly two edges: its row and its
-column. -/
-theorem fiber_eq (v : ι × ι) :
-    fiber (gridEdges (ι := ι)) v = {row v.1, col v.2} := by
+/-- 每点恰在两条边中：其行与其列。 -/
+theorem hh_fiber_eq (v : ι × ι) :
+    hh_fiber (hh_grid (ι := ι)) v = {hh_row v.1, hh_col v.2} := by
   ext e
   constructor
   · rintro ⟨(⟨a, rfl⟩ | ⟨b, rfl⟩), hv⟩
-    · rw [mem_row] at hv
-      simp [hv]
-    · rw [mem_col] at hv
-      simp [hv]
+    · simp [hh_mem_row.mp hv]
+    · simp [hh_mem_col.mp hv]
   · intro he
     simp only [mem_insert_iff, mem_singleton_iff] at he
     rcases he with rfl | rfl
-    · exact ⟨Or.inl ⟨v.1, rfl⟩, by simp [mem_row]⟩
-    · exact ⟨Or.inr ⟨v.2, rfl⟩, by simp [mem_col]⟩
+    · exact ⟨Or.inl ⟨v.1, rfl⟩, by simp [hh_mem_row]⟩
+    · exact ⟨Or.inr ⟨v.2, rfl⟩, by simp [hh_mem_col]⟩
 
-theorem fiber_encard (v : ι × ι) :
-    (fiber (gridEdges (ι := ι)) v).encard = 2 := by
-  rw [fiber_eq, Set.encard_pair (row_ne_col v.1 v.2)]
+/-! ## 转移到任意无限顶点集 -/
 
-/-- **Theorem.** For every infinite type `ι` (cardinality `κ`),
-the row-and-column grid on `ι × ι` — a vertex set of cardinality
-`κ` — is a linear `T₂` hypergraph with `κ` edges, each of size
-`κ`, and every vertex in exactly two edges.  In particular the
-incidence fibers satisfy `2 ^ |E_v| = 4 < κ`, with no strong-limit
-assumption. -/
-theorem exists_linear_t2_degree_two :
-    ∃ E : Set (Set (ι × ι)),
-      IsLinear E ∧ IsT2 E ∧
-      Cardinal.mk E = Cardinal.mk ι ∧
-      (∀ e ∈ E, Cardinal.mk e = Cardinal.mk ι) ∧
-      (∀ v, (fiber E v).encard = 2) ∧
-      Cardinal.mk (ι × ι) = Cardinal.mk ι := by
-  refine ⟨gridEdges, gridEdges_linear, gridEdges_isT2, mk_gridEdges,
-    fun e he => mk_edge he, fiber_encard, ?_⟩
-  have hι : ℵ₀ ≤ Cardinal.mk ι := Cardinal.aleph0_le_mk_iff.mpr inferInstance
-  rw [Cardinal.mk_prod]
-  simp only [Cardinal.lift_id]
-  exact Cardinal.mul_eq_left hι le_rfl (Cardinal.mk_ne_zero ι)
+/-- **主定理**：任意无限顶点集 `V` 上有线性 `T₂` 超图，
+共 `#V` 条边、每边大小 `#V`、每点恰在两条边中，
+且 `2 ^ |E_v| < #V`。
 
-end HausdorffHypergraph
+按原文：`|V × V| = |V|` 给出双射 `φ : V ≃ V × V`，
+把网格边经 `φ` 拉回 `V`。 -/
+theorem hh_main [Infinite V] :
+    ∃ E : Set (Set V),
+      hh_IsLinear E ∧ hh_IsT2 E ∧
+      #E = #V ∧
+      (∀ e ∈ E, #e = #V) ∧
+      (∀ v, (hh_fiber E v).encard = 2) ∧
+      (∀ v, (2 : Cardinal) ^ #(hh_fiber E v) < #V) := by
+  have hV : ℵ₀ ≤ #V := Cardinal.aleph0_le_mk_iff.mpr inferInstance
+  have hprod : #(V × V) = #V := by
+    rw [Cardinal.mk_prod]
+    simp only [Cardinal.lift_id]
+    exact Cardinal.mul_eq_left hV le_rfl (Cardinal.mk_ne_zero V)
+  obtain ⟨φ⟩ : Nonempty (V ≃ V × V) :=
+    Cardinal.eq.mp hprod.symm
+  -- 拉回的边集
+  set E : Set (Set V) := (fun e => φ ⁻¹' e) '' hh_grid with hE
+  have hpre_inj : Function.Injective (fun e : Set (V × V) => φ ⁻¹' e) := by
+    intro e f h
+    ext x
+    obtain ⟨v, rfl⟩ := φ.surjective x
+    exact Set.ext_iff.mp h v
+  refine ⟨E, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · -- 线性：拉回的交含于网格交的拉回
+    rintro e ⟨e₀, he₀, rfl⟩ f ⟨f₀, hf₀, rfl⟩ hne x hx y hy
+    have hne₀ : e₀ ≠ f₀ := fun h => hne (by rw [h])
+    have hxy : φ x = φ y :=
+      hh_grid_linear e₀ he₀ f₀ hf₀ hne₀ ⟨hx.1, hx.2⟩ ⟨hy.1, hy.2⟩
+    exact φ.injective hxy
+  · -- T₂：对 φ v, φ w 用网格的 T₂ 再拉回
+    intro v w hvw
+    obtain ⟨e₀, he₀, f₀, hf₀, hv, hw, hd⟩ :=
+      hh_grid_isT2 (φ v) (φ w) (fun h => hvw (φ.injective h))
+    exact ⟨φ ⁻¹' e₀, ⟨e₀, he₀, rfl⟩, φ ⁻¹' f₀, ⟨f₀, hf₀, rfl⟩,
+      hv, hw, hd.preimage φ⟩
+  · -- 边数：拉回单射，像的基数即网格边数
+    rw [hE, Cardinal.mk_image_eq hpre_inj, hh_mk_grid]
+  · -- 每边大小：等价映射的原像基数不变
+    rintro e ⟨e₀, he₀, rfl⟩
+    rw [Cardinal.mk_preimage_equiv, hh_mk_edge he₀]
+  · -- 纤维恰两条边：纤维即网格纤维的拉回像
+    intro v
+    have hfib : hh_fiber E v =
+        (fun e => φ ⁻¹' e) '' hh_fiber hh_grid (φ v) := by
+      ext e
+      constructor
+      · rintro ⟨⟨e₀, he₀, rfl⟩, hv⟩
+        exact ⟨e₀, ⟨he₀, hv⟩, rfl⟩
+      · rintro ⟨e₀, ⟨he₀, hv⟩, rfl⟩
+        exact ⟨⟨e₀, he₀, rfl⟩, hv⟩
+    rw [hfib, hh_fiber_eq, Set.image_pair]
+    exact Set.encard_pair
+      (fun h => hh_row_ne_col (φ v).1 (φ v).2 (hpre_inj h))
+  · -- 2 ^ |E_v| = 4 < ℵ₀ ≤ #V
+    intro v
+    have hfib : #(hh_fiber E v) = 2 := by
+      have hfib' : hh_fiber E v =
+          {φ ⁻¹' hh_row (φ v).1, φ ⁻¹' hh_col (φ v).2} := by
+        ext e
+        constructor
+        · rintro ⟨⟨e₀, he₀, rfl⟩, hv⟩
+          have : e₀ ∈ hh_fiber hh_grid (φ v) := ⟨he₀, hv⟩
+          rw [hh_fiber_eq] at this
+          simp only [mem_insert_iff, mem_singleton_iff] at this
+          rcases this with rfl | rfl <;> simp
+        · intro he
+          simp only [mem_insert_iff, mem_singleton_iff] at he
+          rcases he with rfl | rfl
+          · exact ⟨⟨hh_row (φ v).1, Or.inl ⟨(φ v).1, rfl⟩, rfl⟩,
+              by simp [hh_mem_row]⟩
+          · exact ⟨⟨hh_col (φ v).2, Or.inr ⟨(φ v).2, rfl⟩, rfl⟩,
+              by simp [hh_mem_col]⟩
+      have hne : φ ⁻¹' hh_row (φ v).1 ≠ φ ⁻¹' hh_col (φ v).2 :=
+        fun h => hh_row_ne_col (φ v).1 (φ v).2 (hpre_inj h)
+      rw [hfib', Cardinal.mk_insert (by simp [hne]), Cardinal.mk_singleton]
+      norm_num
+    rw [hfib]
+    calc (2 : Cardinal) ^ (2 : Cardinal) = 4 := by
+            rw [show (2 : Cardinal) = ((2 : ℕ) : Cardinal) by norm_num,
+              Cardinal.power_natCast]
+            norm_num
+      _ < ℵ₀ := by simp
+      _ ≤ #V := hV
