@@ -277,7 +277,15 @@ function resetFilters(){for(const id of ['search','field','status','scorestate']
 function navigateTo(r){resetFilters();const arr=filtered(),index=arr.findIndex(x=>x._key===r._key);if(index<0)return;page=Math.floor(index/perPage)+1;expanded.add(r._key);renderList();const node=$(r._key);if(node){node.querySelector('summary')?.focus({preventScroll:true});node.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});history.replaceState(null,'','#'+r._key)}}
 let loadFailed=null;
 function renderError(error){const target=$('ranking-list');target.setAttribute('aria-busy','false');target.replaceChildren();const div=el('div','state-message');div.append(el('strong','',t('loadError')),el('p','',t('loadErrorText')));const retry=el('button','solid-button',t('retry'));retry.type='button';retry.addEventListener('click',loadData);div.append(retry);target.append(div);$('count-label').textContent=t('loadError');const note=$('coverage-note');note.replaceChildren(el('span','',t('loadErrorText')));}
-async function loadData(){loadFailed=null;$('ranking-list').setAttribute('aria-busy','true');$('ranking-list').replaceChildren(el('div','state-message',t('loading')));try{const response=await fetch('score-data.json',{credentials:'same-origin',cache:'no-cache'});if(!response.ok)throw new Error('HTTP '+response.status);const parsed=await response.json();if(!parsed||!Array.isArray(parsed.records))throw new Error(t('errorData'));data=parsed;records=parsed.records.filter(r=>r&&typeof r==='object').map(normalize);rankRecords();filtersOptions();renderOverview();renderBenchmarks();renderList();const key=location.hash.slice(1);const match=records.find(r=>r._key===key);if(match)navigateTo(match);}catch(error){loadFailed=error;renderError(error);}}
+async function loadData(){loadFailed=null;$('ranking-list').setAttribute('aria-busy','true');$('ranking-list').replaceChildren(el('div','state-message',t('loading')));try{const response=await fetch('score-data.json',{credentials:'same-origin',cache:'no-cache'});if(!response.ok)throw new Error('HTTP '+response.status);const parsed=await response.json();if(!parsed||!Array.isArray(parsed.records))throw new Error(t('errorData'));data=parsed;records=parsed.records.filter(r=>r&&typeof r==='object').map(normalize);rankRecords();filtersOptions();renderOverview();renderBenchmarks();renderList();const key=location.hash.slice(1);const match=records.find(r=>r._key===key);if(match)navigateTo(match);
+  // The asynchronously loaded list moves the method section after initial fragment navigation.
+  else if(key==='method'||key==='benchmarks'){
+    requestAnimationFrame(()=>{
+      if(location.hash==='#'+key)$(key).scrollIntoView({behavior:'instant',block:'start'});
+      updateNav();
+    });
+  }
+}catch(error){loadFailed=error;renderError(error);}}
 $('filters').addEventListener('submit',e=>e.preventDefault());
 function focusPage(){const first=document.querySelector('.record > summary');if(first)first.focus({preventScroll:true});$('ranking').scrollIntoView({behavior:'instant',block:'start'});}
 for(const lang of ['zh','en']){
