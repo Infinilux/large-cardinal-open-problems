@@ -6,7 +6,7 @@
 
 For a countably infinite domain E and finite coloring c on [E]^m let hom(c) be the family of **infinite** subsets on which c is constant. A family F of triples is identified with its binary indicator coloring. This is the convention relevant here: the relation in source Proposition 5.24 quantifies over H in [ω]^ω; for a family of triples, being homogeneous is equivalent to either all triples in F or none in F.
 
-For m≤n and finite r,k≥2 define
+For 2≤m≤n and finite r,k≥2 define
 
 \[
 \mathcal A_{m,r;n,k}=\{c\in k^{[\omega]^n}:\exists p\in r^{[\omega]^m}\ (\operatorname{hom}(p)\subseteq\operatorname{hom}(c))\}.
@@ -25,7 +25,7 @@ Thus \(c_0\notin\mathcal A\). Nothing about this known non-refinability is claim
 
 Let Tr be the compact space of downward closed trees on \(\omega^{<\omega}\), viewed as a closed subspace of \(2^{\omega^{<\omega}}\). Write WF for its well-founded trees, i.e. trees with no infinite branch. It is classical that WF is Π¹₁-complete under continuous reductions, hence not analytic or Borel.
 
-We state the reduction in its general form. Fix m≤n, r,k≥2, and assume
+We state the reduction in its general form. Fix 2≤m≤n, r,k≥2, and assume
 \[
  c_0\in k^{[\omega]^n}\setminus\mathcal A_{m,r;n,k}.
 \]
@@ -65,7 +65,7 @@ The source also introduces the relation
  R_{m,r;n,k}=\{(p,c):\exists H\in[D]^\omega\ (H\in\operatorname{hom}(p)\setminus\operatorname{hom}(c))\}.
 \]
 
-For every m≤n and r,k≥2 this relation is Σ¹₁-complete.
+For every 2≤m≤n and r,k≥2 this relation is Σ¹₁-complete.
 
 First, the ternary predicate under the existential quantifier is Borel. On the Polish space [D]^ω×r^{[D]^m}×k^{[D]^n}, being p-homogeneous is closed (a failure is witnessed by two finite m-subsets), whereas not being c-homogeneous is open (witnessed by two finite n-subsets). Thus projection along [D]^ω is analytic.
 
