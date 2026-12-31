@@ -317,6 +317,7 @@ problems/iterated-hod-grounds	inner-models
 problems/jech-ineffability-pi12-indescribability	inner-models
 problems/kaplan-bounded-easton-measure-splitting	inner-models
 problems/kaplan-ordinary-ketonen-filter-obstruction	inner-models
+problems/karagila-atomless-forcing-destroys-properness	set-theory
 problems/karagila-yuan-critical-embeddings	inner-models
 problems/katetov-ef-ideals	set-theory
 problems/kaufmann-full-satisfaction-tree-antichain	logic-model-theory
