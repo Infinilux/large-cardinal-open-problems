@@ -1,7 +1,7 @@
 import Lean
 
-/-! Exact certificate for the k = 10 rational pentagon in
-`../paper/Conjecture1Counterexample.md`. All finite checks reduce in the kernel. -/
+/-! §1 精确证书：k = 10 有理五边形（原文 Conjecture1Counterexample.md §1）。
+全部有限核查由核归约完成；不依赖 Mathlib。 -/
 open Std Lean.Grind
 namespace Popoviciu
 universe u
@@ -190,19 +190,4 @@ theorem k10_checked_counterexample {z : Rat} (root : sourcePoly 10 z = 0) :
   rw [area_ratio_exact]
   exact explicit_ratio_exceeds_every_root root
 
-#print axioms outer_strict
-#print axioms inner_strict
-#print axioms exact_line_formation
-#print axioms transverse_adjacent_lines
-#print axioms inner_support
-#print axioms strict_inner_containment
-#print axioms division_affine
-#print axioms doubled_outer_area
-#print axioms doubled_inner_area
-#print axioms area_ratio_exact
-#print axioms area_ratio_strict
-#print axioms explicit_ratio_exceeds_every_root
-#print axioms k10_checked_counterexample
-
 end Popoviciu
-

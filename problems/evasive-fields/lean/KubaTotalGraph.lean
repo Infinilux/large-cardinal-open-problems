@@ -1,4 +1,7 @@
-import KubaRecursion
+/- 整题形式化 evasive-fields 模块 5/5：原文全部结论。
+total_dense_graph：ℂ 的稠密子域是全函数 ℝ→ℝ 的图；
+total_dense_graph_realQ：加强版，与实轴交恰为 ℚ。无 sorry，标准三公理。 -/
+import MathlibEnv.KubaRecursion
 import Mathlib.Topology.Instances.Complex
 
 noncomputable section
@@ -92,5 +95,17 @@ theorem total_dense_graph :
     dense_of_nonreal final_nonreal, ?_⟩
   exact graph_iff
 
-#print axioms total_dense_graph
+/-- 原文加强版：稠密图域场且与实轴交恰为 ℚ。 -/
+theorem total_dense_graph_realQ :
+    ∃ (K : Subfield ℂ) (f : ℝ → ℝ), Dense (K : Set ℂ) ∧
+      (∀ z : ℂ, z ∈ K ↔ z.im = f z.re) ∧
+      (∀ z : ℂ, z ∈ K ∧ z.im = 0 ↔ ∃ r : ℚ, z = (r : ℂ)) := by
+  refine ⟨finalField.toSubfield, graphFunction,
+    dense_of_nonreal final_nonreal, graph_iff, fun z => ⟨?_, ?_⟩⟩
+  · rintro ⟨hz,him⟩
+    exact final_realQ z hz him
+  · rintro ⟨r,rfl⟩
+    exact ⟨SubfieldClass.ratCast_mem _ r, by simp⟩
+
+#print axioms total_dense_graph_realQ
 end Kuba

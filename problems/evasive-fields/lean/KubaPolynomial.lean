@@ -1,3 +1,6 @@
+/- 整题形式化 evasive-fields（原文 paper/TotalGraphField.md）模块 1/5：
+归一化次首系数、共轭多项式与仿射代换。原文 §1 极点反射论证以归一化次首系数
+实现（多项式消去避免选既约分式），结论与原文一致。 -/
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.Algebra.Polynomial.Splits
 import Mathlib.Algebra.Polynomial.AlgebraMap

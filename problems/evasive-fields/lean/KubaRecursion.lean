@@ -1,4 +1,7 @@
-import KubaExtend
+/- 整题形式化 evasive-fields 模块 4/5：原文 §2 超限递归。
+连续统初始序数上良基递归、初始段基数界、定向并、Re 满射；
+不变量 Good（K∩iℝ={0}）与 RealQ（K∩ℝ=ℚ）逐步保持。 -/
+import MathlibEnv.KubaExtend
 import Mathlib.SetTheory.Ordinal.Basic
 import Mathlib.Topology.Instances.RatLemmas
 
@@ -33,7 +36,8 @@ def selectPoint (K : Subfield ℂ) (a : ℝ) : ℂ := by
 theorem selectPoint_spec {K : Subfield ℂ} {a : ℝ}
     (h : Good K ∧ Outside K a ∧ #K < 𝔠) :
     (selectPoint K a).re = a ∧ (selectPoint K a).im ≠ 0 ∧
-      Good (IntermediateField.adjoin K {selectPoint K a}).toSubfield := by
+      Good (IntermediateField.adjoin K {selectPoint K a}).toSubfield ∧
+      ∀ w ∈ IntermediateField.adjoin K {selectPoint K a}, w.im = 0 → w ∈ K := by
   rw [selectPoint, dite_eq_left h]
   exact (extend_good K a h.1 h.2.1 h.2.2).choose_spec
 
@@ -133,7 +137,7 @@ theorem after_good (i : Index) : Good (after i).toSubfield := by
   by_cases hout : Outside (before i).toSubfield (enumeration i)
   · have hs : Good (before i).toSubfield ∧ Outside (before i).toSubfield (enumeration i) ∧
         #((before i).toSubfield) < 𝔠 := ⟨hprior,hout,before_small i⟩
-    have hp := (selectPoint_spec hs).2.2
+    have hp := (selectPoint_spec hs).2.2.1
     rw [after_eq, generator_eq]
     exact hp
   · have hz : generators i = 0 := by
@@ -150,10 +154,55 @@ theorem before_good (i : Index) : Good (before i).toSubfield := by
   rw [before_eq]
   exact good_iSup_chain _ (fun _ _ hjk => after_mono hjk) (fun j => after_good j.val)
 
+def RealQ (F : IntermediateField ℚ ℂ) : Prop :=
+  ∀ x ∈ F, x.im = 0 → ∃ r : ℚ, x = (r : ℂ)
+
+theorem realQ_bot : RealQ (⊥ : IntermediateField ℚ ℂ) := by
+  intro x hx _
+  obtain ⟨r,hr⟩ := IntermediateField.mem_bot.mp hx
+  exact ⟨r, by simpa using hr.symm⟩
+
+theorem realQ_iSup_chain {ι : Type} [LinearOrder ι] (F : ι → IntermediateField ℚ ℂ)
+    (hm : Monotone F) (hg : ∀ i, RealQ (F i)) : RealQ (⨆ i, F i) := by
+  cases isEmpty_or_nonempty ι with
+  | inl he => rw [iSup_of_empty]; exact realQ_bot
+  | inr hn =>
+    intro x hx him
+    rw [← SetLike.mem_coe, IntermediateField.coe_iSup_of_directed hm.directed_le] at hx
+    obtain ⟨i,hi⟩ := Set.mem_iUnion.mp hx
+    exact hg i x hi him
+
+theorem after_realQ (i : Index) : RealQ (after i) := by
+  refine wellFounded_lt.induction (C := fun i : Index => RealQ (after i)) i ?_
+  intro i ih
+  have hprior : RealQ (before i) := by
+    rw [before_eq]
+    exact realQ_iSup_chain _ (fun j k hjk => after_mono hjk) (fun j => ih j.val j.property)
+  by_cases hout : Outside (before i).toSubfield (enumeration i)
+  · have hs : Good (before i).toSubfield ∧ Outside (before i).toSubfield (enumeration i) ∧
+        #((before i).toSubfield) < 𝔠 := ⟨before_good i,hout,before_small i⟩
+    have hp := (selectPoint_spec hs).2.2.2
+    intro x hx him
+    rw [after_eq, generator_eq] at hx
+    exact hprior x (hp x hx him) him
+  · have hz : generators i = 0 := by
+      rw [generator_eq]
+      exact selectPoint_zero (fun h => hout h.2.1)
+    have he : after i = before i := by
+      rw [after,before,afterSet_eq,hz,IntermediateField.adjoin_union]
+      have hle : IntermediateField.adjoin ℚ ({0} : Set ℂ) ≤ IntermediateField.adjoin ℚ (beforeSet i) := by
+        rw [IntermediateField.adjoin_le_iff]
+        simp
+      exact sup_eq_left.mpr hle
+    rwa [he]
+
 def finalField : IntermediateField ℚ ℂ := ⨆ i, after i
 
 theorem final_good : Good finalField.toSubfield :=
   good_iSup_chain _ after_mono after_good
+
+theorem final_realQ : RealQ finalField :=
+  realQ_iSup_chain _ after_mono after_realQ
 
 theorem before_le_after (i : Index) : before i ≤ after i := by
   unfold before after
