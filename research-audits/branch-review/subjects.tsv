@@ -198,6 +198,7 @@ problems/choiceless-normal-measure-cardinality	inner-models
 problems/choiceless-sort-logic	logic-model-theory
 problems/chromatic-tree-ideal-katetov-classification	set-theory
 problems/class-fodor-definable-constructible	inner-models
+problems/class-symmetric-powerset-separative-tame	set-theory
 problems/classical-form-ramsey-degrees	infinite-combinatorics
 problems/classical-modal-collapse	logic-model-theory
 problems/closure-algebra-hkss-completeness	logic-model-theory
