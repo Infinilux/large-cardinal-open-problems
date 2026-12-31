@@ -27,21 +27,48 @@ operation questions.
   and `affine_upper_tree`, the full ordinary upper-decomposition
   construction for a nonempty-edge base graph (w≥1).
 
-**Scope:** actual cut equalities, representative-cut lower bound and
-the complete upper-decomposition construction are kernel-verified.
-The lower-decomposition construction (weighted centroids, distinct
-representative attachments, pruning to an original-vertex tree)
-and the optimum-width minimization are still to be formalized. Thus
-the complete affine width equality has not yet been claimed as
-internally verified; neither are the separate linear-width operations.
-No custom axioms or sorry. Endpoint axioms are standard Lean only.
+- `BalancedEdges.lean`: cloud leaf-weight/packet counts proven
+  equal using actual distinct leaves, path-indexed subtrees, nested
+  and disjoint cuts, constructive binary heavy descent to an edge
+  with at least one-third weight on either side.
+- `RepresentativeTree.lean`: chosen balanced edge for each original
+  vertex, concrete attachment along edges and recursive pruning of
+  enlarged leaves/empty branches, actual distinct/exhaustive
+  representative labels and characterization of every surviving
+  cluster.
+- `LowerTree.lean`: one-third representative-side estimate for all
+  path configurations, new-leaf cuts via a separating original
+  edge, both small/large width cases and complete lower tree
+  construction.
+- `OrdinaryWidth.lean`: cut reversal symmetry, actual least bound
+  over valid rooted binary decompositions, full affine equality and
+  explicit packet/layer counts.
+- `AffineOperation.lean`: distinct finite vertex enumeration and
+  exact polynomial vertex count; zero/edgeless cases via the
+  complete graph on two vertices; one data-valued operation
+  (with executable finite edge test for decidable input adjacency)
+  working for all four modes, exact threshold reduction.
+  Main endpoints: `affine_operation_exact`,
+  `executable_affine_exact` and `threshold_equivalence`.
+
+**Scope:** **full ordinary affine graph-operation question**, for
+mim, omim, Omim and sim-width, including arbitrary empty/edgeless
+inputs, in the rooted binary branch-decomposition formulation.
+The root is the subdivision of an unrooted ternary tree edge; the
+extra full cluster has width zero and cut reversal symmetry is
+proved. All mathematical arguments for the exact operation and
+width equality are internal, with no external hypotheses or
+custom axioms/sorry. The graph operation has an explicit
+polynomial vertex count and executable finite construction;
+complexity-theoretic NP-hardness class machinery is not formalized.
+Separate linear-width variants in §§6–7 are not claimed here.
 
 ## Strict verification
 ```sh
 set -eu
 export LEAN_PATH=.
-for f in CutMatching CloudGraph AffineCuts PacketBounds CutBounds TreeExpand; do
+for f in CutMatching CloudGraph AffineCuts PacketBounds CutBounds TreeExpand BalancedEdges RepresentativeTree LowerTree OrdinaryWidth AffineOperation; do
   lean --trust=0 -DwarningAsError=true -DautoImplicit=false -o "$f.olean" "$f.lean"
 done
-leanchecker --fresh TreeExpand
+leanchecker --fresh AffineOperation
 ```
