@@ -2,12 +2,13 @@
 
 [小题狂做](../../../README.md) · [核验范围](../README.md) · [按题号找定理](../questions.md) · [领域分支](https://github.com/Infinilux/xiaoti-kuangzuo/tree/topics/inner-models)
 
-收录 **120** 个主题条目，另有 4 个跨领域入口。一行代表一个目录或一份独立稿件。标题取自其中一份材料，源码数量只用于定位。
+收录 **121** 个主题条目，另有 4 个跨领域入口。一行代表一个目录或一份独立稿件。标题取自其中一份材料，源码数量只用于定位。
 
 ## 按问题查找
 
 | 问题 | 范围 | 入口 |
 |---|---|---|
+| [Tsaprounis Q6.1 · 高阶可延伸基数的集合强迫刚性](../../../problems/tsaprounis-q61-extendible-separation) | 集合强迫 n≥2 不可能仅降一级；n=1 类强迫可分离，一级集合强迫在相对 VP/单 C² 的两类实际模型中分别可行与不可行；非所有类强迫情形全解。独立纸面核验，3.5872/5。 | [PaperProof.md](../../../problems/tsaprounis-q61-extendible-separation/PaperProof.md) |
 | [Apter–Cummings Q2.12 · 正规测度闭包上界](../../../problems/apter-cummings-q212-superstrong-upper) | 纸稿 · 超强高余共尾靶，上界改善、非精确强度；3.80/5 | [PaperProof.md](../../../problems/apter-cummings-q212-superstrong-upper/PaperProof.md) |
 | [Boney Q5.5 · λ-strong 语法刻画](../../../problems/boney-q55-rank-substitution-strength) | 纸稿 · 秩替换类型省略，谓词与 Woodin 迁移；非普通紧致性，3.42/5 | [PaperProof.md](../../../problems/boney-q55-rank-substitution-strength/PaperProof.md) |
 | [Goldberg §3.4 · 秩导出超积内部捕获逆命题](../../../problems/goldberg-rank-derived-ultrapower-range) | 纸稿 · 一般集合相对否定，预定 ν-DC 与强 Collection 加强；特殊分支未解；4.32（待定） | [PaperProof.md](../../../problems/goldberg-rank-derived-ultrapower-range/PaperProof.md) |

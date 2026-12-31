@@ -607,3 +607,9 @@ ZF 内分离蕴涵更大的秩伯克利基数；反向从 RB+DC_λ 以自足 Ula
 ### Erdős #598 · 次紧致上界及闭合 Chang 型
 
 [原题](https://erdosproblems.ai/wiki/problems/set_theory/E0598) · [纸稿与 ZFC 等价补充](../../problems/erdos598-subcompact-upper/PaperProof.md)。(+2)-subcompact+GCH 给相对否定的更低上界，包含任意正则 μ 推广与外部 <μ-closed models；ZFC 弱省色强省色等价。不是原始相对独立的新证明，精确强度与 ℵ3 未解，独评 4.04（待定）。
+
+
+<a id="tsaprounis61"></a>
+### Tsaprounis Q6.1 · 高阶可延伸基数的集合强迫刚性
+
+[原题](https://myria.math.aegean.gr/~ktsap/cnext.pdf#page=16) · [纸稿](../../problems/tsaprounis-q61-extendible-separation/PaperProof.md)。集合强迫 n≥2 不可能仅降一级；n=1 类强迫可分离，一级集合强迫在相对 VP/单 C² 的两类实际模型中分别可行与不可行；非所有类强迫情形全解。独立纸面核验，3.5872/5。
