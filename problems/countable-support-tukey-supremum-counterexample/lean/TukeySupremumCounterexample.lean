@@ -1,30 +1,21 @@
 /-
-Formalization of the full ZFC argument of
-`problems/countable-support-tukey-supremum-counterexample/PaperProof.md`
-in Infinilux/xiaoti-kuangzuo.
+整题完整形式化：problems/countable-support-tukey-supremum-counterexample
+（PaperProof.md 全部结论）。
 
-For uncountable `X`, `I = [X]^{≤ℵ₀}`, `P = {u : X → ω : supp u ∈ I}`,
-`D = I × ω^ω`: `D` is a Tukey supremum of `I` and the family
-`{ω^A : A ∈ I}`, but `P ≰_T D`.
+覆盖范围：X 不可数，I=[X]^{≤ℵ₀}，P 为可数支撑的 X→ω，
+D=I×ω^ω。主定理 `TukeySupremum.main`（单调共尾编码）与
+`TukeySupremum.cst_main_paper`（原文共尾集映射定义）均断言：
+D 是 I 与 {ω^A : A∈I} 的 Tukey 上确界（上界 + 对一切有向 Q
+的最小性），但 P ≰_T D。原文 Step 1 单调化、Step 2 消去
+支撑参数、Step 3 局部有界、Step 4 对角障碍全部形式化；
+上确界部分含 ω^A ≤_T ω^ω、有限积 join 与原文尾段论证。
+「Relation to the source」中 X=ω₁ 的等价改述为背景说明，
+不在主定理结论之列。无 sorry、无自定义公理。
+仓库原有文件已含单调编码版主定理；本次补齐原文定义版
+（cst_tukeyLE、Step 1 转换、尾段最小上界）。
 
-Encoding notes (file scope):
-* Tukey `P ≤_T Q` is encoded, as in the companion formalization
-  `gamified-katotov-tukey-zf/lean/TukeySeparation.lean`, by a monotone
-  map `Q → P` with cofinal image.  The paper defines it by a map
-  `Q → P` sending cofinal sets to cofinal sets and notes the standard
-  equivalence with the unbounded-map form; the equivalence of the two
-  definitions is not formalized here.  Under the monotone encoding,
-  Step 1 of the paper (monotone replacement) is absorbed into the
-  definition, and Steps 2–4 are formalized as written.
-* "Supremum" is stated as: `D` is an upper bound for `I` and every
-  `ω^A`, and every directed `Q` dominating `I` and every `ω^A`
-  dominates `D` (via a countably infinite `A₀ ⊆ X` with
-  `ω^{A₀} ≡_T ω^ω` and the finite-product join argument).
-* Cylinders `[s]`, `s ∈ ω^{<ω}`, are encoded by pairs
-  `(n, s : Fin n → ω)`; good pairs `(n, s, k)` form a countable type.
-
-No `sorry`, no extra axioms.
 -/
+
 import Mathlib.Data.Set.Countable
 import Mathlib.Order.Lattice.Nat
 import Mathlib.Algebra.Group.Support
@@ -309,5 +300,131 @@ theorem main :
   change u (x n) ≤ Hfun (h := h) g (x n) at hle2
   rw [hu_x n] at hle2
   omega
+
+/-! ## 原文定义版：共尾集映射
+
+原文定义 `P ≤_T Q` 为存在映射 `Q → P` 把共尾集映为共尾集。
+下面补齐与单调共尾编码的衔接：单调共尾映射把共尾集映为共尾集；
+反之 `D → P` 的共尾集映射经原文 Step 1 坐标wise 取尾最小值
+可换成单调共尾映射。于是主定理在原文定义下亦成立，
+上界与最小上界部分按原文尾段论证直接给出。 -/
+
+/-- 共尾集。 -/
+def cst_cofinal {α : Type*} [Preorder α] (s : Set α) : Prop :=
+  ∀ a : α, ∃ b ∈ s, a ≤ b
+
+/-- 原文 Tukey 序：存在把共尾集映为共尾集的映射。 -/
+def cst_tukeyLE {P Q : Type*} [Preorder P] [Preorder Q] : Prop :=
+  ∃ φ : Q → P, ∀ s : Set Q, cst_cofinal s → cst_cofinal (φ '' s)
+
+theorem cst_tukeyLE_trans {P Q R : Type*} [Preorder P] [Preorder Q]
+    [Preorder R] (h₁ : cst_tukeyLE (P := P) (Q := Q))
+    (h₂ : cst_tukeyLE (P := Q) (Q := R)) : cst_tukeyLE (P := P) (Q := R) := by
+  obtain ⟨φ, hφ⟩ := h₁
+  obtain ⟨ψ, hψ⟩ := h₂
+  exact ⟨φ ∘ ψ, fun s hs => by
+    have := hφ (ψ '' s) (hψ s hs)
+    rwa [Set.image_image] at this⟩
+
+/-- 单调共尾映射把共尾集映为共尾集。 -/
+theorem cst_tukeyLE_of_tukeyLE {P Q : Type*} [Preorder P] [Preorder Q]
+    (h : TukeyLE P Q) : cst_tukeyLE (P := P) (Q := Q) := by
+  obtain ⟨φ, hφm, hφc⟩ := h
+  refine ⟨φ, fun s hs p => ?_⟩
+  obtain ⟨q, hq⟩ := hφc p
+  obtain ⟨q', hq's, hqq'⟩ := hs q
+  exact ⟨φ q', ⟨q', hq's, rfl⟩, le_trans hq (hφm hqq')⟩
+
+/-- 原文 Step 1：`D → P` 的共尾集映射可换成单调共尾映射，
+坐标wise 对尾 `{e | d ≤ e}` 取最小值。 -/
+theorem cst_tukeyLE_supportProd_of_paper
+    (h : cst_tukeyLE (P := SupportProd X) (Q := DProd X)) :
+    TukeyLE (SupportProd X) (DProd X) := by
+  obtain ⟨h₀, hh₀⟩ := h
+  -- 尾最小值函数
+  set m : DProd X → X → ℕ := fun d x =>
+    sInf {n | ∃ e, d ≤ e ∧ (h₀ e).1 x = n} with hm
+  have hmem : ∀ d x, ∃ e, d ≤ e ∧ (h₀ e).1 x = m d x := by
+    intro d x
+    have hne : {n | ∃ e, d ≤ e ∧ (h₀ e).1 x = n}.Nonempty :=
+      ⟨(h₀ d).1 x, d, le_refl d, rfl⟩
+    exact Nat.sInf_mem hne
+  have hle_self : ∀ d x, m d x ≤ (h₀ d).1 x := by
+    intro d x
+    exact Nat.sInf_le (show (h₀ d).1 x ∈ {n | ∃ e, d ≤ e ∧ (h₀ e).1 x = n} from ⟨d, le_refl d, rfl⟩)
+  have hmono : ∀ {d d'}, d ≤ d' → ∀ x, m d x ≤ m d' x := by
+    intro d d' hdd' x
+    obtain ⟨e, hd'e, he⟩ := hmem d' x
+    rw [← he]
+    exact Nat.sInf_le (show (h₀ e).1 x ∈ {n | ∃ e', d ≤ e' ∧ (h₀ e').1 x = n} from ⟨e, le_trans hdd' hd'e, rfl⟩)
+  have hsupp : ∀ d, (Function.support (m d)).Countable := by
+    intro d
+    refine Set.Countable.mono ?_ (h₀ d).2
+    intro x hx
+    rw [Function.mem_support] at hx ⊢
+    exact fun hzero => hx (Nat.eq_zero_of_le_zero (hzero ▸ hle_self d x))
+  refine ⟨fun d => ⟨m d, hsupp d⟩, fun d d' hdd' x => hmono hdd' x, fun u => ?_⟩
+  -- 共尾性：某尾上 `h₀ e ≥ u` 恒成立，否则失败集共尾而像不共尾
+  have htail : ∃ d, ∀ e, d ≤ e → u ≤ h₀ e := by
+    by_contra hcon
+    push_neg at hcon
+    have hcof : cst_cofinal {e | ¬ u ≤ h₀ e} := by
+      intro d
+      obtain ⟨e, hde, he⟩ := hcon d
+      exact ⟨e, he, hde⟩
+    obtain ⟨y, ⟨e, he, rfl⟩, hle⟩ := hh₀ _ hcof u
+    exact he hle
+  obtain ⟨d, hd⟩ := htail
+  refine ⟨d, fun x => ?_⟩
+  obtain ⟨e, hde, he⟩ := hmem d x
+  show u.1 x ≤ m d x
+  rw [← he]
+  exact hd e hde x
+
+/-- 尾段引理：共尾集映射在某尾上恒支配给定目标（原文上确界论证）。 -/
+theorem cst_exists_tail {Q α : Type*} [Preorder Q] [Preorder α] {φ : Q → α}
+    (hφ : ∀ s : Set Q, cst_cofinal s → cst_cofinal (φ '' s)) (a : α) :
+    ∃ q₀, ∀ q, q₀ ≤ q → a ≤ φ q := by
+  by_contra hcon
+  push_neg at hcon
+  have hcof : cst_cofinal {q | ¬ a ≤ φ q} := by
+    intro q
+    obtain ⟨q', hqq', hq'⟩ := hcon q
+    exact ⟨q', hq', hqq'⟩
+  obtain ⟨y, ⟨q, hq, rfl⟩, hle⟩ := hφ _ hcof a
+  exact hq hle
+
+/-- 原文定义下 `D` 仍是最小上界：尾段论证。 -/
+theorem cst_D_le_of_dominates_paper {Q : Type*} [Preorder Q]
+    [IsDirected Q (· ≤ ·)]
+    (hI : cst_tukeyLE (P := IdealX X) (Q := Q))
+    (hω : cst_tukeyLE (P := ℕ → ℕ) (Q := Q)) :
+    cst_tukeyLE (P := DProd X) (Q := Q) := by
+  obtain ⟨f, hf⟩ := hI
+  obtain ⟨g, hg⟩ := hω
+  refine ⟨fun q => (f q, g q), fun s hs d => ?_⟩
+  obtain ⟨q₁, hq₁⟩ := cst_exists_tail hf d.1
+  obtain ⟨q₂, hq₂⟩ := cst_exists_tail hg d.2
+  obtain ⟨q₀, hq₀₁, hq₀₂⟩ := IsDirected.directed (r := (· ≤ ·)) q₁ q₂
+  obtain ⟨q, hqs, hq₀q⟩ := hs q₀
+  exact ⟨(f q, g q), ⟨q, hqs, rfl⟩,
+    hq₁ q (le_trans hq₀₁ hq₀q), hq₂ q (le_trans hq₀₂ hq₀q)⟩
+
+/-- 主定理（原文定义版）：`D` 是 `I` 与 `{ω^A : A ∈ I}` 的
+Tukey 上确界，但 `P ≰_T D`。 -/
+theorem cst_main_paper :
+    (cst_tukeyLE (P := IdealX X) (Q := DProd X) ∧
+     (∀ A : IdealX X, cst_tukeyLE (P := A.1 → ℕ) (Q := DProd X)) ∧
+     ∀ (Q : Type) [Preorder Q] [IsDirected Q (· ≤ ·)],
+       cst_tukeyLE (P := IdealX X) (Q := Q) →
+       (∀ A : IdealX X, cst_tukeyLE (P := A.1 → ℕ) (Q := Q)) →
+       cst_tukeyLE (P := DProd X) (Q := Q)) ∧
+    ¬ cst_tukeyLE (P := SupportProd X) (Q := DProd X) := by
+  refine ⟨⟨cst_tukeyLE_of_tukeyLE ideal_le_D,
+    fun A => cst_tukeyLE_of_tukeyLE (fullProd_le_D A), fun Q _ _ hI hA => ?_⟩,
+    fun hp => main.2 (cst_tukeyLE_supportProd_of_paper hp)⟩
+  obtain ⟨A₀, hA₀⟩ := exists_omega_le_fullProd (X := X)
+  exact cst_D_le_of_dominates_paper hI
+    (cst_tukeyLE_trans (cst_tukeyLE_of_tukeyLE hA₀) (hA A₀))
 
 end TukeySupremum

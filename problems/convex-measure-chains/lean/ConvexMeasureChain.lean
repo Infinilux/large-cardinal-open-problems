@@ -1,25 +1,28 @@
 /-
-Formalization of `problems/convex-measure-chains/paper/ConvexMeasureChainCounterexample.md`
-(MathOverflow 484175): a convex (exactly divisible) finitely additive probability
-with no uncountable chain.
+整题完整形式化：`problems/convex-measure-chains/paper/ConvexMeasureChainCounterexample.md`
+（MathOverflow 484175）全部结论。
 
-Scope: §1 (the counterexample: finite-support algebra `Alg` on
-`X = {0,1}^((0,1)×ℕ)`, the independent Bernoulli product probability `μ`
-restricted to it, strict positivity, finite additivity, exact divisibility)
-and §2 (every inclusion chain in `Alg` is countable, via the Δ-system lemma,
-proved here from scratch since Mathlib does not have it; hence no chain has
-`μ`-image `[0,1]`).
-§3 (countable order completeness gives the positive version) is NOT formalized.
-
-As in the paper, `μ` is only needed on finite-support sets, where it is the
-finite product sum over permitted patterns (`μOn`); independence of the chosen
-support is proved by enlarging the support one coordinate at a time.
+覆盖范围：
+- §1 反例：`X = {0,1}^((0,1)×ℕ)` 上的有限支撑代数 `Alg`、独立 Bernoulli
+  乘积概率 `μ`（有限支撑集上的有限乘积和，支撑无关性逐坐标放大证明）、
+  严格正、有限可加、精确可分（凸性）。
+- §2 每条包含链可数：有限集 Δ-系统引理（Mathlib 无此引理，此处从零证明），
+  故无链的 `μ` 像为 `[0,1]`。主打包定理 `counterexample`。
+- §3 正版本（新补，仓库原文件未形式化）：抽象布尔代数上，可数序完备
+  （每个可数族有上确界）+ 有限可加非负概率 `ν`（`ν ⊤ = 1`）+ 精确可分
+  ⇒ 存在严格递增链 `A : [0,1] → α` 使 `ν (A t) = t`、值域恰为 `[0,1]`
+  （`cmc_exists_chain_of_countable_complete`）。按原文路线：二进点递归取中点，
+  `A t` 取 `t` 以下二进点的上确界，二进逼近夹逼测度；有限可加只用于单调性，
+  不假设可数可加。原文以子集代数表述，此处抽象布尔代数更弱、结论同强。
 -/
 import Mathlib.Order.Zorn
 import Mathlib.Data.Set.Countable
 import Mathlib.Analysis.Real.Cardinality
 import Mathlib.Basic.ENNReal.Real
 import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Order.BooleanAlgebra.Basic
+import Mathlib.Algebra.Order.Floor.Defs
+import Mathlib.Algebra.Order.Archimedean.Basic
 
 open Set Classical
 open scoped ENNReal
@@ -895,5 +898,280 @@ theorem counterexample :
     fun C hC hc => chain_μ_image_ne_Icc hC hc⟩
   obtain ⟨B, hB, hBA, hμ⟩ := exists_subset_μ_eq hA hr0 hr1
   exact ⟨B, hB, hBA, hμ⟩
+
+/-! ## §3 可数序完备给出正版本
+
+抽象布尔代数版：`ν` 有限可加、非负、`ν ⊤ = 1`、精确可分（凸性），
+且每个可数族有上确界，则存在严格递增链 `A : [0,1] → α` 使 `ν (A t) = t`。
+按原文路线：先在二进有理点递归取中点，再对 `t` 取二进下集的上确界，
+最后用二进逼近夹逼测度。 -/
+
+section CmcPositive
+
+variable {α : Type*} [BooleanAlgebra α] {ν : α → ℝ} {mid : α → α → α}
+
+/-- 二进链：第 `n` 层第 `k` 个元，奇数位取相邻偶数位的中点。 -/
+def cmc_dyadic (mid : α → α → α) : ℕ → ℕ → α
+  | 0, k => if k = 0 then ⊥ else ⊤
+  | n + 1, k => if Even k then cmc_dyadic mid n (k / 2)
+      else mid (cmc_dyadic mid n (k / 2)) (cmc_dyadic mid n (k / 2 + 1))
+
+variable (hmid : ∀ a b : α, a ≤ b →
+  a ≤ mid a b ∧ mid a b ≤ b ∧ ν (mid a b) = (ν a + ν b) / 2)
+
+include hmid in
+/-- 二进链相邻单调。 -/
+lemma cmc_dyadic_succ_le (n k : ℕ) (hk : k < 2 ^ n) :
+    cmc_dyadic mid n k ≤ cmc_dyadic mid n (k + 1) := by
+  induction n generalizing k with
+  | zero =>
+    have : k = 0 := by omega
+    subst this
+    simp [cmc_dyadic]
+  | succ n ih =>
+    have hk2 : k / 2 < 2 ^ n := by
+      have h : 2 ^ (n + 1) = 2 * 2 ^ n := by rw [pow_succ]; ring
+      omega
+    by_cases he : Even k
+    · have h1 : cmc_dyadic mid (n + 1) k = cmc_dyadic mid n (k / 2) := by
+        simp [cmc_dyadic, he]
+      have h2 : cmc_dyadic mid (n + 1) (k + 1)
+          = mid (cmc_dyadic mid n (k / 2)) (cmc_dyadic mid n (k / 2 + 1)) := by
+        have ho : ¬ Even (k + 1) := by
+          obtain ⟨j, hj⟩ := he
+          rintro ⟨j', hj'⟩
+          omega
+        have hd : (k + 1) / 2 = k / 2 := by
+          obtain ⟨j, hj⟩ := he
+          omega
+        simp [cmc_dyadic, ho, hd]
+      rw [h1, h2]
+      exact (hmid _ _ (ih (k / 2) hk2)).1
+    · have h1 : cmc_dyadic mid (n + 1) k
+          = mid (cmc_dyadic mid n (k / 2)) (cmc_dyadic mid n (k / 2 + 1)) := by
+        simp [cmc_dyadic, he]
+      have h2 : cmc_dyadic mid (n + 1) (k + 1) = cmc_dyadic mid n (k / 2 + 1) := by
+        have he' : Even (k + 1) := (Nat.not_even_iff_odd.mp he).add_one
+        have hd : (k + 1) / 2 = k / 2 + 1 := by
+          obtain ⟨j, hj⟩ := Nat.not_even_iff_odd.mp he
+          omega
+        simp [cmc_dyadic, he', hd]
+      rw [h1, h2]
+      exact (hmid _ _ (ih (k / 2) hk2)).2.1
+
+include hmid in
+/-- 二进链层内单调。 -/
+lemma cmc_dyadic_mono (n : ℕ) {k l : ℕ} (hkl : k ≤ l) (hl : l ≤ 2 ^ n) :
+    cmc_dyadic mid n k ≤ cmc_dyadic mid n l := by
+  obtain ⟨d, rfl⟩ := Nat.le.dest hkl
+  clear hkl
+  revert hl
+  induction d with
+  | zero => intro _; simp
+  | succ d ih =>
+    intro hl
+    have hl' : k + d ≤ 2 ^ n := by omega
+    have := ih hl'
+    refine le_trans this ?_
+    have hlt : k + d < 2 ^ n := by omega
+    have h := cmc_dyadic_succ_le hmid n (k + d) hlt
+    rwa [show k + d + 1 = k + (d + 1) by ring] at h
+
+include hmid in
+/-- 二进链的测度恰为二进有理值。 -/
+lemma cmc_dyadic_ν (hνbot : ν ⊥ = 0) (hνtop : ν ⊤ = 1) (n k : ℕ)
+    (hk : k ≤ 2 ^ n) : ν (cmc_dyadic mid n k) = k / 2 ^ n := by
+  induction n generalizing k with
+  | zero =>
+    have : k = 0 ∨ k = 1 := by omega
+    rcases this with rfl | rfl <;> simp [cmc_dyadic, hνbot, hνtop]
+  | succ n ih =>
+    have hk2 : k / 2 ≤ 2 ^ n := by
+      have h : 2 ^ (n + 1) = 2 * 2 ^ n := by rw [pow_succ]; ring
+      omega
+    have hpow : (2 : ℝ) ^ (n + 1) = 2 * 2 ^ n := by rw [pow_succ]; ring
+    by_cases he : Even k
+    · have h1 : cmc_dyadic mid (n + 1) k = cmc_dyadic mid n (k / 2) := by
+        simp [cmc_dyadic, he]
+      rw [h1, ih (k / 2) hk2, hpow]
+      have hk' : (k : ℝ) = 2 * ((k / 2 : ℕ) : ℝ) := by
+        have : k = 2 * (k / 2) := by
+          obtain ⟨j, hj⟩ := he
+          omega
+        exact_mod_cast this
+      rw [hk']; field_simp
+    · have h1 : cmc_dyadic mid (n + 1) k
+          = mid (cmc_dyadic mid n (k / 2)) (cmc_dyadic mid n (k / 2 + 1)) := by
+        simp [cmc_dyadic, he]
+      have hlt : k / 2 < 2 ^ n := by
+        have h : 2 ^ (n + 1) = 2 * 2 ^ n := by rw [pow_succ]; ring
+        obtain ⟨j, hj⟩ := Nat.not_even_iff_odd.mp he
+        omega
+      rw [h1, (hmid _ _ (cmc_dyadic_succ_le hmid n (k / 2) hlt)).2.2,
+        ih (k / 2) hk2, ih (k / 2 + 1) hlt, hpow]
+      have hk' : (k : ℝ) = 2 * ((k / 2 : ℕ) : ℝ) + 1 := by
+        have : k = 2 * (k / 2) + 1 := by
+          obtain ⟨j, hj⟩ := Nat.not_even_iff_odd.mp he
+          omega
+        exact_mod_cast this
+      push_cast
+      rw [hk']; field_simp; ring
+
+/-- 加密层数不改变二进点。 -/
+lemma cmc_dyadic_compat (n m k : ℕ) :
+    cmc_dyadic mid (n + m) (k * 2 ^ m) = cmc_dyadic mid n k := by
+  induction m with
+  | zero => simp
+  | succ m ih =>
+    have he : Even (k * 2 ^ (m + 1)) := ⟨k * 2 ^ m, by rw [pow_succ]; ring⟩
+    have hd : k * 2 ^ (m + 1) / 2 = k * 2 ^ m := by
+      rw [pow_succ, show k * (2 ^ m * 2) = (k * 2 ^ m) * 2 by ring,
+        Nat.mul_div_cancel _ (by norm_num)]
+    rw [show n + (m + 1) = (n + m) + 1 by ring]
+    simp [cmc_dyadic, he, hd, ih]
+
+include hmid in
+/-- 跨层单调：二进值不增则元不增。 -/
+lemma cmc_dyadic_cross (n m k l : ℕ) (hk : k ≤ 2 ^ n) (hl : l ≤ 2 ^ m)
+    (h : (k : ℝ) / 2 ^ n ≤ l / 2 ^ m) :
+    cmc_dyadic mid n k ≤ cmc_dyadic mid m l := by
+  have hkl : k * 2 ^ m ≤ l * 2 ^ n := by
+    have h2 : (k : ℝ) * 2 ^ m ≤ l * 2 ^ n := by
+      rw [div_le_div_iff₀ (by positivity) (by positivity)] at h
+      exact h
+    exact_mod_cast h2
+  rw [← cmc_dyadic_compat n m k, ← cmc_dyadic_compat m n l,
+    show m + n = n + m from add_comm m n]
+  refine cmc_dyadic_mono hmid _ hkl ?_
+  calc l * 2 ^ n ≤ 2 ^ m * 2 ^ n := Nat.mul_le_mul_right _ hl
+    _ = 2 ^ (n + m) := by rw [← pow_add, add_comm]
+
+/-- §3 主定理：可数序完备的布尔代数上，凸有限可加概率有满值域严格链。 -/
+theorem cmc_exists_chain_of_countable_complete
+    (hν0 : ∀ a, 0 ≤ ν a) (hν1 : ν ⊤ = 1)
+    (hνadd : ∀ a b, Disjoint a b → ν (a ⊔ b) = ν a + ν b)
+    (hνdiv : ∀ a, ∀ r : ℝ, 0 ≤ r → r ≤ 1 → ∃ b ≤ a, ν b = r * ν a)
+    (hSup : ∀ s : Set α, s.Countable → ∃ u, IsLUB s u) :
+    ∃ A : Set.Icc (0 : ℝ) 1 → α, Monotone A ∧ (∀ t, ν (A t) = t.1) ∧
+      (∀ t s, t < s → A t < A s) ∧
+      Set.range (fun t => ν (A t)) = Set.Icc 0 1 := by
+  have hνbot : ν ⊥ = 0 := by
+    have h := hνadd ⊤ ⊥ disjoint_bot_right
+    simp only [sup_bot_eq, hν1] at h
+    linarith
+  have hsup_eq : ∀ {a b : α}, a ≤ b → a ⊔ (b \ a) = b := by
+    intro a b hab
+    rw [sup_comm, sdiff_sup_self, sup_eq_left.mpr hab]
+  have hνmono : ∀ {a b : α}, a ≤ b → ν a ≤ ν b := by
+    intro a b hab
+    have h := hνadd a (b \ a) disjoint_sdiff_self_right
+    rw [hsup_eq hab] at h
+    rw [h]; linarith [hν0 (b \ a)]
+  -- 中点：凸性对差集取一半
+  have hmid_ex : ∀ a b : α, ∃ c, a ≤ b → a ≤ c ∧ c ≤ b ∧ ν c = (ν a + ν b) / 2 := by
+    intro a b
+    by_cases hab : a ≤ b
+    · obtain ⟨c, hcD, hcν⟩ := hνdiv (b \ a) (1 / 2) (by norm_num) (by norm_num)
+      have hD : ν (b \ a) = ν b - ν a := by
+        have h := hνadd a (b \ a) disjoint_sdiff_self_right
+        rw [hsup_eq hab] at h
+        linarith
+      have hdis : Disjoint a c := disjoint_sdiff_self_right.mono_right hcD
+      refine ⟨a ⊔ c, fun _ => ⟨le_sup_left, sup_le hab (le_trans hcD sdiff_le), ?_⟩⟩
+      rw [hνadd a c hdis, hcν, hD]; ring
+    · exact ⟨a, fun h => absurd h hab⟩
+  choose mid hmid using hmid_ex
+  -- A t 取 t 以下二进点的上确界
+  set s : ℝ → Set α := fun t => {a | ∃ n k : ℕ, k ≤ 2 ^ n ∧ (k : ℝ) / 2 ^ n ≤ t ∧
+    a = cmc_dyadic mid n k} with hs
+  have hs_count : ∀ t, (s t).Countable := by
+    intro t
+    refine Set.Countable.mono ?_
+      (Set.countable_range (fun p : ℕ × ℕ => cmc_dyadic mid p.1 p.2))
+    rintro a ⟨n, k, -, -, rfl⟩
+    exact ⟨(n, k), rfl⟩
+  choose A hA using fun t => hSup (s t) (hs_count t)
+  have hνA : ∀ t ∈ Set.Icc (0 : ℝ) 1, ν (A t) = t := by
+    intro t ht
+    have hlower : ∀ n k : ℕ, k ≤ 2 ^ n → (k : ℝ) / 2 ^ n ≤ t → (k : ℝ) / 2 ^ n ≤ ν (A t) := by
+      intro n k hk hkt
+      have hle : cmc_dyadic mid n k ≤ A t := (hA t).1 ⟨n, k, hk, hkt, rfl⟩
+      rw [← cmc_dyadic_ν hmid hνbot hν1 n k hk]
+      exact hνmono hle
+    have hupper : ∀ n k : ℕ, k ≤ 2 ^ n → t ≤ (k : ℝ) / 2 ^ n → ν (A t) ≤ (k : ℝ) / 2 ^ n := by
+      intro n k hk hkt
+      have hle : A t ≤ cmc_dyadic mid n k := by
+        refine (hA t).2 ?_
+        rintro a ⟨m, j, hj, hjt, rfl⟩
+        exact cmc_dyadic_cross hmid m n j k hj hk (le_trans hjt hkt)
+      rw [← cmc_dyadic_ν hmid hνbot hν1 n k hk]
+      exact hνmono hle
+    apply le_antisymm
+    · by_contra hcon
+      push_neg at hcon
+      obtain ⟨n, hn⟩ := exists_pow_lt_of_lt_one (sub_pos.mpr hcon)
+        (show (1 : ℝ) / 2 < 1 by norm_num)
+      set k := ⌈t * 2 ^ n⌉₊ with hk_def
+      have hpow : (0 : ℝ) < 2 ^ n := by positivity
+      have hk_le : k ≤ 2 ^ n := by
+        rw [hk_def, Nat.ceil_le]
+        push_cast
+        nlinarith [ht.2, hpow]
+      have ht_le : t ≤ (k : ℝ) / 2 ^ n := by
+        rw [le_div_iff₀ hpow]
+        exact Nat.le_ceil _
+      have hk_lt : (k : ℝ) / 2 ^ n < ν (A t) := by
+        have h1 : (k : ℝ) < t * 2 ^ n + 1 :=
+          Nat.ceil_lt_add_one (mul_nonneg ht.1 hpow.le)
+        rw [div_lt_iff₀ hpow]
+        have h2 : (1 / 2 : ℝ) ^ n * 2 ^ n = 1 := by
+          rw [← mul_pow]; norm_num
+        nlinarith [hn, h1, hpow, mul_lt_mul_of_pos_right hn hpow, h2]
+      exact absurd (hupper n k hk_le ht_le) (not_le.mpr hk_lt)
+    · by_contra hcon
+      push_neg at hcon
+      obtain ⟨n, hn⟩ := exists_pow_lt_of_lt_one (sub_pos.mpr hcon)
+        (show (1 : ℝ) / 2 < 1 by norm_num)
+      set k := ⌊t * 2 ^ n⌋₊ with hk_def
+      have hpow : (0 : ℝ) < 2 ^ n := by positivity
+      have hk_le : k ≤ 2 ^ n := by
+        have h1 : (k : ℝ) ≤ t * 2 ^ n := Nat.floor_le (mul_nonneg ht.1 hpow.le)
+        have h2 : t * 2 ^ n ≤ (2 ^ n : ℕ) := by
+          push_cast
+          nlinarith [ht.2, hpow]
+        exact_mod_cast le_trans h1 h2
+      have hk_le_t : (k : ℝ) / 2 ^ n ≤ t := by
+        rw [div_le_iff₀ hpow]
+        exact Nat.floor_le (mul_nonneg ht.1 hpow.le)
+      have hν_lt : ν (A t) < (k : ℝ) / 2 ^ n := by
+        have h1 : t * 2 ^ n < (k : ℝ) + 1 := Nat.lt_floor_add_one _
+        rw [lt_div_iff₀ hpow]
+        have h2 : (1 / 2 : ℝ) ^ n * 2 ^ n = 1 := by
+          rw [← mul_pow]; norm_num
+        nlinarith [hn, h1, hpow, mul_lt_mul_of_pos_right hn hpow, h2]
+      exact absurd (hlower n k hk_le hk_le_t) (not_le.mpr hν_lt)
+  have hmono : Monotone (fun t : Set.Icc (0 : ℝ) 1 => A t.1) := by
+    intro t u htu
+    refine (hA t.1).2 ?_
+    rintro a ⟨n, k, hk, hkt, rfl⟩
+    exact (hA u.1).1 ⟨n, k, hk, le_trans hkt htu, rfl⟩
+  refine ⟨fun t => A t.1, hmono, fun t => hνA t.1 t.2, ?_, ?_⟩
+  · intro t u htu
+    refine lt_of_le_of_ne (hmono htu.le) ?_
+    intro heq
+    have h := congrArg ν heq
+    rw [hνA t.1 t.2, hνA u.1 u.2] at h
+    exact (ne_of_lt (show t.1 < u.1 from htu)) h
+  · ext x
+    constructor
+    · rintro ⟨t, rfl⟩
+      change ν (A t.1) ∈ Set.Icc 0 1
+      rw [hνA t.1 t.2]
+      exact t.2
+    · intro hx
+      exact ⟨⟨x, hx⟩, hνA x hx⟩
+
+end CmcPositive
+
 
 end ConvexMeasureChain
