@@ -31,20 +31,22 @@ for f in sorted(ratings.glob('*.jsonl')):
   summary_status[r['status']]+=1
   # Only compute from explicit numeric axes, never from legacy one-dimensional values.
   v=[r.get(k) for k in ['K','A','I','D','T']]; r['total']=None;r['effective_A']=None;r['over_threshold']=None
-  if r['status'] in scored and all(isinstance(x,(int,float)) and 0<=x<=5 for x in v):
+  if r['status'] in scored and all(type(x) in (int,float) and 0<=x<=5 for x in v):
    k,raw,i,d,t=map(lambda x:Decimal(str(x)),v)
    eff=raw*min(Decimal(5),k+1)/5; total=(k+eff+i+d+t)/5
    r['effective_A']=float(eff);r['total']=float(total);r['score_exact']=str(total)
    interval=r.get('score_range')
-   if isinstance(interval,list) and len(interval)==2 and all(isinstance(x,(int,float)) for x in interval):
+   if isinstance(interval,list) and len(interval)==2 and all(type(x) in (int,float) for x in interval) and 0<=interval[0]<=interval[1]<=5:
     lo,hi=interval;r['over_threshold']='pending' if lo<4.2<=hi else 'yes' if lo>=4.2 else 'no'
    else:r['over_threshold']='yes' if total>=Decimal('4.20') else 'no'
    if r.get('score_status') not in {'independent','provisional','dual_review','disputed','pending','suspended'}:r['score_status']='provisional'
-   if total>=Decimal('4.50') and r['score_status']!='dual_review':r['score_status']='provisional';r['requires_second_review']=True
+   # Preserve historical ratings. The displayed review state is derived in calibration.js.
+   if total>=Decimal('4.00') and r['score_status']!='dual_review':r['requires_second_review']=True
+   if total>=Decimal('4.50') and r['score_status']!='dual_review':r['score_status']='provisional'
   else:
    r['score_status']=r.get('score_status') or 'pending'
    interval=r.get('score_range')
-   if r['status'] in scored and isinstance(interval,list) and len(interval)==2 and all(isinstance(x,(int,float)) for x in interval) and 0<=interval[0]<=interval[1]<=5:
+   if r['status'] in scored and isinstance(interval,list) and len(interval)==2 and all(type(x) in (int,float) for x in interval) and 0<=interval[0]<=interval[1]<=5:
     lo,hi=interval;r['over_threshold']='pending' if lo<4.2<=hi else 'yes' if lo>=4.2 else 'no'
     if r['score_status'] not in {'provisional','disputed','pending','suspended'}:r['score_status']='provisional'
   # Read only repository-tracked proof files. Directory links remain links.
