@@ -4,7 +4,7 @@
 
 此分支供按领域浏览。研究文件与来源提交逐字一致。请在主库修改原件，保留本分支的独立历史。跨领域条目和公共工程链接到主库。
 
-收录 **120** 个主题条目，另有 4 个跨领域入口。一行代表一个目录或一份独立稿件。标题取自其中一份材料，源码数量只用于定位。
+收录 **121** 个主题条目，另有 4 个跨领域入口。一行代表一个目录或一份独立稿件。标题取自其中一份材料，源码数量只用于定位。
 
 最近增补来源：[5384278](https://github.com/Infinilux/xiaoti-kuangzuo/commit/538427843edb3db0892f7540790e645cb421ed39)（以下增补稿与 main 逐字一致）。
 
@@ -32,6 +32,7 @@ Carmody Q28 加强稿来源：[9c5b14a](https://github.com/Infinilux/xiaoti-kuan
 
 | 问题 | 范围 | 入口 |
 |---|---|---|
+| [Tsaprounis Q6.1 · 高阶可延伸基数集合强迫刚性](problems/tsaprounis-q61-extendible-separation) | 纸稿：n≥2 集合强迫不能逐级降，一级类强迫可分离且一级集合强迫有实际正负地面；高阶类强迫未解。独立核验3.5872/5。 | [PaperProof.md](problems/tsaprounis-q61-extendible-separation/PaperProof.md) |
 | [Apter–Cummings Q2.12 · 正规测度闭包上界](problems/apter-cummings-q212-superstrong-upper) | 纸稿 · 超强高余共尾靶，非精确强度；3.80/5 | [PaperProof.md](problems/apter-cummings-q212-superstrong-upper/PaperProof.md) |
 | [Boney Q5.5 · λ-strong 语法刻画](problems/boney-q55-rank-substitution-strength) | 纸稿 · 秩替换类型省略，谓词与 Woodin 迁移；非普通紧致性，3.42/5 | [PaperProof.md](problems/boney-q55-rank-substitution-strength/PaperProof.md) |
 | [Goldberg §3.4 · 秩导出超积内部捕获逆命题](problems/goldberg-rank-derived-ultrapower-range) | 纸稿 · 一般集合反例，预定 ν-DC 与强 Collection 加强；独评4.32（待定） | [PaperProof.md](problems/goldberg-rank-derived-ultrapower-range/PaperProof.md) |
@@ -219,3 +220,5 @@ Carmody Q28 加强稿来源：[9c5b14a](https://github.com/Infinilux/xiaoti-kuan
 | [集合论、选择公理、强迫与基数不变量](https://github.com/Infinilux/xiaoti-kuangzuo/blob/main/research-audits/branch-review/subjects/set-theory.md) | [A parameter-free ordinal colouring in every model of ZF](https://github.com/Infinilux/xiaoti-kuangzuo/tree/main/problems/definable-ordinal-pair-partition-failure) | 结论讨论任意 ZF 模型上的可定义序数类着色，论证使用内部语法与反射。 |
 | [集合论、选择公理、强迫与基数不变量](https://github.com/Infinilux/xiaoti-kuangzuo/blob/main/research-audits/branch-review/subjects/set-theory.md) | [A strong-limit first gap in the spectrum of uniform ultrafilters](https://github.com/Infinilux/xiaoti-kuangzuo/tree/main/problems/strong-limit-first-uniform-ultrafilter-gap) | 主问题是无选择时均匀超滤子谱的缺口，证明用对称扩张。 |
 | [集合论、选择公理、强迫与基数不变量](https://github.com/Infinilux/xiaoti-kuangzuo/blob/main/research-audits/branch-review/subjects/set-theory.md) | [Two colours suffice uniformly at all finite class arities](https://github.com/Infinilux/xiaoti-kuangzuo/tree/main/problems/uniform-two-colour-class-ramsey) | 处理类 Ramsey 原理的颜色与元数，适合由类集合论检索。 |
+
+增补来源：[fa85be3](https://github.com/Infinilux/xiaoti-kuangzuo/commit/fa85be311c4e103294b119304fa2216cf370947c)。
