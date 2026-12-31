@@ -46,6 +46,25 @@ function reveal(node){
   node.animate([{opacity:.45,transform:'translateY(7px)'},{opacity:1,transform:'none'}],
     {duration:motion.enter,easing:motion.ease});
 }
+function changeLanguage(lang){
+  // 直接更新文字，避免浏览器的整页转场在语言切换时拦住后续点击。
+  const top=document.querySelector('.masthead').getBoundingClientRect().bottom;
+  const anchor=[...document.querySelectorAll('.record')].find(node=>{
+    const box=node.getBoundingClientRect();
+    return box.bottom>top&&box.top<=top;
+  });
+  const previousTop=anchor?.getBoundingClientRect().top;
+  language=lang;
+  applyLanguage();
+  const next=anchor&&$(anchor.id);
+  if(next)window.scrollBy({top:next.getBoundingClientRect().top-previousTop,behavior:'instant'});
+  updateNav();
+  if(reducedMotion.matches)return;
+  for(const node of document.querySelectorAll('main > section, .site-footer')){
+    const box=node.getBoundingClientRect();
+    if(box.bottom>top&&box.top<window.innerHeight)reveal(node);
+  }
+}
 function changeView(update){
   if(reducedMotion.matches)return update();
   // 翻页跨越整页长列表，用视口快照过渡，避免快速滚过几十条记录。
@@ -185,21 +204,7 @@ $('filters').addEventListener('submit',e=>e.preventDefault());
 function focusPage(){const first=document.querySelector('.record > summary');if(first)first.focus({preventScroll:true});$('ranking').scrollIntoView({behavior:'instant',block:'start'});}
 for(const lang of ['zh','en']){
   $('lang-'+lang).addEventListener('click',()=>{
-    if(language===lang)return;
-    changeView(()=>{
-      // 中英文字数差异较大，保持当前阅读的条目在原来的视口位置。
-      const top=document.querySelector('.masthead').getBoundingClientRect().bottom;
-      const anchor=[...document.querySelectorAll('.record')].find(node=>{
-        const box=node.getBoundingClientRect();
-        return box.bottom>top&&box.top<=top;
-      });
-      const previousTop=anchor?.getBoundingClientRect().top;
-      language=lang;
-      applyLanguage();
-      const next=anchor&&$(anchor.id);
-      if(next)window.scrollBy({top:next.getBoundingClientRect().top-previousTop,behavior:'instant'});
-      updateNav();
-    });
+    if(language!==lang)changeLanguage(lang);
   });
 }
 $('search').addEventListener('input',()=>{page=1;renderList()});
