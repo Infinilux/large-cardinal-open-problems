@@ -17,7 +17,7 @@ The new input is Gabriel Goldberg, *A canonical model of set theory*, [author's 
 
 The original canonical-model paper's AI statement gives its development and audit credits. We explicitly rely on these theorems as literature inputs, not on the manuscript's HOD-refutation conclusion. If the canonical-model theorem requires correction, the relative-consistency conclusion below depends on precisely the displayed inputs surviving.
 
-**Main conclusion, relative to those inputs.** Consistency of ZFC + a proper class of extendibles implies consistency of ZF + a proper class of supercompact cardinals (in the embedding sense of Definition 3.1 of Duncan–Goldberg–Karagila) + ¬SVC. In particular, the broad relative-consistency question in Q5.2 has an affirmative solution from a ZFC large-cardinal hypothesis, if the cited canonical-model inputs are valid.
+**Main conclusion, relative to those inputs.** Consistency of ZFC + a proper class of extendibles implies consistency of ZF + a proper class of supercompact cardinals (in the embedding sense of Definition 3.1 of Duncan–Goldberg–Karagila) + ¬SVC. In particular, the broad relative-consistency question in Q5.2 has an affirmative solution from a ZFC large-cardinal hypothesis, if the cited canonical-model inputs are valid. The very same model is a countermodel to Woodin's **Axiom of Choice Conjecture (ZF)**; see §4.1 for the exact source statement and the distinction from the manuscript's own HOD result.
 
 For completeness, the following purely ZF obstruction explains why the measurable successors provided by that construction rule out SVC even when the choice-restoring forcing is non-wellorderable.
 
@@ -124,6 +124,19 @@ The restriction \(j_0=j\upharpoonright V_\gamma^N\) is a set in N, elementary fr
 
 Together with ¬SVC this yields the Main conclusion, and indeed nontrivial failure of choice at every such κ.
 
+### 4.1. Corollary: the Axiom of Choice Conjecture
+
+In Woodin, *In search of Ultimate-L: the 19th Midrasha Mathematicae Lectures*, Bull. Symbolic Logic 23 (2017), 1–109, [Definition 3.51, printed p. 29](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/BDBD4F26AC73B54AA7CD76CD5808B957/S1079898616000342a.pdf/div-class-title-in-search-of-ultimate-span-class-italic-l-span-the-19th-midrasha-mathematicae-lectures-div.pdf#page=29), the Axiom of Choice Conjecture is precisely the assertion in ZF that for any extendible cardinal δ, forcing with Coll(ω,V_δ) restores AC in the whole generic extension of the universe. It is not an assertion about AC merely inside the rank V_δ. Duncan–Goldberg–Karagila restate it in §3 as SVC with seed V_δ (the corresponding finite-sequence formulation of Fact 2.2 is equivalent here since the relevant extendible ranks are closed under finite tuples).
+
+The canonical model N just analyzed has a proper class of extendible cardinals and fails SVC. In particular, for any of its extendibles δ, the set forcing Coll(ω,V_δ^N), computed in N, cannot have an extension satisfying AC, by Corollary 3 (or the ambient argument in §3). This is a countermodel to the exact assertion of Definition 3.51 from a ZFC-compatible large-cardinal hypothesis:
+
+    Con(ZFC + a proper class of extendibles)
+      implies Con(ZF + a proper class of extendibles + ¬Woodin's AC Conjecture),
+
+relative to the stated canonical-model inputs.
+
+Thus the same implication both answers Hayut–Karagila/Duncan–Goldberg–Karagila Q5.2 and supplies a conditional negative resolution of a named Woodin conjecture. The latter is distinct from the HOD conjecture, whose refutation is already Theorem 3.11 of Goldberg's source. The new implication is the no-SVC conclusion; the underlying N construction belongs entirely to the source author. No separate independent contribution is counted for the two applications. Targeted searches for the AC conjecture and the canonical model did not find an explicit prior announcement of this particular consequence, and the inspected canonical-model manuscript did not explicitly state the SVC assertion or the AC conjecture's failure. This is only a bounded provenance check, not a historical-priority claim.
+
 ## 5. Scope and novelty
 
 * This is a positive relative-consistency deduction from **a proper class of extendibles in ZFC**, not from a single supercompact and not from a Reinhardt cardinal. Reducing the large-cardinal upper bound to one supercompact remains an open part of the authors' program.
@@ -138,3 +151,5 @@ Together with ¬SVC this yields the Main conclusion, and indeed nontrivial failu
 * Y. Hayut, A. Karagila, *Critical cardinals*, Israel J. Math. 236 (2020), 449–472, [arXiv:1805.02533](https://arxiv.org/abs/1805.02533).
 * G. Goldberg, *A canonical model of set theory*, [author manuscript](https://math.berkeley.edu/~goldberg/Papers/CanonicalModel.pdf) (December 2026), Proposition 2.4, Theorems 2.8, 3.7, 3.9, Propositions 3.12 and 3.13.
 * A. Blass, *Injectivity, projectivity, and the axiom of choice*, Trans. Amer. Math. Soc. 255 (1979), 31–59, Theorem 4.6, as cited by Duncan–Goldberg–Karagila.
+
+* W. H. Woodin, *In search of Ultimate-L: the 19th Midrasha Mathematicae Lectures*, Bull. Symbolic Logic 23 (2017), 1–109, Definition 3.51 ([published PDF](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/BDBD4F26AC73B54AA7CD76CD5808B957/S1079898616000342a.pdf/div-class-title-in-search-of-ultimate-span-class-italic-l-span-the-19th-midrasha-mathematicae-lectures-div.pdf#page=29)).
