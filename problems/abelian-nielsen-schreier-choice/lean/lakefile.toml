@@ -1,0 +1,7 @@
+name = "AbelianPaper"
+version = "0.1.0"
+defaultTargets = ["PowerSetChoice"]
+
+[[lean_lib]]
+name = "PowerSetChoice"
+roots = ["AbelianChoice", "FoundationFree", "PowerSetChoice"]
