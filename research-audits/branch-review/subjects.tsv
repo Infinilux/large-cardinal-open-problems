@@ -317,6 +317,7 @@ problems/karagila-yuan-critical-embeddings	inner-models
 problems/katetov-ef-ideals	set-theory
 problems/kaufmann-full-satisfaction-tree-antichain	logic-model-theory
 problems/keisler-omega1-uniform-slalom	set-theory
+problems/konecny-hypertournament-eppa-witnesses	logic-model-theory
 problems/krein-property-weak-topology	analysis-probability
 problems/kunen-paris-maximal-tukey-free-family	set-theory
 problems/laver-ultrafilters-random-model	set-theory
@@ -399,6 +400,7 @@ problems/reflecting-ordinals-ccc-increase	inner-models
 problems/regular-graph-pseudofiniteness	logic-model-theory
 problems/rudin-blass-directedness	set-theory
 problems/sacks-iteration-reflecting-ordinals	inner-models
+problems/schindler-wilson-baire-thin-set-additivity	inner-models
 problems/schlutzenberg-definable-maximal-independent-family	inner-models
 problems/selective-ultrafilter-rank	set-theory
 problems/semicosimplicial-hilbert-normal-extension	analysis-probability
