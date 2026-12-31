@@ -84,7 +84,7 @@ We have proved:
     If R is proper in V[G], then V[G] has the same countable
     ordinal sequences as V, and preserves the original ω₁.            (3)
 
-Thus R alone detects not only all real-adding forcings (without assuming properness of P), but also all other forcings adding new countable ordinal sequences or collapsing ω₁. It is one uniform poset for the given size-bound θ. This is the main strengthening of the classical Shelah–Goldstern argument used here.
+Thus R alone detects not only all real-adding forcings (without assuming properness of P), but also all other forcings adding new countable ordinal sequences or collapsing ω₁. In fact this is an exact criterion for the fixed collapse R in all P-generic extensions: (i) R is proper; (ii) R is σ-closed; (iii) V and V[G] have the same countable sequences of ordinals, are equivalent. We proved (i)⇒(iii). For (iii)⇒(ii), fix an old wellordering of the set R and code an arbitrary W-descending ω-sequence of R-conditions by its ordinal indices. The code, and hence the sequence, is old, so the ground σ-closure supplies a lower bound in R. The implication (ii)⇒(i) holds in ZFC. It is one uniform poset for the given size-bound θ. This is the main strengthening of the classical Shelah–Goldstern argument used here.
 
 ## 3. Every first new uncountable ordinal sequence can be detected
 
