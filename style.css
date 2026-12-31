@@ -309,3 +309,25 @@ p {text-wrap:pretty;overflow-wrap:break-word}
   .formula {color:var(--ink);background:var(--white);border:1px solid var(--ink)}
   .formula small,.formula-caption {color:var(--muted)}
 }
+
+/* Score provenance and external benchmarks */
+.trial-score {font-size:var(--text-small);font-variant-numeric:tabular-nums}
+.review-note {border-inline-start:3px solid var(--ink);padding:14px 18px;background:var(--paper);margin-block:8px 24px}
+.review-note h3,.review-note p {margin:0 0 6px;font-size:var(--text-small)}
+.benchmark-table {border-collapse:collapse;width:100%;table-layout:fixed;font-size:var(--text-small);font-variant-numeric:tabular-nums}
+.benchmark-table th,.benchmark-table td {vertical-align:top;text-align:end;padding:14px 6px;border-block-end:1px solid var(--line);overflow-wrap:anywhere}
+.benchmark-table th:first-child {width:57%;text-align:start}
+.benchmark-table thead {border-block:2px solid var(--ink)}
+.benchmark-table tbody th {font-weight:550}
+.axis-values,.bench-reason {display:block;font-weight:400;font-size:var(--text-caption);margin-block-start:5px}
+.axis-values {font-family:var(--mono)}
+.bench-reason {color:var(--muted)}
+#benchmarks .detail-top {margin-block-start:16px}
+@media(max-width:700px){
+  .benchmark-table,.benchmark-table thead,.benchmark-table tbody {display:block}
+  .benchmark-table tr {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block-end:1px solid var(--line)}
+  .benchmark-table th:first-child {grid-column:1/-1;width:auto}
+  .benchmark-table th,.benchmark-table td {border:0;text-align:start;padding:8px 3px}
+  .benchmark-table thead {position:sticky;top:var(--header-offset);background:var(--paper);font-size:var(--text-caption)}
+  .benchmark-table thead th:first-child {position:absolute;clip-path:inset(50%)}
+}

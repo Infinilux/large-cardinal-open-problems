@@ -6,8 +6,9 @@
   <meta name="description" content="小题狂做：数学开问题、证明与研究成果评分档案 / Mathematical open problems, proofs and research assessment.">
   <meta name="color-scheme" content="light">
   <title>小题狂做 · Research Index</title>
-  <link rel="stylesheet" href="style.css?v=53a01510">
-  <script src="app.js?v=2e8851fe" defer></script>
+  <link rel="stylesheet" href="style.css?v=d0231768">
+  <script src="calibration.js?v=308a7eb8" defer></script>
+  <script src="app.js?v=01f943a7" defer></script>
 </head>
 <body>
   <a class="skip" href="#ranking" data-i18n="skip">跳到研究索引</a>
@@ -68,13 +69,14 @@
       <noscript><p>启用 JavaScript 以查询研究档案。 Enable JavaScript to browse the archive. <a href="https://github.com/Infinilux/xiaoti-kuangzuo">GitHub</a></p></noscript>
     </section>
     <section id="method" class="shell method" aria-labelledby="method-title">
-      <div class="section-head"><div><h2 id="method-title" data-i18n="methodTitle">评分方法 v1.3</h2></div><span class="mono small" data-i18n="methodVersion">版本 1.3</span></div>
+      <div class="section-head"><div><h2 id="method-title" data-i18n="methodTitle">评分方法 v1.4</h2></div><span class="mono small" data-i18n="methodVersion">锚点校准</span></div>
       <div class="method-intro"><p data-i18n="methodIntro">选题分用于计划研究顺序，成果分体现实际完成的数学增量。五个分量均为 0–5 分，以 0.1 为基本刻度；只在显示最终结果时舍入。</p><div class="formula"><div class="formula-caption" data-i18n="formulaCaption">实际成果分</div><div class="equation">A<sub>eff</sub> = A · min(5, K + 1) / 5</div><div class="equation">S = (K + A<sub>eff</sub> + I + D + T) / 5</div><small data-i18n="formulaNote">核心程度较低时，实际计入的原题幅度相应降低。</small></div></div>
+      <div id="benchmarks" class="calibration"></div>
       <div class="rubric-table" id="rubric" role="list"></div>
       <div id="anchors" class="calibration"></div>
       <div class="method-grid">
         <article><h3 data-i18n="priorityTitle">优先线与入库</h3><p data-i18n="priorityText">选题分 ≥ 4.20 优先研究，低于 4.20 并不意味着不得收录。一个完整的小结论也可能值得保留，但不能因此抬高分数。</p></article>
-        <article><h3 data-i18n="reviewTitle">独立评分与不确定性</h3><p data-i18n="reviewText">正式分由非证明者给出；≥ 4.50 的成果需要两名独立评分者。证据不足时保留区间、评分状态，不以空白代替结论，也不把区间上限当成正式分。</p></article>
+        <article><h3 data-i18n="reviewTitle">独立评分与不确定性</h3><p data-i18n="reviewText">正式分由非证明者给出；≥ 4.00 的成果需要两名独立评分者。证据不足时保留区间、评分状态，不以空白代替结论，也不把区间上限当成正式分。</p></article>
         <article><h3 data-i18n="verificationTitle">核验与先案</h3><p data-i18n="verificationText">引用原题与明确的先案，区分完整原题、独立分问、局部结论、条件结论与未解。不以 Lean 已检查某个定理替代对原题范围的审查。</p></article>
       </div>
     </section>
