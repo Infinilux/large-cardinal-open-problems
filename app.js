@@ -397,17 +397,21 @@ const perPage = 24,
 const priority = 4.2;
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const motion = { enter: 210, open: 310, close: 220, ease: 'cubic-bezier(.22,.72,.25,1)' };
+const revealAnimations = new WeakMap();
+const reportOpen = new Set();
 
 // 仅在切换结果时入场，连续输入搜索词时保持列表稳定。
 function reveal(node) {
   if (reducedMotion.matches || !node.animate) return;
-  node.animate(
-    [
-      { opacity: 0.45, transform: 'translateY(7px)' },
-      { opacity: 1, transform: 'none' }
-    ],
-    { duration: motion.enter, easing: motion.ease }
-  );
+  // A second input should replace, not stack, an in-progress transition.
+  const old = revealAnimations.get(node);
+  const current = old?.playState === 'running' ? getComputedStyle(node) : null;
+  const from = current ? { opacity: current.opacity, transform: current.transform } :
+    { opacity: 0.8, transform: 'translateY(4px)' };
+  old?.cancel();
+  const animation = node.animate([from, { opacity: 1, transform: 'none' }],
+    { duration: motion.enter, easing: motion.ease });
+  revealAnimations.set(node, animation);
 }
 function changeLanguage(lang) {
   // 直接更新文字，避免浏览器的整页转场在语言切换时拦住后续点击。
@@ -473,6 +477,27 @@ function resizePanel(panel, show, update, finish) {
     animation.cancel();
     finish?.();
   };
+}
+// Use the same reversible height transition for smaller native disclosures.
+function animateDisclosure(details, summary, panel, onChange) {
+  summary.addEventListener('click', event => {
+    if (event.defaultPrevented || !panel.animate) return;
+    if (reducedMotion.matches && !details.classList.contains('closing')) return;
+    event.preventDefault();
+    const show = !details.open || details.classList.contains('closing');
+    details.classList.toggle('closing', !show);
+    onChange?.(show);
+    resizePanel(panel, show, () => { details.open = true; }, () => {
+      if (!show) {
+        details.open = false;
+        details.classList.remove('closing');
+        panel.inert = false;
+      }
+    });
+  });
+  details.addEventListener('toggle', () => {
+    if (details.isConnected && !details.classList.contains('closing')) onChange?.(details.open);
+  });
 }
 function exists(v) {
   return v !== null && v !== undefined && v !== '';
@@ -1292,7 +1317,7 @@ function selectAnchor(a) {
     )
   );
   const notes = el('details', 'axis-notes');
-  notes.open = !!box.querySelector('.axis-notes[open]');
+  notes.open = !!box.querySelector('.axis-notes[open]:not(.closing)');
   const list = el('ol');
   for (const [i, reason] of reasons.entries()) {
     const key = rubric[i];
@@ -1301,7 +1326,11 @@ function selectAnchor(a) {
     line.append(el('strong', '', label), el('span', '', reason));
     list.append(line);
   }
-  notes.append(el('summary', '', pick('查看五项暂评理由', 'Why these five ratings?')), list);
+  const summary = el('summary', '', pick('查看五项暂评理由', 'Why these five ratings?'));
+  const panel = el('div', 'disclosure-panel');
+  panel.append(list);
+  notes.append(summary, panel);
+  animateDisclosure(notes, summary, panel);
   box.classList.toggle('comparing', !!comparison);
   if (comparison) box.replaceChildren(compareBand(a, comparison), content, axes, notes);
   else box.replaceChildren(content, axes, notes);
@@ -1516,7 +1545,14 @@ function renderReport(r) {
       copy.textContent = t('copyManual');
     }
   });
-  report.append(head, lines, copy);
+  const panel = el('div', 'disclosure-panel');
+  panel.append(lines, copy);
+  report.open = reportOpen.has(r._key);
+  report.append(head, panel);
+  animateDisclosure(report, head, panel, show => {
+    if (show) reportOpen.add(r._key);
+    else reportOpen.delete(r._key);
+  });
   return report;
 }
 function readingNote(r) {
