@@ -1,7 +1,12 @@
 name = "AbelianPaper"
 version = "0.1.0"
-defaultTargets = ["PowerSetChoice"]
+defaultTargets = ["PowerSetChoice", "AbelianTorsionBasis", "AbelianRetractCore"]
 
 [[lean_lib]]
 name = "PowerSetChoice"
-roots = ["AbelianChoice", "FoundationFree", "PowerSetChoice"]
+roots = ["AbelianChoice", "FoundationFree", "PowerSetChoice", "AbelianTorsionBasis"]
+
+[[lean_lib]]
+name = "AbelianRetractCore"
+srcDir = "../../../research-audits"
+roots = ["AbelianRingRetractCheck", "AbelianTaggedEpimorphismCheck", "AbelianVariableRetractCheck", "AbelianTorsionSectionCheck", "AbelianQuotientCheck"]

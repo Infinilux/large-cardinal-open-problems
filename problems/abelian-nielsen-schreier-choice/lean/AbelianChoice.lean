@@ -282,14 +282,14 @@ structure FreeCoordinates (m : I → Int) (B : Type w) where
   scale : ∀ k a, toVec (a.scale k) = (toVec a).scale k
   range : ∀ f, Kernel m f ↔ ∃ a, toVec a = f
 
-private theorem sub_rem {α : Type u} (m : Int) (c : Vec α) :
+theorem sub_rem {α : Type u} (m : Int) (c : Vec α) :
     c.sub (c.rem m) = (c.div m).scale m := by
   ext x
   change c.coeff x - c.coeff x % m = m * (c.coeff x / m)
   have hh := Int.mul_ediv_add_emod (c.coeff x) m
   omega
 
-private theorem same_rem {α : Type u} {m : Int} {c d w : Vec α}
+theorem same_rem {α : Type u} {m : Int} {c d w : Vec α}
     (h : c.sub d = w.scale m) : c.rem m = d.rem m := by
   ext x
   have hc := congrArg (fun v : Vec α => v.coeff x) h

@@ -1,4 +1,5 @@
 import FoundationFree
+import AbelianVariableRetractCheck
 
 /-! 第 3 节的类型层证明。显式假设幂集判等；不编码一阶 ZF 模型或满足关系。 -/
 
@@ -195,6 +196,80 @@ theorem ns_kernel_choice :
     · rintro s t x hx ⟨_,hm,_⟩
       exact hm.2 (singleton_size hx)
 
+/-- 第 6 节：用同一个实际回缩处理所有非空子集。无限块先取非零支撑，
+有限非单点块按最小余数严格递降，直到只剩一个元素。 -/
+theorem ns_retract_choice {J : Type w}
+    (M : AbelianTaggedEpimorphism.PullbackRetract (X := @NS_elem Y) NS_mod J) :
+    ∃ g : SetIndex Y → Y → Prop,
+      (∀ i x, g i x → mem i x) ∧ (∀ i, ∃ x, g i x) ∧
+      ∀ i x y, g i x → g i y → x = y := by
+  letI : DecidableEq Y := ns_point_dec
+  have hm (b : NS_block Y) : NS_mod b ≠ 0 := by have := ns_mod_ge b; omega
+  let P (b : NS_block Y) (x : NS_elem b) :=
+    ∃ z, AbelianVariableRetract.Lift M b z ∧
+      if HasSize b.val.1 then
+        ∀ y : NS_elem b, z.coeff ⟨b,x⟩ % NS_mod b ≤ z.coeff ⟨b,y⟩ % NS_mod b
+      else z.coeff ⟨b,x⟩ ≠ 0
+  let N (s t : SetIndex Y) :=
+    ∃ (m : Int) (h : Prescribed s m ∧ ¬ Size s 1),
+      ∀ y, mem t y ↔ ∃ hy : s.val y, P ⟨(s,m),h⟩ ⟨y,hy⟩
+  refine ⟨Take mem N, ?_, ?_, ?_⟩
+  · intro i x hx
+    apply take_mem mem N _ hx
+    rintro s t ⟨m,h,e⟩ y hy
+    exact ((e y).mp hy).elim (fun ht _ => ht)
+  · apply take_total mem N Size
+    · intro i n hi
+      by_cases hsmall : n < 2
+      · exact Or.inl (size_singleton hi hsmall)
+      · have hbig : 2 ≤ n := by omega
+        have hs : HasSize i := ⟨n,hi⟩
+        let b : NS_block Y := ⟨(i,n),Or.inl ⟨n,hi,hbig,rfl⟩,
+          fun h => hsmall (by rw [size_unique hi h]; decide)⟩
+        obtain ⟨l,hl,ha,hn⟩ := hi
+        obtain ⟨z,hz,r,hr,he,hsz,hp⟩ :=
+          AbelianVariableRetract.ns_min_residue_block M b l hl ha
+            (by omega) (by simp [b,NS_mod,hn])
+        have hP (x : NS_elem b) : x ∈ r ↔ P b x := by
+          have hb : HasSize b.val.1 := hs
+          simp only [P,ite_eq_left hb]
+          exact ⟨fun h => ⟨z,hz,(hp x).mp h⟩,fun ⟨z',hz',h⟩ =>
+            (hp x).mpr (AbelianVariableRetract.lift_unique_value M (hm b) hz' hz ▸ h)⟩
+        have hnon : ∃ x, P b x := by
+          cases r with
+          | nil => exact (he rfl).elim
+          | cons x xs => exact ⟨x,(hP _).mp List.mem_cons_self⟩
+        refine Or.inr ⟨subIndex i (P b) hnon,r.length,⟨n,b.property,?_⟩,
+          build_subIndex i (P b) r hr hnon hP,by omega⟩
+        intro y
+        rfl
+    · intro i
+      by_cases hs : HasSize i
+      · exact Or.inl hs
+      · let b : NS_block Y := ⟨(i,2),Or.inr ⟨fun n h => (hs ⟨n,h⟩).elim,rfl⟩,
+          fun h => hs ⟨1,h⟩⟩
+        obtain ⟨r,hr,he,hp⟩ := AbelianVariableRetract.ns_retract_support M b
+          (by change (1 : Int) < 2; decide) (elem_nonempty i)
+        have hP (x : NS_elem b) : x ∈ r ↔ P b x := by
+          have hb : ¬ HasSize b.val.1 := hs
+          simpa only [P,ite_eq_right hb] using hp x
+        have hnon : ∃ x, P b x := by
+          cases r with
+          | nil => exact (he rfl).elim
+          | cons x xs => exact ⟨x,(hP _).mp List.mem_cons_self⟩
+        refine Or.inr ⟨subIndex i (P b) hnon,r.length,⟨2,b.property,?_⟩,
+          build_subIndex i (P b) r hr hnon hP⟩
+        intro y
+        rfl
+  · intro i x y hx hy
+    apply take_unique mem N _ _ hx hy
+    · rintro s t u ⟨m,hm,h⟩ ⟨n,hn,g⟩
+      have e := (prescribed_spec s).2 m n hm.1 hn.1
+      subst n
+      exact Subtype.ext (funext (fun y => propext ((h y).trans (g y).symm)))
+    · rintro s t x hx ⟨_,hm,_⟩
+      exact hm.2 (singleton_size hx)
+
 end Assembly
 
 /-- 在标准自由阿贝尔群 ℤ⁽ˢ⁾ 上陈述原假设。非空且对差封闭即为子群；
@@ -248,6 +323,30 @@ theorem ns_family_choice {Y : Type u} [DecidableEq (Y → Prop)]
   obtain ⟨g,hm,ht,hu⟩ := ns_kernel_choice A
   let s : I → SetIndex Y := fun i => ⟨X i,hne i⟩
   exact ⟨fun i => g (s i), fun i => hm (s i), fun i => ht (s i), fun i => hu (s i)⟩
+
+/-- 第 2 节的较弱假设：只对包含 m 倍全部向量的子群要求自由。 -/
+def NS_free_exponent (m : Int) (S : Type u) : Prop :=
+  ∀ G : Vec S → Prop, (∀ f : Vec S, G (f.scale m)) →
+    (∀ f g, G f → G g → G (f.sub g)) →
+    ∃ (B : Type u) (e : Vec B → Vec S), (∀ a b, e a = e b → a = b) ∧
+      (∀ a b, e (a.sub b) = (e a).sub (e b)) ∧ (∀ f, G f ↔ ∃ a, e a = f)
+
+/-- 常模同余核确实包含全部 m 倍向量，由它的一组基得到原族的多重选择。
+    多重选择推出 AC 是纸稿另行引用的经典定理，不在此处假定或重证。 -/
+theorem ns_exponent_multiple_choice {I : Type u} {X : I → Type w}
+    [DecidableEq I] [DecidableEq (Sigma X)] {m : Int} (hm : 2 ≤ m)
+    (H : ∀ i, Nonempty (X i)) (hNS : NS_free_exponent m (Sigma X)) :
+    ∃ C : ∀ i, X i → Prop, ∀ i,
+      (∃ l : List (X i), ∀ x, C i x → x ∈ l) ∧ ∃ x, C i x := by
+  let K := Kernel (X := X) (fun _ => m)
+  have hmul (f : Vec (Sigma X)) : K (f.scale m) := by
+    intro i z hz
+    obtain ⟨a,ha⟩ := block_exists i f
+    rw [sum_unique hz (block_scale m ha)]
+    simp
+  obtain ⟨B,e,he,hd,hr⟩ := hNS K hmul (fun _ _ => kernel_sub)
+  let A : FreeCoordinates (X := X) (fun _ => m) B := ⟨e,he,hd,ns_scale hd,hr⟩
+  exact ⟨A.Selected, A.multiple_choice H (fun _ => hm)⟩
 
 end AbelianChoice
 
