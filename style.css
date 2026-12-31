@@ -13,7 +13,7 @@
   --header-offset:82px;
 }
 * {box-sizing:border-box}
-html {overflow-x:clip;scroll-padding-block-start:var(--header-offset)}
+html {overflow-x:clip;scrollbar-gutter:stable;scroll-padding-block-start:var(--header-offset)}
 body {margin:0;overflow-x:clip;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:var(--text-body);line-height:1.6;hyphens:auto}
 [hidden] {display:none!important}
 a {color:inherit;text-decoration-line:underline;text-decoration-thickness:1px;text-underline-offset:.2em;text-decoration-skip-ink:auto}
@@ -274,6 +274,8 @@ p {text-wrap:pretty;overflow-wrap:break-word}
   }
   /* 固定页眉单独过渡，避免翻页时跟着正文移动。 */
   .masthead {view-transition-name:masthead}
+  /* 转场期间也允许直接操作已更新的条目。 */
+  ::view-transition {pointer-events:none}
   ::view-transition-group(*) {animation-duration:220ms}
   ::view-transition-new(root) {animation:index-enter 240ms cubic-bezier(.22,.72,.25,1) both}
   ::view-transition-old(root) {animation:index-leave 160ms ease-out both}
