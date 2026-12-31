@@ -2,6 +2,8 @@
 
 从文献中的具体问题出发，整理原题、候选证明、反例和 Lean 核验。重点方向是集合论、内模型、大基数、数理逻辑与模型论。
 
+[**在线索引 · 专题与难度分布**](https://infinilux.github.io/xiaoti-kuangzuo/) · [成果分与 4.20 优先线](https://infinilux.github.io/xiaoti-kuangzuo/?mode=actual#explore) · [已发表定理对照](https://infinilux.github.io/xiaoti-kuangzuo/#scale) · [重要性评分规则 v1.3](score-site/RUBRIC.md)
+
 [**预印本合订本 · 第一卷（5 篇，34 页）**](collected-papers/Collected-Preprints.pdf) · [目录与 Hexagon 状态（2 篇公开，3 篇已提交）](collected-papers/README.md)
 
 [按题号找定理](research-audits/branch-review/questions.md) · [18 组推理核验](research-audits/branch-review/README.md) · [预印本 PDF 与 TeX](research-audits/lean-preprint-cores/preprints/README.md) · [研究记录](ResearchBacklog.zh.md) · [来源与归属](PROVENANCE.md) · [English](#english-introduction)
@@ -45,6 +47,8 @@
 完整正本在 [`main`](https://github.com/Infinilux/xiaoti-kuangzuo/tree/main)。[`formalize/preprint-theorem`](https://github.com/Infinilux/xiaoti-kuangzuo/tree/formalize/preprint-theorem) 用于核验中的改动，发布后与主库对齐。九个 `topics/*` 分支从完整正本生成，只供阅读。修改请提交到完整分支。[分类清单](research-audits/TopicBranchManifest.json) · [同步与检查](research-audits/branch-review/MAINTENANCE.md)
 
 ## English Introduction
+
+[Interactive index](https://infinilux.github.io/xiaoti-kuangzuo/) · [Published theorem benchmarks](https://infinilux.github.io/xiaoti-kuangzuo/#scale) · [Importance rubric](https://infinilux.github.io/xiaoti-kuangzuo/#method)
 
 This archive follows specific questions from the literature through written arguments, counterexamples and Lean checks. Start with the [question index](research-audits/branch-review/questions.md), [verification scopes](research-audits/branch-review/README.md) or [preprint drafts](research-audits/lean-preprint-cores/preprints/README.md). Each project states the mathematical inputs and the conclusion checked. The subject indexes count directories and manuscripts. A result may be conditional, partial or awaiting review.
 

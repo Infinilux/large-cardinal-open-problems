@@ -31,5 +31,5 @@ const fields=C.axes.map((axis,i)=>{
   const diff=trials.filter(a=>typeof a.trial.v[i]==='number').map(a=>a.trial.original[i]-a.trial.v[i]);
   return {axis,n:diff.length,meanOriginalMinusTrial:diff.length?diff.reduce((x,y)=>x+y)/diff.length:null};
 });
-const counts=Object.fromEntries(['second','repeat','preset'].map(f=>[f,queue.filter(a=>a.flags.includes(f)).length]));
+const counts=Object.fromEntries(['second','repeat','preset','inconsistent'].map(f=>[f,queue.filter(a=>a.flags.includes(f)).length]));
 console.log(JSON.stringify({comparisons,counts,fields,trials,queue:queue.map(({id,flags})=>({id,flags}))},null,2));
