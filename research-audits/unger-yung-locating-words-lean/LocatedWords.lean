@@ -409,23 +409,27 @@ theorem U_loc_valid {A : Type*} {w : Seq A} (hn : U_nonempty w) (hg : U_gap w) :
 theorem U_F_valid {A : Type*} (w : Seq A) (h : U_nonempty w) : U_locseq (U_F w) :=
   U_loc_valid (U_group_nonempty h) (fun _ _ hij => U_group_sep h hij)
 
-private theorem U_eval_bits {A : Type*} {w : Seq (Option A)} (hg : U_gap w)
-    (p : List (ℕ × A)) (hp : p.Pairwise (fun a b => a.1 < b.1)) :
-    (U_eval w p).length.bitIndices = p.flatMap fun a => (w a.1).length.bitIndices := by
+/-- 任意有限个二进制支集相隔的词，其连接无进位。 -/
+private theorem U_flat_bits {A B : Type*} (p : List B) (v : B → W A)
+    (h : p.Pairwise (fun a b => U_sep (v a).length (v b).length)) :
+    (p.flatMap v).length.bitIndices = p.flatMap fun a => (v a).length.bitIndices := by
   induction p with
-  | nil => simp [U_eval]
+  | nil => simp
   | cons a l ih =>
-    rw [List.pairwise_cons] at hp
-    have he := ih hp.2
-    have hsep : U_sep (U_sub (w a.1) a.2).length (U_eval w l).length := by
+    rw [List.pairwise_cons] at h
+    have he := ih h.2
+    have hs : U_sep (v a).length (l.flatMap v).length := by
       intro i hi j hj
       rw [he,List.mem_flatMap] at hj
       obtain ⟨b,hb,hj⟩ := hj
-      apply hg _ _ (hp.1 b hb) i _ j hj
-      simpa [U_sub] using hi
-    rw [show U_eval w (a::l) = U_sub (w a.1) a.2 ++ U_eval w l by rfl,List.length_append]
-    rw [U_bits_append hsep,he]
-    simp [U_sub,List.flatMap_cons]
+      exact h.1 b hb i hi j hj
+    rw [List.flatMap_cons,List.length_append,U_bits_append hs,he,List.flatMap_cons]
+
+private theorem U_eval_bits {A : Type*} {w : Seq (Option A)} (hg : U_gap w)
+    (p : List (ℕ × A)) (hp : p.Pairwise (fun a b => a.1 < b.1)) :
+    (U_eval w p).length.bitIndices = p.flatMap fun a => (w a.1).length.bitIndices := by
+  simpa [U_eval,U_sub] using U_flat_bits p (fun a => U_sub (w a.1) a.2)
+    (hp.imp fun {a b} hab => by simpa [U_sub] using hg a.1 b.1 hab)
 
 private theorem U_eval_loc {A : Type*} {w : Seq (Option A)} (hg : U_gap w)
     (p : List (ℕ × A)) (hp : p.Pairwise (fun a b => a.1 < b.1)) :
@@ -458,20 +462,72 @@ private theorem U_expand {A : Type*} {L : ℕ → Set A} (hL : Monotone L)
   rw [← he]
   simp [P,U_eval,U_sub,U_I,U_group,U_block,List.flatMap_assoc,List.map_flatMap,List.flatMap_map]
 
-/-- 原稿 Q7.2 主结论：存在总连续定位 F；每个变量词锥都有变量定位锥
-被 F 覆盖，而且在该目标锥上逐词抹去定位就是连续右逆。 -/
-theorem U_q72 {A : Type*} (L : ℕ → Set A) (hL : Monotone L)
+/-- regroup 的任意有限连接，仍是源锥中的合法跨度词。
+只需展开所有输入下标，不需要对长度表示另外证明唯一性。 -/
+private theorem U_group_span {A : Type*} {L : ℕ → Set A}
+    {w : Seq (Option A)} {a : Seq A} (h : U_cone L w a)
+    (I : List ℕ) (hI : I ≠ []) (hs : I.SortedLT) :
+    U_span L w (I.flatMap (U_group a)) := by
+  let J := I.flatMap (U_I a)
+  have hJ : J ≠ [] := by
+    intro e
+    obtain ⟨i,hi⟩ := List.exists_mem_of_ne_nil I hI
+    exact U_I_nonempty a i (List.flatMap_eq_nil_iff.mp e i hi)
+  have hJs : J.SortedLT := by
+    apply List.Pairwise.sortedLT
+    apply List.pairwise_flatMap.mpr
+    refine ⟨fun i _ => ?_,hs.pairwise.imp fun {i j} hij b hb c hc => U_I_cross a hij hb hc⟩
+    simp [U_I,List.pairwise_lt_range']
+  have e : J.flatMap a = I.flatMap (U_group a) := by
+    rw [show J = I.flatMap (U_I a) from rfl,List.flatMap_assoc]
+    rfl
+  rw [← e]
+  exact h.2 J hJ hJs
+
+/-- 精确像的反向包含：regroup 完的任意有限连接已有源跨度表示；
+由无进位恒等式，整体定位恰等于各组逐个定位再连接。 -/
+theorem U_cone_loc {A : Type*} {L : ℕ → Set A}
+    {w : Seq (Option A)} (hg : U_gap w) {a : Seq A} (h : U_cone L w a) :
+    U_lcone L (U_loc ∘ w) (U_F a) := by
+  have ha : U_nonempty a := fun n e => by
+    have hn := h.1 n
+    rw [e,List.length_nil] at hn
+    omega
+  have hs : U_gap (U_group a) := fun _ _ hij => U_group_sep ha hij
+  refine ⟨U_F_valid a ha,fun I hI hIs => ?_⟩
+  obtain ⟨P,hP,hE⟩ := U_group_span h I hI hIs
+  refine ⟨P,hP,?_⟩
+  have he := U_eval_loc hg P hP.2.1
+  rw [hE] at he
+  have hb := U_flat_bits I (U_group a) (hIs.pairwise.imp fun {i j} hij => hs i j hij)
+  have hl : U_loc (I.flatMap (U_group a)) =
+      (I.flatMap (fun i => (U_F a i).1),I.flatMap (fun i => (U_F a i).2)) := by
+    simp only [U_F,U_loc,U_pos,hb,List.flatMap_assoc]
+  change (P.flatMap (fun c => U_pos (w c.1).length),U_eval w P) = _
+  rw [hE]
+  exact he.symm.trans hl
+
+/-- Q7.2 的完整强化：每个变量词锥有相继稀疏化的子锥，
+其精确像就是变量定位词锥，抹去位置是右逆。 -/
+theorem U_q72_exact {A : Type*} (L : ℕ → Set A) (hL : Monotone L)
     (hA : ∃ n a, a ∈ L n) (X : Seq (Option A))
     (hvar : ∀ n, none ∈ X n) :
-    ∃ Z : ℕ → Loc (Option A), U_locseq Z ∧ (∀ n, none ∈ (Z n).2) ∧
+    let Y := U_group X
+    let Z := U_loc ∘ Y
+    U_rapid Y ∧ (∀ n, none ∈ Y n) ∧ U_locseq Z ∧
       (∃ p, U_lcone L Z p) ∧
-      ∀ p, U_lcone L Z p → U_cone L X (fun n => (p n).2) ∧ U_F (fun n => (p n).2) = p := by
+      (∀ a, U_cone L Y a → U_cone L X a) ∧
+      U_F '' {a | U_cone L Y a} = {p | U_lcone L Z p} ∧
+      ∀ p, U_lcone L Z p → U_cone L Y (fun n => (p n).2) ∧ U_F (fun n => (p n).2) = p := by
+  dsimp only
   have hx : U_nonempty X := fun n h => by simpa [h] using hvar n
   let Y := U_group X
   have hy : U_nonempty Y := U_group_nonempty hx
   have hgy : U_gap Y := fun i j hij => U_group_sep hx hij
   let Z := U_loc ∘ Y
-  refine ⟨Z,U_loc_valid hy hgy,?_,?_,?_⟩
+  have hsub : ∀ a, U_cone L Y a → U_cone L X a :=
+    fun a h => ⟨h.1,fun I hI hIs => U_expand hL X _ (h.2 I hI hIs)⟩
+  refine ⟨U_rapid_gap hy hgy,?_,U_loc_valid hy hgy,?_,hsub,?_⟩
   · intro n
     obtain ⟨i,hi⟩ := List.exists_mem_of_ne_nil _ (U_I_nonempty X n)
     change none∈(U_I X n).flatMap X
@@ -488,44 +544,63 @@ theorem U_q72 {A : Type*} (L : ℕ → Set A) (hL : Monotone L)
     · intro b hb
       obtain ⟨i,_,rfl⟩ := List.mem_map.mp hb
       exact hL (Nat.le_add_right _ _) ha
-    · simp [P,Z,U_loc,v,U_sub,List.flatMap_map]
-  · intro p ⟨hpl,hpc⟩
-    let b (i : ℕ) := (p i).2
-    have hb : U_nonempty b := by
-      intro i hi
-      obtain ⟨_,he,hn⟩ := hpl.1 i
-      exact hn (List.length_eq_zero_iff.mp (by simpa [b,hi] using he))
-    have hsingle (i) : ∃ P, U_valid L P ∧
-        (P.flatMap fun a => U_pos (Y a.1).length) = (p i).1 ∧ U_eval Y P = b i := by
-      obtain ⟨P,hP,hE⟩ := hpc [i] (by simp) (List.Pairwise.nil.cons (by simp)).sortedLT
-      exact ⟨P,hP,by simpa [Z,U_loc] using congrArg Prod.fst hE,by simpa [Z,U_loc,U_eval,b] using congrArg Prod.snd hE⟩
-    choose P hP hd he using hsingle
-    have hcross {i j : ℕ} (hij : i<j) {c d : ℕ × A} (hc : c∈P i) (hd' : d∈P j) : c.1<d.1 := by
-      have hNc : U_pos (Y c.1).length ≠ [] := by intro h; exact hy _ (List.length_eq_zero_iff.mp (by simpa [h] using (U_pos_len (Y c.1).length).symm))
-      have hNd : U_pos (Y d.1).length ≠ [] := by intro h; exact hy _ (List.length_eq_zero_iff.mp (by simpa [h] using (U_pos_len (Y d.1).length).symm))
-      obtain ⟨a,ha⟩ := List.exists_mem_of_ne_nil _ hNc
-      obtain ⟨z,hz⟩ := List.exists_mem_of_ne_nil _ hNd
-      have hai : a∈(p i).1 := hd i ▸ List.mem_flatMap.mpr ⟨c,hc,ha⟩
-      have hzj : z∈(p j).1 := hd j ▸ List.mem_flatMap.mpr ⟨d,hd',hz⟩
-      by_contra! h
-      rcases lt_or_eq_of_le h with h | h
-      · exact (not_lt_of_ge (U_pos_cross (hgy _ _ h) z hz a ha).le) (hpl.2 i j hij a hai z hzj)
-      · have ha' : a∈(p j).1 := hd j ▸ List.mem_flatMap.mpr ⟨d,hd',h ▸ ha⟩
-        exact lt_irrefl _ (hpl.2 i j hij a hai a ha')
-    have hgb : U_gap b := by
-      intro i j hij a ha d hd'
-      rw [← he i,U_eval_bits hgy _ (hP i).2.1,List.mem_flatMap] at ha
-      rw [← he j,U_eval_bits hgy _ (hP j).2.1,List.mem_flatMap] at hd'
-      obtain ⟨c,hc,hac⟩ := ha
-      obtain ⟨e,he,hae⟩ := hd'
-      exact hgy c.1 e.1 (hcross hij hc he) a hac d hae
-    refine ⟨⟨U_rapid_gap hb hgb,fun I hI hIs => U_expand hL X _ ?_⟩,?_⟩
-    · obtain ⟨P',hP',hE⟩ := hpc I hI hIs
-      exact ⟨P',hP',congrArg Prod.snd hE⟩
-    · funext i
-      change U_loc (U_group b i) = p i
-      rw [congrFun (U_identity hb hgb) i,← he i,U_eval_loc hgy _ (hP i).2.1]
-      exact Prod.ext (hd i) (he i)
+    · simp [P,U_loc,v,U_sub,List.flatMap_map,Y]
+  · have hinv : ∀ p, U_lcone L Z p →
+          U_cone L Y (fun n => (p n).2) ∧ U_F (fun n => (p n).2) = p := by
+      intro p ⟨hpl,hpc⟩
+      let b (i : ℕ) := (p i).2
+      have hb : U_nonempty b := by
+        intro i hi
+        obtain ⟨_,he,hn⟩ := hpl.1 i
+        exact hn (List.length_eq_zero_iff.mp (by simpa [b,hi] using he))
+      have hsingle (i) : ∃ P, U_valid L P ∧
+          (P.flatMap fun a => U_pos (Y a.1).length) = (p i).1 ∧ U_eval Y P = b i := by
+        obtain ⟨P,hP,hE⟩ := hpc [i] (by simp) (List.Pairwise.nil.cons (by simp)).sortedLT
+        exact ⟨P,hP,by simpa [Z,U_loc] using congrArg Prod.fst hE,by simpa [Z,U_loc,U_eval,b] using congrArg Prod.snd hE⟩
+      choose P hP hd he using hsingle
+      have hcross {i j : ℕ} (hij : i<j) {c d : ℕ × A} (hc : c∈P i) (hd' : d∈P j) : c.1<d.1 := by
+        have hNc : U_pos (Y c.1).length ≠ [] := by intro h; exact hy _ (List.length_eq_zero_iff.mp (by simpa [h] using (U_pos_len (Y c.1).length).symm))
+        have hNd : U_pos (Y d.1).length ≠ [] := by intro h; exact hy _ (List.length_eq_zero_iff.mp (by simpa [h] using (U_pos_len (Y d.1).length).symm))
+        obtain ⟨a,ha⟩ := List.exists_mem_of_ne_nil _ hNc
+        obtain ⟨z,hz⟩ := List.exists_mem_of_ne_nil _ hNd
+        have hai : a∈(p i).1 := hd i ▸ List.mem_flatMap.mpr ⟨c,hc,ha⟩
+        have hzj : z∈(p j).1 := hd j ▸ List.mem_flatMap.mpr ⟨d,hd',hz⟩
+        by_contra! h
+        rcases lt_or_eq_of_le h with h | h
+        · exact (not_lt_of_ge (U_pos_cross (hgy _ _ h) z hz a ha).le) (hpl.2 i j hij a hai z hzj)
+        · have ha' : a∈(p j).1 := hd j ▸ List.mem_flatMap.mpr ⟨d,hd',h ▸ ha⟩
+          exact lt_irrefl _ (hpl.2 i j hij a hai a ha')
+      have hgb : U_gap b := by
+        intro i j hij a ha d hd'
+        rw [← he i,U_eval_bits hgy _ (hP i).2.1,List.mem_flatMap] at ha
+        rw [← he j,U_eval_bits hgy _ (hP j).2.1,List.mem_flatMap] at hd'
+        obtain ⟨c,hc,hac⟩ := ha
+        obtain ⟨e,he,hae⟩ := hd'
+        exact hgy c.1 e.1 (hcross hij hc he) a hac d hae
+      refine ⟨⟨U_rapid_gap hb hgb,fun I hI hIs => ?_⟩,?_⟩
+      · obtain ⟨P',hP',hE⟩ := hpc I hI hIs
+        exact ⟨P',hP',congrArg Prod.snd hE⟩
+      · funext i
+        change U_loc (U_group b i) = p i
+        rw [congrFun (U_identity hb hgb) i,← he i,U_eval_loc hgy _ (hP i).2.1]
+        exact Prod.ext (hd i) (he i)
+    refine ⟨?_,hinv⟩
+    ext p
+    constructor
+    · rintro ⟨a,ha,rfl⟩
+      exact U_cone_loc hgy ha
+    · intro hp
+      exact ⟨fun n => (p n).2,(hinv p hp).1,(hinv p hp).2⟩
+
+/-- 原 Q7.2 的准开结论由稀疏化后的精确锥像推出。 -/
+theorem U_q72 {A : Type*} (L : ℕ → Set A) (hL : Monotone L)
+    (hA : ∃ n a, a ∈ L n) (X : Seq (Option A))
+    (hvar : ∀ n, none ∈ X n) :
+    ∃ Z : ℕ → Loc (Option A), U_locseq Z ∧ (∀ n, none ∈ (Z n).2) ∧
+      (∃ p, U_lcone L Z p) ∧
+      ∀ p, U_lcone L Z p → U_cone L X (fun n => (p n).2) ∧ U_F (fun n => (p n).2) = p := by
+  obtain ⟨_,hv,hz,hn,hs,_,hi⟩ := U_q72_exact L hL hA X hvar
+  exact ⟨U_loc ∘ U_group X,hz,hv,hn,fun p hp => ⟨hs _ (hi p hp).1,(hi p hp).2⟩⟩
 
 /-- 抹去位置的全局映射连续；限制到上面的目标锥即为连续右逆。 -/
 theorem U_erase_continuous {A : Type*} : Continuous (fun p : ℕ → Loc A => fun n => (p n).2) :=

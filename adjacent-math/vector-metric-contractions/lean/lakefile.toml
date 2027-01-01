@@ -1,5 +1,5 @@
 name = "xt_memory"
-defaultTargets = ["MemoryContraction", "AlmostPCompact"]
+defaultTargets = ["MemoryContraction", "AlmostPCompact", "C0Matkowski"]
 
 [[require]]
 name = "mathlib"
@@ -12,3 +12,6 @@ name = "MemoryContraction"
 
 [[lean_lib]]
 name = "AlmostPCompact"
+
+[[lean_lib]]
+name = "C0Matkowski"

@@ -15,11 +15,11 @@ import Mathlib.Tactic
 open scoped BigOperators
 open Filter Set
 namespace PPModule
-universe u
-variable {R I : Type u} [Ring R]
+universe u v
+variable {R : Type v} {I : Type u} [Ring R]
 
 /-- 任意（不要求交换）环上的有限正原始公式 H y = K x。 -/
-structure PP (R : Type u) where
+structure PP (R : Type v) where
   r : ℕ
   l : ℕ
   s : ℕ
@@ -45,7 +45,7 @@ def pp_sat (φ : PP R) {M : Type u} [AddCommGroup M] [Module R M]
 def pp_strong (S : Set (PP R)) {M N : ModuleCat.{u} R} (f : M →ₗ[R] N) : Prop :=
   Function.Injective f ∧ ∀ φ ∈ S, ∀ x : Fin φ.s → M, pp_sat φ (f ∘ x) → pp_sat φ x
 
-structure Point (R : Type u) [Ring R] (I : Type u) where
+structure Point (R : Type v) [Ring R] (I : Type u) where
   M : ModuleCat.{u} R
   x : I → M
 

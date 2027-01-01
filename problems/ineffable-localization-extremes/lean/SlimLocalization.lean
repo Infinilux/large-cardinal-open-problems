@@ -26,12 +26,14 @@ def lc_NoSlim (κ : Cardinal.{u}) : Prop :=
 abbrev lc_Slalom (κ : Cardinal.{u}) := {S : lc_I κ → Set (lc_I κ) // ∀ a, #(S a) = #(Iio a)}
 def lc_Cap (S : lc_Slalom κ) (f : lc_I κ → lc_I κ) : Prop :=
   ∃ b, ∀ a ≥ b, f a ∈ S.val a
-def lc_B (κ : Cardinal.{u}) : Set Cardinal.{u} :=
-  {c | ∃ F : Set (lc_I κ → lc_I κ), #F = c ∧ ¬ ∃ S : lc_Slalom κ, ∀ f ∈ F, lc_Cap S f}
-def lc_D (κ : Cardinal.{u}) : Set Cardinal.{u} :=
-  {c | ∃ F : Set (lc_Slalom κ), #F = c ∧ ∀ f, ∃ S ∈ F, lc_Cap S f}
+def lc_BRel (R : lc_Slalom κ → (lc_I κ → lc_I κ) → Prop) : Set Cardinal.{u} :=
+  {c | ∃ F : Set (lc_I κ → lc_I κ), #F = c ∧ ¬ ∃ S : lc_Slalom κ, ∀ f ∈ F, R S f}
+def lc_DRel (R : lc_Slalom κ → (lc_I κ → lc_I κ) → Prop) : Set Cardinal.{u} :=
+  {c | ∃ F : Set (lc_Slalom κ), #F = c ∧ ∀ f, ∃ S ∈ F, R S f}
+abbrev lc_B (κ : Cardinal.{u}) := lc_BRel (κ := κ) lc_Cap
+abbrev lc_D (κ : Cardinal.{u}) := lc_DRel (κ := κ) lc_Cap
 
-private theorem lc_width (a : lc_I κ) : #(Iio a) < κ := by
+theorem lc_width (a : lc_I κ) : #(Iio a) < κ := by
   simpa using mk_Iio_lt a (by rw [mk_ord_toType,type_toType])
 
 /-- 任一小族用对角枚举捕获；在无限宽处补齐到恰好 |α|。 -/
@@ -82,6 +84,52 @@ theorem lc_partial_total (D : Set (lc_I κ)) (hd : ∃ b, ∀ a ≥ b, a ∈ D)
     simpa only [T,dite_eq_left h] using hb ⟨a,h⟩ ((le_max_left ..).trans ha)
   · rintro ⟨b,hb⟩; exact ⟨b,fun a ha => by simpa only [T,dite_eq_left a.property] using hb a.val ha⟩
 
+/-- 计数论证共用于尾部与俱乐部捕获：大特殊族、单条斜线至多捕获 κ 个成员。 -/
+theorem lc_extreme_of_count (hκ : ℵ₀ < κ)
+    (R : lc_Slalom κ → (lc_I κ → lc_I κ) → Prop)
+    (he : ∀ {S g}, lc_Cap S g → R S g)
+    (f : Set (lc_I κ) → (lc_I κ → lc_I κ)) (hf : Injective f)
+    (hcount : ∀ S, #{X : Set (lc_I κ) | R S (f X)} ≤ κ) :
+    IsLeast (lc_BRel R) (succ κ) ∧ IsLeast (lc_DRel R) (2 ^ κ) := by
+  classical
+  let I := lc_I κ
+  have hI : #I = κ := mk_ord_toType κ
+  have hP : #(Set I) = 2 ^ κ := by rw [mk_set,hI]
+  have hF : #(range f) = 2 ^ κ := (mk_range_eq _ hf).trans hP
+  have hun (S : lc_Slalom κ) : #{g ∈ range f | R S g} ≤ κ := by
+    refine (mk_le_mk_of_subset (t := f '' {X | R S (f X)}) ?_).trans (mk_image_le.trans (hcount S))
+    rintro g ⟨⟨X,rfl⟩,h⟩; exact ⟨X,h,rfl⟩
+  have hd (A : Set (lc_Slalom κ)) (hA : ∀ g, ∃ S ∈ A, R S g) : 2 ^ κ ≤ #A := by
+    have hcov : range f ⊆ ⋃ S : A, {g ∈ range f | R S.val g} := by
+      intro g hg; obtain ⟨S,hS,hgS⟩ := hA g; exact mem_iUnion.mpr ⟨⟨S,hS⟩,hg,hgS⟩
+    have hb := (mk_le_mk_of_subset hcov).trans (mk_iUnion_le fun S : A => {g ∈ range f | R S.val g})
+    rw [hF] at hb
+    have hm := hb.trans (mul_le_mul' le_rfl (ciSup_le' fun S : A => hun S.val))
+    by_contra! ht
+    have : #A * κ < 2 ^ κ := by
+      by_cases h0 : #A = 0
+      · rw [h0,zero_mul]; exact (cantor κ).pos
+      · rw [mul_eq_max_of_aleph0_le_right h0 hκ.le]; exact max_lt ht (cantor κ)
+    exact (not_lt_of_ge hm) this
+  constructor
+  · obtain ⟨A,hA,hAs⟩ := le_mk_iff_exists_subset.mp (show Order.succ κ ≤ #(range f) by rw [hF]; exact succ_le_of_lt (cantor κ))
+    refine ⟨⟨A,hAs,?_⟩, ?_⟩
+    · rintro ⟨S,hS⟩
+      have hc : #A ≤ κ := (mk_le_mk_of_subset (t := {g ∈ range f | R S g}) (fun g hg => ⟨hA hg,hS g hg⟩)).trans (hun S)
+      rw [hAs] at hc
+      exact (not_le_of_gt (lt_succ κ)) hc
+    · rintro c ⟨A,rfl,hA⟩
+      exact succ_le_of_lt (lt_of_not_ge fun h => hA (by obtain ⟨S,hS⟩ := lc_small hκ A h; exact ⟨S,fun g hg => he (hS g hg)⟩))
+  · have hh (g : I → I) : ∃ S : lc_Slalom κ, R S g := by
+      obtain ⟨S,hS⟩ := lc_small hκ {g} (by rw [mk_singleton]; exact one_le_aleph0.trans hκ.le)
+      exact ⟨S,he (hS g (mem_singleton _))⟩
+    choose S hS using hh
+    have hA : ∀ g, ∃ s ∈ range S, R s g := fun g => ⟨S g,⟨g,rfl⟩,hS g⟩
+    have hc : #(I → I) = 2 ^ κ := by rw [mk_arrow]; simpa only [Cardinal.lift_id,hI] using power_self_eq hκ.le
+    refine ⟨⟨range S,le_antisymm (mk_range_le.trans_eq hc) (hd _ hA),hA⟩, ?_⟩
+    rintro c ⟨A,rfl,hA⟩; exact hd A hA
+
+
 /-- 纸稿的特殊函数族：强极限提供每一层的单射编码。 -/
 theorem lc_extremes (hκ : IsInaccessible κ) (hN : lc_NoSlim κ) :
     IsLeast (lc_B κ) (Order.succ κ) ∧ IsLeast (lc_D κ) (2 ^ κ) := by
@@ -131,39 +179,6 @@ theorem lc_extremes (hκ : IsInaccessible κ) (hN : lc_NoSlim κ) :
       · intro h; obtain ⟨b,hb⟩ := mem_iUnion.mp h; exact ⟨b,hb⟩
     rw [he]
     exact (mk_iUnion_le C).trans (by rw [hI]; exact (mul_le_mul' le_rfl (ciSup_le' hc)).trans_eq (mul_eq_self hκ.aleph0_lt.le))
-  have hP : #(Set I) = 2 ^ κ := by rw [mk_set,hI]
-  have hF : #(range f) = 2 ^ κ := (mk_range_eq _ hf).trans hP
-  have hun (S : lc_Slalom κ) : #{g ∈ range f | lc_Cap S g} ≤ κ := by
-    refine (mk_le_mk_of_subset (t := f '' {X | lc_Cap S (f X)}) ?_).trans (mk_image_le.trans (hcount S))
-    rintro g ⟨⟨X,rfl⟩,h⟩; exact ⟨X,h,rfl⟩
-  have hd (A : Set (lc_Slalom κ)) (hA : ∀ g, ∃ S ∈ A, lc_Cap S g) : 2 ^ κ ≤ #A := by
-    have hcov : range f ⊆ ⋃ S : A, {g ∈ range f | lc_Cap S.val g} := by
-      intro g hg; obtain ⟨S,hS,hgS⟩ := hA g; exact mem_iUnion.mpr ⟨⟨S,hS⟩,hg,hgS⟩
-    have hb := (mk_le_mk_of_subset hcov).trans (mk_iUnion_le fun S : A => {g ∈ range f | lc_Cap S.val g})
-    rw [hF] at hb
-    have hm := hb.trans (mul_le_mul' le_rfl (ciSup_le' fun S : A => hun S.val))
-    by_contra! ht
-    have : #A * κ < 2 ^ κ := by
-      by_cases h0 : #A = 0
-      · rw [h0,zero_mul]; exact (cantor κ).pos
-      · rw [mul_eq_max_of_aleph0_le_right h0 hκ.aleph0_lt.le]; exact max_lt ht (cantor κ)
-    exact (not_lt_of_ge hm) this
-  constructor
-  · obtain ⟨A,hA,hAs⟩ := le_mk_iff_exists_subset.mp (show Order.succ κ ≤ #(range f) by rw [hF]; exact succ_le_of_lt (cantor κ))
-    refine ⟨⟨A,hAs,?_⟩, ?_⟩
-    · rintro ⟨S,hS⟩
-      have hc : #A ≤ κ := (mk_le_mk_of_subset (t := {g ∈ range f | lc_Cap S g}) (fun g hg => ⟨hA hg,hS g hg⟩)).trans (hun S)
-      rw [hAs] at hc
-      exact (not_le_of_gt (lt_succ κ)) hc
-    · rintro c ⟨A,rfl,hA⟩
-      exact succ_le_of_lt (lt_of_not_ge fun h => hA (lc_small hκ.aleph0_lt A h))
-  · have hh (g : I → I) : ∃ S : lc_Slalom κ, lc_Cap S g := by
-      obtain ⟨S,hS⟩ := lc_small hκ.aleph0_lt {g} (by rw [mk_singleton]; exact one_le_aleph0.trans hκ.aleph0_lt.le)
-      exact ⟨S,hS g (mem_singleton _)⟩
-    choose S hS using hh
-    have hA : ∀ g, ∃ s ∈ range S, lc_Cap s g := fun g => ⟨S g,⟨g,rfl⟩,hS g⟩
-    have hc : #(I → I) = 2 ^ κ := by rw [mk_arrow]; simpa only [Cardinal.lift_id,hI] using power_self_eq hκ.aleph0_lt.le
-    refine ⟨⟨range S,le_antisymm (mk_range_le.trans_eq hc) (hd _ hA),hA⟩, ?_⟩
-    rintro c ⟨A,rfl,hA⟩; exact hd A hA
+  exact lc_extreme_of_count hκ.aleph0_lt lc_Cap (fun h => h) f hf hcount
 
 end BenhamouSwitzer
