@@ -278,9 +278,10 @@ theorem ae_loc_witness {p : ℕ} (hp : p.Prime) {F : Set (Set ℕ)}
           (ae_loc_div_necessary hq hne hd)
       exact (hsep D hD E (hS hsa) he) hfin
 
-/-- 在给定环境 B 内得到正确反射整除的 LS 小子群。 -/
-theorem ae_small_in (p : ℕ) (S : Set (Set ℕ)) (B : AddSubgroup M) (X : Set M)
-    (hXB : X ⊆ B) : ∃ A : AddSubgroup M, X ⊆ A ∧ #A ≤ max #X ℵ₀ ∧ ae_strong p S A B := by
+/-- 在给定环境 B 内得到反射所有整除方程的 LS 小纯子群。 -/
+theorem ae_small_pure_in (B : AddSubgroup M) (X : Set M) (hXB : X ⊆ B) :
+    ∃ A : AddSubgroup M, X ⊆ A ∧ #A ≤ max #X ℵ₀ ∧ A ≤ B ∧
+      ∀ a ∈ A, ∀ q, ae_div B q a → ae_div A q a := by
   let Y : Set B := Subtype.val ⁻¹' X
   obtain ⟨C,hC,hcard,hdiv⟩ := ae_small Y
   let A := AddSubgroup.map B.subtype C
@@ -293,10 +294,38 @@ theorem ae_small_in (p : ℕ) (S : Set (Set ℕ)) (B : AddSubgroup M) (X : Set M
   · rw [← mk_congr (C.equivMapOfInjective B.subtype Subtype.val_injective).toEquiv,← hYX]
     exact hcard
   · have hAB : A ≤ B := fun _ ⟨y,_,hy⟩ => hy ▸ y.2
-    apply ae_of_div_reflect hAB
+    refine ⟨hAB,?_⟩
     rintro _ ⟨a,ha,rfl⟩ q ⟨b,hb,h⟩
     obtain ⟨x,hx,e⟩ := hdiv q a ha ⟨⟨b,hb⟩,trivial,Subtype.ext h⟩
     exact ⟨x,⟨x,hx,rfl⟩,congrArg Subtype.val e⟩
+
+theorem ae_small_in (p : ℕ) (S : Set (Set ℕ)) (B : AddSubgroup M) (X : Set M)
+    (hXB : X ⊆ B) : ∃ A : AddSubgroup M, X ⊆ A ∧ #A ≤ max #X ℵ₀ ∧ ae_strong p S A B := by
+  obtain ⟨A,h₁,h₂,h₃,h₄⟩ := ae_small_pure_in B X hXB
+  exact ⟨A,h₁,h₂,ae_of_div_reflect h₃ h₄⟩
+
+/-- 强嵌入只依赖对子群 A⊆B，而不依赖承载二者的更大环境。 -/
+theorem ae_restrict {p : ℕ} {S : Set (Set ℕ)} {A B : AddSubgroup M} (hAB : A ≤ B) :
+    ae_strong p S A B ↔ ae_strong p S (AddSubgroup.comap B.subtype A) (⊤ : AddSubgroup B) := by
+  have H (C : AddSubgroup M) (hc : C ≤ B) (q : ℕ) (a : B) :
+      ae_div (AddSubgroup.comap B.subtype C) q a ↔ ae_div C q a := by
+    constructor
+    · rintro ⟨b,hb,e⟩; exact ⟨b,hb,congrArg Subtype.val e⟩
+    · rintro ⟨b,hb,e⟩; exact ⟨⟨b,hc hb⟩,hb,Subtype.ext e⟩
+  have P (C : AddSubgroup M) (hc : C ≤ B) (a : B) :
+      ae_profile p (AddSubgroup.comap B.subtype C) a = ae_profile p C a := by
+    ext q; change (_ ∧ _ ∧ _) ↔ (_ ∧ _ ∧ _); rw [H C hc]
+  have ht : AddSubgroup.comap B.subtype B = (⊤ : AddSubgroup B) := by
+    ext a; exact ⟨fun _ => trivial,fun _ => a.2⟩
+  rw [← ht]
+  constructor
+  · intro h
+    refine ⟨AddSubgroup.comap_mono hAB,fun a ha => ?_⟩
+    simpa only [P A hAB,P B le_rfl,H A hAB,H B le_rfl] using h.2 a ha
+  · intro h
+    refine ⟨hAB,fun a ha => ?_⟩
+    have hh := h.2 ⟨a,hAB ha⟩ ha
+    simpa only [P A hAB,P B le_rfl,H A hAB,H B le_rfl] using hh
 
 /-- 连续统个剖面：每个二进制坐标选一个无限素数块；不同剖面的差均无限。 -/
 theorem ae_family (p : ℕ) : ∃ f : (ℕ → Bool) → Set ℕ,
@@ -330,7 +359,7 @@ theorem ae_family (p : ℕ) : ∃ f : (ℕ → Bool) → Set ℕ,
     rw [h,Set.sdiff_self] at K; exact K Set.finite_empty
   · obtain ⟨⟨n,k⟩,rfl⟩ := hq; exact (Infinite.natEmbedding P (Encodable.encode (n,x n,k))).2
 
-/-- AEC 的强子群关系，连同同构不变性、相干性、定向并/光滑性及 LS 界。
+/-- AEC 的强子群关系，连同同构与环境限制不变性、相干性、定向并/光滑性及 LS 界。
     本结构只讨论全部交换群上、含有普通纯嵌入的强关系。纯性在交换群中即整除反射。 -/
 structure AECLower where
   r : {M : Type u} → [AddCommGroup M] → AddSubgroup M → AddSubgroup M → Prop
@@ -339,6 +368,8 @@ structure AECLower where
   trans {M : Type u} [AddCommGroup M] {A B C : AddSubgroup M} : r A B → r B C → r A C
   iso {M N : Type u} [AddCommGroup M] [AddCommGroup N] (e : M ≃+ N) (A B : AddSubgroup M) :
     r (AddSubgroup.map e.toAddMonoidHom A) (AddSubgroup.map e.toAddMonoidHom B) ↔ r A B
+  restrict {M : Type u} [AddCommGroup M] {A B : AddSubgroup M} : A ≤ B →
+    (r A B ↔ r (AddSubgroup.comap B.subtype A) (⊤ : AddSubgroup B))
   coh {M : Type u} [AddCommGroup M] {A B C : AddSubgroup M} : r A C → A ≤ B → r B C → r A B
   union {M ι : Type u} [AddCommGroup M] [Nonempty ι] (A : ι → AddSubgroup M) :
     (∀ i j, ∃ k, r (A i) (A k) ∧ r (A j) (A k)) →
@@ -354,6 +385,7 @@ def ae_aec (p : ℕ) (S : Set (Set ℕ)) : AECLower.{u} where
   refl := ae_refl p S
   trans := ae_trans
   iso e := ae_iso e p S
+  restrict := ae_restrict
   coh h hAB hBC := ae_coherent h hAB hBC.1
   union := ae_union
   small := ae_small_in p S
