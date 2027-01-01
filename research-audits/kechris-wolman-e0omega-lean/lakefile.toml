@@ -7,3 +7,4 @@ path = "../kechris-wolman-e1-lean"
 
 [[lean_lib]]
 name = "E0OmegaUniformization"
+roots = ["E0OmegaUniformization", "E0Measure"]

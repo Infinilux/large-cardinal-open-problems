@@ -123,7 +123,7 @@ theorem O_tail_apply (N : ℕ) (l : L) (i j : ℕ) :
 
 
 /-- 非瘠薄 Baire 集在一个非空开集上余瘠薄。 -/
-private theorem O_open_approx {A : Type*} [TopologicalSpace A] {D : Set A}
+theorem O_open_approx {A : Type*} [TopologicalSpace A] {D : Set A}
     (hb : BaireMeasurableSet D) (hn : ¬ IsMeagre D) :
     ∃ U : Set A, IsOpen U ∧ U.Nonempty ∧ (∀ᶠ x in residual A, x ∈ U → x ∈ D) := by
   obtain ⟨U,hu,he⟩ := hb.residualEq_isOpen

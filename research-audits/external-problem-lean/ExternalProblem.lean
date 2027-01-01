@@ -1,4 +1,5 @@
 import Cores.EffectiveLob
+set_option warningAsError true
 
 /-! # 外部问题演绎中的 A7 与 A9 独立性
 沿用 EL 的双类型语言；内部系统验证全局真值，外部规则只验证指定点。 -/
@@ -42,65 +43,76 @@ private theorem ple_trans {a b c : P} (e : ple a b) (f : ple b c) : ple a c := b
   · exact f
 private theorem ple_max (t : Bool) (w : P) (h : ple (some t) w) : w = some t :=
   (h.resolve_left (by simp)).symm
-abbrev Pt : S → Type | .pr => Unit | .pb => P
+-- 问题框架只要求预序、极大点与每点的极大扩张；三点叉是特例。
+structure ProblemFrame where
+  W : Type
+  Top : Type
+  le : W → W → Prop
+  refl : ∀ w, le w w
+  trans : ∀ {a b c}, le a b → le b c → le a c
+  inc : Top → W
+  maximal : ∀ t w, le (inc t) w → w = inc t
+  extendMax : ∀ w, ∃ t, le w (inc t)
+abbrev forkFrame : ProblemFrame :=
+  ⟨P,Bool,ple,ple_refl,ple_trans,some,ple_max,fun w => ⟨w.getD false,by cases w <;> simp [ple]⟩⟩
+abbrev Pt (W : Type) : S → Type | .pr => Unit | .pb => W
 
-structure Sem where
+structure Sem extends ProblemFrame where
   I : Type
   R : I → I → Prop
   wf : WellFounded fun j i => R i j
-  C : I → P → I → Prop
-  down : ∀ i a b j, ple a b → C i b j → C i a j
+  C : I → W → I → Prop
+  down : ∀ i a b j, le a b → C i b j → C i a j
   closed : ∀ i a j z, C i a j → R j z → C i a z
-  mark : I → Bool
-  marked : ∀ i j, C i (some (mark i)) j ↔ R i j
+  mark : I → Top
+  marked : ∀ i j, C i (inc (mark i)) j ↔ R i j
   vp : Nat → I → Prop
-  vb : Nat → I → P → Prop
-  pers : ∀ n i a b, ple a b → vb n i a → vb n i b
+  vb : Nat → I → W → Prop
+  pers : ∀ n i a b, le a b → vb n i a → vb n i b
 
-def ev (M : Sem) : {s : S} → F s → M.I → Pt s → Prop
+def ev (M : Sem) : {s : S} → F s → M.I → Pt M.W s → Prop
   | .pr,.var n,i,_ => M.vp n i | .pb,.var n,i,w => M.vb n i w
   | _,.bot,_,_ => False
   | .pr,.imp p q,i,w => ev M p i w → ev M q i w
-  | .pb,.imp p q,i,w => ∀ v, ple w v → ev M p i v → ev M q i v
+  | .pb,.imp p q,i,w => ∀ v, M.le w v → ev M p i v → ev M q i v
   | _,.conj p q,i,w => ev M p i w ∧ ev M q i w
   | _,.disj p q,i,w => ev M p i w ∨ ev M q i w
-  | _,.ask p,i,_ => ev M p i (some (M.mark i))
+  | _,.ask p,i,_ => ev M p i (M.inc (M.mark i))
   | _,.prf p,i,w => ∀ j, M.C i w j → ev M p j ()
 
-private theorem ev_pers (M : Sem) (i : M.I) : ∀ (p : F .pb) {a b : P},
-    ple a b → ev M p i a → ev M p i b
+theorem ev_pers (M : Sem) (i : M.I) : ∀ (p : F .pb) {a b : M.W},
+    M.le a b → ev M p i a → ev M p i b
   | .var n,a,b,e,h => M.pers n i a b e h
   | .bot,_,_,_,h => h
-  | .imp _p _q,_,_,e,h => fun v f => h v (ple_trans e f)
+  | .imp _p _q,_,_,e,h => fun v f => h v (M.trans e f)
   | .conj p q,_,_,e,h => ⟨ev_pers M i p e h.1,ev_pers M i q e h.2⟩
   | .disj p q,_,_,e,h => h.imp (ev_pers M i p e) (ev_pers M i q e)
   | .prf _p,a,b,e,h => fun j f => h j (M.down i a b j e f)
-private theorem max_imp (M : Sem) (i : M.I) (t : Bool) (p q : F .pb) :
-    ev M (.imp p q) i (some t) ↔ (ev M p i (some t) → ev M q i (some t)) := by
-  exact ⟨fun h => h _ (ple_refl _),fun h w e => by rw [ple_max t w e]; exact h⟩
-private theorem dn_max (M : Sem) (i : M.I) (p : F .pb) (w : P) :
-    ev M (neg (neg p)) i w ↔ ∀ t, ple w (some t) → ev M p i (some t) := by
+theorem max_imp (M : Sem) (i : M.I) (t : M.Top) (p q : F .pb) :
+    ev M (.imp p q) i (M.inc t) ↔ (ev M p i (M.inc t) → ev M q i (M.inc t)) := by
+  exact ⟨fun h => h _ (M.refl _),fun h w e => by rw [M.maximal t w e]; exact h⟩
+theorem dn_max (M : Sem) (i : M.I) (p : F .pb) (w : M.W) :
+    ev M (neg (neg p)) i w ↔ ∀ t, M.le w (M.inc t) → ev M p i (M.inc t) := by
   constructor
   · intro h t e
     exact Classical.byContradiction fun hp => h _ e ((max_imp M i t p .bot).mpr hp)
   · intro h v e hv
-    let t := v.getD false
-    have hv' : ple v (some t) := by cases v <;> simp [ple,t]
-    exact hv (some t) hv' (h t (ple_trans e hv'))
+    obtain ⟨t,hv'⟩ := M.extendMax v
+    exact hv (M.inc t) hv' (h t (M.trans e hv'))
 private theorem ev_be (M : Sem) (i : M.I) : ∀ p : F .pr,
-    ev M p i () ↔ be (fun n => M.vp n i) (fun q => ev M q i (some (M.mark i))) p
+    ev M p i () ↔ be (fun n => M.vp n i) (fun q => ev M q i (M.inc (M.mark i))) p
   | .var _ | .bot | .ask _ => by simp only [ev, be]
   | .imp p q => by simp only [ev, be]; exact imp_congr (ev_be M i p) (ev_be M i q)
   | .conj p q => by simp only [ev, be]; exact and_congr (ev_be M i p) (ev_be M i q)
   | .disj p q => by simp only [ev, be]; exact or_congr (ev_be M i p) (ev_be M i q)
 private theorem ev_it {Γ : List (F .pb)} {p : F .pb} (h : IT Γ p) (M : Sem) (i : M.I)
-    (w : P) (a : ∀ q ∈ Γ, ev M q i w) : ev M p i w := by
+    (w : M.W) (a : ∀ q ∈ Γ, ev M q i w) : ev M p i w := by
   induction h generalizing w with
   | hyp h => exact a _ h
   | impI _ ih =>
     intro v e hp
     exact ih v (fun q hq => (List.mem_cons.mp hq).elim (fun e => e.symm ▸ hp) (fun h => ev_pers M i q e (a q h)))
-  | impE _ _ ih jh => exact ih w a w (ple_refl _) (jh w a)
+  | impE _ _ ih jh => exact ih w a w (M.refl _) (jh w a)
   | andI _ _ ih jh => exact ⟨ih w a,jh w a⟩
   | andL _ ih => exact (ih w a).1
   | andR _ ih => exact (ih w a).2
@@ -112,14 +124,14 @@ private theorem ev_it {Γ : List (F .pb)} {p : F .pb} (h : IT Γ p) (M : Sem) (i
     · exact kh w (fun q h => (List.mem_cons.mp h).elim (fun e => e.symm ▸ hq) (a q))
   | botE _ ih => exact False.elim (ih w a)
 
-private theorem sig_move (M : Sem) {p : F .pb} (h : Sig p) {i j : M.I} {w : P}
-    (c : M.C i w j) (e : ev M p i w) : ev M p j (some (M.mark j)) := by
+private theorem sig_move (M : Sem) {p : F .pb} (h : Sig p) {i j : M.I} {w : M.W}
+    (c : M.C i w j) (e : ev M p i w) : ev M p j (M.inc (M.mark j)) := by
   induction h with
   | bot => exact e
   | atom p => exact fun z hz => e z (M.closed i w j z c ((M.marked j z).mp hz))
   | conj _ _ ih jh => exact ⟨ih e.1,jh e.2⟩
   | disj _ _ ih jh => exact e.imp ih jh
-private theorem ev_lob (M : Sem) (p : F .pr) (i : M.I) (w : P)
+private theorem ev_lob (M : Sem) (p : F .pr) (i : M.I) (w : M.W)
     (h : ev M (.prf (.imp (box p) p)) i w) : ev M (.prf p) i w := by
   intro j hj
   induction j using M.wf.induction with
@@ -127,13 +139,13 @@ private theorem ev_lob (M : Sem) (p : F .pr) (i : M.I) (w : P)
     exact h j hj (fun z hz => ih z ((M.marked j z).mp hz) (M.closed i w j z hj ((M.marked j z).mp hz)))
 
 -- 真实咨询集合的并覆盖保证所有单个 ! 式稳定；合取由归纳保持。
-def cover (M : Sem) := ∀ i w j, M.C i w j → ∃ t, ple w (some t) ∧ M.C i (some t) j
+def cover (M : Sem) := ∀ i w j, M.C i w j → ∃ t, M.le w (M.inc t) ∧ M.C i (M.inc t) j
 private theorem atom_stable (M : Sem) (h : cover M) {p : F .pb} (c : ConjSig p)
-    (i : M.I) (w : P) (hp : ev M (neg (neg p)) i w) : ev M p i w := by
+    (i : M.I) (w : M.W) (hp : ev M (neg (neg p)) i w) : ev M p i w := by
   have hm := (dn_max M i p w).mp hp
   clear hp
   induction c with
-  | bot => exact hm (w.getD false) (by cases w <;> simp [ple])
+  | bot => obtain ⟨t,e⟩ := M.extendMax w; exact hm t e
   | atom a =>
     intro j hj; obtain ⟨t,e,k⟩ := h i w j hj; exact hm t e j k
   | conj _ _ ih jh => exact ⟨ih (fun t e => (hm t e).1),jh (fun t e => (hm t e).2)⟩
@@ -157,9 +169,9 @@ theorem int_sound {K : F .pb → Prop} {p : F s} (h : IntD K p) (M : Sem) (hk : 
   | @mp s p q _ _ ih jh =>
     cases s with
     | pr => exact fun i w => ih i w (jh i w)
-    | pb => exact fun i w => ih i w w (ple_refl _) (jh i w)
+    | pb => exact fun i w => ih i w w (M.refl _) (jh i w)
   | ato _ ih => exact fun _ _ j _ => ih j ()
-  | pto _ ih => exact fun i _ => ih i (some (M.mark i))
+  | pto _ ih => exact fun i _ => ih i (M.inc (M.mark i))
 
 def des (M : Sem) (o : M.I) (p : F s) := ∀ w, ev M p o w
 theorem ext_sound {K : F .pb → Prop} {b : Bool} {p : F s} (h : ExtD K b p) (M : Sem) (o : M.I)
@@ -172,8 +184,8 @@ theorem ext_sound {K : F .pb → Prop} {b : Bool} {p : F s} (h : ExtD K b p) (M 
   | @mp s p q _ _ ih jh =>
     cases s with
     | pr => exact fun w => ih w (jh w)
-    | pb => exact fun w => ih w w (ple_refl _) (jh w)
-  | pto _ ih => exact fun _ => ih (some (M.mark o))
+    | pb => exact fun w => ih w w (M.refl _) (jh w)
+  | pto _ ih => exact fun _ => ih (M.inc (M.mark o))
 
 -- 两条有限层链，另有顶层 o 与孤立点 j。m 控制顶层两极大点是否分别咨询两链。
 abbrev Ix := (Bool × Nat) ⊕ Bool
@@ -261,6 +273,7 @@ private theorem c_mark (m : Bool) (i j : Ix) :
   · exact Iff.rfl
   · cases t <;> rcases j with ⟨u,n⟩|u <;> simp [consult,chain,rel,ix_mark]
 abbrev model (m : Bool) : Sem where
+  toProblemFrame := forkFrame
   I := Ix
   R := rel
   wf := rel_wf
@@ -291,7 +304,7 @@ def depth : {s : S} → F s → Nat
   | _,.var _ | _,.bot => 0
   | _,.imp p q | _,.conj p q | _,.disj p q => max (depth p) (depth q)
   | _,.ask p => depth p | _,.prf p => depth p+1
-abbrev at_mark : (s : S) → Bool → Pt s
+abbrev at_mark : (s : S) → Bool → Pt P s
   | .pr,_ => () | .pb,t => some t
 def lim (m : Bool) : {s : S} → F s → Bool → Prop
   | .pr,.var a,t => atom a t | .pb,.var _,_ => False
@@ -407,6 +420,7 @@ private theorem no_a9_extract {K : F .pb → Prop} {p : F s} (h : ExtD K false p
   | pto => exact True.intro
 
 abbrev tiny : Sem where
+  toProblemFrame := forkFrame
   I := Unit
   R := fun _ _ => False
   wf := ⟨fun i => Acc.intro i (fun _ h => h.elim)⟩
