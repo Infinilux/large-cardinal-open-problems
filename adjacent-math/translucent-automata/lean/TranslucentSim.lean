@@ -25,8 +25,11 @@ import Mathlib.Tactic.Common
   永不接受（原文「starting state at the beginning repeats ⟹ infinite loop」），
   由此每段至多 `|Q| + 1` 次端标记步即删除/停机/被判死循环。
 
-未做：§2 分块掩码与查表、§3 并查集后继结构、§4 摊还界与 RAM 复杂度结论；
-非确定性推广未做。`τ` 以 `Bool` 编码（translucent 与否可判定），
+整题其余部分见同目录：`TranslucentBound`（§1 步数界）、
+`TranslucentTable`（§2 分块掩码/查表）、`TranslucentDSU`（§3–§4 并查集
+后继不变量与秩摊还）、`TranslucentMain`（组装：`O(n)` 字操作、
+`O(n)` 字内存、`O(n log n)` log-cost）、`TranslucentNondet`（非确定推广的
+有界接受分支）。`τ` 以 `Bool` 编码（translucent 与否可判定），
 全文件无 `sorry`、无 `noncomputable` 实例。
 -/
 

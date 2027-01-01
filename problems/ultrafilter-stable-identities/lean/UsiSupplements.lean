@@ -1,12 +1,12 @@
-import MathlibEnv.UsiOrderedLinearization
+import UsiOrderedLinearization
 import Mathlib.Tactic.FinCases
 
 /-!
 # 超滤子恒等式补充：强扩张、正公式、复合障碍
 
 原文 §4（强典范扩张）、§5（正无量词公式语义判据、复合障碍、
-`f(x,x)=g(y)` 反例）。§5 的有限紧致性判据（任意一阶 Γ）未形式化，
-文件头与汇报均明示；其余结论全部证明，无 sorry。
+`f(x,x)=g(y)` 反例）。§5 的有限紧致性判据（任意一阶 Γ）在
+`UsiCompactness` 模块。全部结论证明，无 sorry。
 -/
 
 namespace OrderedLinearization

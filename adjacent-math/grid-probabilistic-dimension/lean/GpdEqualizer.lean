@@ -13,9 +13,8 @@
     原点；相邻点距离 √(p²+1)（p=1 时为 √2）；c 到线段 ab 的
     距离为 1。此构型未见于原文（原文 equalizer 为曼哈顿距离），
     在此按任务陈述形式化并明示，不冒充原文结论。
-  未做：equalizer 含于对角矩形的一般分类、Proof II 的矩阵直和
-  分解与计数多项式 (1)(2)、Proof III 混合情形、Proof IV 期望
-  公式 (3) 与退化棋盘。
+  其余整题内容见同目录 GpdDefs/GpdGeom/GpdMatrix/GpdSupport/
+  GpdExpect/GpdMain。
 -/
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.Convex.Segment

@@ -14,8 +14,10 @@ relation `E` with finitely many classes) iff the quotient algebra `A/ρ`
 admits a finite coloring `c` such that any two distinct elements `u ≠ v`
 are separated by some unary polynomial: `c (p u) ≠ c (p v)`.
 
-Not formalized: the Borel-complexity results (§§2–5: the Σ⁰₃ upper bound,
-the one-operation example attaining it, and the continuous reduction).
+The Borel-complexity results (§§2–5) are in PcDefs/PcUpper/PcExample/
+PcComplete/PcMain.lean in the same directory: good-for-k characterization,
+Σ⁰₃ upper bound, the one-operation example attaining it, Σ⁰₃-completeness
+and non-Σ⁰₂.  Together this is the whole paper.
 -/
 import Mathlib.Data.Quot
 import Mathlib.Logic.Function.Basic

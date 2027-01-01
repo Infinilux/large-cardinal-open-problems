@@ -15,10 +15,8 @@ We prove that polychromatic `k`-colorings of `ℤ` for `T` are in bijection
 with bi-infinite directed paths in `D_{T,k}`: forward by taking length-`L`
 windows, backward by taking first letters (the overlap rule).
 
-Not formalized: everything Borel/descriptive-set-theoretic (§2 exact
-criterion for a fixed action, §3 universal threshold), strongly connected
-components and periods, the SFT decidability discussion, and the §4 example
-`T = {0,1,2,4}` with its finite SCC computation.
+§2–§4 已在同目录 Rb*.lean 中补齐（判据、普适阈值、等差与共线形状、
+§4 例子有限计算），整题覆盖见 RbFinal.lean 文件头。
 -/
 
 import Mathlib.Data.Finset.Basic

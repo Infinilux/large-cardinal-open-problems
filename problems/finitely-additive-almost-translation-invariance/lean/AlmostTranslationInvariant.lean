@@ -3,15 +3,14 @@ import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic
 
 /-!
-# An almost translation invariant probability measure which is neither
-translation invariant nor an ultrafilter measure
+# 整题覆盖说明（Q5.2(1)，本文件）
 
-Ashtab–Fernández-Bretón, arXiv:2607.26522v1, Question 5.2(1).
-The construction uses the actual canonical additive semigroup of
-ultrafilters on the integers, and only the standard compact-Hausdorff
-idempotent lemma from Mathlib. Two disjoint compact left ideals are made
-from the two directions of the integer line. Their idempotents yield the
-required right-zero pair, whose arithmetic mean is the desired measure.
+Ashtab–Fernández-Bretón Q5.2(1)：存在几乎平移不变的概率测度，
+既不平移不变，也不是超滤子测度。构造用 ℤ 上超滤子的典范
+加法半群：两个不交闭左理想（Up/Down）中的极小左理想给出
+右零幂等对，其算术平均即所求测度。
+Q5.2(2) 正测度情形与 Q5.2(3) 左零幂等对的结论在
+AtiPositive.lean；左零对的存在性尚未形式化（见汇报）。
 -/
 
 namespace AlmostTranslationInvariant
@@ -371,13 +370,5 @@ theorem question5_2_1_exact : ∃ μ : Set ℤ → ℝ,
   rw [meanCharge_half p q hp hq] at hw
   norm_num at hw
 
-#print axioms question5_2_1_exact
-#print axioms probability_variation_bound
-#print axioms question5_2_1
-#print axioms meanCharge_ati
-#print axioms meanCharge_probability
-#print axioms meanCharge_not_translation
-#print axioms meanCharge_not_ultrafilter
-#print axioms exists_rightZero_pair
 end
 end AlmostTranslationInvariant

@@ -15,9 +15,11 @@ defining `L_h = Σ^h Σ*` on nonempty words, with `h ≥ 2`, satisfies
 `d(ψ) ≥ h - 1` and its DAG size (number of distinct subformulas) is
 at least `h`.
 
-Scope: only the §3 lower-bound argument is formalized.  The §1 shared
-translation, the §2 subformula count (the linear upper bound), and the
-Σ-chain recognizing `L_h` are not formalized.
+Scope: this file formalizes the §3 formula lower-bound argument.
+The §1 shared translation with semantics, the §2 subformula count
+(linear upper bound |φ|_d ≤ 32|C|), and the §3 chain `C_h`
+recognizing `L_h` are in `ScMain.lean` / `ScCount.lean`; together
+they formalize the whole paper.
 
 Syntax follows the paper: constants, literals (negation only on
 literals), Boolean `∧`/`∨`, strong yesterday `Y`, weak yesterday `Z`,

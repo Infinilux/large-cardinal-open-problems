@@ -1,20 +1,14 @@
 /-
-Formalization of §1 (definitions and elementary facts) of
-"A choice-free topological Banach fixed-point theorem"
-(problems/choice-free-j-contraction/PaperProof.md in Infinilux/xiaoti-kuangzuo).
+整题形式化（§1）：原文 problems/choice-free-j-contraction/PaperProof.md
+《A choice-free topological Banach fixed-point theorem》。
 
-Scope: the definition of a J-contraction (Steprāns–Watson–Just sense) on a
-compact Hausdorff space, and the two elementary facts stated in §1:
-  * every positive finite iterate of a J-contraction is a J-contraction;
-  * the restriction of a J-contraction to a closed forward-invariant subset
-    is a J-contraction.
-The backward-limit lemma (§2), the connectedness argument (§3), the
-fixed-point theorem (§4) and the characterization of onto J-contractions
-(§5) are NOT formalized here.
-
-Note on foundations: the paper works in ZF and audits choice usage. Lean's
-logic includes choice, so this file verifies the mathematical content of §1,
-not its choice-freeness.
+整题覆盖（四文件完整一套）：
+  * 本文件 §1：J-压缩定义、迭代仍为 J-压缩、闭正向不变子集上限制仍为 J-压缩；
+  * JcBackward §2–§3：向后极限引理、循环子覆盖、连通空间满射 J-压缩定义域单点；
+  * JcMain §4–§5：唯一不动点与一致吸引、满射 J-压缩刻画（同胚 + 周期 clopen 基）；
+  * JcLimit §5 末段：逆极限表示（相容原子族）。
+注：原文在 ZF 中审计选择公理用量；Lean 逻辑含选择公理，
+此处验证的是数学内容，不是无选择性。
 -/
 import Mathlib.Topology.Compactness.Compact
 import Mathlib.Topology.Separation.Hausdorff

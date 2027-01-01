@@ -1,3 +1,18 @@
+/-
+整题形式化（§1–§2，已有）：原文 adjacent-math/left-hausdorff/paper/IsometriesAndDirectedGeodesics.md
+《Isometries of compact subsets with the left Hausdorff distance》。
+
+整题覆盖（三文件完整一套）：
+- 本文件：§1 定向等距群同构 groupIso（Isom(X) ≃* Isom(K(X),h)）、
+  §2 双点集不对称 doubleton_asymmetry（h 非分离，Finsler 解释失败的数值核心）。
+- LhInterp.lean：§3 有向常速插值 K_t（kt_directed）与 a≥h(B,A) 时
+  连续插值 C_t（ct_directed，Arzelà–Ascoli）。
+- LhMinkowski.lean：§4 Minkowski 段两向精确距离与 H 公式（mt_directed）。
+
+不在范围：§1 末尾 E(2)/O(3)/Isom(H²) 具体识别是引用已知分类的注记、
+非原文所证，未形式化。§2 中「Finsler 距离须分离」是引用源文定义的论述，
+此处形式化其数值核心（h({x},{x,y})=0 而反向为 d(x,y)>0）。
+-/
 import Mathlib.Topology.MetricSpace.HausdorffDistance
 import Mathlib.Algebra.Group.Subgroup.Defs
 
@@ -273,8 +288,5 @@ theorem doubleton_asymmetry (x y : X) (hxy : x≠y) :
     · exact le_iSup_of_le y (le_iSup_of_le (show y∈({x,y}:Set X) by simp) le_rfl)
   exact ⟨fwd,back,back.symm ▸ dist_pos.mpr hxy.symm⟩
 
-#print axioms directed_maximum
-#print axioms doubleton_asymmetry
-#print axioms groupIso
 
 end LeftHausdorff

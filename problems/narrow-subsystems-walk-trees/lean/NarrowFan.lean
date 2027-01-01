@@ -6,8 +6,8 @@
 narrow 指 θ⁺<λ，λ 正则不可数。完全按原文路线：取 σ=max(ω,θ⁺) 长
 分离层列（后层高于前层所有 h 值），其上取 β，计数观察迫使同一
 y∈S_β 下有无限多个层点，阶段沿此链严格递增又被 r(y) 界住，矛盾。
-未做：§3 walk 树与 stationary 障碍、Theorem 3、Corollary 4/5；
-扇 F 本身的构造与 (2) 的验证（以 Fan 结构字段为假设进入）。
+§3–§5 walk 树与 stationary 障碍、Theorem 3、Corollary 4/5 见同目录
+NarrowWalk.lean。未做：扇 F 本身的构造与 (2) 的验证（以 Fan 结构字段为假设进入）。
 -/
 import Mathlib.SetTheory.Cardinal.Cofinality.Ordinal
 import Mathlib.SetTheory.Cardinal.Pigeonhole

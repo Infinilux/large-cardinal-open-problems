@@ -15,7 +15,8 @@ close pair `0 < a < b < 2a` 与 far pair `0 < c < d`、`2c < d`。
 
 与原文的编码差异：原文在可数布尔代数 `B`（参数自由算术可定义集）上取超滤子；
 此处在全体子集上取，限制到 `B` 即原文的 `U`，结论只强不弱。
-未做：型 `p(x)` 的构造、§3 紧致性/Ramsey、§4 极小性论证。
+型 `p(x)` 构造见 `PaiType`，§3 紧致性/Ramsey 与 §4 极小性见 `PaiMain`，
+整题主定理 `Pai.pai_main`。
 -/
 
 namespace Pai

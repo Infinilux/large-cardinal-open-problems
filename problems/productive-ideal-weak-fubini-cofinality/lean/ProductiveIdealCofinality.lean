@@ -8,10 +8,16 @@ import Mathlib.Data.Nat.Pairing
 import Mathlib.Data.Set.Card
 import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Tactic.NormNum
+import Mathlib.Logic.Equiv.Fintype
 
-/-! Kraszewski, JSL 66 (2001), question after Corollary 2.6.
-An actual CH counterexample to the cofinality formula for productive
-sigma-ideals without the Weak Fubini Property. -/
+/-! 整题覆盖：Kraszewski, JSL 66 (2001) Corollary 2.6 后问题。
+§§3–5：CH 下生产性 σ-理想无 WFP 时 cof 公式失效的反例（CH 为假设）。
+§2：Ĵ 的最小性、J_κ=Ĵ_κ、式 (6) 及其推论完整证明。
+cof 公式 (5) 所引 Kraszewski Corollary 2.6 已证上界
+`cof(J_κ)≤max(cof J,c_κ)`、`cof J≤cof(J_κ)` 与
+`hitK κ≤cof(J_κ)`（hitK 为 hitting 族最小大小，见证范围论证）；
+剩下缺口恰是 `c_κ≤hitK κ`，未证，仍以明确标注的假设
+`KraszewskiCor26` 形式保留，公式 (5) 由它推出。 -/
 
 open Set Order Ordinal Cardinal Topology
 open scoped Cardinal
@@ -696,6 +702,749 @@ theorem Kraszewski_counterexample_CH (hCH : Cardinal.continuum = (Cardinal.aleph
       ProperSigmaIdeal (Lift I) ∧ idealCof (Lift I)≠max (idealCof I) cOmegaOne := by
   obtain ⟨I,hI,hP,hL,hsmall,hlarge⟩ := problem_counterexample_CH hCH
   exact ⟨I,hI,hP,hL,(lt_of_le_of_lt hsmall (hlarge.trans_le (le_max_left _ _))).ne⟩
+
+/-! ## §2 精确替代公式（ZFC 部分）
+
+`hatJ I` 是原文 (4) 的 Ĵ；`LiftK K I` 是原文 (3) 对任意不可数坐标集 K 的提升。
+定理 1 的 (1)(2) 与式 (6) 在此完整证明。定理 1 的 (3) cof 公式在原文中是
+引用 Kraszewski Corollary 2.6（WFP 理想的公式）得到的；该推论的上界、
+`cof J` 下界与 hitting 下界在此证明（`liftK_cof_bounds`），
+`c_κ` 下界只差 `c_κ≤hitK κ` 一步，未证，仍写成明确标注的假设
+`KraszewskiCor26`，公式本身由此推出，不冒充已证。 -/
+
+/-- 弱 Fubini 性质：柱体在理想中则底集在理想中。 -/
+def WFP (I : Set (Set C)) : Prop :=
+  ∀ (B : Set C) (e : ℕ↪ℕ), (proj e)⁻¹' B∈I → B∈I
+
+/-- 原文的 e(n)=2n。 -/
+def eEven : ℕ↪ℕ := ⟨fun n => 2*n, by intro a b h; dsimp only at h; omega⟩
+
+lemma eEven_apply (n : ℕ) : eEven n = 2*n := rfl
+
+lemma range_eEven_compl_infinite : (range eEven)ᶜ.Infinite := by
+  apply (infinite_range_of_injective (f := fun n : ℕ => 2*n+1)
+    (by intro a b h; dsimp only at h; omega)).mono
+  rintro _ ⟨n,rfl⟩ ⟨m,hm⟩
+  simp only [eEven_apply] at hm
+  omega
+
+/-- 部分单射扩张：把 a 的像上的指定值 b 扩张为整个 ℕ 上的嵌入，
+前提是 b 的像的补集无限（原文 §2 反复用的扩张论证）。 -/
+lemma extend_embedding {K : Type} (a : ℕ↪ℕ) (b : ℕ↪K)
+    (hb : (range b)ᶜ.Infinite) : ∃ ψ : ℕ↪K, ∀ n, ψ (a n) = b n := by
+  classical
+  let g : ℕ→K := fun n => ((Set.Infinite.natEmbedding (range b)ᶜ hb) n).val
+  have hg_inj : Function.Injective g :=
+    Subtype.val_injective.comp (Set.Infinite.natEmbedding (range b)ᶜ hb).injective
+  have hg_range : ∀ n, g n∉range b := fun n =>
+    ((Set.Infinite.natEmbedding (range b)ᶜ hb) n).property
+  refine ⟨⟨Function.extend a b g,?_⟩,fun n => a.injective.extend_apply b g n⟩
+  intro x y hxy
+  by_cases hx : ∃ n, a n = x
+  · obtain ⟨n,rfl⟩ := hx
+    by_cases hy : ∃ m, a m = y
+    · obtain ⟨m,rfl⟩ := hy
+      rw [a.injective.extend_apply b g n,a.injective.extend_apply b g m] at hxy
+      exact congrArg a (b.injective hxy)
+    · rw [a.injective.extend_apply b g n,Function.extend_apply' b g y hy] at hxy
+      exact absurd ⟨n,hxy⟩ (hg_range y)
+  · by_cases hy : ∃ m, a m = y
+    · obtain ⟨m,rfl⟩ := hy
+      rw [Function.extend_apply' b g x hx,a.injective.extend_apply b g m] at hxy
+      exact absurd ⟨m,hxy.symm⟩ (hg_range x)
+    · rw [Function.extend_apply' b g x hx,Function.extend_apply' b g y hy] at hxy
+      exact hg_inj hxy
+
+lemma proj_preimage_comp (e f : ℕ↪ℕ) (B : Set C) :
+    (proj f)⁻¹' ((proj e)⁻¹' B) = (proj (e.trans f))⁻¹' B := rfl
+
+/-- 原文 (4)：Ĵ = {B : B_e ∈ J}。 -/
+def hatJ (I : Set (Set C)) : Set (Set C) := {B | (proj eEven)⁻¹' B∈I}
+
+/-- Ĵ 的存在性刻画：某个柱体在 J 中即可。 -/
+lemma mem_hatJ_iff {I : Set (Set C)} (hprod : Productive I) {B : Set C} :
+    B∈hatJ I ↔ ∃ φ : ℕ↪ℕ, (proj φ)⁻¹' B∈I := by
+  constructor
+  · intro h
+    exact ⟨eEven,h⟩
+  · rintro ⟨φ,hφ⟩
+    obtain ⟨ψ,hψ⟩ := extend_embedding φ eEven range_eEven_compl_infinite
+    have heq : (proj eEven)⁻¹' B = (proj ψ)⁻¹' ((proj φ)⁻¹' B) := by
+      ext x
+      show proj eEven x∈B ↔ proj φ (proj ψ x)∈B
+      rw [show proj eEven x = proj φ (proj ψ x) from
+        funext fun n => congrArg x (hψ n).symm]
+    show (proj eEven)⁻¹' B∈I
+    rw [heq]
+    exact hprod _ hφ ψ
+
+lemma subset_hatJ {I : Set (Set C)} (hprod : Productive I) : I⊆hatJ I :=
+  fun _ hB => hprod _ hB eEven
+
+lemma hatJ_sigma {I : Set (Set C)} (hI : ProperSigmaIdeal I)
+    (hprod : Productive I) : ProperSigmaIdeal (hatJ I) := by
+  refine ⟨?_,?_,?_,?_,?_⟩
+  · show (proj eEven)⁻¹' (∅ : Set C)∈I
+    rw [preimage_empty]
+    exact hI.1
+  · intro A B hB hAB
+    exact hI.2.1 hB (preimage_mono hAB)
+  · intro A hA
+    show (proj eEven)⁻¹' (⋃ n,A n)∈I
+    rw [preimage_iUnion]
+    exact hI.2.2.1 _ hA
+  · intro x
+    exact hprod _ (hI.2.2.2.1 x) eEven
+  · show (proj eEven)⁻¹' (univ : Set C)∉I
+    rw [preimage_univ]
+    exact hI.2.2.2.2
+
+lemma hatJ_productive {I : Set (Set C)} (hprod : Productive I) :
+    Productive (hatJ I) := by
+  intro B hB η
+  show (proj eEven)⁻¹' ((proj η)⁻¹' B)∈I
+  rw [proj_preimage_comp]
+  have hcompl : (range (η.trans eEven))ᶜ.Infinite :=
+    range_eEven_compl_infinite.mono (compl_subset_compl.mpr
+      (fun _ h => by obtain ⟨n,hn⟩ := h; rw [← hn]; exact ⟨η n,rfl⟩))
+  obtain ⟨ψ,hψ⟩ := extend_embedding eEven (η.trans eEven) hcompl
+  have heq : (proj (η.trans eEven))⁻¹' B = (proj ψ)⁻¹' ((proj eEven)⁻¹' B) := by
+    ext x
+    show proj (η.trans eEven) x∈B ↔ proj eEven (proj ψ x)∈B
+    rw [show proj (η.trans eEven) x = proj eEven (proj ψ x) from
+      funext fun n => congrArg x (hψ n).symm]
+  rw [heq]
+  exact hprod _ hB ψ
+
+lemma hatJ_WFP {I : Set (Set C)} (hprod : Productive I) : WFP (hatJ I) := by
+  intro B η hB
+  rw [mem_hatJ_iff hprod] at hB ⊢
+  obtain ⟨φ,hφ⟩ := hB
+  exact ⟨η.trans φ,by rwa [← proj_preimage_comp]⟩
+
+/-- 定理 1(1)：Ĵ 是包含 J 的最小的、具 WFP 的真生产性 σ-理想。 -/
+theorem hatJ_least {I : Set (Set C)} (hI : ProperSigmaIdeal I)
+    (hprod : Productive I) :
+    ProperSigmaIdeal (hatJ I) ∧ Productive (hatJ I) ∧ WFP (hatJ I) ∧
+    I⊆hatJ I ∧ ∀ K : Set (Set C), Productive K → WFP K → I⊆K → hatJ I⊆K := by
+  refine ⟨hatJ_sigma hI hprod,hatJ_productive hprod,hatJ_WFP hprod,
+    subset_hatJ hprod,?_⟩
+  intro K _ hK_WFP hIK B hB
+  exact hK_WFP B eEven (hIK hB)
+
+/-- 原文 (3)：提升到坐标集 K 的理想。 -/
+def LiftK (K : Type) (I : Set (Set C)) : Set (Set (K→Bool)) :=
+  {D | ∃ e : ℕ↪K, proj e '' D∈I}
+
+lemma range_compl_infinite_of_uncountable {K : Type} [Uncountable K]
+    (χ : ℕ↪K) : (range χ)ᶜ.Infinite := by
+  by_contra h
+  rw [Set.not_infinite] at h
+  apply not_countable_univ (α := K)
+  rw [← union_compl_self (range χ)]
+  exact (countable_range χ).union h.countable
+
+/-- 定理 1(2)：不可数坐标下 J_κ = Ĵ_κ。 -/
+theorem liftK_hatJ_eq {K : Type} [Uncountable K] {I : Set (Set C)}
+    (hI : ProperSigmaIdeal I) (hprod : Productive I) :
+    LiftK K I = LiftK K (hatJ I) := by
+  apply Subset.antisymm
+  · rintro D ⟨e,he⟩
+    exact ⟨e,subset_hatJ hprod he⟩
+  · rintro D ⟨χ,hχ⟩
+    obtain ⟨ψ,hψ⟩ := extend_embedding eEven χ
+      (range_compl_infinite_of_uncountable χ)
+    refine ⟨ψ,hI.2.1 hχ ?_⟩
+    rintro _ ⟨x,hx,rfl⟩
+    show proj eEven (proj ψ x)∈proj χ '' D
+    exact ⟨x,hx,funext fun n => congrArg x (hψ n).symm⟩
+
+/-- 见证坐标集可扩大：像的范围变大仍是见证（原文 §1 的注记）。 -/
+lemma liftK_witness_enlarge {K : Type} {I : Set (Set C)}
+    (hI : ProperSigmaIdeal I) (hprod : Productive I)
+    {D : Set (K→Bool)} {ψ ψ' : ℕ↪K} (h : range ψ⊆range ψ')
+    (hD : proj ψ '' D∈I) : proj ψ' '' D∈I := by
+  obtain ⟨η,hη⟩ := factor_embedding ψ ψ' h
+  refine hI.2.1 (hprod _ hD η) ?_
+  rintro _ ⟨x,hx,rfl⟩
+  show proj η (proj ψ' x)∈proj ψ '' D
+  exact ⟨x,hx,funext fun n => congrArg x (hη n).symm⟩
+
+/-- 式 (6)：固定 χ 时 B∈Ĵ ↔ B_χ∈J_κ。 -/
+theorem mem_hatJ_iff_cylinder_mem_liftK {K : Type} [Uncountable K]
+    {I : Set (Set C)} (hI : ProperSigmaIdeal I) (hprod : Productive I)
+    (χ : ℕ↪K) {B : Set C} :
+    B∈hatJ I ↔ (proj χ)⁻¹' B∈LiftK K I := by
+  constructor
+  · intro hB
+    rw [liftK_hatJ_eq hI hprod]
+    exact ⟨χ,(hatJ_sigma hI hprod).2.1 hB (image_preimage_subset _ _)⟩
+  · intro hD
+    rw [liftK_hatJ_eq hI hprod] at hD
+    obtain ⟨ψ,hψ⟩ := hD
+    obtain ⟨ψ',hψ'⟩ := embedding_with_range
+      ((countable_range χ).union (countable_range ψ))
+      ((infinite_range_of_injective χ.injective).mono subset_union_left)
+    have hD' : proj ψ' '' ((proj χ)⁻¹' B)∈hatJ I :=
+      liftK_witness_enlarge (hatJ_sigma hI hprod) (hatJ_productive hprod)
+        (by rw [hψ']; exact subset_union_right) hψ
+    obtain ⟨η,hη⟩ := factor_embedding χ ψ' (by rw [hψ']; exact subset_union_left)
+    have heq : proj ψ' '' ((proj χ)⁻¹' B) = (proj η)⁻¹' B := by
+      ext y
+      constructor
+      · rintro ⟨x,hx,rfl⟩
+        show proj η (proj ψ' x)∈B
+        rwa [show proj η (proj ψ' x) = proj χ x from
+          funext fun n => congrArg x (hη n)]
+      · intro hy
+        classical
+        let x : K→Bool := Function.extend ψ' y (fun _ => false)
+        have hxψ : proj ψ' x = y := by
+          funext n
+          show x (ψ' n) = y n
+          exact ψ'.injective.extend_apply y _ n
+        have hxχ : proj χ x = proj η y := by
+          funext n
+          show x (χ n) = y (η n)
+          rw [← hη n]
+          exact ψ'.injective.extend_apply y _ (η n)
+        exact ⟨x,by show proj χ x∈B; rw [hxχ]; exact hy,hxψ⟩
+    rw [heq] at hD'
+    exact hatJ_WFP hprod B η hD'
+
+/-- 式 (6) 的推论：同一不可数坐标下提升相同当且仅当 WFP 扩大相同，
+此时所有不可数坐标下提升都相同。 -/
+theorem hatJ_eq_iff_liftK_eq {K : Type} [Uncountable K]
+    {I J : Set (Set C)} (hI : ProperSigmaIdeal I) (hJ : ProperSigmaIdeal J)
+    (hIp : Productive I) (hJp : Productive J) :
+    hatJ I = hatJ J ↔ LiftK K I = LiftK K J := by
+  constructor
+  · intro h
+    rw [liftK_hatJ_eq hI hIp,liftK_hatJ_eq hJ hJp,h]
+  · intro h
+    obtain ⟨χ⟩ := (Cardinal.le_def ℕ K).mp
+      (Cardinal.mk_nat.symm ▸ Cardinal.aleph0_lt_mk.le)
+    ext B
+    rw [mem_hatJ_iff_cylinder_mem_liftK hI hIp χ,
+      mem_hatJ_iff_cylinder_mem_liftK hJ hJp χ,h]
+
+/-- 原文 c_κ：κ 的可数子集族的共尾数。 -/
+noncomputable def cK (K : Type) : Cardinal := idealCof {A : Set K | A.Countable}
+
+/-- 共尾族达到 `idealCof`。 -/
+lemma idealCof_attained {X : Type} (I : Set (Set X)) :
+    ∃ F, CofinalFamily I F ∧ Cardinal.mk F = idealCof I := by
+  obtain ⟨F,hF,hcard⟩ := csInf_mem (cofinal_size_nonempty I)
+  exact ⟨F,hF,hcard⟩
+
+lemma idealCof_le_of_cofinal {X : Type} {I F : Set (Set X)}
+    (hF : CofinalFamily I F) : idealCof I ≤ Cardinal.mk F :=
+  csInf_le (OrderBot.bddBelow _) ⟨F,hF,rfl⟩
+
+lemma ProperSigmaIdeal.union_mem {X : Type} {I : Set (Set X)}
+    (hI : ProperSigmaIdeal I) {A B : Set X} (hA : A∈I) (hB : B∈I) : A∪B∈I := by
+  have h := hI.2.2.1 (fun n => if n=0 then A else B)
+    (fun n => by by_cases hn : n=0 <;> simp [hn,hA,hB])
+  convert h using 1
+  ext x
+  constructor
+  · rintro (hx | hx)
+    · exact mem_iUnion.mpr ⟨0,by simpa using hx⟩
+    · exact mem_iUnion.mpr ⟨1,by simpa using hx⟩
+  · intro hx
+    obtain ⟨n,hn⟩ := mem_iUnion.mp hx
+    by_cases h0 : n=0
+    · exact Or.inl (by simpa [h0] using hn)
+    · exact Or.inr (by simpa [h0] using hn)
+
+lemma ProperSigmaIdeal.sUnion_mem {X : Type} {I : Set (Set X)}
+    (hI : ProperSigmaIdeal I) {F : Set (Set X)} (hF : F.Finite) (hsub : F⊆I) :
+    ⋃₀F∈I := by
+  revert hsub
+  refine Set.Finite.induction_on F hF (fun _ => by simpa using hI.1) ?_
+  rintro A S _ _ ih hsub
+  rw [sUnion_insert]
+  exact hI.union_mem (hsub (mem_insert _ _))
+    (ih (fun B hB => hsub (mem_insert_of_mem _ hB)))
+
+lemma ProperSigmaIdeal.finite_mem {X : Type} {I : Set (Set X)}
+    (hI : ProperSigmaIdeal I) {S : Set X} (hS : S.Finite) : S∈I := by
+  have he : S = ⋃₀ (singleton '' S) := by
+    ext x
+    simp
+  rw [he]
+  exact hI.sUnion_mem (hS.image _) (by
+    rintro _ ⟨x,_,rfl⟩
+    exact hI.2.2.2.1 x)
+
+lemma ProperSigmaIdeal.iUnion_mem_countable {X ι : Type} [Countable ι] [Nonempty ι]
+    {I : Set (Set X)} (hI : ProperSigmaIdeal I) (A : ι→Set X)
+    (hA : ∀ i,A i∈I) : (⋃ i,A i)∈I := by
+  obtain ⟨e⟩ := (Cardinal.le_def ι ℕ).mp
+    (by rw [Cardinal.mk_nat]; exact Cardinal.mk_le_aleph0_iff.mpr inferInstance)
+  have hf : Function.Surjective (Function.invFun e) :=
+    (Function.leftInverse_invFun e.injective).surjective
+  rw [← hf.iUnion_comp]
+  exact hI.2.2.1 _ (fun n => hA (Function.invFun e n))
+
+/-- 真 σ-理想的共尾族必无限：有限族的并含全部单点。 -/
+lemma cofinal_infinite_of_proper {X : Type} {I F : Set (Set X)}
+    (hI : ProperSigmaIdeal I) (hF : CofinalFamily I F) :
+    Cardinal.aleph0 ≤ Cardinal.mk F := by
+  by_contra h
+  rw [not_le,Cardinal.mk_lt_aleph0_iff] at h
+  have hFin : F.Finite := h
+  have hunion : ⋃₀F∈I := hI.sUnion_mem hFin hF.1
+  apply hI.2.2.2.2
+  apply hI.2.1 hunion
+  intro x _
+  obtain ⟨B,hB,hxB⟩ := hF.2 {x} (hI.2.2.2.1 x)
+  exact mem_sUnion.mpr ⟨B,hB,hxB (mem_singleton x)⟩
+
+/-- 不可数坐标集的可数子集共尾族必无限。 -/
+lemma countable_cofinal_infinite {K : Type} [Uncountable K] {F : Set (Set K)}
+    (hF : CofinalFamily {A : Set K | A.Countable} F) :
+    Cardinal.aleph0 ≤ Cardinal.mk F := by
+  by_contra h
+  rw [not_le,Cardinal.mk_lt_aleph0_iff] at h
+  have hFin : F.Finite := h
+  have hcount : (⋃₀F).Countable :=
+    (Set.Finite.countable hFin).sUnion (fun B hB => hF.1 hB)
+  obtain ⟨α,hα⟩ : ∃ α : K, α∉⋃₀F := by
+    by_contra hall
+    push_neg at hall
+    exact not_countable_univ (hcount.mono (fun x _ => hall x))
+  obtain ⟨B,hB,hαB⟩ := hF.2 {α} (countable_singleton α)
+  exact hα (mem_sUnion.mpr ⟨B,hB,hαB (mem_singleton α)⟩)
+
+/-- Corollary 2.6 的上界：柱体族 `(B)_{ψ_S}` 共尾，
+`S` 跑遍可数坐标集的共尾族，`B` 跑遍 `I` 的共尾族。 -/
+theorem liftK_cof_le_max {I : Set (Set C)} (hI : ProperSigmaIdeal I)
+    (hprod : Productive I) (K : Type) [Uncountable K] :
+    idealCof (LiftK K I) ≤ max (idealCof I) (cK K) := by
+  classical
+  obtain ⟨F,hF,hFcard⟩ := idealCof_attained I
+  obtain ⟨G,hG,hGcard⟩ := idealCof_attained {A : Set K | A.Countable}
+  obtain ⟨χ0⟩ := (Cardinal.le_def ℕ K).mp
+    (Cardinal.mk_nat.symm ▸ Cardinal.aleph0_lt_mk.le)
+  have hexp : ∀ S : G, ∃ ψ : ℕ↪K, (S : Set K)⊆range ψ := by
+    intro S
+    obtain ⟨ψ,hψ⟩ := embedding_with_range
+      ((hG.1 S.property).union (countable_range χ0))
+      ((infinite_range_of_injective χ0.injective).mono subset_union_right)
+    exact ⟨ψ,hψ ▸ subset_union_left⟩
+  choose ψ hψ using hexp
+  let H : Set (Set (K→Bool)) :=
+    range (fun p : G×F => (proj (ψ p.1))⁻¹' (p.2 : Set C))
+  have hH : CofinalFamily (LiftK K I) H := by
+    constructor
+    · rintro _ ⟨⟨S,B⟩,rfl⟩
+      exact ⟨ψ S,hI.2.1 (hF.1 B.property) (image_preimage_subset _ _)⟩
+    · rintro D ⟨φ,hφ⟩
+      obtain ⟨S,hS,hφS⟩ := hG.2 (range φ) (countable_range φ)
+      have hψD : proj (ψ ⟨S,hS⟩) '' D∈I :=
+        liftK_witness_enlarge hI hprod (hφS.trans (hψ ⟨S,hS⟩)) hφ
+      obtain ⟨B,hB,hDB⟩ := hF.2 _ hψD
+      exact ⟨(proj (ψ ⟨S,hS⟩))⁻¹' B,⟨(⟨S,hS⟩,⟨B,hB⟩),rfl⟩,
+        fun x hx => hDB (mem_image_of_mem _ hx)⟩
+  calc
+    idealCof (LiftK K I) ≤ Cardinal.mk H := idealCof_le_of_cofinal hH
+    _ ≤ Cardinal.mk (G×F) := Cardinal.mk_range_le
+    _ = Cardinal.mk G * Cardinal.mk F := by
+        rw [Cardinal.mk_prod,Cardinal.lift_id,Cardinal.lift_id]
+    _ = max (cK K) (idealCof I) := by
+        rw [hGcard,hFcard]
+        exact Cardinal.mul_eq_max
+          (by rw [← hGcard]; exact countable_cofinal_infinite hG)
+          (by rw [← hFcard]; exact cofinal_infinite_of_proper hI hF)
+    _ = max (idealCof I) (cK K) := max_comm _ _
+
+/-- Corollary 2.6 的 `cof(I)` 下界：固定坐标 `χ`，
+`B_D={y : {y}_χ⊆D}` 在 `I` 中（用 WFP）且随 `D` 共尾。 -/
+theorem idealCof_le_liftK {I : Set (Set C)} (hI : ProperSigmaIdeal I)
+    (hprod : Productive I) (hWFP : WFP I) (K : Type) [Uncountable K] :
+    idealCof I ≤ idealCof (LiftK K I) := by
+  classical
+  obtain ⟨H,hH,hHcard⟩ := idealCof_attained (LiftK K I)
+  obtain ⟨χ⟩ := (Cardinal.le_def ℕ K).mp
+    (Cardinal.mk_nat.symm ▸ Cardinal.aleph0_lt_mk.le)
+  let BD : H→Set C := fun D => {y | (proj χ)⁻¹' {y}⊆(D : Set (K→Bool))}
+  have hBD : ∀ D : H, BD D∈I := by
+    intro D
+    obtain ⟨φ,hφ⟩ := hH.1 D.property
+    obtain ⟨ψ,hψ⟩ := embedding_with_range
+      ((countable_range χ).union (countable_range φ))
+      ((infinite_range_of_injective χ.injective).mono subset_union_left)
+    have hψD : proj ψ '' (D : Set (K→Bool))∈I :=
+      liftK_witness_enlarge hI hprod (hψ ▸ subset_union_right) hφ
+    obtain ⟨η,hη⟩ := factor_embedding χ ψ (hψ ▸ subset_union_left)
+    apply hWFP _ η
+    apply hI.2.1 hψD
+    intro w hw
+    let x : K→Bool := Function.extend ψ w (fun _ => false)
+    have hxψ : proj ψ x = w := by
+      funext n
+      show x (ψ n) = w n
+      exact ψ.injective.extend_apply w _ n
+    have hxχ : proj χ x = proj η w := by
+      funext n
+      show x (χ n) = w (η n)
+      rw [← hη n]
+      exact ψ.injective.extend_apply w _ (η n)
+    exact ⟨x,hw (by rw [mem_preimage,hxχ]; exact mem_singleton _),hxψ⟩
+  have hco : CofinalFamily I (range BD) := by
+    constructor
+    · rintro _ ⟨D,rfl⟩
+      exact hBD D
+    · intro B hB
+      obtain ⟨D,hD,hsub⟩ := hH.2 ((proj χ)⁻¹' B)
+        ⟨χ,hI.2.1 hB (image_preimage_subset _ _)⟩
+      refine ⟨BD ⟨D,hD⟩,⟨⟨D,hD⟩,rfl⟩,fun y hy z hz => hsub ?_⟩
+      show proj χ z∈B
+      rw [show proj χ z = y from hz]
+      exact hy
+  calc
+    idealCof I ≤ Cardinal.mk (range BD) := idealCof_le_of_cofinal hco
+    _ ≤ Cardinal.mk H := Cardinal.mk_range_le
+    _ = idealCof (LiftK K I) := hHcard
+
+/-- 有限柱体不在真生产性 σ-理想中：否则由坐标置换得到一切同
+零/一计数的有限柱体，其可数并的补集只含零或一出现次数不足的点，
+仍在理想中，于是全空间在理想中，矛盾。 -/
+lemma finite_cylinder_not_mem {I : Set (Set C)} (hI : ProperSigmaIdeal I)
+    (hprod : Productive I) {F : Finset ℕ} {p : C} :
+    {z : C | ∀ n∈F, z n = p n}∉I := by
+  intro hC
+  classical
+  let F0 := F.filter (fun n => p n = false)
+  let F1 := F.filter (fun n => p n = true)
+  let r := F0.card
+  let s := F1.card
+  have hterm : ∀ Z O : Finset ℕ, Disjoint Z O → Z.card = r → O.card = s →
+      {z : C | (∀ n∈Z, z n = false) ∧ ∀ n∈O, z n = true}∈I := by
+    intro Z O hdis hZ hO
+    obtain ⟨e0⟩ : Nonempty ({n // n∈F0} ≃ {n // n∈Z}) :=
+      ⟨Fintype.equivOfCardEq (by rw [Fintype.card_coe,Fintype.card_coe]; exact hZ.symm)⟩
+    obtain ⟨e1⟩ : Nonempty ({n // n∈F1} ≃ {n // n∈O}) :=
+      ⟨Fintype.equivOfCardEq (by rw [Fintype.card_coe,Fintype.card_coe]; exact hO.symm)⟩
+    let f : {n // n∈F0}⊕{n // n∈F1} → ℕ := Sum.elim (fun n => n.val) (fun n => n.val)
+    let g : {n // n∈F0}⊕{n // n∈F1} → ℕ :=
+      Sum.elim (fun n => (e0 n).val) (fun n => (e1 n).val)
+    have hf : Function.Injective f := by
+      intro a b h
+      cases a with
+      | inl a =>
+        cases b with
+        | inl b => exact congrArg Sum.inl (Subtype.ext h)
+        | inr b =>
+          exfalso
+          have ha : p a.val = false := (Finset.mem_filter.mp a.property).2
+          have hb : p b.val = true := (Finset.mem_filter.mp b.property).2
+          rw [show a.val = b.val from h] at ha
+          rw [ha] at hb
+          exact Bool.false_ne_true hb
+      | inr a =>
+        cases b with
+        | inl b =>
+          exfalso
+          have ha : p a.val = true := (Finset.mem_filter.mp a.property).2
+          have hb : p b.val = false := (Finset.mem_filter.mp b.property).2
+          rw [show a.val = b.val from h] at ha
+          rw [hb] at ha
+          exact Bool.false_ne_true ha
+        | inr b => exact congrArg Sum.inr (Subtype.ext h)
+    have hg : Function.Injective g := by
+      intro a b h
+      cases a with
+      | inl a =>
+        cases b with
+        | inl b =>
+          exact congrArg Sum.inl (e0.injective (Subtype.ext h))
+        | inr b =>
+          exfalso
+          change (e0 a).val = (e1 b).val at h
+          exact Finset.disjoint_left.mp hdis (h ▸ (e0 a).property) (e1 b).property
+      | inr a =>
+        cases b with
+        | inl b =>
+          exfalso
+          change (e1 a).val = (e0 b).val at h
+          exact Finset.disjoint_left.mp hdis (h.symm ▸ (e0 b).property) (e1 a).property
+        | inr b =>
+          exact congrArg Sum.inr (e1.injective (Subtype.ext h))
+    obtain ⟨σ,hσ⟩ := Equiv.Perm.exists_extending_pair f g hf hg
+    let ψ : ℕ↪ℕ := ⟨σ,σ.injective⟩
+    have heq : (proj ψ)⁻¹' {z : C | ∀ n∈F, z n = p n} =
+        {z : C | (∀ n∈Z, z n = false) ∧ ∀ n∈O, z n = true} := by
+      ext z
+      constructor
+      · intro hz
+        constructor
+        · intro m hm
+          let a := e0.symm ⟨m,hm⟩
+          have hσa : σ a.val = m := by
+            have h := hσ (Sum.inl a)
+            change σ a.val = (e0 a).val at h
+            rw [h]
+            exact congrArg Subtype.val (e0.apply_symm_apply ⟨m,hm⟩)
+          have haF : a.val∈F := (Finset.mem_filter.mp a.property).1
+          have hap : p a.val = false := (Finset.mem_filter.mp a.property).2
+          have := hz a.val haF
+          change z (σ a.val) = p a.val at this
+          rw [hσa,hap] at this
+          exact this
+        · intro m hm
+          let a := e1.symm ⟨m,hm⟩
+          have hσa : σ a.val = m := by
+            have h := hσ (Sum.inr a)
+            change σ a.val = (e1 a).val at h
+            rw [h]
+            exact congrArg Subtype.val (e1.apply_symm_apply ⟨m,hm⟩)
+          have haF : a.val∈F := (Finset.mem_filter.mp a.property).1
+          have hap : p a.val = true := (Finset.mem_filter.mp a.property).2
+          have := hz a.val haF
+          change z (σ a.val) = p a.val at this
+          rw [hσa,hap] at this
+          exact this
+      · rintro ⟨hz0,hz1⟩ n hn
+        show z (σ n) = p n
+        by_cases hp : p n = false
+        · have hn0 : n∈F0 := Finset.mem_filter.mpr ⟨hn,hp⟩
+          have hσn : σ n = (e0 ⟨n,hn0⟩).val := hσ (Sum.inl ⟨n,hn0⟩)
+          rw [hσn,hp]
+          exact hz0 _ (e0 ⟨n,hn0⟩).property
+        · have hp' : p n = true := by cases h : p n <;> simp_all
+          have hn1 : n∈F1 := Finset.mem_filter.mpr ⟨hn,hp'⟩
+          have hσn : σ n = (e1 ⟨n,hn1⟩).val := hσ (Sum.inr ⟨n,hn1⟩)
+          rw [hσn,hp']
+          exact hz1 _ (e1 ⟨n,hn1⟩).property
+    rw [← heq]
+    exact hprod _ hC ψ
+  have hU : (⋃ Z : Finset ℕ, ⋃ O : Finset ℕ,
+      if Disjoint Z O ∧ Z.card = r ∧ O.card = s
+      then {z : C | (∀ n∈Z, z n = false) ∧ ∀ n∈O, z n = true} else ∅)∈I := by
+    apply hI.iUnion_mem_countable
+    intro Z
+    apply hI.iUnion_mem_countable
+    intro O
+    by_cases h : Disjoint Z O ∧ Z.card = r ∧ O.card = s
+    · rw [if_pos h]
+      exact hterm Z O h.1 h.2.1 h.2.2
+    · rw [if_neg h]
+      exact hI.1
+  have hW : ∀ (t : ℕ) (b : Bool),
+      (⋃ A : Finset ℕ, if A.card < t then {z : C | ∀ n∉A, z n = b} else ∅)∈I := by
+    intro t b
+    apply hI.iUnion_mem_countable
+    intro A
+    by_cases h : A.card < t
+    · rw [if_pos h]
+      apply hI.finite_mem
+      apply Set.Finite.of_finite_image (f := fun z : C => fun n : A => z n)
+      · exact Set.toFinite _
+      · intro z hz w hw hzw
+        funext n
+        by_cases hn : n∈A
+        · exact congrFun hzw ⟨n,hn⟩
+        · rw [hz n hn,hw n hn]
+    · rw [if_neg h]
+      exact hI.1
+  apply hI.2.2.2.2
+  apply hI.2.1 (hI.union_mem (hI.union_mem hU (hW r true)) (hW s false))
+  intro z _
+  by_cases hfalse : ∃ Z : Finset ℕ, Z.card = r ∧ ∀ n∈Z, z n = false
+  · by_cases htrue : ∃ O : Finset ℕ, O.card = s ∧ ∀ n∈O, z n = true
+    · obtain ⟨Z,hZ,hzZ⟩ := hfalse
+      obtain ⟨O,hO,hzO⟩ := htrue
+      have hdis : Disjoint Z O := by
+        rw [Finset.disjoint_left]
+        intro n hnZ hnO
+        have h1 := hzZ n hnZ
+        have h2 := hzO n hnO
+        rw [h1] at h2
+        exact Bool.false_ne_true h2
+      refine Or.inl (Or.inl ?_)
+      rw [mem_iUnion]
+      exact ⟨Z,by rw [mem_iUnion]; exact ⟨O,by rw [if_pos ⟨hdis,hZ,hO⟩]; exact ⟨hzZ,hzO⟩⟩⟩
+    · have hfin : {n | z n = true}.Finite := by
+        by_contra hinf
+        rw [Set.not_finite] at hinf
+        obtain ⟨O,hOsub,hOcard⟩ := hinf.exists_subset_card_eq s
+        exact htrue ⟨O,hOcard,fun n hn => hOsub hn⟩
+      have hcard : hfin.toFinset.card < s := by
+        by_contra hge
+        obtain ⟨O,hOsub,hOcard⟩ := Finset.exists_subset_card_eq (not_lt.mp hge)
+        exact htrue ⟨O,hOcard,fun n hn => by
+          have := hOsub hn
+          simpa [Set.Finite.mem_toFinset] using this⟩
+      refine Or.inr ?_
+      rw [mem_iUnion]
+      exact ⟨hfin.toFinset,by
+        rw [if_pos hcard]
+        intro n hn
+        by_cases hz : z n = true
+        · exact absurd (by simpa [Set.Finite.mem_toFinset] using hz) hn
+        · cases h : z n <;> simp_all⟩
+  · have hfin : {n | z n = false}.Finite := by
+      by_contra hinf
+      rw [Set.not_finite] at hinf
+      obtain ⟨Z,hZsub,hZcard⟩ := hinf.exists_subset_card_eq r
+      exact hfalse ⟨Z,hZcard,fun n hn => hZsub hn⟩
+    have hcard : hfin.toFinset.card < r := by
+      by_contra hge
+      obtain ⟨Z,hZsub,hZcard⟩ := Finset.exists_subset_card_eq (not_lt.mp hge)
+      exact hfalse ⟨Z,hZcard,fun n hn => by
+        have := hZsub hn
+        simpa [Set.Finite.mem_toFinset] using this⟩
+    refine Or.inl (Or.inr ?_)
+    rw [mem_iUnion]
+    exact ⟨hfin.toFinset,by
+      rw [if_pos hcard]
+      intro n hn
+      by_cases hz : z n = false
+      · exact absurd (by simpa [Set.Finite.mem_toFinset] using hz) hn
+      · cases h : z n <;> simp_all⟩
+
+/-- hitting 族：每个无限集都与某成员无限相交。 -/
+def HitFamily (K : Type) (F : Set (Set K)) : Prop :=
+  (∀ T∈F, T.Countable) ∧ ∀ S : Set K, S.Infinite → ∃ T∈F, (S∩T).Infinite
+
+/-- hitting 族的最小大小。 -/
+noncomputable def hitK (K : Type) : Cardinal :=
+  sInf {κ | ∃ F, HitFamily K F ∧ Cardinal.mk F = κ}
+
+/-- 共尾族的见证坐标范围构成 hitting 族：
+`{0}_χ` 被某 `D` 覆盖迫使 `χ` 的范围与 `D` 的见证范围无限相交，
+否则投影是有限柱体。于是 `hitK K ≤ cof(LiftK K I)`。 -/
+theorem hitK_le_liftK_cof {I : Set (Set C)} (hI : ProperSigmaIdeal I)
+    (hprod : Productive I) (K : Type) [Uncountable K] :
+    hitK K ≤ idealCof (LiftK K I) := by
+  classical
+  obtain ⟨H,hH,hHcard⟩ := idealCof_attained (LiftK K I)
+  have hwit : ∀ D : H, ∃ φ : ℕ↪K, proj φ '' (D : Set (K→Bool))∈I :=
+    fun D => hH.1 D.property
+  choose φ hφ using hwit
+  let F : Set (Set K) := range (fun D : H => range (φ D))
+  have hHit : HitFamily K F := by
+    constructor
+    · rintro _ ⟨D,rfl⟩
+      exact countable_range _
+    · intro S hS
+      let χ : ℕ↪K := (hS.natEmbedding S).trans (Function.Embedding.subtype _)
+      have hχS : range χ⊆S := by
+        rintro _ ⟨n,rfl⟩
+        exact ((hS.natEmbedding S) n).property
+      obtain ⟨D,hD,hsub⟩ := hH.2 ((proj χ)⁻¹' {fun _ => false})
+        ⟨χ,hI.2.1 (hI.2.2.2.1 _) (image_preimage_subset _ _)⟩
+      refine ⟨range (φ ⟨D,hD⟩),⟨⟨D,hD⟩,rfl⟩,?_⟩
+      by_contra hfin
+      rw [Set.not_infinite] at hfin
+      have hpre_fin : ((φ ⟨D,hD⟩) ⁻¹' range χ).Finite := by
+        apply Set.Finite.of_finite_image (f := φ ⟨D,hD⟩)
+        · apply hfin.subset
+          rintro _ ⟨n,hn,rfl⟩
+          exact ⟨hχS hn,⟨n,rfl⟩⟩
+        · exact (φ ⟨D,hD⟩).injective.injOn
+      have hproj : proj (φ ⟨D,hD⟩) '' ((proj χ)⁻¹' {fun _ => false})∈I :=
+        hI.2.1 (hφ ⟨D,hD⟩) (Set.image_mono hsub)
+      have heq : proj (φ ⟨D,hD⟩) '' ((proj χ)⁻¹' {fun _ => false}) =
+          {z : C | ∀ n∈hpre_fin.toFinset, z n = (fun _ => false) n} := by
+        ext z
+        constructor
+        · rintro ⟨x,hx,rfl⟩ n hn
+          have hnχ : φ ⟨D,hD⟩ n∈range χ := by
+            simpa [Set.Finite.mem_toFinset] using hn
+          obtain ⟨m,hm⟩ := hnχ
+          have : proj χ x = fun _ => false := hx
+          have := congrFun this m
+          show x (φ ⟨D,hD⟩ n) = false
+          rw [← hm]
+          exact this
+        · intro hz
+          let x : K→Bool := Function.extend (φ ⟨D,hD⟩) z (fun _ => false)
+          have hxφ : proj (φ ⟨D,hD⟩) x = z := by
+            funext n
+            show x (φ ⟨D,hD⟩ n) = z n
+            exact (φ ⟨D,hD⟩).injective.extend_apply z _ n
+          refine ⟨x,?_,hxφ⟩
+          show proj χ x = fun _ => false
+          funext m
+          show x (χ m) = false
+          by_cases hm : χ m∈range (φ ⟨D,hD⟩)
+          · obtain ⟨n,hn⟩ := hm
+            have hnpre : n∈hpre_fin.toFinset := by
+              rw [Set.Finite.mem_toFinset]
+              show φ ⟨D,hD⟩ n∈range χ
+              rw [hn]
+              exact ⟨m,rfl⟩
+            have := hz n hnpre
+            rw [← hn]
+            show x (φ ⟨D,hD⟩ n) = false
+            rw [show x (φ ⟨D,hD⟩ n) = z n from
+              (φ ⟨D,hD⟩).injective.extend_apply z _ n]
+            exact this
+          · exact Function.extend_apply' z (fun _ => false) (χ m) hm
+      rw [heq] at hproj
+      exact finite_cylinder_not_mem hI hprod hproj
+  calc
+    hitK K ≤ Cardinal.mk F :=
+      csInf_le (OrderBot.bddBelow _) ⟨F,hHit,rfl⟩
+    _ ≤ Cardinal.mk H := Cardinal.mk_range_le
+    _ = idealCof (LiftK K I) := hHcard
+
+/-- 可数集共尾族是 hitting 族，故 `hitK K ≤ cK K`。
+于是 Corollary 2.6 剩下的缺口恰是反向不等式 `cK K ≤ hitK K`：
+见证范围论证只给出 hitting（无限相交），给不出共尾（包含）。 -/
+theorem hitK_le_cK (K : Type) [Uncountable K] : hitK K ≤ cK K := by
+  obtain ⟨G,hG,hGcard⟩ := idealCof_attained {A : Set K | A.Countable}
+  have hHit : HitFamily K G := by
+    constructor
+    · intro T hT
+      exact hG.1 hT
+    · intro S hS
+      let χ : ℕ↪K := (hS.natEmbedding S).trans (Function.Embedding.subtype _)
+      obtain ⟨T,hT,hχT⟩ := hG.2 (range χ) (countable_range χ)
+      refine ⟨T,hT,(infinite_range_of_injective χ.injective).mono ?_⟩
+      intro α hα
+      exact ⟨by
+        obtain ⟨n,hn⟩ := hα
+        rw [← hn]
+        exact ((hS.natEmbedding S) n).property,hχT hα⟩
+  calc
+    hitK K ≤ Cardinal.mk G := csInf_le (OrderBot.bddBelow _) ⟨G,hHit,rfl⟩
+    _ = cK K := hGcard
+
+/-- Corollary 2.6 目前能证的全部：下界 `max(cof I,hitK K)` 与
+上界 `max(cof I,cK K)`。等号成立当且仅当补上 `cK K ≤ hitK K`
+（或 `cK K ≤ cof I` 时自动成立）。 -/
+theorem liftK_cof_bounds {I : Set (Set C)} (hI : ProperSigmaIdeal I)
+    (hprod : Productive I) (hWFP : WFP I) (K : Type) [Uncountable K] :
+    max (idealCof I) (hitK K) ≤ idealCof (LiftK K I) ∧
+    idealCof (LiftK K I) ≤ max (idealCof I) (cK K) :=
+  ⟨max_le (idealCof_le_liftK hI hprod hWFP K) (hitK_le_liftK_cof hI hprod K),
+   liftK_cof_le_max hI hprod K⟩
+
+/-- Kraszewski Corollary 2.6（原文 §2 引用，非本文所证）：
+具 WFP 的真生产性 σ-理想满足 cof(J_κ)=max{cof(J),c_κ}。 -/
+def KraszewskiCor26 : Prop :=
+  ∀ I : Set (Set C), ProperSigmaIdeal I → Productive I → WFP I →
+    ∀ K : Type, Uncountable K →
+      idealCof (LiftK K I) = max (idealCof I) (cK K)
+
+/-- 定理 1(3)：精确替代公式 (5)，由 (1)(2) 与引用的 Corollary 2.6 推出。 -/
+theorem theorem1_cof (hcor : KraszewskiCor26)
+    {I : Set (Set C)} (hI : ProperSigmaIdeal I) (hprod : Productive I)
+    (K : Type) [Uncountable K] :
+    idealCof (LiftK K I) = max (idealCof (hatJ I)) (cK K) := by
+  rw [liftK_hatJ_eq hI hprod]
+  exact hcor (hatJ I) (hatJ_sigma hI hprod) (hatJ_productive hprod)
+    (hatJ_WFP hprod) K inferInstance
+
+#print axioms hatJ_least
+#print axioms liftK_hatJ_eq
+#print axioms mem_hatJ_iff_cylinder_mem_liftK
+#print axioms liftK_cof_bounds
+#print axioms theorem1_cof
 
 #print axioms problem_counterexample_CH
 #print axioms Kraszewski_counterexample_CH

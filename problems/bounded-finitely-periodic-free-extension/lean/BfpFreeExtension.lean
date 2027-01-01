@@ -13,7 +13,8 @@
 - §3：不存在最终有界（特别地可数、σ-紧意义下坐标像有限覆盖）的极大
   有限周期群；𝔞_fp ≥ 𝔟（基数不变量以 sInf 编码）；有界生成族生成的群
   最终有界（§3 第三条迭代的关键步）。
-未覆盖：§3 第三条 𝔟 个生成元自由积的超限迭代组装（见文件末注）。
+- §3 第三条（𝔟 个生成元自由积的超限迭代组装）在
+  BfpIteration1/2.lean 与 BfpIteration.lean（bfp_free_extension_b）。
   §4 为新颖性/范围核查，无数学结论。
 -/
 import Mathlib.Algebra.Group.Subgroup.Basic
@@ -1786,9 +1787,8 @@ theorem bfp_b_le_a_fp : bfp_bounding_card ≤ bfp_a_fp_card := by
       _ ≤ #(G : Set (Equiv.Perm ℕ)) := Cardinal.mk_image_le
       _ = #G := rfl
 
--- 注：§3 第三条（自由积 G * F_𝔟 的超限迭代）未组装：
--- 其关键步（有界生成族生成的群最终有界）已证为
--- bfp_bounded_closure_of_bounded_family，单步自由扩张为 bfp_main；
--- 长度 𝔟 的递推与词的分组归约未形式化。
+-- 注：§3 第三条（自由积 G * F_𝔟 的超限迭代）已组装于
+-- BfpIteration1/2.lean 与 BfpIteration.lean（bfp_free_extension_b）：
+-- 长度 𝔟 递推逐阶段用 bfp_main，词按最大指标音节化归约。
 
 end Bfp

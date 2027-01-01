@@ -14,9 +14,10 @@ and the equivalence of statements 2 and 3 of §1:
 
   Δ_m(1) = ℤ/mℤ  ⟺  R_m = ℤ/mℤ.
 
-Not formalized: formula (1) for general q (the carry-string set C(q)
-and L_m(q)), the equivalence with statement 1 (all positive offsets),
-and Burr's modulus classification (2) (statement 4).
+General q formula (1), equivalence of statements 1-3 and §3 consequences are in
+`GeneralFormula.lean`; Burr's modulus classification (2) (statement 4) is proved
+from scratch in `BurrPrime.lean`, `BurrThree.lean`, `BurrFive.lean`, assembled in
+`DdMain.lean` (`dd_main`).
 
 The proof follows the paper's increment computation: if t is the number
 of trailing digits m−1 of k, then B(k+1) − B(k) = F_{t+2} − 1; every t

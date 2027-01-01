@@ -12,9 +12,10 @@ is strictly increasing in n for n ≥ 2.  This is the term `h * P_{n-1}`
 is `(sin t * cos t - t) / sin² t < 0`), so passing from `n` to `n + 1`
 increases every previously present term, and the new term is positive.
 
-Scope: only this monotonicity of `aₙ` is formalized.  The curvature
-identity, the estimates on `R(h)`, and the unique-transition theorem of
-the paper are NOT formalized here.  `cot` is written as `cos / sin`.
+This is one component of the whole-problem formalization of
+`UniqueTransitions.md`: the curvature identity, the estimates on
+`R(h)`, and the unique-transition theorem are in `ClR`, `ClRPos`
+and `ClMain`.  `cot` is written as `cos / sin`.
 -/
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds

@@ -9,13 +9,25 @@ import Mathlib.Order.Interval.Set.Infinite
 import Mathlib.Order.Zorn
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
+import Mathlib.Topology.GDelta.Basic
+import Mathlib.Topology.Constructions
+import Mathlib.Order.Filter.Pi
+import Mathlib.Data.Fintype.EquivFin
 
-/-! Törnquist–Mammen, Review of Symbolic Logic 16(4), 2023,
-Question 7: the Lebesgue-null additivity number is a lower bound for the
-size of every base of a complete Mammen space on ℕ. -/
+/-! Törnquist–Mammen, Review of Symbolic Logic 16(4), 2023, Question 7。
+
+整题覆盖（原文框定理链）：`max{cov(𝒩),cov(𝒨)} ≤ 𝔯 ≤ 𝔲_M ≤ 𝔲_T`，
+及推论 `add(𝒩) ≤ 𝔲_M`。定义与原文对应方式：`cov(𝒩)` 取 [0,1] 的
+Lebesgue 零集覆盖数（原文经二进展开把 Cantor 空间 fair-coin 零理想
+识别为 Lebesgue 零理想，已有部分正是用二进展开像 `nonsplitImage` 证零测）；
+`cov(𝒨)` 取 Cantor 空间 `2^ω` 的 meager 覆盖数（原文明确说标准
+meager covering number 即 Cantor 空间上的）；`𝔯` 为 reaping 族大小的
+sInf，`𝔲_M`、`𝔲_T` 为相应拓扑的基大小的 sInf。`𝔲_M ≤ 𝔲_T` 不引用
+原文 Corollary 3.8，而是直接证：极大完美 Hausdorff 拓扑以
+`{C | interior C = ∅}` 为 choices 构成同拓扑的完备 Mammen 空间。 -/
 
 open Set MeasureTheory Filter TopologicalSpace
-open scoped ENNReal Cardinal BigOperators
+open scoped ENNReal Cardinal BigOperators Topology
 
 namespace MammenReapingBound
 
@@ -464,8 +476,315 @@ theorem problem7 : addLM ≤ uM := by
   · rintro κ ⟨M',B',hB',rfl⟩
     exact problem7_base M' B' hB'
 
-#print axioms problem7_base
-#print axioms problem7
-#print axioms constDigitImage_null
+/-! ## 框定理链：`max{cov(𝒩),cov(𝒨)} ≤ 𝔯 ≤ 𝔲_M ≤ 𝔲_T` -/
+
+/-- reaping 族的可能大小；`𝔯` 为其 sInf。 -/
+def ReapingSizes : Set Cardinal :=
+  {κ | ∃ fam : Set (Set ℕ), Reaping fam ∧ Cardinal.mk fam = κ}
+
+noncomputable def reapingNum : Cardinal := sInf ReapingSizes
+
+/-- [0,1] 的 Lebesgue 零集覆盖的可能大小；`cov(𝒩)` 为其 sInf。 -/
+def CovNullSizes : Set Cardinal :=
+  {κ | ∃ A : Set (Set ℝ), Cardinal.mk A = κ ∧
+    (∀ E ∈ A, volume E = 0) ∧ Icc (0 : ℝ) 1 ⊆ ⋃₀ A}
+
+noncomputable def covNull : Cardinal := sInf CovNullSizes
+
+/-- Cantor 空间 `2^ω` 的 meager 覆盖的可能大小；`cov(𝒨)` 为其 sInf。 -/
+def CovMeagreSizes : Set Cardinal :=
+  {κ | ∃ A : Set (Set Digits), Cardinal.mk A = κ ∧
+    (∀ E ∈ A, IsMeagre E) ∧ (univ : Set Digits) ⊆ ⋃₀ A}
+
+noncomputable def covMeagre : Cardinal := sInf CovMeagreSizes
+
+/-- 极大完美 Hausdorff 拓扑：无严格更细的完美 Hausdorff 拓扑
+（拓扑序中 `s ≤ t` 表示 `s` 更细）。 -/
+def MaximalPerfect (t : TopologicalSpace ℕ) : Prop :=
+  @T2Space ℕ t ∧ PerfectTopology t ∧
+    ∀ s : TopologicalSpace ℕ, @T2Space ℕ s → PerfectTopology s → s ≤ t → t ≤ s
+
+/-- 极大完美 Hausdorff 拓扑的基的可能大小；`𝔲_T` 为其 sInf。 -/
+def MaxPerfectBaseSizes : Set Cardinal :=
+  {κ | ∃ t : TopologicalSpace ℕ, MaximalPerfect t ∧
+    ∃ B : Set (Set ℕ), @IsTopologicalBasis ℕ t B ∧ Cardinal.mk B = κ}
+
+noncomputable def uT : Cardinal := sInf MaxPerfectBaseSizes
+
+lemma exists_basis (t : TopologicalSpace ℕ) :
+    ∃ B : Set (Set ℕ), @IsTopologicalBasis ℕ t B := by
+  refine ⟨{U | @IsOpen ℕ t U}, ?_⟩
+  let : TopologicalSpace ℕ := t
+  exact isTopologicalBasis_of_isOpen_of_nhds (fun _ h => h)
+    (fun a U ha ho => ⟨U, ho, ha, Subset.rfl⟩)
+
+lemma reapingSizes_nonempty : ReapingSizes.Nonempty := by
+  refine ⟨Cardinal.mk {B : Set ℕ | B.Infinite}, {B | B.Infinite}, ⟨fun _ hB => hB, fun X => ?_⟩, rfl⟩
+  by_cases hX : X.Infinite
+  · exact ⟨X, hX, fun h => by simpa using h.2⟩
+  · exact ⟨univ, infinite_univ, fun h => hX (by simpa using h.1)⟩
+
+lemma covNullSizes_nonempty : CovNullSizes.Nonempty := by
+  refine ⟨Cardinal.mk ((fun x : ℝ => {x}) '' Icc 0 1), _, rfl, ?_, ?_⟩
+  · rintro E ⟨x, _, rfl⟩
+    simp
+  · intro x hx
+    exact mem_sUnion.mpr ⟨{x}, ⟨x, hx, rfl⟩, rfl⟩
+
+/-- Cantor 空间中：若每点任意有限坐标外都能翻转一坐标离开 `s`，
+则 `s` 内点为空（有限圆柱基论证）。 -/
+lemma digits_interior_empty {s : Set Digits}
+    (h : ∀ d ∈ s, ∀ I : Finset ℕ, ∃ i ∉ I, Function.update d i (d i + 1) ∉ s) :
+    interior s = ∅ := by
+  apply eq_empty_of_forall_notMem
+  intro d hd
+  have hnhds : s ∈ 𝓝 d := mem_interior_iff_mem_nhds.mp hd
+  rw [nhds_pi, Filter.mem_pi'] at hnhds
+  obtain ⟨I, t, ht, hsub⟩ := hnhds
+  obtain ⟨i, hiI, hi⟩ := h d (interior_subset hd) I
+  apply hi
+  apply hsub
+  intro j hj
+  have hji : j ≠ i := fun hh => hiI (hh ▸ hj)
+  rw [Function.update_of_ne hji]
+  exact mem_of_mem_nhds (ht j)
+
+lemma digits_singleton_meagre (d : Digits) : IsMeagre ({d} : Set Digits) := by
+  apply IsNowhereDense.isMeagre
+  rw [IsNowhereDense, isClosed_singleton.closure_eq]
+  apply digits_interior_empty
+  intro d' hd' I
+  obtain ⟨i, hi⟩ := Infinite.exists_notMem_finset I
+  refine ⟨i, hi, ?_⟩
+  rw [mem_singleton_iff] at hd'
+  subst hd'
+  intro hmem
+  rw [mem_singleton_iff] at hmem
+  have := congrFun hmem i
+  rw [Function.update_self] at this
+  exact (by decide : ∀ e : Fin 2, e + 1 ≠ e) _ this
+
+lemma covMeagreSizes_nonempty : CovMeagreSizes.Nonempty := by
+  refine ⟨Cardinal.mk ((fun d : Digits => {d}) '' univ), _, rfl, ?_, ?_⟩
+  · rintro E ⟨d, _, rfl⟩
+    exact digits_singleton_meagre d
+  · intro d _
+    exact mem_sUnion.mpr ⟨{d}, ⟨d, mem_univ d, rfl⟩, rfl⟩
+
+/-- 在无穷坐标集上取常值的二进序列集：闭且内点空，即 nowhere dense
+（原文：有限圆柱不能规定无穷多坐标）。 -/
+lemma constDigits_nowhereDense {B : Set ℕ} (hB : B.Infinite) (e : Fin 2) :
+    IsNowhereDense {d : Digits | ∀ i ∈ B, d i = e} := by
+  have hclosed : IsClosed {d : Digits | ∀ i ∈ B, d i = e} := by
+    have he : {d : Digits | ∀ i ∈ B, d i = e} =
+        ⋂ i ∈ B, (fun d : Digits => d i) ⁻¹' {e} := by
+      ext d
+      simp
+    rw [he]
+    exact isClosed_biInter fun i _ => isClosed_singleton.preimage (continuous_apply i)
+  rw [IsNowhereDense, hclosed.closure_eq]
+  apply digits_interior_empty
+  intro d hd I
+  obtain ⟨i, hiB, hiI⟩ : ∃ i ∈ B, i ∉ I := by
+    by_contra hc
+    push Not at hc
+    exact hB ((Finset.finite_toSet I).subset fun i hi => hc i hi)
+  refine ⟨i, hiI, fun hmem => ?_⟩
+  have h1 := hmem i hiB
+  rw [Function.update_self, hd i hiB] at h1
+  exact (by decide : ∀ e : Fin 2, e + 1 ≠ e) _ h1
+
+/-- `E_B`：不 split `B` 的特征函数集（Cantor 空间版）。 -/
+def nonsplitDigits (B : Set ℕ) : Set Digits :=
+  {d | ¬ Splits (digitSet d) B}
+
+/-- 原文：`E_B` 是可数个 nowhere dense 集之并，故 meager。 -/
+theorem nonsplitDigits_meagre {B : Set ℕ} (hB : B.Infinite) :
+    IsMeagre (nonsplitDigits B) := by
+  have hsub : nonsplitDigits B ⊆
+      ⋃ m : ℕ, ⋃ e : Fin 2, {d : Digits | ∀ i ∈ B \ Iio m, d i = e} := by
+    intro d hd
+    obtain ⟨m, e, he⟩ := not_split_eventually_constant hd
+    exact mem_iUnion.mpr ⟨m, mem_iUnion.mpr ⟨e, he⟩⟩
+  exact IsMeagre.mono hsub (isMeagre_iUnion fun m => isMeagre_iUnion fun e =>
+    (constDigits_nowhereDense (hB.sdiff (finite_Iio m)) e).isMeagre)
+
+lemma covNull_le_of_reaping {fam : Set (Set ℕ)} (hf : Reaping fam) :
+    covNull ≤ Cardinal.mk fam := by
+  obtain ⟨A, hA, hnull, hcover⟩ := reaping_null_cover fam hf
+  have hmem : Cardinal.mk A ∈ CovNullSizes := ⟨A, rfl, hnull, hcover⟩
+  exact (csInf_le (OrderBot.bddBelow _) hmem).trans hA
+
+lemma covMeagre_le_of_reaping {fam : Set (Set ℕ)} (hf : Reaping fam) :
+    covMeagre ≤ Cardinal.mk fam := by
+  have hcover : (univ : Set Digits) ⊆ ⋃₀ (nonsplitDigits '' fam) := by
+    intro d _
+    obtain ⟨B, hB, hns⟩ := hf.2 (digitSet d)
+    exact mem_sUnion.mpr ⟨nonsplitDigits B, mem_image_of_mem _ hB, hns⟩
+  have hmeagre : ∀ E ∈ nonsplitDigits '' fam, IsMeagre E := by
+    rintro E ⟨B, hB, rfl⟩
+    exact nonsplitDigits_meagre (hf.1 B hB)
+  have hmem : Cardinal.mk (nonsplitDigits '' fam) ∈ CovMeagreSizes :=
+    ⟨nonsplitDigits '' fam, rfl, hmeagre, hcover⟩
+  exact (csInf_le (OrderBot.bddBelow _) hmem).trans Cardinal.mk_image_le
+
+lemma reapingNum_le_of_reaping {fam : Set (Set ℕ)} (hf : Reaping fam) :
+    reapingNum ≤ Cardinal.mk fam := by
+  have hmem : Cardinal.mk fam ∈ ReapingSizes := ⟨fam, hf, rfl⟩
+  exact csInf_le (OrderBot.bddBelow _) hmem
+
+theorem covNull_le_reapingNum : covNull ≤ reapingNum := by
+  apply le_csInf reapingSizes_nonempty
+  rintro _ ⟨fam, hf, rfl⟩
+  exact covNull_le_of_reaping hf
+
+theorem covMeagre_le_reapingNum : covMeagre ≤ reapingNum := by
+  apply le_csInf reapingSizes_nonempty
+  rintro _ ⟨fam, hf, rfl⟩
+  exact covMeagre_le_of_reaping hf
+
+/-- 原文末段：覆盖 [0,1] 的零集族并集非零，故 `add(𝒩) ≤ cov(𝒩)`。 -/
+theorem addLM_le_covNull : addLM ≤ covNull := by
+  apply le_csInf covNullSizes_nonempty
+  rintro _ ⟨A, rfl, hnull, hcover⟩
+  have hpos : volume (⋃₀ A) ≠ 0 := by
+    intro he
+    have hle := measure_mono (μ := volume) hcover
+    rw [he, Real.volume_Icc] at hle
+    norm_num at hle
+  have hmem : Cardinal.mk A ∈ NullAddWitnesses := ⟨A, rfl, hnull, hpos⟩
+  exact csInf_le (OrderBot.bddBelow _) hmem
+
+lemma mammenBaseSizes_nonempty : MammenBaseSizes.Nonempty := by
+  obtain ⟨M⟩ := completeMammen_exists
+  obtain ⟨B, hB⟩ := exists_basis M.topology
+  exact ⟨Cardinal.mk B, M, B, hB, rfl⟩
+
+/-- 基（删空集）是 reaping 族，故 `𝔯 ≤ 𝔲_M`。 -/
+theorem reapingNum_le_uM : reapingNum ≤ uM := by
+  apply le_csInf mammenBaseSizes_nonempty
+  rintro _ ⟨M, B, hB, rfl⟩
+  refine (reapingNum_le_of_reaping (basis_reaping M B hB)).trans ?_
+  exact Cardinal.mk_le_of_injective (f := fun b => (⟨b.val, b.property.1⟩ : B))
+    (fun b c h => Subtype.ext (congrArg (fun z : B => z.val) h))
+
+/-- 极大完美 Hausdorff 拓扑中稠密集是开集：把 `U ∩ D` 加入生成元
+得到的更细拓扑仍完美，由极大性只能等于原拓扑。 -/
+private theorem maximal_dense_open' {t : TopologicalSpace ℕ}
+    (ht : MaximalPerfect t) (D : Set ℕ) (hD : @Dense ℕ t D) :
+    @IsOpen ℕ t D := by
+  let : TopologicalSpace ℕ := t
+  let G : Set (Set ℕ) := {V | ∃ U : Set ℕ, IsOpen U ∧ (V = U ∨ V = U ∩ D)}
+  have hsle : generateFrom G ≤ t := TopologicalSpace.le_def.mpr
+    (fun U hU => isOpen_generateFrom_of_mem (g := G) ⟨U, hU, Or.inl rfl⟩)
+  have hsperfect : PerfectTopology (generateFrom G) := by
+    apply perfect_generated
+    · rintro A ⟨U, hU, hAU | hAU⟩ B ⟨V, hV, hBV | hBV⟩
+      · exact ⟨U ∩ V, hU.inter hV, Or.inl (by rw [hAU, hBV])⟩
+      · exact ⟨U ∩ V, hU.inter hV, Or.inr (by rw [hAU, hBV, inter_assoc])⟩
+      · exact ⟨U ∩ V, hU.inter hV, Or.inr (by rw [hAU, hBV]; ext x; simp only [mem_inter_iff]; tauto)⟩
+      · exact ⟨U ∩ V, hU.inter hV, Or.inr (by rw [hAU, hBV]; ext x; simp only [mem_inter_iff]; tauto)⟩
+    · rintro A ⟨U, hU, hAU | hAU⟩ hne
+      · rw [hAU] at hne ⊢
+        exact ht.2.1 U hU hne
+      · rw [hAU] at hne ⊢
+        exact dense_inter_infinite ht.2.1 ht.1 hD hU hne
+  have he : generateFrom G = t :=
+    le_antisymm hsle (ht.2.2 _ (t2Space_antitone hsle ht.1) hsperfect hsle)
+  rw [← he]
+  exact isOpen_generateFrom_of_mem (g := G) ⟨univ, isOpen_univ, Or.inr (univ_inter _).symm⟩
+
+/-- 原文 Corollary 3.8 的内容直接证明：极大完美 Hausdorff 拓扑
+以 `{C | interior C = ∅}` 为 choices 构成同拓扑的完备 Mammen 空间。 -/
+theorem exists_completeMammen_of_maximal {t : TopologicalSpace ℕ}
+    (ht : MaximalPerfect t) : ∃ M : CompleteMammen, M.topology = t := by
+  let : TopologicalSpace ℕ := t
+  let : T2Space ℕ := ht.1
+  have hc : ∀ C : Set ℕ, interior C = ∅ → IsClosed C := by
+    intro C he
+    have hd : Dense Cᶜ := by
+      rw [dense_iff_closure_eq, closure_compl, he, compl_empty]
+    exact isOpen_compl_iff.mp (maximal_dense_open' ht Cᶜ hd)
+  have hi : ∀ A B : Set ℕ, A ⊆ B → interior B = ∅ → interior A = ∅ := by
+    intro A B hab hb
+    exact eq_empty_of_subset_empty (hb ▸ interior_mono hab)
+  refine ⟨{
+    topology := t
+    hausdorff := ht.1
+    perfect := ht.2.1
+    choices := {C | interior C = ∅}
+    choice_nonempty := ⟨{0}, singleton_interior_empty ht.2.1 0, singleton_nonempty _⟩
+    choice_union := ?_
+    choice_inter := fun A hA B _ => hi (A ∩ B) A inter_subset_left hA
+    choice_singleton := ?_
+    disjoint_categories := ?_
+    open_choice_inter := fun C hC U _ => hi (C ∩ U) C inter_subset_left hC
+    complete := ?_ }, rfl⟩
+  · intro A hA B hB
+    change interior (A ∪ B) = ∅
+    by_contra! hne
+    let U := interior (A ∪ B)
+    have hUs : U ⊆ A ∪ B := interior_subset
+    have hUo : IsOpen U := isOpen_interior
+    have hVA : ¬ U ⊆ A := by
+      intro hsub
+      have h'' : U ⊆ interior A := interior_maximal hsub hUo
+      rw [hA] at h''
+      exact hne.ne_empty (eq_empty_of_subset_empty h'')
+    obtain ⟨x, hx, hxa⟩ := not_subset.mp hVA
+    have hV : IsOpen (U \ A) := hUo.inter (hc A hA).isOpen_compl
+    have hVB : U \ A ⊆ B := fun z hz => (hUs hz.1).resolve_left hz.2
+    have h'' := interior_maximal hVB hV
+    rw [hB] at h''
+    exact h'' ⟨hx, hxa⟩
+  · intro C _ hne
+    obtain ⟨x, hx⟩ := hne
+    exact ⟨x, hx, singleton_interior_empty ht.2.1 x⟩
+  · intro C
+    change (IsOpen C ∧ interior C = ∅) ↔ C = ∅
+    constructor
+    · rintro ⟨ho, he⟩
+      exact ho.interior_eq.symm.trans he
+    · rintro rfl
+      exact ⟨isOpen_empty, interior_empty⟩
+  · intro X
+    refine ⟨interior X, X \ interior X, isOpen_interior, ?_, ?_⟩
+    · change interior (X \ interior X) = ∅
+      have h1 : interior (X \ interior X) ⊆ interior X :=
+        interior_maximal (interior_subset.trans sdiff_subset) isOpen_interior
+      have h2 : interior (X \ interior X) ⊆ (interior X)ᶜ :=
+        interior_subset.trans (sdiff_subset_compl _ _)
+      exact eq_empty_of_subset_empty (by simpa only [inter_compl_self] using subset_inter h1 h2)
+    · exact (union_sdiff_cancel interior_subset).symm
+
+lemma maxPerfectBaseSizes_nonempty : MaxPerfectBaseSizes.Nonempty := by
+  obtain ⟨t, ht⟩ := exists_maximal_perfect
+  have hmax : MaximalPerfect t := by
+    refine ⟨t2Space_antitone ht.prop.1 ratTopology_t2, ht.prop.2, fun s _ hsperf hst => ?_⟩
+    exact ht.le_of_le ⟨hst.trans ht.prop.1, hsperf⟩ hst
+  obtain ⟨B, hB⟩ := exists_basis t
+  exact ⟨Cardinal.mk B, t, hmax, B, hB, rfl⟩
+
+/-- 每个极大完美 Hausdorff 拓扑的基也是完备 Mammen 空间的基，
+故 `𝔲_M ≤ 𝔲_T`。 -/
+theorem uM_le_uT : uM ≤ uT := by
+  apply le_csInf maxPerfectBaseSizes_nonempty
+  rintro _ ⟨t, ht, B, hB, rfl⟩
+  obtain ⟨M, hM⟩ := exists_completeMammen_of_maximal ht
+  exact csInf_le (OrderBot.bddBelow _) ⟨M, B, by rwa [hM], rfl⟩
+
+/-- 原文框定理：`max{cov(𝒩),cov(𝒨)} ≤ 𝔯 ≤ 𝔲_M ≤ 𝔲_T`。 -/
+theorem mammen_chain :
+    max covNull covMeagre ≤ reapingNum ∧ reapingNum ≤ uM ∧ uM ≤ uT :=
+  ⟨sup_le covNull_le_reapingNum covMeagre_le_reapingNum,
+    reapingNum_le_uM, uM_le_uT⟩
+
+/-- Question 7 的肯定回答，经框定理链：`add(𝒩) ≤ cov(𝒩) ≤ 𝔯 ≤ 𝔲_M`。 -/
+theorem problem7_of_chain : addLM ≤ uM :=
+  (addLM_le_covNull.trans covNull_le_reapingNum).trans reapingNum_le_uM
+
+#print axioms mammen_chain
+#print axioms problem7_of_chain
+#print axioms nonsplitDigits_meagre
 
 end MammenReapingBound

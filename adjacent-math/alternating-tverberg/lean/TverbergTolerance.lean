@@ -12,10 +12,15 @@ def TolerantCommonPoint {r d N : ℕ} (x : Fin N → Point d) (c : Fin N → Fin
 
 /-- Delete up to t points: at most t ordered rainbow blocks can be hit.
 The other blocks remain ordered in the restricted point sequence. -/
-theorem ordered_rainbow_tolerant_32 {r d m N t : ℕ} (hr : 0 < r) (hd : 0 < d)
+-- 容忍版的通用形式：任一 k*d 块界的主定理都给出 k*d+t 块的容忍版。
+theorem ordered_rainbow_tolerant_of {k r d m N t : ℕ} (hr : 0 < r) (hd : 0 < d)
+    (hmain : ∀ (m' N' : ℕ), 0 < r → 0 < d → ∀ (x' : Fin N' → Point d) (σ : ℝ),
+      sameOrientation (homogeneous x') σ → ∀ (c' : Fin N' → Fin r)
+      (B' : Fin m' → Fin r → Fin N'), orderedBlocks B' → rainbowBlocks c' B' →
+      k*d ≤ m' → CommonPoint x' c')
     (x : Fin N → Point d) (σ : ℝ) (hx : sameOrientation (homogeneous x) σ)
     (c : Fin N → Fin r) (B : Fin m → Fin r → Fin N)
-    (ho : orderedBlocks B) (hc : rainbowBlocks c B) (hm : 32*d+t ≤ m) :
+    (ho : orderedBlocks B) (hc : rainbowBlocks c B) (hm : k*d+t ≤ m) :
     TolerantCommonPoint x c t := by
   classical
   intro S hS
@@ -39,7 +44,7 @@ theorem ordered_rainbow_tolerant_32 {r d m N t : ℕ} (hr : 0 < r) (hd : 0 < d)
   have hgood : good.card + bad.card = m := by
     simpa only [good,Finset.card_univ,Fintype.card_fin] using
       (Finset.card_sdiff_add_card_eq_card (s := bad) (t := Finset.univ) (Finset.subset_univ bad))
-  have hM : 32*d ≤ good.card := by omega
+  have hM : k*d ≤ good.card := by omega
   let f := kept.orderEmbOfFin rfl
   let g := good.orderEmbOfFin rfl
   have hkeep (i : Fin good.card) (j : Fin r) : B (g i) j ∈ kept := by
@@ -69,11 +74,19 @@ theorem ordered_rainbow_tolerant_32 {r d m N t : ℕ} (hr : 0 < r) (hd : 0 < d)
   have hx' : sameOrientation (homogeneous x') σ := by
     intro u hu
     exact hx (f ∘ u) (f.strictMono.comp hu)
-  obtain ⟨y,hy⟩ := ordered_rainbow_common_point_32 hr hd x' σ hx' c' B' ho' hc' hM
+  obtain ⟨y,hy⟩ := hmain good.card kept.card hr hd x' σ hx' c' B' ho' hc' hM
   refine ⟨y,fun j => ?_⟩
   apply convexHull_mono ?_ (hy j)
   rintro p ⟨i,hi,rfl⟩
   exact ⟨f i,⟨hi,(Finset.mem_sdiff.mp (kept.orderEmbOfFin_mem rfl i)).2⟩,rfl⟩
+
+theorem ordered_rainbow_tolerant_32 {r d m N t : ℕ} (hr : 0 < r) (hd : 0 < d)
+    (x : Fin N → Point d) (σ : ℝ) (hx : sameOrientation (homogeneous x) σ)
+    (c : Fin N → Fin r) (B : Fin m → Fin r → Fin N)
+    (ho : orderedBlocks B) (hc : rainbowBlocks c B) (hm : 32*d+t ≤ m) :
+    TolerantCommonPoint x c t :=
+  ordered_rainbow_tolerant_of hr hd
+    (fun m' N' hr hd => ordered_rainbow_common_point_32 hr hd) x σ hx c B ho hc hm
 
 theorem alternating_tolerant_32 {r d N t : ℕ} (hr : 0 < r) (hd : 0 < d)
     (x : Fin N → Point d) (σ : ℝ) (hx : sameOrientation (homogeneous x) σ)

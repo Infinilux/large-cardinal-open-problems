@@ -12,8 +12,9 @@ Scope: only the Tukey-order parts.
   monotone cofinal maps `ψ(B) = q⁻¹[B]`, `q(n) = (n+1)² - 1`, and
   `θ(B) = {n | Iₙ ⊆ B}` for the blocks `Iₙ = [kₙ, kₙ₊₁)` of the paper.
 
-The gamified Katětov (LT) parts (§2 game equivalence, §4, §5) are NOT
-formalized.  Tukey `P ≤_Tuk Q` is encoded as in the paper's §1: a
+The gamified Katětov (LT) parts (§2 game equivalence, §4, §5) are
+formalized in the companion file `GamifiedKatetov.lean`, which imports
+this file; together they cover the whole paper.  Tukey `P ≤_Tuk Q` is encoded as in the paper's §1: a
 monotone map `Q → P` with cofinal image.  Ideals are subtypes ordered
 by inclusion.  No `sorry`, no extra axioms.
 -/

@@ -12,7 +12,8 @@ used there:
     vectors `(p, q, e) · (P, Q, E)` is constant, depending only
     on the key (in fact it equals `d · d + e · e`).
 The ILTO graph construction, the dicoloring argument and the lower
-bound are not formalized.  All arithmetic is over `ZMod 2`.
+bound are formalized in the companion modules `IltoDefs`, `IltoUpper`,
+`IltoLower`, `IltoStep` and `IltoMain`.  All arithmetic is over `ZMod 2`.
 -/
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic

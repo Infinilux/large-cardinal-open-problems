@@ -1,29 +1,11 @@
 /-
-Formalization of one self-contained step from §3 of
-`adjacent-math/translucent-word-automata/paper/IndependentNonSemilinearity.md`
-in Infinilux/xiaoti-kuangzuo: "An independent deterministic translucent-word
-automaton with a nonsemilinear language".
+整题的一部分：`adjacent-math/translucent-word-automata/paper/IndependentNonSemilinearity.md`
+§3 末尾的半线性障碍。整题其余部分：自动机语义/§1/§2 在 `TwMachine.lean`，
+Parikh 闭包在 `TwSemilinearClosure.lean`，主定理组装在 `TwMain.lean`。
 
-What is formalized here:
-  The semilinearity obstruction used at the end of §3.  A semilinear subset
-  `S ⊆ ℕ × ℕ` (a finite union of linear sets `b + ℕ`-span of finitely many
-  generators) whose fibers `{N | (k, N) ∈ S}` are all finite admits a linear
-  upper bound: there are constants `C D` with `N ≤ C * k + D` for every
-  `(k, N) ∈ S`.  The proof follows the paper: a generator `(0, h)` with
-  `h > 0` would make one fiber infinite, so every generator `(g, h)` with
-  `g = 0` has `h = 0`; for generators with `g > 0` a common constant `C`
-  dominates every `h / g`.  As a corollary, no semilinear set with finite
-  fibers contains every `(k, 2 ^ k)`, which is the contradiction the paper
-  derives from the bound `N ≤ 2 ^ k` on accepted words with one `#` together
-  with acceptance of `(ab) ^ (2 ^ k) (cd) ^ k #`.
-
-What is NOT formalized here:
-  The automaton itself, its transition/translucency table, determinism, the
-  one-separator restriction (§1), the halving-round computation (§2), the
-  bound `N ≤ 2 ^ k` and acceptance of `(ab) ^ (2 ^ k) (cd) ^ k #` for the
-  actual machine, Parikh images, and closure of semilinear sets under
-  intersection with `# = 1` and projection.  Only the abstract
-  finite-fiber semilinear bound and its exponential corollary are proved.
+本文件：ℕ×ℕ 半线性集（有限个线性集之并）若每条纤维 {N | (k,N)∈S} 有限，
+则有线性上界 N ≤ C·k + D。按原文：生成元 (0,h) 若 h>0 则纤维无限，故 h=0；
+g>0 的生成元用公共常数 C 控制 h/g。推论：有限纤维半线性集不能含全部 (k,2^k)。
 -/
 import Mathlib.Data.Finset.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic

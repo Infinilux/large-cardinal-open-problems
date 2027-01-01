@@ -17,7 +17,8 @@ inclusion-minimal clique transversal `S`, we prove:
     cover the point;
   * hence at most `2 * (2^d - 1)` selected vertices are active at any point
     (assuming no selected vertex has empty label, as after the deletion step).
-The maximal-clique enumeration (§2) and the sweep DP (§3) are not formalized.
+§2 枚举见 CliqueEnumeration.lean，§3 扫描 DP 见 SweepDP.lean 与
+SweepMain.lean，空标签删除见 Deletion.lean；整题已补齐。
 -/
 import Mathlib.Data.Finset.Card
 import Mathlib.Data.Finset.Max

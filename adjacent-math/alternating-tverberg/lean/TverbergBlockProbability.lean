@@ -38,10 +38,12 @@ theorem gridDot_split {n : Nat} (S : Finset ℝ) (u : Fin (n+1) → ℝ) (X : Fi
       gridDot S (u ∘ j.succAbove) (j.removeNth X) := by
   simp only [gridDot,Fin.sum_univ_succAbove _ j,Function.comp_apply,Fin.removeNth]
 
-theorem dot_opposite_from_dominance {x u v U V : ℝ}
-    (hu : u<0) (hv : 0<v) (hL : 4≤|u*x|) (hU : |U|<4)
+theorem dot_opposite_from_dominance {x u v U V L : ℝ}
+    (hu : u<0) (hv : 0<v) (hL : L≤|u*x|) (hU : |U|<L)
     (hV : 0≤x*V) : oppositeSigns (x*u+U) (x*v+V) := by
-  have hx : x≠0 := by intro he; rw [he,mul_zero,abs_zero] at hL; linarith
+  have hx : x≠0 := by
+    intro he; rw [he,mul_zero,abs_zero] at hL
+    linarith [abs_nonneg U]
   have hpos : 0 < x*(x*v+V) := by
     have hh := mul_pos (sq_pos_of_ne_zero hx) hv
     nlinarith

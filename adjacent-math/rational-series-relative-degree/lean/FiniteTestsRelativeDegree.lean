@@ -23,8 +23,9 @@ word order.  We formalize:
   nonzero term of `h` (the only possible candidate) occurs before `d`
   (`exists_first_nonzero_lt_finrank`).
 
-Not formalized: the algorithm itself (computing a basis of `W` by Gaussian
-elimination), the polynomial bit-complexity analysis, and conversion of a
+The stabilization of `W`, testing on a basis of `W`, and the decision
+assembly are in the companion file `DecisionAssembly.lean`.  Not
+formalized: the polynomial bit-complexity analysis and conversion of a
 rational expression into a linear representation.  The paper works over `ℚ`;
 here `K` is an arbitrary field, which only strengthens the statements.
 -/

@@ -29,6 +29,13 @@ The meta-statement "not consistently gappy" (a claim about all ZF
 models) is not formalized; what is formalized is the elementary
 algebraic content from which the paper derives it.
 
+整题覆盖：本文件形式化原文主反例一节的全部结论（单生成
+子代数即自然数倍、`a ↦ ⟨a⟩` 单射、可数性推论、`(ℕ, +, max, 0)`
+无限幂见证）；原文 “A more general obstruction” 一节（抽象
+一元项族一般定理及 `𝒱` 一元项的整数倍分类验证）在同目录
+`GeneralObstruction.lean`。两文件合起来覆盖原文全部数学结论，
+仅 “ZF 中一致 gappy” 元陈述本身不形式化。
+
 No `sorry`, no custom axioms.
 -/
 
