@@ -1,6 +1,6 @@
 name = "wheel-domination"
 version = "0.1.0"
-defaultTargets = ["WheelDomination", "WheelGraph"]
+defaultTargets = ["WheelDomination", "WheelGraph", "DominationBound"]
 
 [leanOptions]
 autoImplicit = false
@@ -15,3 +15,6 @@ name = "WheelDomination"
 
 [[lean_lib]]
 name = "WheelGraph"
+
+[[lean_lib]]
+name = "DominationBound"

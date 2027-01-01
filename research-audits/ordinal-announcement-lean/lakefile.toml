@@ -1,5 +1,5 @@
 name = "ordinal_announcement"
-defaultTargets = ["OrdinalAnnouncement", "AnnouncementBoundary", "AnnouncementSize"]
+defaultTargets = ["OrdinalAnnouncement", "AnnouncementBoundary", "AnnouncementSize", "AnnouncementCardinality"]
 leanOptions = {autoImplicit = false, warningAsError = false}
 require = [{name = "preprint-cores", path = "../lean-preprint-cores"}, {name = "mathlib", git = "https://github.com/leanprover-community/mathlib4.git", rev = "v4.36.0"}]
-lean_lib = [{name = "OrdinalAnnouncement"}, {name = "AnnouncementBoundary"}, {name = "AnnouncementSize"}]
+lean_lib = [{name = "OrdinalAnnouncement"}, {name = "AnnouncementBoundary"}, {name = "AnnouncementSize"}, {name = "AnnouncementCardinality"}]
