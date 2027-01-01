@@ -1,6 +1,10 @@
-import Mathlib.Tactic
-import Mathlib.Combinatorics.SimpleGraph.Metric
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+module
+public import Mathlib.Tactic
+public import Mathlib.Combinatorics.SimpleGraph.Metric
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+public import Mathlib.Data.Fintype.Powerset
+
+@[expose] public section
 
 /-!
 # Connected graphs with dominated chromatic number `n - 2`: exact local criterion
@@ -75,6 +79,7 @@ def HasMatching (G : SimpleGraph V) (k : ℕ) : Prop :=
     (∀ e ∈ M, ∃ a b, e = {a, b} ∧ (distTwoGraph G).Adj a b) ∧
     ∀ e ∈ M, ∀ f ∈ M, e ≠ f → Disjoint e f
 
+omit [Fintype V] [DecidableEq V] in
 /-- Adjacency in `H`, unpacked (in a connected graph): distinct,
 nonadjacent in `G`, with a common neighbor. -/
 theorem distTwoGraph_adj_iff (hconn : G.Connected) {u v : V} :
@@ -99,11 +104,13 @@ theorem distTwoGraph_adj_iff (hconn : G.Connected) {u v : V} :
     have : (G.dist u v : ℕ∞) = 2 := by rw [hdist, hed]
     exact_mod_cast this
 
+omit [Fintype V] [DecidableEq V] in
 theorem dominatedSet_subset {s t : Finset V} (ht : DominatedSet G t)
     (h : s ⊆ t) : DominatedSet G s :=
   ⟨fun x hx y hy hxy => ht.1 x (h hx) y (h hy) hxy,
    ht.2.imp fun _ hw x hx => hw x (h hx)⟩
 
+omit [Fintype V] in
 /-- A two-element set is dominated exactly when it is an edge of
 `H` (the paper's "a two-element class is exactly an edge of `H`"). -/
 theorem dominatedSet_pair_iff (hconn : G.Connected) {a b : V}
@@ -129,12 +136,13 @@ theorem dominatedSet_pair_iff (hconn : G.Connected) {a b : V}
         · exact hu
         · exact hv⟩
 
+omit [DecidableEq V] in
 /-- In a connected graph on at least two vertices every singleton
 is a dominated class. -/
 theorem dominatedSet_singleton (hconn : G.Connected)
     (hn : 2 ≤ Fintype.card V) (v : V) : DominatedSet G {v} := by
   obtain ⟨a, b, hab⟩ := Fintype.one_lt_card_iff.mp hn
-  haveI : Nontrivial V := ⟨a, b, hab⟩
+  have : Nontrivial V := ⟨a, b, hab⟩
   obtain ⟨w, hw⟩ := hconn.preconnected.exists_adj_of_nontrivial v
   exact ⟨fun x hx y hy hxy => by
       simp only [Finset.mem_singleton] at hx hy
@@ -540,5 +548,134 @@ theorem chiDom_eq_card_sub_two_iff (hconn : G.Connected)
       push Not at hlt
       exact hnot ⟨Pχ, hPχ, by omega⟩
     omega
+
+
+open Finset
+
+/-- 固定缺陷的有限见证：非单点支配类彼此不交，节省数恰为 t。 -/
+def dc_family (G : SimpleGraph V) (Q : Finset (Finset V)) : Prop :=
+  (∀ s ∈ Q, 2 ≤ s.card ∧ DominatedSet G s) ∧
+  ∀ s ∈ Q, ∀ u ∈ Q, s ≠ u → Disjoint s u
+
+def dc_witness (G : SimpleGraph V) (t : ℕ) : Prop :=
+  ∃ Q, dc_family G Q ∧ ∑ s ∈ Q, (s.card-1) = t
+
+omit [Fintype V] in
+/-- 在任意不交类族内截取恰好 t 的节省量，保留原类内的支配性。 -/
+theorem dc_trim {Q : Finset (Finset V)} {t : ℕ}
+    (hQ : ∀ s ∈ Q, DominatedSet G s)
+    (hD : ∀ s ∈ Q, ∀ u ∈ Q, s ≠ u → Disjoint s u)
+    (ht : t ≤ ∑ s ∈ Q, (s.card-1)) :
+    ∃ R, dc_family G R ∧ (∑ s ∈ R, (s.card-1) = t) ∧
+      ∀ u ∈ R, ∃ s ∈ Q, u ⊆ s := by
+  classical
+  induction Q using Finset.induction_on generalizing t with
+  | empty =>
+    have h : t = 0 := by simpa using ht
+    exact ⟨∅,by simp [dc_family],by simp [h],by simp⟩
+  | @insert s Q hs ih =>
+    by_cases h0 : t = 0
+    · exact ⟨∅,by simp [dc_family],by simp [h0],by simp⟩
+    rw [Finset.sum_insert hs] at ht
+    by_cases h : t ≤ s.card-1
+    · obtain ⟨u,hu,hc⟩ := Finset.exists_subset_card_eq (show t+1 ≤ s.card by omega)
+      refine ⟨{u},?_,by simp [hc],?_⟩
+      · constructor
+        · intro v hv
+          rw [Finset.mem_singleton] at hv
+          subst v
+          exact ⟨by omega,dominatedSet_subset (hQ s (mem_insert_self _ _)) hu⟩
+        · simp
+      · intro v hv
+        rw [mem_singleton] at hv
+        exact ⟨s,mem_insert_self _ _,hv ▸ hu⟩
+    · have hq : ∀ u ∈ Q, DominatedSet G u := fun u hu => hQ u (mem_insert_of_mem hu)
+      have hd : ∀ u ∈ Q, ∀ v ∈ Q, u ≠ v → Disjoint u v :=
+        fun u hu v hv => hD u (mem_insert_of_mem hu) v (mem_insert_of_mem hv)
+      obtain ⟨R,hR,hc,hsrc⟩ := ih hq hd (t := t-(s.card-1)) (by omega)
+      have hsrc' : ∀ u ∈ R, ∃ v ∈ insert s Q, u ⊆ v := fun u hu =>
+        (hsrc u hu).imp fun v hv => ⟨mem_insert_of_mem hv.1,hv.2⟩
+      by_cases hsmall : s.card ≤ 1
+      · exact ⟨R,hR,by omega,hsrc'⟩
+      have hSR (u) (hu : u ∈ R) : Disjoint s u := by
+        obtain ⟨v,hv,huv⟩ := hsrc u hu
+        exact (hD s (mem_insert_self _ _) v (mem_insert_of_mem hv)
+          (fun e => hs (e.symm ▸ hv))).mono_right huv
+      have hsR : s ∉ R := by
+        intro he
+        have he' := (Finset.disjoint_self_iff_empty _).mp (hSR s he)
+        simp [he'] at hsmall
+      refine ⟨insert s R,⟨?_,?_⟩,?_,?_⟩
+      · intro u hu
+        rcases mem_insert.mp hu with he|hu
+        · subst u
+          exact ⟨by omega,hQ s (mem_insert_self _ _)⟩
+        · exact hR.1 u hu
+      · intro u hu v hv huv
+        rcases mem_insert.mp hu with he|hu
+        · subst u
+          rcases mem_insert.mp hv with he|hv
+          · exact (huv he.symm).elim
+          · exact hSR v hv
+        · rcases mem_insert.mp hv with he|hv
+          · subst v
+            exact (hSR u hu).symm
+          · exact hR.2 u hu v hv huv
+      · rw [Finset.sum_insert hsR,hc]
+        omega
+      · intro u hu
+        rcases mem_insert.mp hu with he|hu
+        · subst u
+          exact ⟨s,mem_insert_self _ _,Subset.rfl⟩
+        · exact hsrc' u hu
+
+/-- 任意阈值 t 的精确充要条件。 -/
+theorem dc_threshold (hconn : G.Connected) (hn : 2 ≤ Fintype.card V) (t : ℕ) :
+    chiDom G + t ≤ Fintype.card V ↔ dc_witness G t := by
+  constructor
+  · intro ht
+    obtain ⟨P,hP,_⟩ := exists_partition_of_disjoint_family
+      hconn hn (Q := ∅) (by simp) (by simp)
+    obtain ⟨Q,hQ,hc⟩ := Nat.sInf_mem
+      (s := {k | ∃ P, IsDominatedPartition G P ∧ P.card = k}) ⟨P.card,P,hP,rfl⟩
+    change Q.card = chiDom G at hc
+    have he := partition_card_add_saving hQ
+    obtain ⟨R,hR,hs,_⟩ := dc_trim (fun s hs => (hQ.1 s hs).2) hQ.2.1 (t := t) (by omega)
+    exact ⟨R,hR,hs⟩
+  · rintro ⟨Q,hQ,ht⟩
+    obtain ⟨P,hP,hc⟩ := exists_partition_of_disjoint_family hconn hn
+      (fun s hs => ⟨Finset.card_pos.mp (by have := (hQ.1 s hs).1; omega),(hQ.1 s hs).2⟩) hQ.2
+    have hle : chiDom G ≤ P.card := Nat.sInf_le ⟨P,hP,rfl⟩
+    omega
+
+/-- 纸稿末节：任意固定缺陷的完整有限判据。 -/
+theorem dc_fixed_defect (hconn : G.Connected) (hn : 2 ≤ Fintype.card V) (t : ℕ) :
+    Fintype.card V - chiDom G = t ↔ dc_witness G t ∧ ¬ dc_witness G (t+1) := by
+  have hle : chiDom G ≤ Fintype.card V :=
+    (add_zero (chiDom G)) ▸ (dc_threshold hconn hn 0).mpr ⟨∅,by simp [dc_family],by simp⟩
+  rw [← dc_threshold hconn hn t,← dc_threshold hconn hn (t+1)]
+  omega
+
+/-- 直接有限搜索上述见证；不存在额外判定公理。 -/
+def dc_localCheck (G : SimpleGraph V) [DecidableRel G.Adj] (t : ℕ) (Q : Finset (Finset V)) : Bool :=
+  decide (∀ s ∈ Q, 2 ≤ s.card ∧
+      (∀ x ∈ s, ∀ y ∈ s, x ≠ y → ¬G.Adj x y) ∧ ∃ w, ∀ x ∈ s, G.Adj w x) &&
+    decide (∀ s ∈ Q, ∀ u ∈ Q, s ≠ u → Disjoint s u) &&
+    decide (∑ s ∈ Q, (s.card-1) = t)
+
+def dc_check (G : SimpleGraph V) [DecidableRel G.Adj] (t : ℕ) : Bool :=
+  decide (∃ Q : Finset (Finset V), dc_localCheck G t Q = true)
+
+theorem dc_check_correct (G : SimpleGraph V) [DecidableRel G.Adj] (t : ℕ) :
+    dc_check G t = true ↔ dc_witness G t := by
+  unfold dc_check
+  rw [decide_eq_true_eq]
+  simp only [dc_localCheck,Bool.and_eq_true,decide_eq_true_eq,dc_witness,dc_family,DominatedSet,and_assoc]
+
+theorem dc_fixed_defect_check [DecidableRel G.Adj] (hconn : G.Connected)
+    (hn : 2 ≤ Fintype.card V) (t : ℕ) :
+    Fintype.card V - chiDom G = t ↔ dc_check G t = true ∧ dc_check G (t+1) = false := by
+  rw [dc_fixed_defect hconn hn t,← dc_check_correct G t,← dc_check_correct G (t+1)]
+  simp
 
 end DominatedColoring

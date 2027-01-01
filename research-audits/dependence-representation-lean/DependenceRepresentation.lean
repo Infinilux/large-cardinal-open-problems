@@ -14,7 +14,7 @@ variable {H D X Y : Type}
 def cross (f : X → Y → H) (a : List X) (b : List Y) := a.flatMap (fun x => b.map (f x))
 theorem mem_cross (f : X → Y → H) (a : List X) (b : List Y) (z : H) :
     z ∈ cross f a b ↔ ∃ x ∈ a, ∃ y ∈ b, f x y = z := by simp [cross]
-private theorem cross_ne (f : X → Y → H) {a : List X} {b : List Y} (ha : a≠[]) (hb : b≠[]) :
+theorem cross_ne (f : X → Y → H) {a : List X} {b : List Y} (ha : a≠[]) (hb : b≠[]) :
     cross f a b ≠ [] := by
   obtain ⟨x,hx⟩ := List.exists_mem_of_ne_nil _ ha
   obtain ⟨y,hy⟩ := List.exists_mem_of_ne_nil _ hb
@@ -49,7 +49,7 @@ private theorem res_mem [HeytingAlgebra H] (a b : List H) (z : H) :
 section FG
 variable [HeytingAlgebra H]
 def principal (a : H) : FG H := ⟨down [a],[a],by simp,rfl⟩
-private theorem fg_lower (a : FG H) {x y : H} (h : x≤y) (hy : y∈a.val) : x∈a.val := by
+theorem fg_lower (a : FG H) {x y : H} (h : x≤y) (hy : y∈a.val) : x∈a.val := by
   obtain ⟨l,_,e⟩ := a.property
   rw [e] at hy ⊢
   obtain ⟨z,hz,k⟩ := hy; exact ⟨z,hz,h.trans k⟩
@@ -105,7 +105,7 @@ def tensor (a b : FG H) : FG H := ⟨{z | ∃ x∈a.val,∃ y∈b.val,z≤x⊔y}
     exact ⟨a,ha,b,hb,h.trans (sup_le_sup r s)⟩
   · rintro ⟨x,hx,y,hy,h⟩
     exact ⟨x,by rw [e]; exact ⟨x,hx,le_rfl⟩,y,by rw [f]; exact ⟨y,hy,le_rfl⟩,h⟩⟩
-private theorem principal_mem (a z : H) : z∈(principal a).val ↔ z≤a := by
+theorem principal_mem (a z : H) : z∈(principal a).val ↔ z≤a := by
   simp [principal,down]
 theorem principal_le {a b : H} : principal a ≤ principal b ↔ a≤b :=
   ⟨fun h => (principal_mem b a).mp (h ((principal_mem a a).mpr le_rfl)),
@@ -160,7 +160,7 @@ def join [SemilatticeSup D] [OrderBot D] (l : List D) : D := l.foldr (·⊔·) �
 @[simp] theorem join_nil [SemilatticeSup D] [OrderBot D] : join ([] : List D) = ⊥ := rfl
 @[simp] theorem join_cons [SemilatticeSup D] [OrderBot D] (x : D) (l : List D) :
     join (x::l) = x⊔join l := rfl
-private theorem join_append [SemilatticeSup D] [OrderBot D] (a b : List D) :
+theorem join_append [SemilatticeSup D] [OrderBot D] (a b : List D) :
     join (a++b) = join a⊔join b := by
   induction a <;> simp [*, sup_assoc]
 private theorem join_le [SemilatticeSup D] [OrderBot D] (l : List D) (x : D) :
@@ -191,7 +191,7 @@ private theorem join_cross [SemilatticeSup D] [OrderBot D] (op : D→D→D)
   have f (x : D) := join_map (op x) (k x) b hb
   rw [e]
   simp only [f]; exact join_map (fun x => op x (join b)) (fun x y => h x y _) a ha
-private theorem map_cross (f : H→D) (op : H→H→H) (o : D→D→D)
+theorem map_cross (f : H→D) (op : H→H→H) (o : D→D→D)
     (h : ∀ a b,f (op a b)=o (f a) (f b)) (a b : List H) :
     (cross op a b).map f = cross o (a.map f) (b.map f) := by
   simp [cross,List.map_flatMap,List.flatMap_map,List.map_map,Function.comp_def,h]
@@ -203,7 +203,7 @@ inductive Gen [HeytingAlgebra D] (i : H→D) (t : D→D→D) : D→Prop where
   | inf {a b} : Gen i t a → Gen i t b → Gen i t (a⊓b)
   | imp {a b} : Gen i t a → Gen i t b → Gen i t (a⇨b)
   | ten {a b} : Gen i t a → Gen i t b → Gen i t (t a b)
-structure Alg where
+structure MinimalAlg where
   H : Type
   D : Type
   [ha : HeytingAlgebra H]
@@ -216,29 +216,31 @@ structure Alg where
   ten : D→D→D
   ten_map : ∀ a b, core (a⊔b) = ten (core a) (core b)
   split : ∀ a : H, ∀ x y : D, core a ⇨ (x⊔y) = (core a⇨x)⊔(core a⇨y)
-  comm : ∀ x y,ten x y = ten y x
   dist : ∀ x y z,ten x (y⊔z) = ten x y⊔ten x z
   mon : ∀ a b c d,(a⇨c)⊓(b⇨d) ≤ ten a b⇨ten c d
+structure SymAlg extends MinimalAlg where
+  comm : ∀ x y,ten x y = ten y x
+structure Alg extends SymAlg where
   wc : ∀ (x y : D), x⊔y=⊤ → x=⊤ ∨ y=⊤
   gen : ∀ x,Gen (fun a => core a) ten x
-attribute [instance] Alg.ha Alg.da
+attribute [instance] MinimalAlg.ha MinimalAlg.da
 
-def jCore (A : Alg) (l : List A.H) := join (l.map A.core)
-private theorem cross_core (A : Alg) (op : A.H→A.H→A.H) (o : A.D→A.D→A.D)
+def jCore (A : SymAlg) (l : List A.H) := join (l.map A.core)
+private theorem cross_core (A : SymAlg) (op : A.H→A.H→A.H) (o : A.D→A.D→A.D)
     (h : ∀ a b,A.core (op a b)=o (A.core a) (A.core b))
     (e : ∀ x y z,o (x⊔y) z=o x z⊔o y z) (f : ∀ x y z,o x (y⊔z)=o x y⊔o x z)
     (a b : List A.H) (ha : a≠[]) (hb : b≠[]) :
     jCore A (cross op a b) = o (jCore A a) (jCore A b) := by
   unfold jCore; rw [map_cross A.core op o h]
   exact join_cross o e f _ _ (by simpa) (by simpa)
-private theorem jInf (A : Alg) (a b : List A.H) (ha : a≠[]) (hb : b≠[]) :
+theorem jInf (A : SymAlg) (a b : List A.H) (ha : a≠[]) (hb : b≠[]) :
     jCore A (cross (·⊓·) a b) = jCore A a⊓jCore A b :=
   cross_core A _ _ A.inf_map inf_sup_right inf_sup_left a b ha hb
-private theorem jTen (A : Alg) (a b : List A.H) (ha : a≠[]) (hb : b≠[]) :
+theorem jTen (A : SymAlg) (a b : List A.H) (ha : a≠[]) (hb : b≠[]) :
     jCore A (cross (·⊔·) a b) = A.ten (jCore A a) (jCore A b) :=
   cross_core A _ _ A.ten_map
     (fun x y z => by rw [A.comm (x⊔y),A.dist,A.comm z x,A.comm z y]) A.dist a b ha hb
-private theorem jRes (A : Alg) (l m : List A.H) (hm : m≠[]) :
+theorem jRes (A : SymAlg) (l m : List A.H) (hm : m≠[]) :
     jCore A (resGen l m) = jCore A l ⇨ jCore A m := by
   induction l with
   | nil => simp [resGen,jCore,A.top_map,bot_himp]
@@ -251,7 +253,7 @@ private theorem jRes (A : Alg) (l m : List A.H) (hm : m≠[]) :
       rw [eq]; exact join_map _ (A.split a) _ (by simpa)
     rw [e]; simp [jCore,sup_himp_distrib]
 /-- 生成性推出真正的非空有限核心析取范式。 -/
-theorem normal (A : Alg) (x : A.D) : ∃ l : List A.H,l≠[] ∧ x=jCore A l := by
+theorem normal (A : Alg) (x : A.D) : ∃ l : List A.H,l≠[] ∧ x=jCore A.toSymAlg l := by
   induction A.gen x with
   | atom a => exact ⟨[a],by simp,by simp [jCore]⟩
   | sup _ _ ih jh =>
@@ -260,11 +262,11 @@ theorem normal (A : Alg) (x : A.D) : ∃ l : List A.H,l≠[] ∧ x=jCore A l := 
   | inf _ _ ih jh | ten _ _ ih jh =>
     obtain ⟨l,hl,rfl⟩ := ih; obtain ⟨m,hm,rfl⟩ := jh
     first
-    | exact ⟨cross (·⊓·) l m,cross_ne _ hl hm,(jInf A l m hl hm).symm⟩
-    | exact ⟨cross (·⊔·) l m,cross_ne _ hl hm,(jTen A l m hl hm).symm⟩
+    | exact ⟨cross (·⊓·) l m,cross_ne _ hl hm,(jInf A.toSymAlg l m hl hm).symm⟩
+    | exact ⟨cross (·⊔·) l m,cross_ne _ hl hm,(jTen A.toSymAlg l m hl hm).symm⟩
   | imp _ _ ih jh =>
     obtain ⟨l,hl,rfl⟩ := ih; obtain ⟨m,hm,rfl⟩ := jh
-    exact ⟨resGen l m,res_ne l hm,(jRes A l m hm).symm⟩
+    exact ⟨resGen l m,res_ne l hm,(jRes A.toSymAlg l m hm).symm⟩
 private theorem prime (A : Alg) (a : A.H) (x y : A.D) :
     A.core a ≤ x⊔y ↔ A.core a≤x ∨ A.core a≤y := by
   constructor
@@ -273,15 +275,15 @@ private theorem prime (A : Alg) (a : A.H) (x y : A.D) :
     rw [A.split] at e
     exact (A.wc _ _ e).imp himp_eq_top_iff.mp himp_eq_top_iff.mp
   · exact fun h => h.elim (fun h => h.trans le_sup_left) (fun h => h.trans le_sup_right)
-private theorem below_join (A : Alg) (a : A.H) (l : List A.H) (hn : l≠[]) :
-    A.core a ≤ jCore A l ↔ a∈down l := by
+theorem below_join (A : Alg) (a : A.H) (l : List A.H) (hn : l≠[]) :
+    A.core a ≤ jCore A.toSymAlg l ↔ a∈down l := by
   induction l with
   | nil => contradiction
   | cons b l ih =>
     cases l with
     | nil => simp [jCore,down,A.core.le_iff_le]
     | cons c l =>
-      change A.core a ≤ A.core b ⊔ jCore A (c::l) ↔ _
+      change A.core a ≤ A.core b ⊔ jCore A.toSymAlg (c::l) ↔ _
       rw [prime,ih (by simp),A.core.le_iff_le]
       simp [down]
 def rho (A : Alg) (x : A.D) : FG A.H := ⟨{a | A.core a≤x},by
@@ -297,7 +299,7 @@ theorem rho_order (A : Alg) (x y : A.D) : rho A x≤rho A y ↔ x≤y := by
   exact h ((below_join A a l hn).mpr ⟨a,ha,le_rfl⟩)
 theorem rho_surj (A : Alg) : Function.Surjective (rho A) := by
   rintro ⟨s,l,hn,rfl⟩
-  exact ⟨jCore A l,Subtype.ext (Set.ext fun a => below_join A a l hn)⟩
+  exact ⟨jCore A.toSymAlg l,Subtype.ext (Set.ext fun a => below_join A a l hn)⟩
 noncomputable def repr (A : Alg) : A.D ≃o FG A.H :=
   { Equiv.ofBijective (rho A) ⟨fun x y e => le_antisymm ((rho_order A x y).mp e.le)
       ((rho_order A y x).mp e.ge),rho_surj A⟩ with map_rel_iff' := rho_order A _ _ }
@@ -316,11 +318,11 @@ private theorem tensor_gen [HeytingAlgebra H] (l m : List H) (hl : l≠[]) (hm :
   · rintro ⟨a,ha,b,hb,h⟩
     exact ⟨a,⟨a,ha,le_rfl⟩,b,⟨b,hb,le_rfl⟩,h⟩
 private theorem rho_gen (A : Alg) (l : List A.H) (hn : l≠[]) :
-    rho A (jCore A l) = ⟨down l,l,hn,rfl⟩ := Subtype.ext (Set.ext fun a => below_join A a l hn)
+    rho A (jCore A.toSymAlg l) = ⟨down l,l,hn,rfl⟩ := Subtype.ext (Set.ext fun a => below_join A a l hn)
 private theorem rho_ten (A : Alg) (x y : A.D) : rho A (A.ten x y) = tensor (rho A x) (rho A y) := by
   obtain ⟨l,hl,rfl⟩ := normal A x; obtain ⟨m,hm,rfl⟩ := normal A y
-  rw [←jTen A l m hl hm,rho_gen A _ (cross_ne _ hl hm),rho_gen A l hl,rho_gen A m hm,tensor_gen l m hl hm]
-private theorem join_principal [HeytingAlgebra H] (l : List H) (hn : l≠[]) :
+  rw [←jTen A.toSymAlg l m hl hm,rho_gen A _ (cross_ne _ hl hm),rho_gen A l hl,rho_gen A m hm,tensor_gen l m hl hm]
+theorem join_principal [HeytingAlgebra H] (l : List H) (hn : l≠[]) :
     join (l.map principal) = (⟨down l,l,hn,rfl⟩ : FG H) := by
   apply le_antisymm
   · apply (join_le _ _).mpr
@@ -329,8 +331,8 @@ private theorem join_principal [HeytingAlgebra H] (l : List H) (hn : l≠[]) :
   · rintro z ⟨a,ha,h⟩
     have e : principal a ≤ join (l.map principal) := join_ge (List.mem_map_of_mem ha)
     exact e ((principal_mem a z).mpr h)
-private theorem gen_principal [HeytingAlgebra H] (l : List H) :
-    Gen (principal : H→FG H) tensor (join (l.map principal)) := by
+theorem gen_principal [HeytingAlgebra H] (t : FG H→FG H→FG H) (l : List H) :
+    Gen (principal : H→FG H) t (join (l.map principal)) := by
   induction l with
   | nil => exact .atom ⊥
   | cons a l ih => exact .sup (.atom a) ih
@@ -350,7 +352,7 @@ abbrev canonical (H : Type) [HeytingAlgebra H] : Alg where
   dist := tensor_dist
   mon := tensor_mon
   wc := connected
-  gen := by rintro ⟨s,l,hn,rfl⟩; rw [←join_principal l hn]; exact gen_principal l
+  gen := by rintro ⟨s,l,hn,rfl⟩; rw [←join_principal l hn]; exact gen_principal tensor l
 
 /-- 任意核心的表示：保持全体 Heyting 运算与对称张量，并将核心送为主下闭集。 -/
 theorem representation (A : Alg) : ∃ e : A.D ≃o FG A.H,
@@ -392,7 +394,7 @@ theorem fg_map_sup (f : HeytingHom H K) (x y : FG H) :
     (∃ a∈x.val,z≤f a) ∨ (∃ a∈y.val,z≤f a)
   grind
 private theorem fg_j (f : HeytingHom H K) (l : List H) :
-    fg_map f (jCore (canonical H) l) = jCore (canonical K) (l.map f) := by
+    fg_map f (jCore (canonical H).toSymAlg l) = jCore (canonical K).toSymAlg (l.map f) := by
   change fg_map f (join (l.map principal)) = join ((l.map f).map principal)
   induction l with
   | nil => change fg_map f (principal ⊥) = principal ⊥; rw [fg_map_principal,map_bot]
@@ -412,20 +414,20 @@ def fgHom (f : HeytingHom H K) : HeytingHom (FG H) (FG K) where
   map_inf' := by
     intro x y
     obtain ⟨l,hl,rfl⟩ := normal (canonical H) x; obtain ⟨m,hm,rfl⟩ := normal (canonical H) y
-    rw [←jInf (canonical H) l m hl hm,fg_j,map_cross f _ _ (map_inf f),fg_j,fg_j,
-      jInf (canonical K) _ _ (by simpa) (by simpa)]
+    rw [←jInf (canonical H).toSymAlg l m hl hm,fg_j,map_cross f _ _ (map_inf f),fg_j,fg_j,
+      jInf (canonical K).toSymAlg _ _ (by simpa) (by simpa)]
   map_himp' := by
     intro x y
     obtain ⟨l,hl,rfl⟩ := normal (canonical H) x; obtain ⟨m,hm,rfl⟩ := normal (canonical H) y
-    rw [←jRes (canonical H) l m hm,fg_j,map_res,fg_j,fg_j,jRes (canonical K) _ _ (by simpa)]
+    rw [←jRes (canonical H).toSymAlg l m hm,fg_j,map_res,fg_j,fg_j,jRes (canonical K).toSymAlg _ _ (by simpa)]
 theorem fg_hom_tensor (f : HeytingHom H K) (x y : FG H) :
     fgHom f (tensor x y) = tensor (fgHom f x) (fgHom f y) := by
   change fg_map f (tensor x y) = tensor (fg_map f x) (fg_map f y)
   obtain ⟨l,hl,rfl⟩ := normal (canonical H) x; obtain ⟨m,hm,rfl⟩ := normal (canonical H) y
-  change fg_map f ((canonical H).ten (jCore (canonical H) l) (jCore (canonical H) m)) =
-    (canonical K).ten (fg_map f (jCore (canonical H) l)) (fg_map f (jCore (canonical H) m))
-  rw [←jTen (canonical H) l m hl hm,fg_j,map_cross f _ _ (map_sup f),fg_j,fg_j,
-      jTen (canonical K) _ _ (by simpa) (by simpa)]
+  change fg_map f ((canonical H).ten (jCore (canonical H).toSymAlg l) (jCore (canonical H).toSymAlg m)) =
+    (canonical K).ten (fg_map f (jCore (canonical H).toSymAlg l)) (fg_map f (jCore (canonical H).toSymAlg m))
+  rw [←jTen (canonical H).toSymAlg l m hl hm,fg_j,map_cross f _ _ (map_sup f),fg_j,fg_j,
+      jTen (canonical K).toSymAlg _ _ (by simpa) (by simpa)]
 /-- 每个核心 Heyting 同态恰有一个保持张量的依赖代数延拓。 -/
 theorem hom_extension (f : HeytingHom H K) :
     ∃! g : HeytingHom (FG H) (FG K),
