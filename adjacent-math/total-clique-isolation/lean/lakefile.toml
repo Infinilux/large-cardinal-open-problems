@@ -1,6 +1,6 @@
 name = "total-clique-isolation"
 version = "0.1.0"
-defaultTargets = ["ConnectivitySmallOrder", "TwoEdgeConnectedSmallOrder", "InfiniteIsolationFamilies"]
+defaultTargets = ["ConnectivitySmallOrder", "TwoEdgeConnectedSmallOrder", "InfiniteIsolationFamilies", "RefinedIsolationFamily"]
 
 [[require]]
 name = "mathlib"
@@ -15,3 +15,6 @@ name = "TwoEdgeConnectedSmallOrder"
 
 [[lean_lib]]
 name = "InfiniteIsolationFamilies"
+
+[[lean_lib]]
+name = "RefinedIsolationFamily"

@@ -209,6 +209,61 @@ public theorem tu_two_nonprime {A : Type u} [Finite A] (hA : Nat.card A = 2) (p 
   intro hp
   exact tu_affine_nonprime L' d' ((tu_prime_congr g).mp hp)
 
+section GeneralClock
+variable {A G : Type u} [Group G] (p : Ops A)
+
+/-- 任意有限群时钟的扭曲幂与正则平移因子。 -/
+@[expose] public def tu_twist (s : Fin 2 → G) : Ops (G → A) :=
+  fun i f g => p i (f ((s i)⁻¹*g))
+
+@[expose] public def tu_regular (s : Fin 2 → G) : Ops G :=
+  fun i g => s i*g
+
+/-- 纸稿的有限群时钟去扭：随第二坐标重排函数指标，
+在直积中恢复逐坐标的原运算副本，因而原代数确为直因子。 -/
+public theorem tu_twist_product_factor [Finite A] [Nonempty A] [Finite G] (s : Fin 2 → G) :
+    tu_factor p (tu_prod (tu_twist p s) (tu_regular s)) := by
+  classical
+  let U : Ops (G → A) := fun i f t => p i (f t)
+  let W : Ops ({t : G // t ≠ 1} → A) := fun i f t => p i (f t)
+  let e : Iso (tu_prod (tu_twist p s) (tu_regular s)) (tu_prod U (tu_regular s)) := {
+    equiv := {
+      toFun := fun (f,b) => (fun t => f (b*t),b)
+      invFun := fun (f,b) => (fun t => f (b⁻¹*t),b)
+      left_inv := fun (f,b) => by simp
+      right_inv := fun (f,b) => by simp }
+    op := fun i (f,b) => by
+      apply Prod.ext
+      · funext t
+        change p i (f ((s i)⁻¹*((s i*b)*t))) = p i (f (b*t))
+        simp [mul_assoc]
+      · rfl }
+  let sp : Iso U (tu_prod p W) :=
+    ⟨Equiv.funSplitAt (1:G) A,fun _ _ => rfl⟩
+  let r : Iso (tu_prod U (tu_regular s)) (tu_prod (tu_prod p W) (tu_regular s)) :=
+    tu_prod_iso sp ⟨Equiv.refl G,fun _ _ => rfl⟩
+  let a : Iso (tu_prod (tu_prod p W) (tu_regular s)) (tu_prod p (tu_prod W (tu_regular s))) :=
+    ⟨Equiv.prodAssoc _ _ _,fun _ _ => rfl⟩
+  exact ⟨_,inferInstance,inferInstance,tu_prod W (tu_regular s),⟨tu_trans (tu_trans e r) a⟩⟩
+
+/-- 第二因子全为置换，不能含有非置换原代数作为直因子。 -/
+public theorem tu_regular_not_factor [Finite A] (s : Fin 2 → G) (i : Fin 2)
+    (hn : ¬ Bijective (p i)) : ¬ tu_factor p (tu_regular s) := by
+  rintro ⟨W,hW,hN,w,⟨e⟩⟩
+  apply hn
+  have hs : Surjective (p i) := by
+    intro a
+    obtain ⟨b⟩ := hN
+    let t := e.equiv.symm (a,b)
+    let z := (s i)⁻¹*t
+    have hz : tu_regular s i z = t := by simp [tu_regular,z,← mul_assoc]
+    have he := congrArg Prod.fst (e.op i z)
+    rw [hz,show e.equiv t = (a,b) from e.equiv.apply_symm_apply _] at he
+    exact ⟨(e.equiv z).1,he.symm⟩
+  exact ⟨Finite.injective_iff_surjective.mpr hs,hs⟩
+
+end GeneralClock
+
 section Clock
 
 variable {A : Type u} (p : Ops A) [Finite A]
@@ -249,10 +304,10 @@ private theorem tu_core_perm_apply (i : Fin 2) (a : tu_core p) :
     ((tu_core_perm p i a : tu_core p) : A) = p i a := rfl
 
 @[expose] public noncomputable def tu_clock_x : Ops (tu_clock_group p → A) :=
-  fun i f g => p i (f ((tu_gen p i)⁻¹*g))
+  tu_twist p (tu_gen p)
 
 @[expose] public noncomputable def tu_clock_y : Ops (tu_clock_group p) :=
-  fun i g => tu_gen p i*g
+  tu_regular (tu_gen p)
 
 /-- 共同不动点作为真实子类型，便于精确计算数量。 -/
 @[expose] public def tu_fixed_set {V : Type u} (v : Ops V) : Set V := {x | ∀ i, v i x = x}
@@ -343,34 +398,6 @@ public theorem tu_clock_fixed_card :
     exact (congrArg Subtype.val (h t).symm).trans (hF t)
   exact (Nat.card_eq_of_bijective g ⟨hi,hs⟩).symm
 
-/-- 纸稿的有限群时钟去扭：随第二坐标重排函数指标，
-在直积中恢复逐坐标的原运算副本，因而原代数确为直因子。 -/
-private theorem tu_clock_product_factor [Nonempty A] :
-    tu_factor p (tu_prod (tu_clock_x p) (tu_clock_y p)) := by
-  classical
-  let G := tu_clock_group p
-  let U : Ops (G → A) := fun i f t => p i (f t)
-  let W : Ops ({t : G // t ≠ 1} → A) := fun i f t => p i (f t)
-  let e : Iso (tu_prod (tu_clock_x p) (tu_clock_y p)) (tu_prod U (tu_clock_y p)) := {
-    equiv := {
-      toFun := fun (f,b) => (fun t => f (b*t),b)
-      invFun := fun (f,b) => (fun t => f (b⁻¹*t),b)
-      left_inv := fun (f,b) => by simp
-      right_inv := fun (f,b) => by simp }
-    op := fun i (f,b) => by
-      apply Prod.ext
-      · funext t
-        change p i (f ((tu_gen p i)⁻¹*((tu_gen p i*b)*t))) = p i (f (b*t))
-        simp [mul_assoc]
-      · rfl }
-  let s : Iso U (tu_prod p W) :=
-    ⟨Equiv.funSplitAt (1:G) A,fun _ _ => rfl⟩
-  let r : Iso (tu_prod U (tu_clock_y p)) (tu_prod (tu_prod p W) (tu_clock_y p)) :=
-    tu_prod_iso s ⟨Equiv.refl G,fun _ _ => rfl⟩
-  let a : Iso (tu_prod (tu_prod p W) (tu_clock_y p)) (tu_prod p (tu_prod W (tu_clock_y p))) :=
-    ⟨Equiv.prodAssoc _ _ _,fun _ _ => rfl⟩
-  exact ⟨_,inferInstance,inferInstance,tu_prod W (tu_clock_y p),⟨tu_trans (tu_trans e r) a⟩⟩
-
 /-- 原稿 §4 的可逆核心障碍：若某运算不是置换，且共同不动点数
 不能整除核心大小，则原代数不是素代数。包含无共同不动点而核心非空的情形。 -/
 public theorem tu_clock_nonprime [Nonempty A] (i : Fin 2) (hn : ¬ Bijective (p i))
@@ -381,22 +408,10 @@ public theorem tu_clock_nonprime [Nonempty A] (i : Fin 2) (hn : ¬ Bijective (p 
     have hh := tu_fixed_card_dvd p _ h
     rw [tu_clock_fixed_card] at hh
     exact hd hh
-  have hy : ¬ tu_factor p (tu_clock_y p) := by
-    rintro ⟨W,hW,hN,w,⟨e⟩⟩
-    apply hn
-    have hs : Surjective (p i) := by
-      intro a
-      obtain ⟨b⟩ := hN
-      let t := e.equiv.symm (a,b)
-      let z := (tu_gen p i)⁻¹*t
-      have hz : tu_clock_y p i z = t := by simp [tu_clock_y,z,← mul_assoc]
-      have he := congrArg Prod.fst (e.op i z)
-      rw [hz,show e.equiv t = (a,b) from e.equiv.apply_symm_apply _] at he
-      exact ⟨(e.equiv z).1,he.symm⟩
-    exact ⟨Finite.injective_iff_surjective.mpr hs,hs⟩
+  have hy := tu_regular_not_factor p (tu_gen p) i hn
   intro hp
   exact (hp (G → A) G inferInstance inferInstance inferInstance ⟨1⟩
-    (tu_clock_x p) (tu_clock_y p) (tu_clock_product_factor p)).elim hx hy
+    (tu_clock_x p) (tu_clock_y p) (tu_twist_product_factor p (tu_gen p))).elim hx hy
 
 end Clock
 
