@@ -258,7 +258,7 @@ private theorem P_full_sub_closure {p : ℝ≥0∞} [Fact (1≤p)] (hp : p≠∞
 
 
 /-- 任意有限凸组合自己的离散权重概率分布，不借助抽象存在公理。 -/
-private theorem P_fin_sub_count {p : ℝ≥0∞} [Fact (1≤p)] (I : Set (P_Set Ω)) :
+theorem P_fin_sub_count {p : ℝ≥0∞} [Fact (1≤p)] (I : Set (P_Set Ω)) :
     P_fin μ p I ⊆ P_count μ p I := by
   intro b hb
   unfold P_fin at hb

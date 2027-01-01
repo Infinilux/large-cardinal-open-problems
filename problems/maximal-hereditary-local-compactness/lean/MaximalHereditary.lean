@@ -243,8 +243,10 @@ theorem mh_tree_iff {W : Set (Finset ℕ)} (hW : mh_Her W) {k : ℕ} (p : Fin k 
         have hj : m-1 < m := by omega
         simpa [F,mh_pfx_inter a.val (hj.le.trans hmd)] using hM (m-1) hj⟩
 
-def mh_Branch (W : Set (Finset ℕ)) (c : ℕ → ℕ) : Prop :=
-  ∀ k, mh_T W (fun i : Fin k => c i.val)
+abbrev mh_Tree := ∀ l : ℕ, (Fin l → ℕ) → Prop
+def mh_Path (T : mh_Tree) (c : ℕ → ℕ) : Prop :=
+  ∀ l, T l (fun i : Fin l => c i.val)
+def mh_Branch (W : Set (Finset ℕ)) (c : ℕ → ℕ) : Prop := mh_Path (fun _ p => mh_T W p) c
 def mh_read (c : ℕ → ℕ) : mh_Space := fun n => c n == 0
 
 theorem mh_code_branch {W : Set (Finset ℕ)} (hW : mh_Her W)
@@ -406,12 +408,14 @@ theorem mh_tree_prefix {W : Set (Finset ℕ)} (hW : mh_Her W) {k l : ℕ} (hkl :
   obtain ⟨c,hc,h⟩ := (mh_tree_pruned hW).mp hp
   exact (mh_tree_pruned hW).mpr ⟨c,hc,fun i => h (i.castLE hkl)⟩
 
-/-- 不满足枝条件必有有限反证，故枝空间在 Baire 空间中为闭集。 -/
-theorem mh_branch_closed (W : Set (Finset ℕ)) : IsClosed {c : ℕ → ℕ | mh_Branch W c} := by
-  have he : {c : ℕ → ℕ | mh_Branch W c} =
-      ⋂ k, (fun c : ℕ → ℕ => fun i : Fin k => c i.val) ⁻¹' {p | mh_T W p} := by
-    ext c; simp [mh_Branch]
+/-- 不满足枝条件必有有限反证，故任意树的枝空间在 Baire 空间中为闭集。 -/
+theorem mh_path_closed (T : mh_Tree) : IsClosed {c | mh_Path T c} := by
+  have he : {c | mh_Path T c} = ⋂ l, (fun c : ℕ → ℕ => fun i : Fin l => c i.val) ⁻¹' {p | T l p} := by
+    ext c; simp [mh_Path]
   rw [he]
-  exact isClosed_iInter fun k => (isClosed_discrete _).preimage (continuous_pi fun i => continuous_apply i.val)
+  exact isClosed_iInter fun l => (isClosed_discrete _).preimage (continuous_pi fun i => continuous_apply i.val)
+
+theorem mh_branch_closed (W : Set (Finset ℕ)) : IsClosed {c : ℕ → ℕ | mh_Branch W c} :=
+  mh_path_closed (fun _ p => mh_T W p)
 
 end Amorocho

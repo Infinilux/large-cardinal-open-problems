@@ -1,5 +1,5 @@
 name = "maximal_hereditary"
-defaultTargets = ["MaximalHereditary"]
+defaultTargets = ["MaximalHereditary","MaximalHereditaryCompact","MaximalHereditaryComplexity"]
 [leanOptions]
 autoImplicit = false
 [[require]]
@@ -8,3 +8,7 @@ git = "https://github.com/leanprover-community/mathlib4.git"
 rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
 [[lean_lib]]
 name = "MaximalHereditary"
+[[lean_lib]]
+name = "MaximalHereditaryCompact"
+[[lean_lib]]
+name = "MaximalHereditaryComplexity"

@@ -26,7 +26,7 @@ public structure Iso {A B : Type u} (a : Ops A) (b : Ops B) where
   equiv : A ≃ B
   op : ∀ i x, equiv (a i x) = b i (equiv x)
 
-private def tu_symm {A B : Type u} {a : Ops A} {b : Ops B} (e : Iso a b) : Iso b a where
+public def tu_symm {A B : Type u} {a : Ops A} {b : Ops B} (e : Iso a b) : Iso b a where
   equiv := e.equiv.symm
   op i x := by
     apply e.equiv.injective
