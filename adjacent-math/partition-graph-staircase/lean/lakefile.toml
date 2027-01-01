@@ -1,6 +1,6 @@
 name = "partition-staircase"
 version = "0.1.0"
-defaultTargets = ["StaircaseStability"]
+defaultTargets = ["StaircaseStability", "StaircaseBoundary"]
 
 [[require]]
 name = "mathlib"
@@ -9,3 +9,6 @@ rev = "v4.36.0"
 
 [[lean_lib]]
 name = "StaircaseStability"
+
+[[lean_lib]]
+name = "StaircaseBoundary"

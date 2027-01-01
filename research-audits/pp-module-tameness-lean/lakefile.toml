@@ -1,6 +1,6 @@
 name = "pp-module"
 version = "0.1.0"
-defaultTargets = ["PPModule", "DivisibilityInstability"]
+defaultTargets = ["PPModule", "DivisibilityInstability", "DivisibilityLocal"]
 
 [leanOptions]
 autoImplicit = false
@@ -15,3 +15,6 @@ name = "PPModule"
 
 [[lean_lib]]
 name = "DivisibilityInstability"
+
+[[lean_lib]]
+name = "DivisibilityLocal"

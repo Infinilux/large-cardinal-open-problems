@@ -339,13 +339,19 @@ theorem ordinal_trajectories (γ : Ordinal.{u}) (e : {a : Ordinal.{u} // a<γ}�
 
 
 -- 单主体初始 S4：真正的自反后代关系，允许跨过任意有限层。
+inductive Child : Node γ → Node γ → Prop where
+  | step (x : Node γ) {a : Ordinal.{u}} (h : a<x.1) : Child x ⟨a,.child x.2 h⟩
+
+theorem child_lt {x y : Node γ} (h : Child x y) : y.1<x.1 := by
+  cases h with | step h => exact h
+
 inductive Desc : Node γ → Node γ → Prop where
-  | child (x : Node γ) {a : Ordinal.{u}} (h : a<x.1) : Desc x ⟨a,.child x.2 h⟩
+  | step {x y} : Child x y → Desc x y
   | trans {x y z} : Desc x y → Desc y z → Desc x z
 
 theorem desc_lt {x y : Node γ} (h : Desc x y) : y.1<x.1 := by
   induction h with
-  | child x h => exact h
+  | step h => exact child_lt h
   | trans _ _ h k => exact k.trans h
 
 def s4_rel (_ : Unit) (x y : Node γ) : Prop := x=y ∨ Desc x y
@@ -377,39 +383,63 @@ theorem ann_one_ev (α : Ordinal.{u}) (x : Node γ) :
     · exact (c rfl).elim
     · exact k.trans_lt (desc_lt h)
   · intro h
-    exact ⟨⟨α,.child x.2 h⟩,.inr (.child x h),le_rfl,child_color x h⟩
+    exact ⟨⟨α,.child x.2 h⟩,.inr (.step (.step x h)),le_rfl,child_color x h⟩
 
-theorem stage_one_keep (α : Ordinal.{u}) :
-    stage s4_rel (@v_one γ) ann_one α = keep_one α := by
+-- 对真实森林的局部剥离公式统一证明完整超限递归和模型首相等阶段。
+theorem stage_node_keep (R : Unit→Node γ→Node γ→Prop) (V : Nat→Node γ→Prop) (p : PF.F Unit)
+    (ev : ∀ α x,PF.ev (cut R (keep_one α)) V p x ↔ α<x.1) (α : Ordinal.{u}) :
+    stage R V p α = keep_one α := by
   induction α using Ordinal.limitRecOn with
   | zero => funext x; simp [keep_one]
   | add_one α ih =>
     rw [stage_succ,ih]; funext x; apply propext
-    simp only [keep_one,ann_one_ev,add_one_le_iff]
+    simp only [keep_one,ev,add_one_le_iff]
     exact ⟨And.right,fun h => ⟨h.le,h⟩⟩
   | limit α h ih =>
     rw [stage_limit _ _ _ _ h]; funext x; apply propext
-    change (∀ β<α,stage s4_rel v_one ann_one β x) ↔ α≤x.1
+    change (∀ β<α,stage R V p β x) ↔ α≤x.1
     refine ⟨fun H => ?_,fun H β k => (ih β k).symm ▸ k.le.trans H⟩
     by_contra k
     have t := h.succ_lt (lt_of_not_ge k)
     have H' : keep_one (succ x.1) x := ih _ t ▸ H _ t
     exact (not_le_of_gt (lt_succ x.1)) H'
 
-theorem s4_exact_rank (α : Ordinal.{u}) :
-    stable s4_rel (@v_one γ) ann_one α ↔ γ≤α := by
-  unfold stable; rw [stage_one_keep,stage_one_keep]
+theorem exact_node_rank (R : Unit→Node γ→Node γ→Prop) (V : Nat→Node γ→Prop) (p : PF.F Unit)
+    (refl : ∀ x,R () x x) (ev : ∀ α x,PF.ev (cut R (keep_one α)) V p x ↔ α<x.1)
+    (α : Ordinal.{u}) : stable R V p α ↔ γ≤α := by
+  unfold stable
+  rw [stage_node_keep R V p ev,stage_node_keep R V p ev]
   constructor
   · intro h
     by_contra k
     let x : Node γ := ⟨α,.root (lt_of_not_ge k)⟩
-    have t : cut s4_rel (keep_one α) () x x := ⟨.inl rfl,le_rfl⟩
+    have t : cut R (keep_one α) () x x := ⟨refl x,le_rfl⟩
     rw [h] at t
     exact (not_le_of_gt (lt_add_one α)) t.2
   · intro h
     funext i x y; apply propext
     have k := (rank_lt y).trans_le h
     simp [cut,keep_one,not_le_of_gt k,not_le_of_gt (k.trans (lt_add_one α))]
+
+theorem s4_exact_rank (α : Ordinal.{u}) :
+    stable s4_rel (@v_one γ) ann_one α ↔ γ≤α :=
+  exact_node_rank s4_rel v_one ann_one s4_frame.1 ann_one_ev α
+
+-- 零秩的一点模型；反身、对称、传递同时成立。
+def zero_rel (_ : Unit) (_ _ : PUnit.{u+2}) := True
+def zero_val (_ : Nat) (_ : PUnit.{u+2}) := True
+def zero_ann : PF.F Unit := .lit 0 true
+
+theorem zero_rank (α : Ordinal.{u}) :
+    stable zero_rel.{u} zero_val.{u} zero_ann α := by
+  have e (α : Ordinal.{u}) : stage zero_rel.{u} zero_val.{u} zero_ann α = fun _ => True := by
+    induction α using Ordinal.limitRecOn with
+    | zero => simp
+    | add_one α ih => rw [stage_succ,ih]; simp [PF.ev,zero_ann,zero_val]
+    | limit α h ih =>
+      rw [stage_limit _ _ _ _ h]; funext x; apply propext
+      exact ⟨fun _ => trivial,fun _ β k => (ih β k).symm ▸ trivial⟩
+  simp [stable,e]
 
 /-- 单主体反身传递框架的每个正序数秩由同一一字母公式实现；零秩用恒真公告。 -/
 theorem s4_rank_spectrum (γ : Ordinal.{u}) :
@@ -418,19 +448,93 @@ theorem s4_rank_spectrum (γ : Ordinal.{u}) :
       ∀ α,stable R V p α ↔ γ≤α := by
   by_cases h : γ=0
   · subst γ
-    let R : Unit→PUnit.{u+2}→PUnit.{u+2}→Prop := fun _ _ _ => True
-    let V : Nat→PUnit.{u+2}→Prop := fun _ _ => True
-    let p : PF.F Unit := .lit 0 true
-    have e (α : Ordinal.{u}) : stage R V p α = fun _ => True := by
-      induction α using Ordinal.limitRecOn with
-      | zero => simp
-      | add_one α ih => rw [stage_succ,ih]; simp [PF.ev,p,V]
-      | limit α h ih =>
-        rw [stage_limit _ _ _ _ h]; funext x; apply propext
-        exact ⟨fun _ => trivial,fun _ β k => (ih β k).symm ▸ trivial⟩
-    exact ⟨PUnit,R,V,p,⟨PUnit.unit⟩,fun _ => trivial,fun _ _ _ _ _ => trivial,
-      fun α => by simp [stable,e]⟩
+    exact ⟨PUnit,zero_rel,zero_val,zero_ann,⟨PUnit.unit⟩,fun _ => trivial,fun _ _ _ _ _ => trivial,
+      fun α => ⟨fun _ => zero_le,fun _ => zero_rank α⟩⟩
   · exact ⟨Node γ,s4_rel,v_one,ann_one,⟨⟨0,.root (pos_iff_ne_zero.mpr h)⟩⟩,
       s4_frame.1,s4_frame.2,s4_exact_rank⟩
+
+
+-- 单主体初始 TB：仅父子间双向连边和自环。
+def tb_rel (_ : Unit) (x y : Node γ) : Prop := x=y ∨ Child x y ∨ Child y x
+
+theorem tb_frame : (∀ x : Node γ,tb_rel () x x) ∧ (∀ x y : Node γ,tb_rel () x y → tb_rel () y x) := by
+  refine ⟨fun _ => .inl rfl,?_⟩
+  rintro x y (rfl|h|h)
+  · exact .inl rfl
+  · exact .inr (.inr h)
+  · exact .inr (.inl h)
+
+def phase_t {a : Ordinal.{u}} : Tree γ a→Nat
+  | .root _ => 0
+  | .child t _ => (phase_t t+1)%3
+def phase (x : Node γ) := phase_t x.2
+
+theorem phase_lt (x : Node γ) : phase x<3 := by
+  obtain ⟨a,t⟩ := x
+  cases t <;> simp [phase,phase_t]; omega
+
+theorem phase_child {x y : Node γ} (h : Child x y) : phase y=(phase x+1)%3 := by
+  cases h; rfl
+
+def v_tb (i : Nat) (x : Node γ) : Prop := (i=0 ∧ phase x=1) ∨ (i=1 ∧ phase x=2)
+def tag (j : Nat) : PF.F Unit := .conj (.lit 0 (j==1)) (.lit 1 (j==2))
+def ann_tb : PF.F Unit :=
+  .disj (.conj (tag 0) (.dia () (tag 1)))
+    (.disj (.conj (tag 1) (.dia () (tag 2))) (.conj (tag 2) (.dia () (tag 0))))
+
+theorem tag_ev (R : Unit→Node γ→Node γ→Prop) (x : Node γ) (j : Nat) (h : j<3) :
+    PF.ev R v_tb (tag j) x ↔ phase x=j := by
+  have h' := phase_lt x
+  have k : j=0 ∨ j=1 ∨ j=2 := by omega
+  rcases k with rfl|rfl|rfl
+  · simp [tag,PF.ev,v_tb]; omega
+  · simp [tag,PF.ev,v_tb]; omega
+  · simp [tag,PF.ev,v_tb]; omega
+
+/-- 三色循环使父亲及自环无法通过公告测试，只读实际子节点。 -/
+theorem ann_tb_ev (α : Ordinal.{u}) (x : Node γ) :
+    PF.ev (cut tb_rel (keep_one α)) v_tb ann_tb x ↔ α<x.1 := by
+  have h (j k : Nat) (hj : j<3) (hk : k<3) :
+      PF.ev (cut tb_rel (keep_one α)) v_tb (.conj (tag j) (.dia () (tag k))) x ↔
+        phase x=j ∧ ∃ y,tb_rel () x y ∧ keep_one α y ∧ phase y=k := by
+    simp only [PF.ev,tag_ev _ _ _ hj,tag_ev _ _ _ hk,cut,and_assoc]
+  have hx := phase_lt x
+  have a : phase x=0 ∨ phase x=1 ∨ phase x=2 := by omega
+  have e : PF.ev (cut tb_rel (keep_one α)) v_tb ann_tb x ↔
+      ∃ y,tb_rel () x y ∧ keep_one α y ∧ phase y=(phase x+1)%3 := by
+    let E : PF.F Unit→Node γ→Prop := PF.ev (cut tb_rel (keep_one α)) v_tb
+    change (E (.conj (tag 0) (.dia () (tag 1))) x ∨
+      E (.conj (tag 1) (.dia () (tag 2))) x ∨ E (.conj (tag 2) (.dia () (tag 0))) x) ↔ _
+    dsimp only [E]
+    rw [h 0 1 (by decide) (by decide),h 1 2 (by decide) (by decide),h 2 0 (by decide) (by decide)]
+    rcases a with a|a|a <;> simp [a]
+  rw [e]
+  constructor
+  · rintro ⟨y,r,k,c⟩
+    rcases r with rfl|h|h
+    · omega
+    · exact k.trans_lt (child_lt h)
+    · have h' := phase_child h
+      have hy := phase_lt y
+      omega
+  · intro h
+    let y : Node γ := ⟨α,.child x.2 h⟩
+    have k : Child x y := .step x h
+    exact ⟨y,.inr (.inl k),le_rfl,phase_child k⟩
+
+theorem tb_exact_rank (α : Ordinal.{u}) :
+    stable tb_rel (@v_tb γ) ann_tb α ↔ γ≤α :=
+  exact_node_rank tb_rel v_tb ann_tb tb_frame.1 ann_tb_ev α
+
+/-- Yamada §5：单主体初始反身对称框架的任意序数秩。 -/
+theorem tb_rank_spectrum (γ : Ordinal.{u}) :
+    ∃ (W : Type (u+1)) (R : Unit→W→W→Prop) (V : Nat→W→Prop) (p : PF.F Unit),
+      Nonempty W ∧ (∀ x,R () x x) ∧ (∀ x y,R () x y → R () y x) ∧ ∀ α,stable R V p α ↔ γ≤α := by
+  by_cases h : γ=0
+  · subst γ
+    exact ⟨PUnit,zero_rel,zero_val,zero_ann,⟨PUnit.unit⟩,fun _ => trivial,fun _ _ _ => trivial,
+      fun α => ⟨fun _ => zero_le,fun _ => zero_rank α⟩⟩
+  · exact ⟨Node γ,tb_rel,v_tb,ann_tb,⟨⟨0,.root (pos_iff_ne_zero.mpr h)⟩⟩,
+      tb_frame.1,tb_frame.2,tb_exact_rank⟩
 
 end OrdinalAnnouncement

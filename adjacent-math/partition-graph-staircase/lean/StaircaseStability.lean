@@ -153,12 +153,10 @@ theorem ps_base_card (a : ℕ) : 2*(ps_base a).card=a*(a+1) := by
     nlinarith
 
 /-- 严格剩余区间中，旧外对角线至少漏掉连续两格。 -/
-theorem ps_gap (a : ℕ) (P Q : YoungDiagram) (h : P.card+Q.card<a) :
+theorem ps_gap (a : ℕ) (P Q : YoungDiagram) (h : P.colLen 0+Q.colLen 0<a) :
     ∀ i ∈ ({P.colLen 0,P.colLen 0+1} : Finset ℕ),
       i ≤ a ∧ (i,a-i) ∉ ps_shape a P Q := by
   intro i hi
-  have hp := ps_height_le P
-  have hq := ps_height_le Q
   have hr : P.colLen 0 ≤ i ∧ i ≤ P.colLen 0+1 := by
     simp at hi
     omega
@@ -174,7 +172,7 @@ theorem ps_gap (a : ℕ) (P Q : YoungDiagram) (h : P.card+Q.card<a) :
 
 /-- 一条横臂与另一条纵臂的重叠迫使至少两格新加入。 -/
 theorem ps_cross_gain (a : ℕ) (P Q P' Q' : YoungDiagram)
-    (h : P.card+Q.card<a) (hc : ¬ Disjoint (ps_arm a P) (ps_leg a Q')) :
+    (h : P.colLen 0+Q.colLen 0<a) (hc : ¬ Disjoint (ps_arm a P) (ps_leg a Q')) :
     2 ≤ (ps_shape a P' Q' \ ps_shape a P Q).card := by
   rw [disjoint_left] at hc
   push Not at hc
@@ -197,7 +195,7 @@ theorem ps_cross_gain (a : ℕ) (P Q P' Q' : YoungDiagram)
 
 /-- 不同阶梯长度也会造成至少两格新加入。 -/
 theorem ps_step_gain (a b : ℕ) (P Q P' Q' : YoungDiagram)
-    (h : P.card+Q.card < a) (hab : a < b) :
+    (h : P.colLen 0+Q.colLen 0 < a) (hab : a < b) :
     2 ≤ (ps_shape b P' Q' \ ps_shape a P Q).card := by
   let D := ({P.colLen 0,P.colLen 0+1} : Finset ℕ).map (ps_diag a)
   have hD : D.card=2 := by simp [D]
@@ -265,11 +263,11 @@ theorem ps_small_diff (a : ℕ) (P Q P' Q' : YoungDiagram)
       ps_dist P.cells P'.cells+ps_dist Q.cells Q'.cells := by
   have hp : Disjoint (ps_arm a P) (ps_leg a Q') := by
     by_contra hn
-    have := ps_cross_gain a P Q P' Q' h hn
+    have := ps_cross_gain a P Q P' Q' (by have := ps_height_le P; have := ps_height_le Q; omega) hn
     omega
   have hq : Disjoint (ps_arm a P') (ps_leg a Q) := by
     by_contra hn
-    have := ps_cross_gain a P' Q' P Q h' hn
+    have := ps_cross_gain a P' Q' P Q (by have := ps_height_le P'; have := ps_height_le Q'; omega) hn
     omega
   rw [ps_dist,ps_diff_eq a P Q P' Q' h.le hp hq.symm,
     ps_diff_eq a P' Q' P Q h'.le hq hp.symm]
@@ -321,9 +319,19 @@ theorem ps_profile (δ h k : ℕ) (hδ : δ≤1) (hk : h+δ+1≤k) (x : ps_L δ 
 def ps_U (k : ℕ) (x : ps_Label) := ps_diagram (ps_a k x) x.P x.Q
 def ps_V (δ k : ℕ) (x : ps_Label) := ps_diagram (ps_b δ k x) x.R x.S
 
-theorem ps_total (δ h k : ℕ) (hδ : δ≤1) (hk : h+δ+1≤k) (x : ps_L δ h) :
+/-- 第一边界仍满足非严格的剩余约束。 -/
+theorem ps_profile_weak (δ h k : ℕ) (hδ : δ≤1) (hk : h+δ≤k) (x : ps_L δ h) :
+    (ps_a k x : ℤ)=(k : ℤ)+x.val.j ∧
+    (ps_b δ k x : ℤ)=(k : ℤ)-x.val.j-δ ∧
+    ps_u x ≤ ps_a k x ∧ ps_u x ≤ ps_b δ k x := by
+  obtain ⟨ha,hb,hua,hub⟩ := ps_profile δ h (k+1) hδ (by omega) x
+  have hca : (ps_a k x : ℤ)=k+x.val.j := Int.toNat_of_nonneg (by omega)
+  have hcb : (ps_b δ k x : ℤ)=k-x.val.j-δ := Int.toNat_of_nonneg (by omega)
+  exact ⟨hca,hcb,by omega,by omega⟩
+
+theorem ps_total (δ h k : ℕ) (hδ : δ≤1) (hk : h+δ≤k) (x : ps_L δ h) :
     2*((ps_U k x).card+(ps_V δ k x).card) = 2*(k*(k+1-δ)+h) := by
-  obtain ⟨ha,hb,hu,hv⟩ := ps_profile δ h k hδ hk x
+  obtain ⟨ha,hb,hu,hv⟩ := ps_profile_weak δ h k hδ hk x
   have he := x.property
   have hU : (ps_U k x).card = (ps_base (ps_a k x)).card+x.val.P.card+x.val.Q.card :=
     ps_shape_card _ _ _ (by unfold ps_u at hu; omega)
@@ -360,8 +368,8 @@ theorem ps_small (δ h k : ℕ) (hδ : δ≤1) (hk : h+δ+1≤k)
   have hy₁ : y.val.P.card+y.val.Q.card < ps_a k y := by omega
   have hy₂ : y.val.R.card+y.val.S.card < ps_b δ k y := by omega
   have hcard : (ps_U k x).card+(ps_V δ k x).card=(ps_U k y).card+(ps_V δ k y).card := by
-    have := ps_total δ h k hδ hk x
-    have := ps_total δ h k hδ hk y
+    have := ps_total δ h k hδ (by omega) x
+    have := ps_total δ h k hδ (by omega) y
     omega
   obtain ⟨hl,hr⟩ := ps_gain_balance _ _ _ _ hcard hd
   change (ps_shape (ps_a k x) x.val.P x.val.Q \ ps_shape (ps_a k y) y.val.P y.val.Q).card+
@@ -370,10 +378,10 @@ theorem ps_small (δ h k : ℕ) (hδ : δ≤1) (hk : h+δ+1≤k)
     (ps_shape (ps_b δ k y) y.val.R y.val.S \ ps_shape (ps_b δ k x) x.val.R x.val.S).card ≤ 1 at hr
   have hj : x.val.j=y.val.j := by
     rcases lt_trichotomy x.val.j y.val.j with h|h|h
-    · have := ps_step_gain _ _ x.val.P x.val.Q y.val.P y.val.Q hx₁ (show ps_a k x < ps_a k y by omega)
+    · have := ps_step_gain _ _ x.val.P x.val.Q y.val.P y.val.Q (by have := ps_height_le x.val.P; have := ps_height_le x.val.Q; omega) (show ps_a k x < ps_a k y by omega)
       omega
     · exact h
-    · have := ps_step_gain _ _ y.val.P y.val.Q x.val.P x.val.Q hy₁ (show ps_a k y < ps_a k x by omega)
+    · have := ps_step_gain _ _ y.val.P y.val.Q x.val.P x.val.Q (by have := ps_height_le y.val.P; have := ps_height_le y.val.Q; omega) (show ps_a k y < ps_a k x by omega)
       omega
   have haeq : ps_a k x=ps_a k y := by omega
   have hbeq : ps_b δ k x=ps_b δ k y := by omega
