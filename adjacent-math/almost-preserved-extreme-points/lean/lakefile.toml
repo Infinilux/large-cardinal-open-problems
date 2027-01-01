@@ -1,0 +1,14 @@
+name = "xt_apep"
+defaultTargets = ["ApepL1", "ApepL1Criterion"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+# Mathlib v4.36.0
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "ApepL1"
+
+[[lean_lib]]
+name = "ApepL1Criterion"
