@@ -1,5 +1,5 @@
 name = "xt_dsp"
-defaultTargets = ["PolyhedralCounterexample", "SharpMatrixModulus"]
+defaultTargets = ["PolyhedralCounterexample", "SharpMatrixModulus", "FirstSphereDualFace"]
 
 [[require]]
 name = "mathlib"
@@ -12,3 +12,6 @@ name = "PolyhedralCounterexample"
 
 [[lean_lib]]
 name = "SharpMatrixModulus"
+
+[[lean_lib]]
+name = "FirstSphereDualFace"

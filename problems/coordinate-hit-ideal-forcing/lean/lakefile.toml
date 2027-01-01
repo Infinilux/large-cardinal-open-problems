@@ -1,5 +1,5 @@
 name = "coordinate_hit_cone"
-defaultTargets = ["CoordinateHitCone", "CoordinateHitUnbounded"]
+defaultTargets = ["CoordinateHitCone", "CoordinateHitUnbounded", "LiteralHitCone"]
 [leanOptions]
 autoImplicit = false
 [[require]]
@@ -10,3 +10,5 @@ rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
 name = "CoordinateHitCone"
 [[lean_lib]]
 name = "CoordinateHitUnbounded"
+[[lean_lib]]
+name = "LiteralHitCone"
