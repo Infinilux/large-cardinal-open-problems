@@ -1,7 +1,9 @@
-import Mathlib.Combinatorics.SimpleGraph.Basic
-import Mathlib.Data.Finset.Card
-import Mathlib.Data.Fintype.Card
+module
+public import Mathlib.Combinatorics.SimpleGraph.Basic
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Data.Fintype.Card
 
+@[expose] public section
 namespace TotalCliqueIsolation
 
 variable {V : Type*} [Fintype V] [DecidableEq V]

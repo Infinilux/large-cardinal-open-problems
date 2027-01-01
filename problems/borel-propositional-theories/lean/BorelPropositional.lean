@@ -226,34 +226,46 @@ theorem bp_eval_neq (f : ℝ → Bool) (x y : ℝ) : bp_eval f (bp_neq x y) = tr
 
 def bp_Edge (S : Set ℝ) : Set (ℝ × ℝ) :=
   {p | p.1 ∈ S ∧ p.2 ∈ S ∧ p.2-p.1-1 ∈ bp_K}
-def bp_Theory (S : Set ℝ) : Set (bp_Formula ℝ) :=
-  (fun p : ℝ × ℝ => bp_neq p.1 p.2) '' bp_Edge S
-def bp_Code (S : Set ℝ) : Set (ℝ × ℝ × ℝ × ℝ) :=
-  {p | (p.1,p.2.1) ∈ bp_Edge S ∧ p.2.2.1 = p.1 ∧ p.2.2.2 = p.2.1}
-
-theorem bp_edge_borel {S : Set ℝ} (hS : MeasurableSet S) : MeasurableSet (bp_Edge S) := by
-  have hk : MeasurableSet (bp_K : Set ℝ) := (bp_G_countable.mono bp_K_le_G).measurableSet
-  exact (hS.preimage measurable_fst).inter ((hS.preimage measurable_snd).inter
-    (hk.preimage ((measurable_snd.sub measurable_fst).sub measurable_const)))
-
-/-- 唯一使用的公式形状的叶标签 Borel，并且恰好解码为实际理论。 -/
-theorem bp_code_borel {S : Set ℝ} (hS : MeasurableSet S) : MeasurableSet (bp_Code S) := by
-  change MeasurableSet (((fun p : ℝ × ℝ × ℝ × ℝ => (p.1,p.2.1)) ⁻¹' bp_Edge S) ∩
+/-- 关系的固定四叶语法和实际 Borel 代码。 -/
+def bp_relTheory (R : Set (ℝ × ℝ)) : Set (bp_Formula ℝ) :=
+  (fun p : ℝ × ℝ => bp_neq p.1 p.2) '' R
+def bp_relCode (R : Set (ℝ × ℝ)) : Set (ℝ × ℝ × ℝ × ℝ) :=
+  {p | (p.1,p.2.1) ∈ R ∧ p.2.2.1 = p.1 ∧ p.2.2.2 = p.2.1}
+theorem bp_relCode_borel {R : Set (ℝ × ℝ)} (hR : MeasurableSet R) :
+    MeasurableSet (bp_relCode R) := by
+  change MeasurableSet (((fun p : ℝ × ℝ × ℝ × ℝ => (p.1,p.2.1)) ⁻¹' R) ∩
     ({p | p.2.2.1 = p.1} ∩ {p | p.2.2.2 = p.2.1}))
-  refine ((bp_edge_borel hS).preimage (measurable_fst.prodMk measurable_snd.fst)).inter ?_
+  refine (hR.preimage (measurable_fst.prodMk measurable_snd.fst)).inter ?_
   exact (measurableSet_eq_fun measurable_snd.snd.fst measurable_fst).inter
     (measurableSet_eq_fun measurable_snd.snd.snd measurable_snd.fst)
-
-theorem bp_code_exact (S : Set ℝ) :
-    bp_Theory S =
+theorem bp_relCode_exact (R : Set (ℝ × ℝ)) :
+    bp_relTheory R =
       (fun p : ℝ × ℝ × ℝ × ℝ => bp_Formula.conj (.disj (.var p.1) (.var p.2.1))
-        (.neg (.conj (.var p.2.2.1) (.var p.2.2.2)))) '' bp_Code S := by
+        (.neg (.conj (.var p.2.2.1) (.var p.2.2.2)))) '' bp_relCode R := by
   ext q
   constructor
   · rintro ⟨⟨x,y⟩,h,rfl⟩; exact ⟨(x,y,x,y),⟨h,rfl,rfl⟩,rfl⟩
   · rintro ⟨⟨x,y,z,w⟩,⟨h,hzx,hwy⟩,rfl⟩
     change z = x at hzx; change w = y at hwy; subst z; subst w
     exact ⟨(x,y),h,rfl⟩
+
+def bp_Theory (S : Set ℝ) : Set (bp_Formula ℝ) := bp_relTheory (bp_Edge S)
+def bp_Code (S : Set ℝ) : Set (ℝ × ℝ × ℝ × ℝ) := bp_relCode (bp_Edge S)
+
+theorem bp_edge_borel {S : Set ℝ} (hS : MeasurableSet S) : MeasurableSet (bp_Edge S) := by
+  have hk : MeasurableSet (bp_K : Set ℝ) := (bp_G_countable.mono bp_K_le_G).measurableSet
+  exact (hS.preimage measurable_fst).inter ((hS.preimage measurable_snd).inter
+    (hk.preimage ((measurable_snd.sub measurable_fst).sub measurable_const)))
+
+/-- 对于参数域的不等约束，通用四叶语法直接给出 Borel 代码。 -/
+theorem bp_code_borel {S : Set ℝ} (hS : MeasurableSet S) : MeasurableSet (bp_Code S) :=
+  bp_relCode_borel (bp_edge_borel hS)
+
+theorem bp_code_exact (S : Set ℝ) :
+    bp_Theory S =
+      (fun p : ℝ × ℝ × ℝ × ℝ => bp_Formula.conj (.disj (.var p.1) (.var p.2.1))
+        (.neg (.conj (.var p.2.2.1) (.var p.2.2.2)))) '' bp_Code S :=
+  bp_relCode_exact (bp_Edge S)
 
 theorem bp_models_ineq_iff (S : Set ℝ) (f : ℝ → Bool) :
     bp_Models f (bp_Theory S) ↔ ∀ x ∈ S, ∀ y ∈ S, y-x-1 ∈ bp_K → f x ≠ f y := by

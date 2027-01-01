@@ -1,6 +1,6 @@
 name = "aec-profile"
 version = "0.1.0"
-defaultTargets = ["AECProfile", "AECUpper"]
+defaultTargets = ["AECProfile", "AECUpper", "UFDProfile"]
 
 [leanOptions]
 autoImplicit = false
@@ -15,3 +15,6 @@ name = "AECProfile"
 
 [[lean_lib]]
 name = "AECUpper"
+
+[[lean_lib]]
+name = "UFDProfile"

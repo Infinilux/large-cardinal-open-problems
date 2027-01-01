@@ -30,7 +30,7 @@ universe u
     change (q : ZMod (q * p)) * ((p : ℤ) : ZMod (q * p)) = 0
     rw [Int.cast_natCast, ← Nat.cast_mul, ZMod.natCast_self]⟩
 
-private theorem pp_inc_inj (p q : ℕ) (hq : q ≠ 0) :
+public theorem pp_inc_inj (p q : ℕ) (hq : q ≠ 0) :
     Injective (pp_inc p q) := by
   unfold pp_inc
   rw [ZMod.lift_injective]
@@ -40,7 +40,7 @@ private theorem pp_inc_inj (p q : ℕ) (hq : q ≠ 0) :
     Nat.cast_mul, mul_dvd_mul_iff_left (Int.natCast_ne_zero.mpr hq)] at hm
   rwa [ZMod.intCast_zmod_eq_zero_iff_dvd]
 
-private theorem pp_inc_one (p q : ℕ) :
+public theorem pp_inc_one (p q : ℕ) :
     pp_inc p q 1 = q • (1 : ZMod (q * p)) := by
   unfold pp_inc
   rw [← Int.cast_one (R := ZMod p), ZMod.lift_coe]
