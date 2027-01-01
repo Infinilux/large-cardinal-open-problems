@@ -3,6 +3,7 @@ module
 public import Mathlib.Topology.Spectral.Hom
 public import Mathlib.Topology.Compactness.Bases
 public import Mathlib.Topology.Order.UpperLowerSetTopology
+public import Mathlib.Topology.Specialization
 public import Mathlib.Order.Filter.Finite
 public import Mathlib.Data.Fintype.Powerset
 public import Mathlib.Order.Setoid.Basic
@@ -13,8 +14,9 @@ public import Mathlib.Tactic.Choose
 有限原子集的幂集布尔代数，其真滤子由唯一的非空最小集合生成。点不是单个原子。
 网格点是原子对的非空关系；两个投影取边缘，并非两个底集的笛卡尔积。
 
-有限情形见 `uv_grid_product`。一般情形给出实际 UV 网格空间、
-配对的谱性和回溯、由边缘刻画的唯一性、以及两个实际谱投影；尚待证明投影回溯。 -/
+有限情形见 `uv_grid_product`。一般情形见 `uv_general_product`：给出网格空间自身的 UV 性质、
+实际边缘投影、可达格子配对及其唯一性。证明不调用超滤子扩张或 Stone 对偶；
+使用 Lean/Mathlib 的经典逻辑，未把 ZF 无选择性另写成元数学命题。 -/
 
 @[expose] public section
 
@@ -1220,9 +1222,63 @@ private theorem uv_margin_refine {p q : Part X} (r : Refinement p q) (x : X) :
     obtain ⟨z,hz,a,ha⟩ := p.dense y
     exact ⟨a,⟨z,hz.trans hy,ha⟩,q.disjoint _ _ z (r.subset _ ha) (hz.mem_open (q.op _) hv)⟩
 
+/-- U 与其正规补构成二块划分（去除空块）。 -/
+def uv_binary (hx : CoroClosed X) (U : Set X) (hU : CORO U) : Part X where
+  blocks := {V | V.Nonempty ∧ (V = U ∨ V = uv_neg U)}
+  finite := (Set.finite_singleton U |>.insert (uv_neg U)).subset fun V h ↦ by rcases h.2 with rfl|rfl <;> simp
+  nonempty u := u.2.1
+  op := by rintro ⟨_,_,rfl|rfl⟩; exact hU.1; exact (hx.neg hU).1
+  compact := by rintro ⟨_,_,rfl|rfl⟩; exact hU.2.1; exact (hx.neg hU).2.1
+  regular := by rintro ⟨_,_,rfl|rfl⟩; exact hU.2.2; exact (hx.neg hU).2.2
+  disjoint := by
+    rintro ⟨_,_,rfl|rfl⟩ ⟨_,_,rfl|rfl⟩ x h k
+    · rfl
+    · exact (k _ specializes_rfl h).elim
+    · exact (h _ specializes_rfl k).elim
+    · rfl
+  dense x := by
+    by_cases h : ∃ y, y ⤳ x ∧ y ∈ U
+    · obtain ⟨y,hy,hm⟩ := h; exact ⟨y,hy,⟨U,⟨y,hm⟩,Or.inl rfl⟩,hm⟩
+    · have hm : x ∈ uv_neg U := fun y hy hm ↦ h ⟨y,hy,hm⟩
+      exact ⟨x,specializes_rfl,⟨uv_neg U,⟨x,hm⟩,Or.inr rfl⟩,hm⟩
+
+theorem uv_binary_test (hx : CoroClosed X) (U : Set X) (hU : CORO U) (x : X) :
+    uv_margin (uv_binary hx U hU) x ⊆ {u | u.1 ⊆ U} ↔ x ∈ U := by
+  constructor
+  · intro h
+    exact hU.2.2 x fun y hy ↦ by
+      obtain ⟨t,ht,u,hu,hm⟩ := (uv_margin_test _ _ _).mp h y hy
+      exact ⟨t,ht,hu hm⟩
+  · rintro h u ⟨y,hy,hu⟩
+    rcases u.2.2 with e|e
+    · change u.1 ⊆ U; rw [e]
+    · rw [e] at hu
+      exact (hu y specializes_rfl (hy.mem_open hU.1 h)).elim
+
+/-- CORO 基分离 UV 空间的点。 -/
+theorem uv_coro_ext (hx : UVSpace X) {x y : X}
+    (h : ∀ U : Set X, CORO U → (x ∈ U ↔ y ∈ U)) : x = y := by
+  refine (t0Space_iff_inseparable _).mp hx.t0 x y ?_
+  apply inseparable_iff_specializes_and.mpr
+  constructor
+  · apply specializes_iff_forall_open.mpr
+    intro U hU hy
+    obtain ⟨V,hV,hyV,hVU⟩ := hx.basis.exists_subset_of_mem_open hy hU
+    exact hVU ((h V hV).mpr hyV)
+  · apply specializes_iff_forall_open.mpr
+    intro U hU hx'
+    obtain ⟨V,hV,hxV,hVU⟩ := hx.basis.exists_subset_of_mem_open hx' hU
+    exact hVU ((h V hV).mp hxV)
+
+/-- 全部有限划分上的边缘决定唯一的源空间点。 -/
+theorem uv_margin_ext (hx : UVSpace X) {x y : X}
+    (h : ∀ p : Part X, uv_margin p x = uv_margin p y) : x = y :=
+  uv_coro_ext hx fun U hU ↦ by
+    rw [← uv_binary_test hx.closed U hU x,← uv_binary_test hx.closed U hU y,h]
+
 /-- 左边缘由 CORO 上的真滤子实现；无需选择每级关系中的一个格子。 -/
 theorem uv_left_exists (hx : UVSpace X) (hy : CoroClosed Y) (R : Family X Y) :
-    ∃ x : X, ∀ i : GIdx X Y, Prod.fst '' uv_at R i = uv_margin i.1 x := by
+    ∃! x : X, ∀ i : GIdx X Y, Prod.fst '' uv_at R i = uv_margin i.1 x := by
   let B : FilterBasis X := {
     sets := {U | ∃ (i : GIdx X Y) (W : Set i.1.blocks), Prod.fst '' uv_at R i ⊆ W ∧ U = uv_block_join i.1 W}
     nonempty := ⟨_,(uv_unitPart hx.closed,uv_unitPart hy),univ,subset_univ _,rfl⟩
@@ -1272,55 +1328,32 @@ theorem uv_left_exists (hx : UVSpace X) (hy : CoroClosed Y) (R : Family X Y) :
       exact hn ((uv_join_test _ _ _).mp h₂ ⟨y,specializes_rfl,r.1.subset _ hy'⟩)
     · intro hw
       exact B.mem_filter_of_mem ⟨i,W,hw,rfl⟩
-  exact ⟨x,fun i ↦ Subset.antisymm ((H i _).mp Subset.rfl) ((H i _).mpr Subset.rfl)⟩
+  have hX (i : GIdx X Y) : Prod.fst '' uv_at R i = uv_margin i.1 x :=
+    Subset.antisymm ((H i _).mp Subset.rfl) ((H i _).mpr Subset.rfl)
+  refine ⟨x,hX,fun y hy' ↦ uv_margin_ext hx ?_⟩
+  intro p
+  exact (hy' (p,uv_unitPart hy)).symm.trans (hX (p,uv_unitPart hy))
 
-/-- U 与其正规补构成二块划分（去除空块）。 -/
-def uv_binary (hx : CoroClosed X) (U : Set X) (hU : CORO U) : Part X where
-  blocks := {V | V.Nonempty ∧ (V = U ∨ V = uv_neg U)}
-  finite := (Set.finite_singleton U |>.insert (uv_neg U)).subset fun V h ↦ by rcases h.2 with rfl|rfl <;> simp
-  nonempty u := u.2.1
-  op := by rintro ⟨_,_,rfl|rfl⟩; exact hU.1; exact (hx.neg hU).1
-  compact := by rintro ⟨_,_,rfl|rfl⟩; exact hU.2.1; exact (hx.neg hU).2.1
-  regular := by rintro ⟨_,_,rfl|rfl⟩; exact hU.2.2; exact (hx.neg hU).2.2
-  disjoint := by
-    rintro ⟨_,_,rfl|rfl⟩ ⟨_,_,rfl|rfl⟩ x h k
-    · rfl
-    · exact (k _ specializes_rfl h).elim
-    · exact (h _ specializes_rfl k).elim
-    · rfl
-  dense x := by
-    by_cases h : ∃ y, y ⤳ x ∧ y ∈ U
-    · obtain ⟨y,hy,hm⟩ := h; exact ⟨y,hy,⟨U,⟨y,hm⟩,Or.inl rfl⟩,hm⟩
-    · have hm : x ∈ uv_neg U := fun y hy hm ↦ h ⟨y,hy,hm⟩
-      exact ⟨x,specializes_rfl,⟨uv_neg U,⟨x,hm⟩,Or.inr rfl⟩,hm⟩
-
-theorem uv_binary_test (hx : CoroClosed X) (U : Set X) (hU : CORO U) (x : X) :
-    uv_margin (uv_binary hx U hU) x ⊆ {u | u.1 ⊆ U} ↔ x ∈ U := by
-  constructor
-  · intro h
-    exact hU.2.2 x fun y hy ↦ by
-      obtain ⟨t,ht,u,hu,hm⟩ := (uv_margin_test _ _ _).mp h y hy
-      exact ⟨t,ht,hu hm⟩
-  · rintro h u ⟨y,hy,hu⟩
-    rcases u.2.2 with e|e
-    · change u.1 ⊆ U; rw [e]
-    · rw [e] at hu
-      exact (hu y specializes_rfl (hy.mem_open hU.1 h)).elim
+/-- 任一具有规定左边缘的函数，在 CORO 上的逆像恰由二块划分读出。 -/
+theorem uv_left_preimage (hx : CoroClosed X) (hy : CoroClosed Y)
+    {l : Family X Y → X}
+    (hl : ∀ R (i : GIdx X Y), Prod.fst '' uv_at R i = uv_margin i.1 (l R))
+    (U : Set X) (hU : CORO U) : ∃ K ∈ uv_Cyls X Y, l ⁻¹' U = K := by
+  let i : GIdx X Y := (uv_binary hx U hU,uv_unitPart hy)
+  refine ⟨uv_cylinder i.1 i.2 (Prod.fst ⁻¹' {u | u.1 ⊆ U}),⟨i,_,rfl⟩,?_⟩
+  ext R
+  change l R ∈ U ↔ uv_at R i ⊆ Prod.fst ⁻¹' {u | u.1 ⊆ U}
+  rw [← Set.image_subset_iff,hl R i]
+  exact (uv_binary_test hx U hU _).symm
 
 /-- 真实左投影存在，并且每个 CORO 原像恰是一个实际柱状集。 -/
 theorem uv_left_spectral (hx : UVSpace X) (hy : CoroClosed Y) :
     ∃ l : Family X Y → X, IsSpectralMap l ∧
       ∀ R (i : GIdx X Y), Prod.fst '' uv_at R i = uv_margin i.1 (l R) := by
-  choose l hl using uv_left_exists hx hy
-  have H (U : Set X) (hU : CORO U) : ∃ K ∈ uv_Cyls X Y, l ⁻¹' U = K := by
-    let i : GIdx X Y := (uv_binary hx.closed U hU,uv_unitPart hy)
-    refine ⟨uv_cylinder i.1 i.2 (Prod.fst ⁻¹' {u | u.1 ⊆ U}),⟨i,_,rfl⟩,?_⟩
-    ext R
-    change l R ∈ U ↔ uv_at R i ⊆ Prod.fst ⁻¹' {u | u.1 ⊆ U}
-    rw [← Set.image_subset_iff,hl R i]
-    exact (uv_binary_test hx.closed U hU _).symm
+  have H (R : Family X Y) := (uv_left_exists hx hy R).exists
+  choose l hl using H
   have hpre (U : Set X) (hU : CORO U) : CORO (l ⁻¹' U) := by
-    obtain ⟨K,hK,rfl⟩ := H U hU
+    obtain ⟨K,hK,rfl⟩ := uv_left_preimage hx.closed hy hl U hU
     exact (uv_cyl_characterize hx.closed hy _).mpr hK
   refine ⟨l,⟨?_,?_⟩,hl⟩
   · rw [hx.basis.continuous_iff]
@@ -1363,6 +1396,328 @@ theorem uv_right_spectral (hx : CoroClosed X) (hy : UVSpace Y) :
   obtain ⟨l,hl,h⟩ := uv_left_spectral hy hx
   exact ⟨l ∘ uv_swap,hl.comp (homeo_map uv_swap_homeo).1,fun R i ↦
     (Set.image_image Prod.fst Prod.swap (uv_at R i)).symm.trans (h (uv_swap R) (i.2,i.1))⟩
+
+/-- 给定 R 的任意上方左点 y，以及有限的网格和 CORO 条件，
+细化到单个实际矩形，便能同时实现这些条件。 -/
+private theorem uv_left_witness (hx : UVSpace X) (hy : CoroClosed Y)
+    {l : Family X Y → X}
+    (hl : ∀ R (i : GIdx X Y), Prod.fst '' uv_at R i = uv_margin i.1 (l R))
+    {R : Family X Y} {y : X} (hyR : y ⤳ l R)
+    {U : Set X} (hU : CORO U) (hyU : y ∈ U)
+    {K : Set (Family X Y)} (hK : K ∈ uv_Cyls X Y) (hRK : R ∈ K) :
+    ∃ S ∈ K, l S ∈ U := by
+  obtain ⟨i,W,rfl⟩ := hK
+  let j : GIdx X Y := (uv_binary hx.closed U hU,uv_unitPart hy)
+  obtain ⟨k,⟨r,s⟩⟩ := uv_join_exists hx.closed hy i j
+  obtain ⟨t,ht,u,hu⟩ := k.1.dense y
+  have hm : u ∈ uv_margin k.1 (l R) := ⟨t,ht.trans hyR,hu⟩
+  rw [← hl R k] at hm
+  obtain ⟨c,hc,he⟩ := hm
+  let S := uv_max_point k {c} (singleton_nonempty _)
+  have hS : uv_at S k = {c} := uv_max_at ..
+  refine ⟨S,?_,?_⟩
+  · change uv_at S i ⊆ W
+    rw [← uv_exact S r,hS,Set.image_singleton]
+    exact singleton_subset_iff.mpr (hRK (uv_exact_mem R r hc))
+  · have h₁ : l S ∈ c.1.1 := by
+      apply (uv_margin_single k.1 _ _).mp
+      rw [← hl S k,hS,Set.image_singleton]
+    have h₂ : (s.1.block c.1).1 ⊆ U := by
+      rcases (s.1.block c.1).2.2 with e|e
+      · rw [e]
+      · have hm := s.1.subset c.1 (he.symm ▸ hu)
+        rw [e] at hm
+        exact (hm t specializes_rfl (ht.mem_open hU.1 hyU)).elim
+    exact h₂ (s.1.subset _ h₁)
+
+/-- 一般左边缘投影满足回溯：对 y ⤳ π(R) 实现一个关系逐级包含于 R 的 S，
+且 π(S)=y；不是从连续性直接推断 p-morphism。 -/
+theorem uv_left_map (hx : UVSpace X) (hy : CoroClosed Y) :
+    ∃ l : Family X Y → X, uv_map l ∧
+      ∀ R (i : GIdx X Y), Prod.fst '' uv_at R i = uv_margin i.1 (l R) := by
+  obtain ⟨l,hspec,hl⟩ := uv_left_spectral hx hy
+  refine ⟨l,⟨hspec,?_⟩,hl⟩
+  intro R y hyR
+  have hpre (U : Set X) (hU : CORO U) : CORO (l ⁻¹' U) := by
+    obtain ⟨K,hK,rfl⟩ := uv_left_preimage hx.closed hy hl U hU
+    exact (uv_cyl_characterize hx.closed hy _).mpr hK
+  let B : FilterBasis (Family X Y) := {
+    sets := {V | ∃ U, CORO U ∧ y ∈ U ∧ ∃ K ∈ uv_Cyls X Y, R ∈ K ∧ V = K ∩ l ⁻¹' U}
+    nonempty := ⟨_,univ,uv_coro_univ hx.closed,mem_univ _,univ,uv_Cyls_univ hx.closed hy,mem_univ _,rfl⟩
+    inter_sets := by
+      rintro _ _ ⟨U,hU,hu,K,hK,hk,rfl⟩ ⟨V,hV,hv,L,hL,hl',rfl⟩
+      refine ⟨_,⟨U∩V,hx.closed.inter hU hV,⟨hu,hv⟩,K∩L,
+        uv_Cyls_inter hx.closed hy hK hL,⟨hk,hl'⟩,rfl⟩,?_⟩
+      exact fun _ ⟨⟨a,b⟩,c,d⟩ ↦ ⟨⟨a,c⟩,b,d⟩ }
+  have hB : B.filter.NeBot := by
+    constructor; intro e
+    have hm : (∅ : Set (Family X Y)) ∈ B.filter := e ▸ Filter.mem_bot
+    obtain ⟨_,⟨U,hU,hu,K,hK,hk,rfl⟩,he⟩ := B.mem_filter_iff.mp hm
+    obtain ⟨S,hSK,hSU⟩ := uv_left_witness hx hy hl hyR hU hu hK hk
+    exact he ⟨hSK,hSU⟩
+  obtain ⟨S,hS⟩ := uv_grid_realize hx.closed hy B.filter hB
+  refine ⟨S,?_,?_⟩
+  · apply uv_family_spec.mpr
+    intro i
+    apply (hS _ (uv_cyl_coro hx.closed hy i _)).mp
+    exact B.mem_filter_iff.mpr ⟨_,⟨univ,uv_coro_univ hx.closed,mem_univ _,
+      _,⟨i,uv_at R i,rfl⟩,Subset.rfl,rfl⟩,inter_subset_left⟩
+  · apply uv_coro_ext hx
+    intro U hU
+    change S ∈ l ⁻¹' U ↔ y ∈ U
+    rw [← hS _ (hpre U hU)]
+    constructor
+    · intro hm
+      by_contra hn
+      obtain ⟨V,⟨W,hW,hw,K,hK,hk,rfl⟩,he⟩ := B.mem_filter_iff.mp hm
+      have H : ¬ (∀ z, z ⤳ y → ∃ t, t ⤳ z ∧ t ∈ U) := fun h ↦ hn (hU.2.2 y h)
+      classical
+      push Not at H
+      obtain ⟨z,hz,hzU⟩ := H
+      have hN : z ∈ uv_neg U := fun t ht hm ↦ hzU t ht hm
+      obtain ⟨T,hTK,hTU⟩ := uv_left_witness hx hy hl (hz.trans hyR)
+        (hx.closed.inter hW (hx.closed.neg hU)) ⟨hz.mem_open hW.1 hw,hN⟩ hK hk
+      exact hTU.2 (l T) specializes_rfl (he ⟨hTK,hTU.1⟩)
+    · intro hu
+      exact B.mem_filter_iff.mpr ⟨_,⟨U,hU,hu,univ,uv_Cyls_univ hx.closed hy,mem_univ _,rfl⟩,inter_subset_right⟩
+
+theorem uv_right_map (hx : CoroClosed X) (hy : UVSpace Y) :
+    ∃ r : Family X Y → Y, uv_map r ∧
+      ∀ R (i : GIdx X Y), Prod.snd '' uv_at R i = uv_margin i.2 (r R) := by
+  obtain ⟨l,hl,h⟩ := uv_left_map hy hx
+  exact ⟨l ∘ uv_swap,map_comp hl (homeo_map uv_swap_homeo),fun R i ↦
+    (Set.image_image Prod.fst Prod.swap (uv_at R i)).symm.trans (h (uv_swap R) (i.2,i.1))⟩
+
+/-- 原论文上集拓扑：原空间特化序的 Alexandrov 上集拓扑。 -/
+abbrev UVUp (X : Type*) [TopologicalSpace X] := Topology.WithUpperSet (Specialization X)
+
+def uv_up_of : UVUp X ≃ X :=
+  Topology.WithUpperSet.ofUpperSet.trans Specialization.ofEquiv
+
+def uv_up_set (U : Set X) : Set (UVUp X) := uv_up_of ⁻¹' U
+
+theorem uv_neg_interior (U : Set X) :
+    uv_up_set (uv_neg U) = interior (uv_up_set U)ᶜ := by
+  ext x
+  rw [mem_interior_iff_mem_nhds,Topology.IsUpperSet.nhds_eq_principal_Ici]
+  exact Iff.rfl
+
+/-- CORO 的关系定义与原文的紧开、上集拓扑正规开定义完全相同。 -/
+theorem uv_coro_topology (U : Set X) :
+    CORO U ↔ IsOpen U ∧ IsCompact U ∧ interior (closure (uv_up_set U)) = uv_up_set U := by
+  have H (x : UVUp X) : x ∈ interior (closure (uv_up_set U)) ↔
+      ∀ y, y ⤳ uv_up_of x → ∃ z, z ⤳ y ∧ z ∈ U := by
+    rw [mem_interior_iff_mem_nhds,Topology.IsUpperSet.nhds_eq_principal_Ici,
+      Topology.IsUpperSet.closure_eq_lowerClosure]
+    change (∀ ⦃y : X⦄, y ⤳ uv_up_of x → ∃ z ∈ U, z ⤳ y) ↔ _
+    constructor
+    · intro h y hy; obtain ⟨z,hu,hz⟩ := h hy; exact ⟨z,hz,hu⟩
+    · intro h y hy; obtain ⟨z,hz,hu⟩ := h y hy; exact ⟨z,hu,hz⟩
+  refine and_congr_right fun hU ↦ and_congr_right fun _ ↦ ?_
+  constructor
+  · intro h
+    exact Set.ext fun x ↦ ⟨fun hx ↦ h (uv_up_of x) ((H x).mp hx),
+      fun hx ↦ (H x).mpr fun y hy ↦ ⟨y,specializes_rfl,hy.mem_open hU hx⟩⟩
+  · intro h x hx
+    have H' : uv_up_of.symm x ∈ interior (closure (uv_up_set U)) := (H _).mpr (by simpa using hx)
+    rw [h] at H'
+    exact H'
+
+/-- 定义 5.1 的 CORO 布尔代数真滤子，直接以紧正规开集为成员。 -/
+structure CoroProperFilter (X : Type*) [TopologicalSpace X] where
+  sets : Set (Set X)
+  coro {U : Set X} : U ∈ sets → CORO U
+  top : univ ∈ sets
+  proper : ∅ ∉ sets
+  inter {U V : Set X} : U ∈ sets → V ∈ sets → U ∩ V ∈ sets
+  up {U V : Set X} : U ∈ sets → CORO V → U ⊆ V → V ∈ sets
+
+/-- 原文真滤子取所有集合上的上闭包，不添加新的数学假设。 -/
+def uv_coro_filter (F : CoroProperFilter X) : Filter X where
+  sets := {U | ∃ V ∈ F.sets, V ⊆ U}
+  univ_sets := ⟨univ,F.top,subset_univ _⟩
+  sets_of_superset := fun ⟨V,hV,hsub⟩ h ↦ ⟨V,hV,hsub.trans h⟩
+  inter_sets := fun ⟨V,hV,hsub⟩ ⟨W,hW,hsub'⟩ ↦
+    ⟨V∩W,F.inter hV hW,inter_subset_inter hsub hsub'⟩
+
+private theorem uv_coro_filter_nebot (F : CoroProperFilter X) : (uv_coro_filter F).NeBot := by
+  constructor; intro e
+  have h : (∅ : Set X) ∈ uv_coro_filter F := e ▸ Filter.mem_bot
+  obtain ⟨V,hV,h⟩ := h
+  exact F.proper ((subset_empty_iff.mp h) ▸ hV)
+
+theorem uv_coro_filter_mem (F : CoroProperFilter X) {U : Set X} (hU : CORO U) :
+    U ∈ uv_coro_filter F ↔ U ∈ F.sets :=
+  ⟨fun ⟨_,h,hsub⟩ ↦ F.up h hU hsub,fun h ↦ ⟨U,h,Subset.rfl⟩⟩
+
+def uv_coro_restrict (hc : CoroClosed X) (F : Filter X) (hF : F.NeBot) :
+    CoroProperFilter X where
+  sets := {U | CORO U ∧ U ∈ F}
+  coro h := h.1
+  top := ⟨uv_coro_univ hc,Filter.univ_mem⟩
+  proper h := hF.ne (Filter.empty_mem_iff_bot.mp h.2)
+  inter h k := ⟨hc.inter h.1 k.1,Filter.inter_mem h.2 k.2⟩
+  up h hV hsub := ⟨hV,Filter.mem_of_superset h.2 hsub⟩
+
+/-- 所用 UVSpace 不是比定义 5.1 更强的表示假设：与逐字的 CORO 真滤子实现条件等价。 -/
+theorem uv_space_def :
+    UVSpace X ↔ T0Space X ∧ CoroClosed X ∧
+      TopologicalSpace.IsTopologicalBasis {U : Set X | CORO U} ∧
+      ∀ F : CoroProperFilter X, ∃ x : X, ∀ U, CORO U → (U ∈ F.sets ↔ x ∈ U) := by
+  constructor
+  · intro h
+    refine ⟨h.t0,h.closed,h.basis,fun F ↦ ?_⟩
+    obtain ⟨x,hx⟩ := h.realize (uv_coro_filter F) (uv_coro_filter_nebot F) (by
+      rintro U ⟨V,hV,hsub⟩
+      exact ⟨V,⟨V,hV,Subset.rfl⟩,F.coro hV,hsub⟩)
+    exact ⟨x,fun U hU ↦ (uv_coro_filter_mem F hU).symm.trans (hx U hU)⟩
+  · rintro ⟨ht,hc,hb,h⟩
+    refine ⟨ht,hc,hb,fun F hF _ ↦ ?_⟩
+    obtain ⟨x,hx⟩ := h (uv_coro_restrict hc F hF)
+    exact ⟨x,fun U hU ↦ ⟨fun hm ↦ (hx U hU).mp ⟨hU,hm⟩,
+      fun hm ↦ ((hx U hU).mpr hm).2⟩⟩
+
+/-- 此前的有限原子空间确实满足定义 5.1，而不仅有 UV 映射的拓扑结构。 -/
+theorem uv_finite_space [Finite A] : UVSpace (Pt A) where
+  t0 := (t0Space_iff_inseparable _).mpr fun x y h ↦ by
+    obtain ⟨h₁,h₂⟩ := inseparable_iff_specializes_and.mp h
+    exact pt_ext (Subset.antisymm (pt_spec.mp h₁) (pt_spec.mp h₂))
+  closed := uv_finite_coroClosed
+  basis := TopologicalSpace.isTopologicalBasis_of_isOpen_of_nhds (fun _ h ↦ h.1) (by
+    intro x U hx ho
+    refine ⟨uv_basic x.1,(pt_coro _).mpr ⟨_,rfl⟩,Subset.rfl,?_⟩
+    exact fun y hy ↦ (pt_spec.mpr hy).mem_open ho hx)
+  realize F hF hb := by
+    have : Finite (Pt A) := inferInstanceAs (Finite {s : Set A // s.Nonempty})
+    obtain ⟨S,rfl⟩ := Filter.eq_principal_of_finite F
+    obtain ⟨V,hV,hC,hVS⟩ := hb S Subset.rfl
+    have he : V = S := Subset.antisymm hVS hV
+    obtain ⟨W,hW⟩ := (pt_coro V).mp hC
+    have hs : S.Nonempty := Filter.principal_neBot_iff.mp hF
+    have hSW : S = uv_basic W := he.symm.trans hW
+    obtain ⟨t,ht⟩ := hs
+    have hsub : t.1 ⊆ W := by
+      change t ∈ uv_basic W
+      rwa [← hSW]
+    let x : Pt A := ⟨W,t.2.mono hsub⟩
+    refine ⟨x,fun U hU ↦ ?_⟩
+    change S ⊆ U ↔ x ∈ U
+    rw [hSW]
+    exact ⟨fun h ↦ h Subset.rfl,fun h y hy ↦ (pt_spec.mpr (show y.1 ⊆ x.1 from hy)).mem_open hU.1 h⟩
+
+/-- 有限幂集代数上，原子划分细化每个实际 CORO 划分。 -/
+theorem uv_atom_finest [Finite A] (p : Part (Pt A)) :
+    Nonempty (Refinement uv_atomPart p) := by
+  have H (u : (uv_atomPart (A := A)).blocks) : ∃ v : p.blocks, u.1 ⊆ v.1 := by
+    obtain ⟨a,ha⟩ := u.2
+    obtain ⟨y,hy,v,hv⟩ := p.dense (uv_atom a)
+    have he := sub_atom (pt_spec.mp hy)
+    refine ⟨v,?_⟩
+    rw [← ha]
+    intro t ht
+    have ht' : t = uv_atom a := sub_atom ht
+    exact ht'.symm ▸ (he ▸ hv)
+  choose f hf using H
+  exact ⟨f,hf⟩
+
+/-- 在真实网格空间中，从最细原子网格读取整个点；不依赖另一个有限模型的定义。 -/
+def uv_family_atoms [Finite A] [Finite B] :
+    Family (Pt A) (Pt B) ≃ₜ Pt ((uv_atomPart (A := A)).blocks × (uv_atomPart (A := B)).blocks) where
+  toFun R := R.stage uv_atomPart uv_atomPart
+  invFun W := uv_max_point (uv_atomPart,uv_atomPart) W.1 W.2
+  left_inv R := by
+    let S := uv_max_point (uv_atomPart,uv_atomPart) (R.stage uv_atomPart uv_atomPart).1
+      (R.stage uv_atomPart uv_atomPart).2
+    have h : S.stage = R.stage := funext fun p ↦ funext fun q ↦ by
+      obtain ⟨a⟩ := uv_atom_finest p
+      obtain ⟨b⟩ := uv_atom_finest q
+      rw [← S.exact_image a b,← R.exact_image a b]
+      congr 1
+      exact Subtype.ext (uv_max_at ..)
+    have E (a b : Family (Pt A) (Pt B)) (e : a.stage = b.stage) : a = b := by
+      cases a; cases b; cases e; rfl
+    exact E _ _ h
+  right_inv W := Subtype.ext (uv_max_at ..)
+  continuous_toFun := by
+    apply continuous_def.mpr
+    intro U hU
+    have h : (fun R : Family (Pt A) (Pt B) ↦ R.stage uv_atomPart uv_atomPart) ⁻¹' U =
+        ⋃ W ∈ U, uv_cylinder uv_atomPart uv_atomPart W.1 := by
+      ext R
+      constructor
+      · intro h; exact mem_iUnion₂.mpr ⟨R.stage uv_atomPart uv_atomPart,h,Subset.rfl⟩
+      · intro h
+        obtain ⟨W,hW,hsub⟩ := mem_iUnion₂.mp h
+        exact hU hsub hW
+    rw [h]
+    exact isOpen_biUnion fun W _ ↦ TopologicalSpace.isOpen_generateFrom_of_mem ⟨_,_,_,rfl⟩
+  continuous_invFun := continuous_generateFrom_iff.mpr <| by
+    rintro _ ⟨p,q,W,rfl⟩
+    obtain ⟨a⟩ := uv_atom_finest p
+    obtain ⟨b⟩ := uv_atom_finest q
+    intro S T hTS hS
+    let i : GIdx (Pt A) (Pt B) := (uv_atomPart,uv_atomPart)
+    let j : GIdx (Pt A) (Pt B) := (p,q)
+    let r : Arrow i j := (a,b)
+    change uv_at (uv_max_point i T.1 T.2) j ⊆ W
+    change uv_at (uv_max_point i S.1 S.2) j ⊆ W at hS
+    rw [← uv_exact _ r,uv_max_at] at hS ⊢
+    exact (Set.image_mono hTS).trans hS
+
+theorem uv_atom_block_count [Finite A] :
+    Nat.card (uv_atomPart (A := A)).blocks = Nat.card A := by
+  let f (a : A) : (uv_atomPart (A := A)).blocks := ⟨uv_basic {a},a,rfl⟩
+  have hb : Function.Bijective f := ⟨fun a b h ↦ by
+    have he : uv_basic {a} = uv_basic {b} := congrArg Subtype.val h
+    have ha : uv_atom a ∈ uv_basic {a} := Subset.rfl
+    exact ((he ▸ ha : uv_atom a ∈ uv_basic {b}) (Set.mem_singleton a)),
+    fun u ↦ by obtain ⟨a,ha⟩ := u.2; exact ⟨a,Subtype.ext ha⟩⟩
+  exact Nat.card_congr (Equiv.ofBijective f hb).symm
+
+/-- 直接的一般网格构造用于 UV(4) 时有 15 点，而非笛卡尔底集的 9 点。 -/
+theorem uv_actual_four_example :
+    Nat.card (Family (Pt (Fin 2)) (Pt (Fin 2))) = 15 := by
+  have : Finite (uv_atomPart (A := Fin 2)).blocks := (uv_atomPart (A := Fin 2)).finite
+  rw [Nat.card_congr (uv_family_atoms (A := Fin 2) (B := Fin 2)).toEquiv,
+    uv_point_count,Nat.card_prod,uv_atom_block_count,Nat.card_fin]
+  decide
+
+universe u
+
+/-- Remark 8.26 的完整答案：由输入空间的有限紧正规开划分所定义的实际网格空间，
+连同取边缘的 UV 投影，在 UV-map 范畴中是积。源空间与两个因子可任意，
+包括空空间；配对就是可达共同细化格子的关系 (8)，而且唯一。 -/
+theorem uv_general_product (hx : UVSpace X) (hy : UVSpace Y) :
+    UVSpace (Family X Y) ∧ ∃ (l : Family X Y → X) (r : Family X Y → Y),
+    (uv_map l ∧ uv_map r) ∧
+    (∀ R (i : GIdx X Y), Prod.fst '' uv_at R i = uv_margin i.1 (l R) ∧
+      Prod.snd '' uv_at R i = uv_margin i.2 (r R)) ∧
+    ∀ (Z : Type u) [TopologicalSpace Z], UVSpace Z →
+      ∀ (f : Z → X) (g : Z → Y) (hf : uv_map f) (hg : uv_map g),
+      let h := uv_pair_family f g hf hg
+      uv_map h ∧ l ∘ h = f ∧ r ∘ h = g ∧
+        ∀ k : Z → Family X Y, uv_map k → l ∘ k = f → r ∘ k = g → k = h := by
+  obtain ⟨l,hl,hL⟩ := uv_left_map hx hy.closed
+  obtain ⟨r,hr,hR⟩ := uv_right_map hx.closed hy
+  refine ⟨uv_family_space hx.closed hy.closed,l,r,⟨hl,hr⟩,fun R i ↦ ⟨hL R i,hR R i⟩,?_⟩
+  intro Z _ hz f g hf hg
+  let h := uv_pair_family f g hf hg
+  refine ⟨uv_pair_map hx.closed hy.closed hz hf hg,?_,?_,?_⟩
+  · funext z
+    apply uv_margin_ext hx
+    intro p
+    let i : GIdx X Y := (p,uv_unitPart hy.closed)
+    exact (hL (h z) i).symm.trans (uv_pair_margins hf hg z i.1 i.2).1
+  · funext z
+    apply uv_margin_ext hy
+    intro q
+    let i : GIdx X Y := (uv_unitPart hx.closed,q)
+    exact (hR (h z) i).symm.trans (uv_pair_margins hf hg z i.1 i.2).2
+  · intro k hk he he'
+    apply uv_pair_unique_margins hx.closed hy.closed hf hg hk
+    intro z p q
+    exact ⟨(hL (k z) (p,q)).trans (congrArg (uv_margin p) (congrFun he z)),
+      (hR (k z) (p,q)).trans (congrArg (uv_margin q) (congrFun he' z))⟩
 
 end GeneralGrid
 end UVGrid

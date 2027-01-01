@@ -17,55 +17,64 @@ namespace E1Uniformization
 open Set Filter TopologicalSpace MeasureTheory
 open scoped Topology ENNReal
 
-/-- Kuratowski–Ulam 的所需方向：具有 Baire 性质的集合若每个竖直
-截面都瘠薄，则自身瘠薄。直接用基开集上的稠密投影证明。 -/
+/-- Kuratowski–Ulam 的截面方向，使用稠密开投影。 -/
+theorem E_KU_sections {A B : Type*} [TopologicalSpace A] [TopologicalSpace B]
+    [BaireSpace A] [BaireSpace B] [BaireSpace (A × B)] [SecondCountableTopology B]
+    (S : Set (A × B)) (hS : IsMeagre S) :
+    ∀ᶠ x in residual A, IsMeagre (Prod.mk x ⁻¹' S) := by
+  classical
+  obtain ⟨T,hT,hG,hD⟩ := mem_residual.mp hS
+  obtain ⟨V,ho,hr⟩ := hG.eq_iInter_nat
+  obtain ⟨B',hB⟩ := exists_seq_basis B
+  let W (i : ℕ) (k : ℕ) : Set A :=
+    if (B' k).Nonempty then Prod.fst '' (V i ∩ (univ ×ˢ B' k)) else univ
+  have hw (i k) : IsOpen (W i k) ∧ Dense (W i k) := by
+    by_cases hk : (B' k).Nonempty
+    · simp only [W,ite_eq_left hk]
+      refine ⟨isOpenMap_fst _ ((ho i).inter (isOpen_univ.prod (hB.isOpen (mem_range_self k)))),?_⟩
+      refine dense_iff_inter_open.mpr fun U hU hUn => ?_
+      obtain ⟨⟨x,y⟩,⟨hx,hy⟩,hxy⟩ := (hD.mono (hr ▸ iInter_subset V i)).inter_open_nonempty
+        (U ×ˢ B' k) (hU.prod (hB.isOpen (mem_range_self k))) (hUn.prod hk)
+      exact ⟨x,hx,⟨(x,y),⟨hxy,trivial,hy⟩,rfl⟩⟩
+    · simp [W,hk,dense_univ]
+  have hW : (⋂ i, ⋂ k, W i k) ∈ residual A :=
+    countable_iInter_mem.mpr fun i => countable_iInter_mem.mpr fun k => residual_of_dense_open (hw i k).1 (hw i k).2
+  refine mem_of_superset hW fun x hx => ?_
+  let D (i : ℕ) : Set B := Prod.mk x ⁻¹' V i
+  have od (i) : IsOpen (D i) := (ho i).preimage (continuous_const.prodMk continuous_id)
+  have dd (i) : Dense (D i) := by
+    apply hB.dense_iff.mpr
+    rintro _ ⟨k,rfl⟩ hk
+    have hx' : x ∈ W i k := mem_iInter.mp (mem_iInter.mp hx i) k
+    simp only [W,ite_eq_left hk] at hx'
+    obtain ⟨⟨a,b⟩,hb,e⟩ := hx'
+    cases e
+    exact ⟨b,hb.2.2,hb.1⟩
+  refine mem_of_superset (residual_of_dense_Gδ (.iInter_of_isOpen od)
+    (dense_iInter_of_isOpen od dd)) fun y hy => hT ?_
+  rw [hr,mem_iInter]
+  exact fun i => mem_iInter.mp hy i
+
+/-- Kuratowski–Ulam 的逆方向：具有 Baire 性质的集合若每个竖直
+截面均瘠薄，则自身瘠薄。 -/
 theorem E_KU {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     [BaireSpace X] [BaireSpace Y] [BaireSpace (X × Y)] [SecondCountableTopology Y]
     (A : Set (X × Y)) (hA : BaireMeasurableSet A)
     (h : ∀ x : X, IsMeagre ((fun y : Y => (x,y)) ⁻¹' A)) : IsMeagre A := by
-  classical
   obtain ⟨U,hU,he⟩ := hA.residualEq_isOpen
-  obtain ⟨T,hT,hG,hD⟩ := mem_residual.mp he
-  obtain ⟨V,ho,hr⟩ := hG.eq_iInter_nat
-  obtain ⟨B,hB⟩ := exists_seq_basis Y
-  let W (i : ℕ) (k : ℕ) : Set X :=
-    if (B k).Nonempty then Prod.fst '' (V i ∩ (univ ×ˢ B k)) else univ
-  have hw (i k) : IsOpen (W i k) ∧ Dense (W i k) := by
-    classical
-    by_cases hk : (B k).Nonempty
-    · simp only [W, ite_eq_left hk]
-      constructor
-      · exact isOpenMap_fst _ ((ho i).inter (isOpen_univ.prod (hB.isOpen (mem_range_self k))))
-      · refine dense_iff_inter_open.mpr fun O hO hOn => ?_
-        obtain ⟨⟨x,y⟩, ⟨hx,hy⟩, hxy⟩ := (hD.mono (hr ▸ iInter_subset V i)).inter_open_nonempty
-          (O ×ˢ B k) (hO.prod (hB.isOpen (mem_range_self k))) (hOn.prod hk)
-        exact ⟨x, hx, ⟨(x,y), ⟨hxy, trivial,hy⟩,rfl⟩⟩
-    · simp [W,hk,dense_univ]
-  have hW : Dense (⋂ (i : ℕ) (k : ℕ), W i k) :=
-    dense_iInter_of_Gδ (fun i => .iInter_of_isOpen fun k => (hw i k).1)
-      (fun i => dense_iInter_of_isOpen (fun k => (hw i k).1) (fun k => (hw i k).2))
+  let M : Set (X × Y) := {p | ¬ (p ∈ A ↔ p ∈ U)}
+  have hm : IsMeagre M := mem_of_superset he fun p hp => fun hn => hn hp
+  have hk := E_KU_sections M hm
   have hUempty : U = ∅ := by
     by_contra hne
     obtain ⟨⟨a,b⟩,hab⟩ := nonempty_iff_ne_empty.mpr hne
     obtain ⟨p,q,hp,hq,hap,hbq,hpq⟩ := isOpen_prod_iff.mp hU a b hab
-    obtain ⟨x,hxp,hx⟩ := hW.inter_open_nonempty p hp ⟨a,hap⟩
-    let Z (i : ℕ) : Set Y := (fun y : Y => (x,y)) ⁻¹' V i
-    have hz (i) : IsOpen (Z i) := (ho i).preimage (continuous_const.prodMk continuous_id)
-    have hd (i) : Dense (Z i) := by
-      apply hB.dense_iff.mpr
-      rintro _ ⟨k,rfl⟩ hk
-      have hx' : x ∈ W i k := mem_iInter.mp (mem_iInter.mp hx i) k
-      simp only [W, ite_eq_left hk] at hx'
-      obtain ⟨⟨a,b⟩,ha,e⟩ := hx'
-      cases e
-      exact ⟨b,ha.2.2,ha.1⟩
-    have hZ : (⋂ i, Z i) ∈ residual Y :=
-      residual_of_dense_Gδ (.iInter_of_isOpen hz) (dense_iInter_of_isOpen hz hd)
-    have hM : ((fun y : Y => (x,y)) ⁻¹' A)ᶜ ∈ residual Y := h x
-    obtain ⟨y,hyq,hy,hy'⟩ := (dense_of_mem_residual (inter_mem hZ hM)).inter_open_nonempty q hq ⟨b,hbq⟩
-    have hxy : (x,y) ∈ T := by rw [hr,mem_iInter]; exact fun i => mem_iInter.mp hy i
-    have eqv : (x,y) ∈ A ↔ (x,y) ∈ U := hT hxy
-    exact hy' (eqv.mpr (hpq ⟨hxp,hyq⟩))
+    obtain ⟨x,hxp,hx⟩ := (dense_of_mem_residual hk).inter_open_nonempty p hp ⟨a,hap⟩
+    have hEq : ∀ᶠ y in residual Y, (x,y) ∈ A ↔ (x,y) ∈ U :=
+      mem_of_superset hx fun y hy => by simpa [M] using hy
+    have hA' : ∀ᶠ y in residual Y, (x,y) ∉ A := h x
+    obtain ⟨y,hyq,hye,hya⟩ := (dense_of_mem_residual (hEq.and hA')).inter_open_nonempty q hq ⟨b,hbq⟩
+    exact hya (hye.mpr (hpq ⟨hxp,hyq⟩))
   rw [hUempty] at he
   exact mem_of_superset he (by intro x hx; simpa using hx)
 

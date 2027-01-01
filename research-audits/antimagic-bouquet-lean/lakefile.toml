@@ -1,0 +1,12 @@
+name = "antimagic-bouquet"
+version = "0.1.0"
+defaultTargets = ["AntimagicBouquet"]
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "local-antimagic"
+path = "../local-antimagic-lean"
+
+[[lean_lib]]
+name = "AntimagicBouquet"

@@ -1,0 +1,5 @@
+name = "external_problem"
+defaultTargets = ["ExternalProblem"]
+leanOptions = {autoImplicit = false, warningAsError = true}
+require = [{name = "preprint-cores", path = "../lean-preprint-cores"}]
+lean_lib = [{name = "ExternalProblem"}]

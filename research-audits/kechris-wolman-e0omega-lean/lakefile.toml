@@ -1,0 +1,9 @@
+name = "invariant-uniformization-e0omega"
+defaultTargets = ["E0OmegaUniformization"]
+
+[[require]]
+name = "invariant-uniformization-e1"
+path = "../kechris-wolman-e1-lean"
+
+[[lean_lib]]
+name = "E0OmegaUniformization"
