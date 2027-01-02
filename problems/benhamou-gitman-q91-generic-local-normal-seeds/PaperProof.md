@@ -82,7 +82,7 @@ Elementarity gives that \(W\) is an ultrafilter on this algebra. Fineness follow
 
 For any regressive function \(f:I\to\lambda\) in \(M\) on a \(W\)-large domain, \(j(f)(t)\in^N t\); (L) gives \(j(f)(t)=j(\alpha)\) for some \(\alpha<\lambda\). By elementarity the \(\alpha\)-fiber belongs to \(W\). This implies \(M\)-normality: if an \(M\)-sequence of length \(\lambda\) of members has a diagonal intersection not in \(W\), the first failing index in each counterexample defines an \(M\)-regressive function on the \(W\)-large complement of that intersection, with every fiber \(W\)-null, contradiction. When needed, define the regressive function arbitrarily off that domain to obtain a total member of \({}^I\lambda\).
 
-The same proof works for every such model \(M\). The resulting \(W\) is a ground normal \(M\)-ultrafilter; since \(M\) is \(<\kappa\)-closed, its ultrapower is good. Proposition 2.10 now yields near \(\lambda\)-supercompactness. This proves the equivalence.
+In particular, for each ground \(A\subseteq\lambda\), take such an elementary model \(M\) containing \(A\), \(I\), and a bijection from \(\lambda\) to \(I\). The resulting \(W\) is a ground normal \(M\)-ultrafilter, directly witnessing Definition 2.8(2). For uncountable \(\kappa\), the closure also ensures goodness; we need not use goodness for the reverse implication or quantify over arbitrary non-elementary basic models. This proves the equivalence.
 
 ## 5. Consequences and scope
 
@@ -92,3 +92,7 @@ The same proof works for every such model \(M\). The resulting \(W\) is a ground
 * Checked the latest source [arXiv v2, 2026-02-18](https://arxiv.org/abs/2504.00119), §§2–3 and 9, the exact problem and local-normal-seed/generic-embedding search terms, and the repository's problem directory. No matching answer was located in these bounded checks; no exhaustive Hexagon/WRS or independent priority verification. The authors' question is flexible about the type of generic embedding; the theorem supplies one exact characterization under their stated assumptions, not a solution to the stronger well-founded generic-supercompactness questions 9.2 or 9.5.
 
 中文摘要：Q9.1 的候选完整肯定解：一个固定的弱可浸润泛型整体嵌入足以同时为每张大小≤λ 的旧函数测试表提供一个局部正规种子。用原种子覆盖小滤子族的全部像，在靶模型内部取交；所有换种子的决定仍由原种子短迹编码回 ground，再将局部正规性限制到真实小模型。反向由这些模型上的实际正规超滤子恢复近 λ-超紧性。靶允许非良基，同一个种子无需全局正规。原文 Proposition 2.12、3.2 的机制明确归功，不宣称全局泛型超紧。
+
+### Audit (2027-01-02)
+
+Rechecked against source Definitions 2.1–2.3, 2.7–2.8, Propositions 2.10 and 3.2. The seed proof uses an internal cover of the whole test family, not external target closure. The reverse direction now explicitly uses elementary models containing each prescribed ground subset of the parameter cardinal and Definition 2.8(2), avoiding any unnecessary requirement of a well-founded local ultrapower. The global target can be ill-founded above the fixed initial ordinals. No independent expert review is asserted.
