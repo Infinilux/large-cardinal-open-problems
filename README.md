@@ -4,16 +4,20 @@
 
 此分支供按领域浏览。研究文件与来源提交逐字一致。请在主库修改原件，保留本分支的独立历史。跨领域条目和公共工程链接到主库。
 
-收录 **137** 个主题条目，另有 14 个跨领域入口。一行代表一个目录或一份独立稿件。标题取自其中一份材料，源码数量只用于定位。
+收录 **138** 个主题条目，另有 14 个跨领域入口。一行代表一个目录或一份独立稿件。标题取自其中一份材料，源码数量只用于定位。
 
 Gilton 加强稿来源：[d10aa67](https://github.com/Infinilux/xiaoti-kuangzuo/commit/d10aa678cdf307ec6e267f2aa937920a8e490910)。
 
 最新增补来源：[525a0b8](https://github.com/Infinilux/xiaoti-kuangzuo/commit/525a0b86792bb0f56638ca73bbc87616281e42c5)。
 
+
+Goldberg Q9.5 部分稿来源：[a05fdad](https://github.com/Infinilux/xiaoti-kuangzuo/commit/a05fdada5c949702d469b7246861c51e028db84c)。
+
 ## 按问题查找
 
 | 问题 | 范围 | 入口 |
 |---|---|---|
+| [Goldberg Q9.5 · 局部 Lindenbaum 编码界](problems/goldberg-q95-local-coding-bound) | 纸稿 · 条件部分，首次失败为高共尾极限基数；独审 2.96/5 | [PaperProof.md](problems/goldberg-q95-local-coding-bound/PaperProof.md) |
 | [Erdős #598 · 次紧致省色上界](problems/erdos598-subcompact-upper) | 纸稿 · 一致性上界与闭合 Chang 型，非精确强度；4.04/5待定 | [PaperProof.md](problems/erdos598-subcompact-upper/PaperProof.md) |
 | [Gilton Q6.1/Q6.3 · 一不可达上界及 Q6.6 局部加强](problems/gilton-mahlo-pcf-tukey-separation) | 同一贡献加强，非 Q6.6 全解；独评 3.44/5 | [SuslinStrongSpectrum.md](problems/gilton-mahlo-pcf-tukey-separation/SuslinStrongSpectrum.md) |
 | [Uribe-Zapata Q3.25 · 分裂数余共尾归约失败的精确强度](problems/uribe-zapata-q325-splitting-exact-consistency) | 纸稿 · 与 ¬SCH 等相容 | [PaperProof.md](problems/uribe-zapata-q325-splitting-exact-consistency/PaperProof.md) |
@@ -27,10 +31,11 @@ Gilton 加强稿来源：[d10aa67](https://github.com/Infinilux/xiaoti-kuangzuo/
 | [Enayat–Hamkins Remark 3.8](problems/definable-ordinal-pair-partition-failure) | 条件推理 | [OrdinalColouring.remark38 / OrdinalColouring.both_colours](problems/definable-ordinal-pair-partition-failure/lean/OrdinalColouring.lean#L389) |
 | [约化随机代数的分裂数、收割数](problems/random-algebra-almost-refinement) | 条件推理 | [RandomPart.Coin.reduced_power](https://github.com/Infinilux/xiaoti-kuangzuo/blob/main/research-audits/lean-preprint-cores/Cores/ReducedPower.lean#L80) |
 
-## 原论文问题 · 111
+## 原论文问题 · 112
 
 | 研究材料 | 目录与源码 |
 |---|---|
+| [A bound on the first possible failure of local Lindenbaum coding](problems/goldberg-q95-local-coding-bound/PaperProof.md) | [目录](problems/goldberg-q95-local-coding-bound) · 纸稿（条件部分） |
 | [Exact consistency strength of failure of splitting reduction at uncountable cofinality](problems/uribe-zapata-q325-splitting-exact-consistency/PaperProof.md) | [目录](problems/uribe-zapata-q325-splitting-exact-consistency) · 纸稿 |
 | [Simultaneous stationary reflection and failure of SCH from bounded subcompactness](problems/bnu-sch-reflection-subcompact-gaps/PaperProof.md) | [目录](problems/bnu-sch-reflection-subcompact-gaps) · 纸稿（部分解） |
 | [Singular-cardinal arithmetic exactly controls a point-spectrum question](problems/benhamou-point-spectrum-sch-equivalence/PaperProof.md) | [目录](problems/benhamou-point-spectrum-sch-equivalence) · 纸稿 |
