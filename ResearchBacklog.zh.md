@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+| 集合论／大基数泛型刻画 | [Benhamou–Gitman Q9.1](https://arxiv.org/html/2504.00119v2#S9) | 选题优先；成果未正式评分 | — | **完整肯定候选（原文允许非良基泛型靶）**：近 λ-超紧 iff 一个固定弱可浸润泛型整体嵌入对每张 λ-大小函数族存在局部正规种子；统一种子覆盖引理还能实现所有旧小居中滤子。原 Prop2.12、3.2 机制归功；[纸稿](problems/benhamou-gitman-q91-generic-local-normal-seeds/PaperProof.md)，未独审。 |
 | 集合论／大基数滤子博弈 | [Benhamou–Gitman Q9.7](https://arxiv.org/html/2504.00119v2#S9) | 选题优先；成果未正式评分 | — | **标准历史内含 HΘ 初等模型版任意长度候选**：有限 Cantor 块、实际模型内固定 RK 图及终局强 κ 完备扩张，不要求 GCH；无历史或任意非初等模型版本不声称成立。[加强稿](problems/benhamou-gitman-q97-welch-indecomposable/ArbitraryOrdinalLengths.md) · [初始不可分范围](problems/benhamou-gitman-q97-welch-indecomposable/PaperProof.md)。同一贡献，未独审。 |
 | 集合论／无选择大基数与广义连续统 | [Goldberg Q9.5](https://math.berkeley.edu/~goldberg/Papers/ChoicelessCardinalsContinuum.pdf#page=32) | 选题 4.3；成果 2.96（v1.3，未过优先线） | — | **部分条件结果，非全解**：秩伯克利 λ+DC_λ 或相应局部嵌入及 DC，弱编码下所有 η<min(θ_{λ+2},ℵ_{λ⁺}) 的 P(η) 均为 V_{λ+1} 的部分满射像；首次失败须为共尾性>λ 的极限基数。条件性回答 Even ordinals §3.4 的 P(λ⁺) 特问。独立纸面审计；[证明](problems/goldberg-q95-local-coding-bound/PaperProof.md)。 |
 |集合论／HOD 紧致性|[Benhamou–Cummings–Hayut–Goldberg–Poveda v1 Q5.1](https://arxiv.org/html/2608.24190v1#S5)|复现（撤回4.14全解评分）|—|**已知结果，不计原创全解**：[作者 v2 Remark 3.25](https://arxiv.org/html/2608.24190v2#S3.SS3) 归功于 Zhixing You 的相同论证；局部后继表述和树分支观察仅作待核后续范围。[修订稿](problems/hod-first-disagreement-cardinal-correct/PaperProof.md)。v2 Q6.1 仍未解决。|
