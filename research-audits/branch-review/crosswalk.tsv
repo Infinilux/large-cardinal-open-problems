@@ -30,4 +30,4 @@ problems/simultaneous-generic-extendibility	inner-models	set-theory,logic-model-
 problems/stable-core-non-idempotence	inner-models	set-theory	稳定核心的非幂等性，用齐次强迫控制 HOD。
 problems/hod-first-disagreement-cardinal-correct	inner-models	set-theory	已知 HOD 结果复现（v2 Remark 3.25）；局部条件及树分支观察待核。
 problems/goldberg-q95-local-coding-bound	set-theory	inner-models	无选择广义连续统，弱编码及秩入秩大基数；附内模型编码障碍。
-problems/benhamou-gitman-q97-welch-indecomposable	set-theory		大基数滤子博弈；奇异及加法不可分长度正规化，强 payoff 保留。
+problems/benhamou-gitman-q97-welch-indecomposable	set-theory		大基数滤子博弈；标准历史内含初等模型版任意长度，强 payoff 保留。

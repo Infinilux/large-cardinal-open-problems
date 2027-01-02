@@ -9,7 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
-| 集合论／大基数滤子博弈 | [Benhamou–Gitman Q9.7](https://arxiv.org/html/2504.00119v2#S9) | 选题优先；成果未正式评分 | — | **范围内肯定，非全解**：任意无限加法不可分长度（含奇异基数和 ω²）可把强 Welch uf 策略转为 p-point 策略；每步正规化，终局核实强 κ 完备扩张，不依赖 GCH；有限尾用原 Prop8.8。任意可分解无限极限序数仍开。[纸稿](problems/benhamou-gitman-q97-welch-indecomposable/PaperProof.md)，自核未独审。 |
+| 集合论／大基数滤子博弈 | [Benhamou–Gitman Q9.7](https://arxiv.org/html/2504.00119v2#S9) | 选题优先；成果未正式评分 | — | **标准历史内含 HΘ 初等模型版任意长度候选**：有限 Cantor 块、实际模型内固定 RK 图及终局强 κ 完备扩张，不要求 GCH；无历史或任意非初等模型版本不声称成立。[加强稿](problems/benhamou-gitman-q97-welch-indecomposable/ArbitraryOrdinalLengths.md) · [初始不可分范围](problems/benhamou-gitman-q97-welch-indecomposable/PaperProof.md)。同一贡献，未独审。 |
 | 集合论／无选择大基数与广义连续统 | [Goldberg Q9.5](https://math.berkeley.edu/~goldberg/Papers/ChoicelessCardinalsContinuum.pdf#page=32) | 选题 4.3；成果 2.96（v1.3，未过优先线） | — | **部分条件结果，非全解**：秩伯克利 λ+DC_λ 或相应局部嵌入及 DC，弱编码下所有 η<min(θ_{λ+2},ℵ_{λ⁺}) 的 P(η) 均为 V_{λ+1} 的部分满射像；首次失败须为共尾性>λ 的极限基数。条件性回答 Even ordinals §3.4 的 P(λ⁺) 特问。独立纸面审计；[证明](problems/goldberg-q95-local-coding-bound/PaperProof.md)。 |
 |集合论／HOD 紧致性|[Benhamou–Cummings–Hayut–Goldberg–Poveda v1 Q5.1](https://arxiv.org/html/2608.24190v1#S5)|复现（撤回4.14全解评分）|—|**已知结果，不计原创全解**：[作者 v2 Remark 3.25](https://arxiv.org/html/2608.24190v2#S3.SS3) 归功于 Zhixing You 的相同论证；局部后继表述和树分支观察仅作待核后续范围。[修订稿](problems/hod-first-disagreement-cardinal-correct/PaperProof.md)。v2 Q6.1 仍未解决。|
 | 集合论／大基数与强迫 | [Tsaprounis Q6.1](https://myria.math.aegean.gr/~ktsap/cnext.pdf#page=16) | 选题 4.3；成果 3.5872（v1.3，未过优先线） | — | **范围内结论，非全解**：集合强迫 n≥2 不可能仅降一级；n=1 类强迫可分离，一级集合强迫在相对 VP/单 C² 的两类实际模型中分别可行与不可行；非所有类强迫情形全解。独立纸面核验，3.5872/5。 [纸稿](problems/tsaprounis-q61-extendible-separation/PaperProof.md) |

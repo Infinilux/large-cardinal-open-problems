@@ -88,3 +88,7 @@ The restriction in the proof is specifically \(\xi+\delta=\delta\) for arbitrary
 Checked the authors' latest arXiv v2 (2026-02-18), FMZ latest v4, and public-index searches on the exact problem, singular and indecomposable game lengths, p-points, and GitHub repository directories. No exact match for the additional range was found in these bounded checks; not exhaustive, direct comprehensive Hexagon/WRS checking unavailable. The result is an unrefereed range extension of an existing method, not a new breakthrough.
 
 中文摘要：Q9.7 的无限加法不可分序数长度（含全部奇异基数长度）分支：固定无后续下降的策略前缀，用 \(\xi+\delta=\delta\) 吸收该前缀；在终局由最终共同 ultrafilter 的等价函数稳定性将强 payoff 实际送回生成代数。不依赖 \(2^\kappa=\kappa^+\)。有限尾部引用原文，任意可分解极限长度仍未解，不计原创全解。暂不作正式评分。
+
+## 6. Further ordinal-length transfer (same contribution)
+
+[Arbitrary ordinal lengths](ArbitraryOrdinalLengths.md) uses finite Cantor-normal-form blocks and a fixed RK transfer map **in the actual challenger model** at each boundary. It covers all permitted lengths in the history-containing elementary model formulation. It does not assert the corresponding transfer for a history-free or arbitrary non-elementary model interpretation. The earlier indecomposable-length theorem is included in this strengthening, not counted separately.
