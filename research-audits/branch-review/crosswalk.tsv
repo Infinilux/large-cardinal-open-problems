@@ -34,3 +34,4 @@ problems/benhamou-gitman-q97-welch-indecomposable	set-theory		大基数滤子博
 problems/benhamou-gitman-q91-generic-local-normal-seeds	set-theory		近超紧基数的泛型整体嵌入刻画与局部正规种子。
 problems/successor-supercompact-dense-ideal	inner-models	set-theory	稠密理想强迫与局部超紧性保持；标记反射给正规细测度集中层级。
 problems/hayut-poveda-gluing-cutoff	set-theory	inner-models	大基数 gluing、RK 比较和小强迫；核心模型 Mitchell 序提供起始实例。
+problems/hod-covering-without-cardinal-correctness	inner-models	set-theory	HOD 覆盖紧致性与 aleph 不动点；最小反例局部化。

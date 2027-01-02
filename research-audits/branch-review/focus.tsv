@@ -50,3 +50,4 @@ bgq91localseeds	problems/benhamou-gitman-q91-generic-local-normal-seeds	Benhamou
 denseidealconcentration	problems/successor-supercompact-dense-ideal	Benhamou–Weltsch Q3.23 · 集中层级加强	纸稿	paper/StationaryConcentrationHierarchy.md	依赖前稿短尾主条件；同一模型外部平稳多、内部无界多，任意 α<δ 的集中层级；非 Mitchell 序，不另计原题，未独审。
 tsapu72set	problems/tsaprounis-q71-ultrahuge-continuum-coding	Tsaprounis Q7.2 · 集合强迫分支	纸稿	SetForcingObstructionQ72.md	完整集合强迫否定候选；普通 ultrahuge 保持即有小强迫呈现，保全部旧层级；n≥2 类强迫仍开，未独审。
 hpgluingcutoff	problems/hayut-poveda-gluing-cutoff	Hayut–Poveda Q5 · 精确降低 gluing 阈值	纸稿	PaperProof.md	小强迫 RK 比较同构；任意原正则阈值 d<κ 可精确降到无限正则 λ<d 并保可测；任意 λ≥κ 小强迫普通 gluing 双向不变，逼近覆盖下旧存活族下绝对；其余高阶调控和一般保全部基数未解，未独审。
+hodcover64fixed	problems/hod-covering-without-cardinal-correctness	Benhamou–Cummings–Goldberg–Hayut–Poveda Q6.4	纸稿	PaperProof.md	aleph 不动点分支肯定，首次失败规模、共尾性与 HOD 正则性限制；一般情形未解决，未独审。

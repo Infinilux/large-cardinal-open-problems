@@ -862,3 +862,5 @@
 - 2027-01-02 18:06：Benhamou–Weltsch Q3.23 的[稠密理想超限加强补稿](problems/successor-supercompact-dense-ideal/paper/StationaryConcentrationHierarchy.md)：在同一模型中平稳多点保持低于 δ^{+δ} 的超紧度，带标记正规细测度进一步满足迭代集中层级。依赖此前候选主条件；不另计原题、未独立审查。
 
 - 2027-01-02 18:17：Tsaprounis Q7.2 [集合强迫全部否定候选](problems/tsaprounis-q71-ultrahuge-continuum-coding/SetForcingObstructionQ72.md)：扩张中普通 ultrahuge 给较小 extendible，Usuba 定量 ground 界回到小强迫，原 Proposition 4.4 保持所有原层级。n≥2 类强迫仍开；不计无条件全解，未独审。
+
+- 2027-01-02 19:06：[HOD Q6.4 纸面部分结果](problems/hod-covering-without-cardinal-correctness/PaperProof.md)：不需要 HOD 的基数正确性即可处理所有强极限 aleph 不动点且共尾性不可数的情形；一般反例必须集中于短的末段基数区间，局部化进一步排除低指数界下 HOD 奇异的反例。参考 v2 Th4.5、4.7、4.8；本稿非全解，未独审，不另评高分。
