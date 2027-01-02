@@ -47,3 +47,4 @@ hodfirstdisagreement	problems/hod-first-disagreement-cardinal-correct	Benhamou�
 goldberg95prefix	problems/goldberg-q95-local-coding-bound	Goldberg Q9.5 · 局部 Lindenbaum 编码界	纸稿	PaperProof.md	部分条件结果，首次失败须为高共尾极限基数，额外 DC；Even ordinals §3.4 的 P(λ⁺) 条件回答，独审 2.96/5。
 bgq97indecomp	problems/benhamou-gitman-q97-welch-indecomposable	Benhamou–Gitman Q9.7	纸稿	ArbitraryOrdinalLengths.md	历史内含 HΘ 初等模型版全部长度；实际模型内固定 RK 图与强终局扩张，无 GCH。无历史或任意非初等版本不声称；未独审。
 bgq91localseeds	problems/benhamou-gitman-q91-generic-local-normal-seeds	Benhamou–Gitman Q9.1	纸稿	PaperProof.md	完整肯定候选；同一弱可浸润泛型嵌入局部变种子，靶允许非良基；未独审。
+denseidealconcentration	problems/successor-supercompact-dense-ideal	Benhamou–Weltsch Q3.23 · 集中层级加强	纸稿	paper/StationaryConcentrationHierarchy.md	依赖前稿短尾主条件；同一模型外部平稳多、内部无界多，任意 α<δ 的集中层级；非 Mitchell 序，不另计原题，未独审。

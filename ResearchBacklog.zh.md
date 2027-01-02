@@ -857,3 +857,5 @@
 - 02:09：Brendle–Hrušák–Parente [2025/2026 Q3.16](https://arxiv.org/pdf/2410.18595v2#page=8) 完整 ZFC 肯定且加强为整个 Galois–Tukey 型等价 Part*(random algebra) ≡ₜ N，故 d=cof(N)、b=add(N)。用 slalom 中相邻近似的可求和一致错误集，得到统一精确细分，再利用随机代数可数 almost refinement 合并所有截断；反向为原文定理。未 Lean/未外审，重要度主观约4.2。[main](https://github.com/Infinilux/xiaoti-kuangzuo/commit/cf5ef63167ef322bf0e2ec86607faf15e4b97119) · [mirror](https://github.com/Infinilux/xiaoti-kuangzuo/commit/cfdd431cb1b2a2e1e44f73d58f939d8a703d7a96)。
 
 > **Goldberg 2020 Q8.3 先案修正（2026-12-30）**：[仓库复现稿](problems/strong-compactness-in-ultrafilter-hod/paper/PaperProof.md) 的关键 stationary-envelope 与 κ-cover/approximation 已见 Goldberg [The uniqueness of elementary embeddings, Th4.14](https://doi.org/10.1017/jsl.2024.60)（2024-03-03 作者稿 pp.12–13）。HCD(κ)=κ-HOD；内部 fine 测度由 trace 得到。保留证明解释，排除原创全解计数。
+
+- 2027-01-02 18:06：Benhamou–Weltsch Q3.23 的[稠密理想超限加强补稿](problems/successor-supercompact-dense-ideal/paper/StationaryConcentrationHierarchy.md)：在同一模型中平稳多点保持低于 δ^{+δ} 的超紧度，带标记正规细测度进一步满足迭代集中层级。依赖此前候选主条件；不另计原题、未独立审查。
