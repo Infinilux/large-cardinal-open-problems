@@ -28,5 +28,5 @@ problems/choice-compatible-modal-switches	set-theory	logic-model-theory	强迫�
 adjacent-math/random-graph-property-xx	algebra-number-theory	logic-model-theory	随机图自同态半群的 Green 关系。
 problems/simultaneous-generic-extendibility	inner-models	set-theory,logic-model-theory	问题关于两个泛型可延拓基数，证明使用次完全强迫与模型中提升。
 problems/stable-core-non-idempotence	inner-models	set-theory	稳定核心的非幂等性，用齐次强迫控制 HOD。
-problems/hod-first-disagreement-cardinal-correct	inner-models	set-theory	HOD 幂集分歧、基数正确性与 Erdős–Rado 秩压缩。
+problems/hod-first-disagreement-cardinal-correct	inner-models	set-theory	已知 HOD 结果复现（v2 Remark 3.25）；局部条件及树分支观察待核。
 problems/goldberg-q95-local-coding-bound	set-theory	inner-models	无选择广义连续统，弱编码及秩入秩大基数；附内模型编码障碍。

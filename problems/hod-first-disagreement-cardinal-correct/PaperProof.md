@@ -1,8 +1,8 @@
 # No first HOD powerset disagreement at a singular cardinal of uncountable cofinality under cardinal correctness
 
-**Status:** complete candidate negative answer on paper; self-checked, not independently reviewed or Lean-formalized. AI-assisted research note, 2027-01-02. No claim of priority or external acceptance.
+**Status (corrected 2027-01-02):** rediscovery of an already known negative answer, **not a new solved problem**. [arXiv v2, Remark 3.25](https://arxiv.org/html/2608.24190v2#S3.SS3), dated 2026-11-20, explicitly credits Zhixing You with the cardinal-correct answer and the rank-level/powerset coding argument. The draft was based on v1; its provisional 4.14 full-answer rating is withdrawn. The local condition (*) in §1 is phrased using the internal HOD continuum rather than the ambient continuum, and the tree branch consequence in §4 is retained as a separately labeled follow-up observation only, pending independent scope and priority checks. No Lean verification or independent review.
 
-**Original question:** T. Benhamou, J. Cummings, Y. Hayut, G. Goldberg and A. Poveda, *Compactness phenomena in HOD and the Optimality of Magidor's Covering theorem*, [arXiv:2608.24190v1, §5, Question 5.1](https://arxiv.org/html/2608.24190v1#S5). They ask whether a singular cardinal of uncountable cofinality can be the first powerset disagreement between HOD and V when HOD is cardinal-correct. Their Theorem 3.21 excludes this under the additional inequality \(2^{\operatorname{cf}(\kappa)}<\kappa\). The following removes that inequality in the setting of the question, with a more local sufficient hypothesis.
+**Original question:** T. Benhamou, J. Cummings, Y. Hayut, G. Goldberg and A. Poveda, *Compactness phenomena in HOD and the Optimality of Magidor's Covering theorem*, [arXiv:2608.24190v1, §5, Question 5.1](https://arxiv.org/html/2608.24190v1#S5). They ask whether a singular cardinal of uncountable cofinality can be the first powerset disagreement between HOD and V when HOD is cardinal-correct. Their Theorem 3.21 excludes this under the additional inequality \(2^{\operatorname{cf}(\kappa)}<\kappa\). The following reproduces the now-known answer, recording the alternative local hypothesis separately. The unrestricted [v2 Question 6.1](https://arxiv.org/html/2608.24190v2#S6) is not answered.
 
 ## 1. A local criterion
 
@@ -44,7 +44,7 @@ be the unique order isomorphism with the increasing ordinal order. The size boun
 
 Crucially, \(A_\rho\) is an OD set of ordinals, hence in \(H\). Its order isomorphism \(p_\rho\) is OD and belongs to \(H\) as well. For any \(f\in F_\rho\), the function \(p_\rho\circ f:\mu\to\theta_\rho\) is in \(H\) by the coding lemma, so \(f=p_\rho^{-1}\circ(p_\rho\circ f)\in H\). This completes the proof. There was no use of an arbitrary wellordering of \(F_\rho\) as an OD parameter: the enumeration used in the partition argument is only a cardinality argument.
 
-The rank bound, based on eventual domination and Erdős–Rado, is precisely the idea used in the proof of Benhamou et al., Theorem 3.21 (Claim 3.23). The new step is applying the short powerset code to the entire ordinal range of a rank level under \((*)\).
+The rank bound, based on eventual domination and Erdős–Rado, is precisely the idea used in the proof of Benhamou et al., Theorem 3.21 (Claim 3.23). The rank-level coding step is also in v2 Remark 3.25, credited there to Zhixing You. The precise internal-continuum formulation (*) is a follow-up observation; no originality is asserted.
 
 ## 3. Answer to Question 5.1
 
@@ -72,7 +72,7 @@ Now §2 gives \(f_X\in H\) for every \(X\subseteq\kappa\). Inside \(H\), Replace
 \]
 Thus every such \(X\) belongs to \(H\), as claimed.
 
-In particular, if \(H\) is cardinal-correct then the successor condition follows from §1, and the first disagreement \(\Delta(H,V)=\kappa\) at any singular cardinal with uncountable cofinality is impossible. This answers **the whole stated Question 5.1 negatively in ZFC**, rather than giving a consistency upper bound or another restricted cardinal-arithmetic case.
+In particular, if \(H\) is cardinal-correct then the successor condition follows from §1, and the first disagreement \(\Delta(H,V)=\kappa\) at any singular cardinal with uncountable cofinality is impossible. This recovers the known negative answer to the original v1 Question 5.1 in ZFC. It does not answer the revised, unrestricted v2 Question 6.1.
 
 **Necessary local obstruction in general.** If \(\Delta(H,V)=\kappa\) at singular \(\kappa\) with \(\operatorname{cf}(\kappa)=\mu>\omega\), then
 \[
@@ -85,12 +85,11 @@ The first inequality is the authors' Theorem 3.21; the second is our theorem com
 
 Under the local hypotheses of §1, every cofinal branch (a downward-closed branch meeting every level) of a tree \(T\in H\) of height \(\mu\) belongs to \(H\). Fix a wellordering of the nodes and its enumeration in \(H\). For each such branch take, at each level, the ordinal index of its unique node. Two distinct branches have different nodes on a tail by the tree order. The collection of associated functions is OD; apply §2 and recover the branch from its function and the enumeration. Neither a level-width bound nor a hypothesis that the collection of all branches is itself in \(H\) is required. For example, if a function \(h:\mu\to\theta\) has \(h\restriction\xi\in H\) for all \(\xi<\mu\), apply this consequence to the \(H\)-tree of such initial segments (defined inside \(H\) from \(\mu,\theta\)) to infer \(h\in H\). This is a bounded-length approximation consequence; it is not an assertion of full sequence closure.
 
-## 5. Scope, prior art, and provisional evaluation
+## 5. Scope and corrected priority
 
-* The source has been checked at arXiv v1, displayed Q5.1, Theorem 3.20 and Theorem 3.21 with Claim 3.23. The relevant prior compactness theorem is [Goldberg–Poveda, *Compactness phenomena in HOD*, Forum Math. Sigma 13 (2025), e118](https://doi.org/10.1017/fms.2025.10070).
-* The method of eventual-domination ranks is credited to Shelah and to Benhamou et al. The claim is the removal of their numerical cutoff by **coding compressed rank-level functions into the unchanged powerset at the cofinality**. It is not a new proof of the cofinality theorem.
-* Searched exact arXiv identifier, question number, wording, public search indexes including GitHub and Hexagon, and the user's repository main (including topic file names and GitHub code search for the arXiv identifier). The latter returned a different Proposition 3.5 follow-up on complete ineffability. No matching solution located in these bounded searches. This is not exhaustive prior-art or referee verification.
-* Does not resolve Questions 5.2–5.4, the countable-cofinality case, or arbitrary HOD without the local hypothesis. It does not assert any result about the consistency of large cardinals or the HOD conjecture itself.
-* v1.3 provisional self-assessment: K=4.0 (HOD compactness program), A=5.0 (full explicit question), I=4.3 (removes the remaining cardinal-arithmetic cutoff under the stipulated assumption), D=3.3 (specific successor obstruction and tree approximation), T=4.1 (uniform OD-family criterion applicable to trees), S=4.14. The estimate is not an independent review or a claim above the 4.20 line; no verified score has been entered.
+* The original v1 question was already answered in the authors' updated [v2 Remark 3.25](https://arxiv.org/html/2608.24190v2#S3.SS3), which credits Zhixing You. Its rank-level and unchanged-powerset coding idea is the same as this rederivation. The v2 question 6.1 no longer includes cardinal correctness and remains outside this result.
+* The cofinality input originates in [Goldberg–Poveda, Compactness phenomena in HOD, Forum Math. Sigma 13 (2025), e118](https://doi.org/10.1017/fms.2025.10070). Neither the cofinality theorem nor the core cardinal-correct answer belongs to this project.
+* The internally formulated successor criterion and tree branch observation are separately retained as possible follow-up scope; they may themselves be known or immediate consequences. No new full-answer score or solved-question count is assigned.
+* Earlier searches based on v1 missed the author's v2; this correction supersedes those priority claims.
 
-中文摘要：对于 Benhamou–Cummings–Hayut–Goldberg–Poveda 2026 年 Q5.1 给出完整否定候选。关键是原论文已把每个秩层的函数值合并到一个大小至多 \(2^\mu\) 的序数集合。即便 \(2^\mu\ge\kappa\)，只要 HOD 正确计算该幂集基数的后继，仍可在 HOD 内把压缩函数的每个序数值注入 \(\mathcal P(\mu)\)，把整个函数编码成 \(\mu\) 的子集。首个分歧为 \(\kappa\) 时此子集必在 HOD；故全函数、原集合皆在 HOD。由此排除全局基数正确情形，并得到潜在反例须发生的特定后继基数错误。纸面自核，尚待独立审稿。
+中文说明：原 Q5.1 的全局基数正确情形及秩层短幂集编码已在作者 v2 Remark 3.25 明确归功于 Zhixing You。本稿属于复现，不计原创全解，不保留原暂评 4.14。仅保留内部 HOD 幂集后继条件与树分支观察作为待核范围和先案的后续小结，不声称解决 v2 的无条件 Q6.1。
