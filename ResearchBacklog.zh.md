@@ -9,6 +9,7 @@
 
 |方向|原问题|重要性|易攻度|研究状态／首个任务|
 |---|---|---:|---:|---|
+| 集合论／无选择大基数与广义连续统 | [Goldberg Q9.5](https://math.berkeley.edu/~goldberg/Papers/ChoicelessCardinalsContinuum.pdf#page=32) | 选题 4.3；成果 2.96（v1.3，未过优先线） | — | **部分条件结果，非全解**：秩伯克利 λ+DC_λ 或相应局部嵌入及 DC，弱编码下所有 η<min(θ_{λ+2},ℵ_{λ⁺}) 的 P(η) 均为 V_{λ+1} 的部分满射像；首次失败须为共尾性>λ 的极限基数。条件性回答 Even ordinals §3.4 的 P(λ⁺) 特问。独立纸面审计；[证明](problems/goldberg-q95-local-coding-bound/PaperProof.md)。 |
 |集合论／HOD 紧致性|[Benhamou–Cummings–Hayut–Goldberg–Poveda Q5.1](https://arxiv.org/html/2608.24190v1#S5)|成果暂评4.14（v1.3）|—|**完整 ZFC 否定候选**：HOD 全局基数正确时，非可数共尾奇异基数不可能是首次幂集分歧；仅要求共尾度幂集后继正确即可。通过不变的短幂集编码压缩秩级，另证明 HOD 树分支转移。[纸稿](problems/hod-first-disagreement-cardinal-correct/PaperProof.md)，自核，未独审，无 Lean。|
 | 集合论／大基数与强迫 | [Tsaprounis Q6.1](https://myria.math.aegean.gr/~ktsap/cnext.pdf#page=16) | 选题 4.3；成果 3.5872（v1.3，未过优先线） | — | **范围内结论，非全解**：集合强迫 n≥2 不可能仅降一级；n=1 类强迫可分离，一级集合强迫在相对 VP/单 C² 的两类实际模型中分别可行与不可行；非所有类强迫情形全解。独立纸面核验，3.5872/5。 [纸稿](problems/tsaprounis-q61-extendible-separation/PaperProof.md) |
 | 集合论／超滤子与大基数强度 | [Apter–Cummings Q2.12](https://par.nsf.gov/servlets/purl/10431202#page=25) | 选题 4.6；成果 3.80（v1.3） | — | **一致性上界改善，非全解**：超强基数具有 cf(λ)>κ⁺ 的靶（含可奇异靶）足以经集合强迫构造正常 U，使 j_Uκ=原 λ、所有 κ⁺ 序列进超积，且 2^κ=2^(κ⁺)=κ++；不需 GCH，不求完整 κ⁺-闭包、最小可测或 Mitchell 0。不可达靶先给严格较弱上界，余共尾版本仅形式放宽。原文已提 Gitik 未公开改进。独立双段审计3.80。[纸稿](problems/apter-cummings-q212-superstrong-upper/PaperProof.md) |
