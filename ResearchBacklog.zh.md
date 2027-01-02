@@ -859,3 +859,5 @@
 > **Goldberg 2020 Q8.3 先案修正（2026-12-30）**：[仓库复现稿](problems/strong-compactness-in-ultrafilter-hod/paper/PaperProof.md) 的关键 stationary-envelope 与 κ-cover/approximation 已见 Goldberg [The uniqueness of elementary embeddings, Th4.14](https://doi.org/10.1017/jsl.2024.60)（2024-03-03 作者稿 pp.12–13）。HCD(κ)=κ-HOD；内部 fine 测度由 trace 得到。保留证明解释，排除原创全解计数。
 
 - 2027-01-02 18:06：Benhamou–Weltsch Q3.23 的[稠密理想超限加强补稿](problems/successor-supercompact-dense-ideal/paper/StationaryConcentrationHierarchy.md)：在同一模型中平稳多点保持低于 δ^{+δ} 的超紧度，带标记正规细测度进一步满足迭代集中层级。依赖此前候选主条件；不另计原题、未独立审查。
+
+- 2027-01-02 18:17：Tsaprounis Q7.2 [集合强迫全部否定候选](problems/tsaprounis-q71-ultrahuge-continuum-coding/SetForcingObstructionQ72.md)：扩张中普通 ultrahuge 给较小 extendible，Usuba 定量 ground 界回到小强迫，原 Proposition 4.4 保持所有原层级。n≥2 类强迫仍开；不计无条件全解，未独审。
