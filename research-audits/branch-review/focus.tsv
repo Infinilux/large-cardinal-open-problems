@@ -43,3 +43,4 @@ goldberg45mantle	problems/goldberg-mantle-definability-sigma3	Goldberg Q4.5 第�
 kaplan55splitting	problems/kaplan-bounded-easton-measure-splitting	Kaplan Q5.5/Q5.6（限定范围）	纸稿	PaperProof.md	κ⁺-SC 高连续统模型的分裂；非全分类，非全解；独评 3.36/5。
 ky43relativeclosure	problems/karagila-yuan-critical-embeddings	Karagila–Yuan Q4.3 分裂积精确判据	纸稿	paper/RelativeTailClosureCriterion.md	源覆盖+分裂结构条件，等价相对闭包；非全解，独评3.64/5。
 tsaprounis61	problems/tsaprounis-q61-extendible-separation	Tsaprounis Q6.1 · 高阶可延伸基数的集合强迫刚性	纸稿	PaperProof.md	集合强迫 n≥2 不可能仅降一级；n=1 类强迫可分离，一级集合强迫在相对 VP/单 C² 的两类实际模型中分别可行与不可行；非所有类强迫情形全解。独立纸面核验，3.5872/5。
+hodfirstdisagreement	problems/hod-first-disagreement-cardinal-correct	Benhamou–Cummings–Hayut–Goldberg–Poveda Q5.1	纸稿	PaperProof.md	完整否定候选；HOD 全局基数正确足以排除非可数共尾奇异处首次分歧，另有局部后继判据和树分支转移。自核，未外审，暂评4.14。
